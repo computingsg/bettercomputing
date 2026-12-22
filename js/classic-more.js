@@ -207,7 +207,7 @@ classicPages.paper = () => {
     para('These papers were written for this site. They are not from an exam board, and a real paper may look different.', 'small'))];
 };
 function paperQuestion(x, i, ...rest) {
-  return h('li', {}, h('p', { html: rich(x.q).replace(/\n/g, '<br>') + ` <span class="pts">[${x.s.length}]</span>` }), x.code ? h('pre', { class: 'answer', html: paintPython(x.code) }) : '', x.table ? block({ table: x.table, plain: 1 }) : '', ...rest);
+  return h('li', {}, h('p', { html: rich(x.q).replace(/\n/g, '<br>') + ` <span class="pts">[${x.s.length}]</span>` }), x.code ? h('pre', { class: 'answer', html: codeLines(x.code, true) }) : '', x.table ? block({ table: x.table, plain: 1 }) : '', ...rest);
 }
 function paperTimer(P) {
   const clock = h('b', { role: 'timer' });
@@ -304,7 +304,7 @@ classicPages.practical = () => {
     }, 'go'), h('a', { class: 'chip', href: '#paper' }, 'Written papers')))];
   }
   if (P.end) {
-    const parts = [[S.title, P.res[0], h('ul', { class: 'pts-list' }, ...S.answers.map((x) => h('li', {}, h('code', {}, x)))), ''], ...PRACTICAL.tasks.map((t, i) => [t.title, P.res[i + 1], h('pre', { class: 'answer', html: paintPython(t.solution) }), P.note[i]])];
+    const parts = [[S.title, P.res[0], h('ul', { class: 'pts-list' }, ...S.answers.map((x) => h('li', {}, h('code', {}, x)))), ''], ...PRACTICAL.tasks.map((t, i) => [t.title, P.res[i + 1], h('pre', { class: 'answer', html: codeLines(t.solution, true) }), P.note[i]])];
     const sum = (r) => r.reduce((n, m) => n + (m[2] ? m[1] : 0), 0);
     const m = Math.max(1, Math.round((P.end - P.start) / 60000));
     const again = btn('Clear and start again', () => {

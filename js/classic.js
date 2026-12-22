@@ -206,7 +206,7 @@ function drill(root, kinds, id) {
   const next = () => {
     cur = DRILLS[kind].f();
     over = false;
-    q.replaceChildren(para(cur.q, 'ask'), cur.code ? h('pre', { class: 'answer', html: paintPython(cur.code) }) : '');
+    q.replaceChildren(para(cur.q, 'ask'), cur.code ? h('pre', { class: 'answer', html: codeLines(cur.code, true) }) : '');
     inp.value = '';
     fb.clear();
     show();
@@ -501,7 +501,7 @@ USE.trace = (root, d, done) => {
     }));
     if (!bad) { fb.good('Every value is correct. ' + d.end); done(); } else fb.hmm(`${d.rows.length * d.cols.length - bad} of ${d.rows.length * d.cols.length} values are right. Start with **${first}**: a mistake early in a trace affects everything after it.`);
   };
-  root.append(h('div', { class: 'two' }, h('pre', { class: 'answer', html: paintPython(d.code) }),
+  root.append(h('div', { class: 'two' }, h('pre', { class: 'answer', html: codeLines(d.code, true) }),
     h('div', {}, h('table', { class: 'tracet' }, h('thead', {}, h('tr', {}, h('th', {}, 'Pass'), ...d.cols.map((c) => h('th', { scope: 'col' }, h('code', {}, c))))), h('tbody', {}, ...cells.map((r, i) => h('tr', {}, h('th', { scope: 'row' }, i + 1), ...r.map((c) => h('td', {}, c)))))), h('p', { class: 'row' }, btn('Check trace', check, 'go')))), fb);
 };
 
@@ -1024,7 +1024,7 @@ const topicPct = (t) => Math.round(partsOf(t).filter((p) => partOk(t, p)).length
 function block(b, t) {
   if (typeof b === 'string') return para(b);
   if (b.ul || b.ol) return h(b.ul ? 'ul' : 'ol', { class: 'pts-list' }, ...(b.ul || b.ol).map((x) => h('li', { html: rich(x) })));
-  if (b.code) return h('pre', { class: 'answer', html: paintPython(b.code) });
+  if (b.code) return h('pre', { class: 'answer', html: codeLines(b.code, true) });
   if (b.key) return h('p', { class: 'keypt', html: '<b>Key point.</b> ' + rich(b.key) });
   if (b.table) {
     const [heads, ...rows] = b.table;
@@ -1054,8 +1054,8 @@ function topicPage(t) {
   if (t.drill) drill(put('drill'), t.drill, t.id);
   if (t.lab) codeLab(put('lab'), t.lab, () => { topState(t.id).lab = 1; store.save(); }, 't-' + t.id);
   examSet(put('exam'), t.exam, t.id);
-  const jump = (id) => (e) => { e.preventDefault(); const el = document.getElementById('c-' + id); el.scrollIntoView(); el.focus({ preventScroll: true }); const m = e.currentTarget.closest('details'); if (m && innerWidth < 1001) m.open = false; };
-  const toc = h('details', { class: 'toc', open: innerWidth > 1000 }, h('summary', {}, 'On this page'), h('ol', {}, ...parts.map(([id, no, name]) => h('li', {}, h('a', { href: '#topic-' + t.id, onclick: jump(id) }, no ? no + ' ' : '', name)))));
+  const jump = (id) => (e) => { e.preventDefault(); const el = document.getElementById('c-' + id); el.scrollIntoView(); el.focus({ preventScroll: true }); const m = e.currentTarget.closest('details'); if (m && innerWidth < 1101) m.open = false; };
+  const toc = h('details', { class: 'toc', open: innerWidth > 1100 }, h('summary', {}, 'On this page'), h('ol', {}, ...parts.map(([id, no, name]) => h('li', {}, h('a', { href: '#topic-' + t.id, onclick: jump(id) }, no ? no + ' ' : '', name)))));
   const think = h('p', { class: 'think', hidden: true, html: rich(c.a) });
   const prev = TOPICS[i - 1];
   const next = TOPICS[i + 1];

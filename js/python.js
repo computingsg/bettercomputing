@@ -91,19 +91,26 @@ function paintPython(t) {
   return out + esc(t.slice(i)) + '\n';
 }
 
+// One block for each line of code. Long lines wrap, and the block shows where each real line starts.
+// In finished code, the wrapped part is also indented past the start of its line.
+const codeLines = (t, hang) => paintPython(t.replace(/\n+$/, hang ? '' : '$&')).slice(0, -1).split('\n').map((l) => {
+  const w = l.match(/^ */)[0].length + 4;
+  return `<span class="ln"${hang ? ` style="padding-left:${w}ch;text-indent:-${w}ch"` : ''}>${l || '<br>'}</span>`;
+}).join('');
+
 function codeLab(root, lab, done, sid) {
   const fb = feedback();
   const under = h('pre', { 'aria-hidden': 'true' });
-  const ta = h('textarea', { id: 'code-' + sid, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', wrap: 'off', 'aria-label': 'Python editor' });
+  const ta = h('textarea', { id: 'code-' + sid, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'Python editor' });
   const out = h('pre', { class: 'out', role: 'status' }, 'Your output will appear here.');
   const sync = () => {
-    under.innerHTML = paintPython(ta.value);
-    ta.style.height = under.style.height = (ta.value.split('\n').length + 1) * 24 + 28 + 'px';
+    under.innerHTML = codeLines(ta.value);
+    ta.style.height = Math.max(under.scrollHeight + 24, 148) + 'px';
   };
   const keep = () => { store.s.code[sid] = ta.value; store.save(); };
   const put = (t) => { ta.value = t; sync(); };
   ta.addEventListener('input', () => { sync(); keep(); });
-  ta.addEventListener('scroll', () => { under.scrollLeft = ta.scrollLeft; });
+  new ResizeObserver(sync).observe(root);
   let esc = false;
   ta.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { esc = true; return; }
@@ -169,7 +176,7 @@ function codeLab(root, lab, done, sid) {
   };
   const run = btn('Run', go, 'go');
   const hintText = h('p', { hidden: true, html: rich('**Hint.** ' + (lab.hint || '')) });
-  const answer = h('pre', { class: 'answer', hidden: true, html: paintPython(lab.solution) });
+  const answer = h('pre', { class: 'answer', hidden: true, html: codeLines(lab.solution, true) });
   const hint = btn('Give me a hint', () => { hintText.hidden = false; see.hidden = false; hint.hidden = true; }, 'quiet');
   const see = btn('Show one way to do it', () => { answer.hidden = !answer.hidden; }, 'quiet');
   see.hidden = true;

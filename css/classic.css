@@ -132,7 +132,7 @@ table.plain{width:auto;margin:10px 0 18px}.plain th,.plain td{text-align:center;
 .prog .done{background:var(--good);font-weight:600}
 .row a.chip{color:inherit}
 
-@media(max-width:1000px){
+@media(max-width:1100px){
  .c-hero p{font-size:16px}
  .c-page{grid-template-columns:minmax(0,1fr)}
  .toc{position:static;border:2px solid var(--line);border-radius:12px;padding:4px 16px;max-height:none}

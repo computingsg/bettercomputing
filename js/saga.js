@@ -148,11 +148,13 @@ USE.kit = (root, d, done, id) => {
   const cost = h('p', { class: 'mark', role: 'status', hidden: !d.budget });
   const out = h('ol', { class: 'nightlog', role: 'status' });
   const total = () => d.rows.reduce((s, r, i) => s + r.o[pickd[i]][1], 0);
-  const say = () => { if (d.budget) cost.textContent = `Cost: $${total()} of $${d.budget}`; };
-  const form = h('div', { class: 'kit' }, ...d.rows.map((r, i) => h('label', { for: `k-${id}-${i}` }, h('b', {}, r.n), h('select', { id: `k-${id}-${i}`, onchange: (e) => { pickd[i] = +e.target.value; say(); fb.clear(); } }, ...r.o.map((o, k) => h('option', { value: k }, d.budget ? `${o[0]}, $${o[1]}` : o))))));
+  // The budget is in dollars, unless d.unit names something else, such as "seconds".
+  const much = (n) => (d.unit ? `${n} ${d.unit}` : `$${n}`);
+  const say = () => { if (d.budget) cost.textContent = `${d.unit ? 'Total' : 'Cost'}: ${d.unit ? total() : much(total())} of ${much(d.budget)}`; };
+  const form = h('div', { class: 'kit' }, ...d.rows.map((r, i) => h('label', { for: `k-${id}-${i}` }, h('b', {}, r.n), h('select', { id: `k-${id}-${i}`, onchange: (e) => { pickd[i] = +e.target.value; say(); fb.clear(); } }, ...r.o.map((o, k) => h('option', { value: k }, d.budget ? `${o[0]}, ${much(o[1])}` : o))))));
   const go = () => {
     out.replaceChildren();
-    if (d.budget && total() > d.budget) return fb.hmm(`That is $${total() - d.budget} over the budget. Which part is better than the job needs?`);
+    if (d.budget && total() > d.budget) return fb.hmm(`That is ${much(total() - d.budget)} over. ${d.over || 'Which part is better than the job needs?'}`);
     const R = d.events.map(([t, f, a, b]) => [t, f(pickd), a, typeof b === 'function' ? b(pickd) : b]);
     out.append(...R.map(([t, ok, a, b]) => h('li', { class: ok ? 'ok' : 'bad' }, h('b', {}, t), h('span', {}, `${ok ? 'Fine.' : 'Problem.'} ${ok ? a : b}`))));
     const bad = R.filter((x) => !x[1]).length;
@@ -227,4 +229,41 @@ USE.rank = (root, d, done, id) => {
   draw();
   show();
   root.append(ask, table, form, fb);
+};
+
+// A satellite picture made of four measurements. The learner chooses which one drives each colour.
+// d: { goals: [{ q, test({ r, g, b }), why, hint, do: [r, g, b] }], end }
+const BANDS = ['Blue light', 'Red light', 'Near infrared', 'Short-wave infrared'];
+USE.bands = (root, d, done, id) => {
+  const W = 320;
+  const H = 200;
+  const S = { r: 1, g: 1, b: 0 };
+  // How bright each thing is in the four bands, from 0 to 1.
+  const LOOK = { sea: [0.12, 0.05, 0.02, 0.01], forest: [0.05, 0.05, 0.62, 0.22], burnt: [0.07, 0.09, 0.13, 0.42], cloud: [0.92, 0.92, 0.9, 0.88], smoke: [0.74, 0.55, 0.2, 0.05], fire: [0.1, 0.2, 0.3, 1] };
+  const FIRES = [[92, 128], [118, 150], [146, 118]];
+  const shore = (y) => 214 + 16 * Math.sin(y / 27) + 7 * Math.sin(y / 9);
+  const soft = (x) => Math.max(0, Math.min(1, x));
+  const grain = (x, y) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return v - Math.floor(v); };
+  const cells = Array.from({ length: W * H }, (_, i) => {
+    const x = i % W;
+    const y = Math.floor(i / W);
+    let p = LOOK[x > shore(y) ? 'sea' : FIRES.some(([a, b]) => Math.hypot(x - a, (y - b) * 1.3) < 17 + 5 * grain(x >> 3, y >> 3)) ? 'burnt' : 'forest'].map((v) => v * (0.85 + 0.3 * grain(x, y)));
+    if (FIRES.some(([a, b]) => Math.hypot(x - a, y - b) < 4)) p = LOOK.fire.slice();
+    const over = (k, a) => { p = p.map((v, j) => (k === 'smoke' ? v + (LOOK.smoke[j] - v * 0.4) * a * (j < 2 ? 1 : 0.25) : v + (LOOK.cloud[j] - v) * a)); };
+    // Smoke spreads from each fire, blown to the upper right.
+    let s = 0;
+    for (const [a, b] of FIRES) { const u = ((x - a) * 0.86 - (y - b) * 0.5) / 190; const v = (x - a) * 0.5 + (y - b) * 0.86; if (u > 0) s = Math.max(s, soft(1.1 - u) * Math.exp(-((v / (4 + 46 * u)) ** 2))); }
+    over('smoke', 0.9 * s);
+    let c = 0;
+    for (const [a, b, r] of [[42, 34, 26], [70, 26, 20], [60, 44, 19], [262, 162, 24], [286, 150, 20], [292, 170, 17]]) c = Math.max(c, soft(1.5 - 1.5 * Math.hypot(x - a, (y - b) * 1.25) / r));
+    over('cloud', c);
+    return p.map(soft);
+  });
+  const c = h('canvas', { width: W, height: H, role: 'img', 'aria-label': 'A satellite picture of a coast, with forest, sea, white cloud and long trails of smoke' });
+  const q = c.getContext('2d');
+  const draw = () => { const im = q.createImageData(W, H); cells.forEach((p, i) => im.data.set([255 * p[S.r] ** 0.7, 255 * p[S.g] ** 0.7, 255 * p[S.b] ** 0.7, 255], i * 4)); q.putImageData(im, 0, 0); };
+  const pick = (k, label) => h('label', { for: `bd-${id}-${k}` }, h('b', {}, label), h('select', { id: `bd-${id}-${k}`, onchange: (e) => { S[k] = +e.target.value; draw(); } }, ...BANDS.map((x, i) => h('option', { value: i, selected: i === S[k] }, x))));
+  const t = tasks(root, d.goals.map((g) => ({ ...g, ok: () => g.test(S) })), done, d.end);
+  draw();
+  root.append(t.ask, h('div', { class: 'stage pxl' }, c), h('div', { class: 'kit' }, pick('r', 'Show as red'), pick('g', 'Show as green'), pick('b', 'Show as blue')), h('p', { class: 'small' }, 'This picture is a model, drawn by the page. It is not a real satellite image.'), h('p', { class: 'row' }, btn('Check the picture', () => t.check(), 'go'), t.hint), t.fb);
 };

@@ -100,6 +100,7 @@ USE.vector = (root, d, done) => {
   let sel = [];
   let n = 0;
   const pic = h('div', { class: 'stage vec' });
+  if (d.back) pic.style.background = d.back;
   const layers = h('ol', { class: 'layers', 'aria-label': 'Objects, front first' });
   const props = h('div', { class: 'props' });
   const one = () => (sel.length === 1 ? L.find((o) => o.id === sel[0]) : null);

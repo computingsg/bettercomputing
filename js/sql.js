@@ -1,8 +1,8 @@
-// A small teaching version of SQL that runs on plain arrays. It covers SELECT (with WHERE, one JOIN, GROUP BY, ORDER BY and LIMIT),
+// A small teaching version of SQL that runs on plain arrays. It covers SELECT (with WHERE, IS NULL, one JOIN or LEFT JOIN, GROUP BY, ORDER BY and LIMIT),
 // INSERT, UPDATE and DELETE. runSQL(db, text) returns { cols, rows } or { changed, table }. Problems are thrown as readable errors.
 // db: { tableName: { cols: [...], rows: [[...], ...] } }
 function runSQL(db, text) {
-  const KEY = /^(SELECT|DISTINCT|FROM|JOIN|INNER|ON|WHERE|AND|OR|NOT|LIKE|GROUP|ORDER|BY|ASC|DESC|LIMIT|AS|INSERT|INTO|VALUES|UPDATE|SET|DELETE)$/i;
+  const KEY = /^(SELECT|DISTINCT|FROM|JOIN|INNER|LEFT|OUTER|IS|NULL|ON|WHERE|AND|OR|NOT|LIKE|GROUP|ORDER|BY|ASC|DESC|LIMIT|AS|INSERT|INTO|VALUES|UPDATE|SET|DELETE)$/i;
   const AGG = /^(COUNT|SUM|AVG|MIN|MAX)$/i;
   const src = text.replace(/[\u2018\u2019]/g, "'").replace(/--[^\n]*/g, ' ').trim().replace(/;\s*$/, '');
   if (!src) throw new Error('Type a query first');
@@ -55,12 +55,14 @@ function runSQL(db, text) {
       const p = value();
       return (r) => new RegExp('^' + String(p(r)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.') + '$', 'i').test(String(a(r)));
     }
+    if (opt('IS')) { const not = opt('NOT'); need('NULL'); return (r) => (a(r) === null) !== not; }
     const o = T[i++];
     if (!o || !['=', '<', '>', '<=', '>=', '<>', '!='].includes(o.o)) throw new Error(`Expected a comparison such as = or > but found ${show(o)}`);
     const b = value();
     return (r) => {
       const x = a(r);
       const y = b(r);
+      if (x === null || y === null) return false;
       if (typeof x !== typeof y) return o.o === '<>' || o.o === '!=';
       return { '=': x === y, '<>': x !== y, '!=': x !== y, '<': x < y, '>': x > y, '<=': x <= y, '>=': x >= y }[o.o];
     };
@@ -130,14 +132,16 @@ function runSQL(db, text) {
   need('FROM');
   used = [tableOf(word('a table name'))];
   let rows = db[used[0]].rows.map((r) => obj(used[0], r));
-  if (is('INNER') || is('JOIN')) {
-    opt('INNER');
+  if (is('INNER') || is('JOIN') || is('LEFT')) {
+    const left = opt('LEFT');
+    opt(left ? 'OUTER' : 'INNER');
     need('JOIN');
     const t = tableOf(word('a table name'));
     used.push(t);
     need('ON');
     const f = test();
-    rows = rows.flatMap((a) => db[t].rows.map((r) => ({ ...a, ...obj(t, r) })).filter(f));
+    const none = obj(t, db[t].cols.map(() => null));
+    rows = rows.flatMap((a) => { const hits = db[t].rows.map((r) => ({ ...a, ...obj(t, r) })).filter(f); return hits.length || !left ? hits : [{ ...a, ...none }]; });
   }
   rows = rows.filter(where());
   const calc = (it, g) => {
@@ -181,15 +185,16 @@ function runSQL(db, text) {
   return { cols: cols.map((c) => c.name), rows: out };
 }
 
-/* The interactive: a database, a list of tasks and a box for queries. */
+/* The interactive: a database, a list of tasks and a box for queries. d may bring its own db, with a second version, db2, to test queries on. */
 const SHELTER = () => ({
   animals: { cols: ['id', 'name', 'kind', 'age', 'days'], rows: [[1, 'Biscuit', 'dog', 3, 12], [2, 'Tofu', 'cat', 1, 5], [3, 'Pepper', 'dog', 9, 214], [4, 'Mochi', 'rabbit', 2, 48], [5, 'Smokey', 'cat', 11, 163], [6, 'Luna', 'cat', 4, 31], [7, 'Bruno', 'dog', 5, 77]] },
   visits: { cols: ['id', 'animal_id', 'visitor', 'minutes'], rows: [[1, 2, 'Aisyah', 40], [2, 1, 'Wei Ling', 25], [3, 2, 'Ravi', 35], [4, 6, 'Aisyah', 20], [5, 1, 'Joel', 30], [6, 2, 'Joel', 15], [7, 4, 'Ravi', 10]] },
 });
 USE.sql = (root, d, done) => {
   // The second set of data catches a query that only suits the rows on the screen.
-  const other = () => { const b = SHELTER(); b.animals.rows.push([8, 'Oreo', 'cat', 12, 300], [9, 'Kaypoh', 'dog', 1, 2]); b.visits.rows.push([8, 7, 'Mei', 50], [9, 7, 'Mei', 5], [10, 7, 'Ravi', 5], [11, 7, 'Joel', 9]); return b; };
-  let db = SHELTER();
+  const fresh = () => (d.db ? JSON.parse(JSON.stringify(d.db)) : SHELTER());
+  const other = () => { if (d.db) return JSON.parse(JSON.stringify(d.db2)); const b = SHELTER(); b.animals.rows.push([8, 'Oreo', 'cat', 12, 300], [9, 'Kaypoh', 'dog', 1, 2]); b.visits.rows.push([8, 7, 'Mei', 50], [9, 7, 'Mei', 5], [10, 7, 'Ravi', 5], [11, 7, 'Joel', 9]); return b; };
+  let db = fresh();
   let g = 0;
   const fb = feedback();
   const ask = h('p', { class: 'ask' });
@@ -222,7 +227,7 @@ USE.sql = (root, d, done) => {
         tables();
         if (t && !ok) { db = before; fb.hmm((r.changed > 1 ? `That changed ${r.changed} records. ` : '') + 'The change does not match the task, so it has been undone. A real database might not let you do that. ' + (/where/i.test(box.value) ? '' : 'Which clause chooses the records?')); setTimeout(tables, 1800); return; }
       }
-      if (ok && r.cols && !passes(other, box.value, t)) return fb.hmm('That gives the right answer today, but it would fail when new animals or visits are added. Describe what you want, not the answer you can see.');
+      if (ok && r.cols && !passes(other, box.value, t)) return fb.hmm('That gives the right answer today, but it would fail when the data changes. Describe what you want, not the answer you can see.');
     } catch (e) {
       out.replaceChildren();
       return fb.hmm(e.message.replace(/</g, '&lt;') + '.');
@@ -236,7 +241,7 @@ USE.sql = (root, d, done) => {
   };
   box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) go(); });
   box.value = d.start;
-  root.append(data, ask, box, h('p', { class: 'row' }, btn('Run query', go, 'go'), btn('Give me a hint', () => { const t = d.tasks[g]; if (t) fb.hmm(t.hint); }, 'quiet'), btn('Reset the data', () => { db = SHELTER(); out.replaceChildren(); fb.clear(); tables(); }, 'quiet')), out, fb);
+  root.append(data, ask, box, h('p', { class: 'row' }, btn('Run query', go, 'go'), btn('Give me a hint', () => { const t = d.tasks[g]; if (t) fb.hmm(t.hint); }, 'quiet'), btn('Reset the data', () => { db = fresh(); out.replaceChildren(); fb.clear(); tables(); }, 'quiet')), out, fb);
   tables();
   show();
 };

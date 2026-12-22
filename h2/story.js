@@ -1,6 +1,6 @@
 // The Story edition of H2. One object holds the whole story. js/saga.js turns it into pages.
 const SAGA = {
-  title: 'It Did Not Ring', shape: 'descent', pics: [],
+  title: 'It Did Not Ring', shape: 'descent', pics: ['learning'],
   lead: ['On the worst haze day of the year, an alert should have gone out for Mr Ong, who is 79. It never did. A neighbour noticed that his lamp was dark, and knocked. He is safe, and is complaining about the hospital porridge.', 'Kaya is 17. She wrote the first version of the alert system at school. Now it covers 90,000 people, and she has been asked one question: why?'],
   start: 'Open the case file',
   mark: '<svg viewBox="0 0 520 420"><rect x="150" y="20" width="220" height="380" rx="30" fill="#1f1c18" stroke="#8a7a60" stroke-width="7"/><rect x="172" y="58" width="176" height="290" rx="8" fill="#d8b377"/><g fill="none" stroke="#1f1c18" stroke-width="9" stroke-linecap="round" opacity=".55"><path d="M206 250a54 54 0 0 1 108 0M206 250h108M250 270h20"/><path d="M196 150l128 140"/></g></svg>',
@@ -17,7 +17,7 @@ const SAGA = {
   book: { title: 'My case file', text: 'Your findings so far. By the end, they will be the report that Kaya reads aloud. It stays in this browser.', heads: ['Step', 'Fault', 'Evidence', 'Your finding'], empty: 'Your case file is empty. Finish the first step to write a finding.' },
   episodes: [{
     id: 'learning', title: 'The machine that ranked him last', book: ['1', 'The model learned the wrong thing', 'Of those who needed help, it reached 3 of 3 who had asked before, and 0 of 3 who had not'],
-    alt: 'Kaya, now 17, sits at a table covered in printed records in a small workshop, with a hazy orange skyline of HDB blocks behind her and one dark lamp on the shelf.',
+    alt: 'Kaya, now 17, sits thinking at a table covered in printed records in a small workshop. HDB blocks fade into orange haze outside the taped window, and a lamp with a cracked shade stands unlit on the shelf.',
     lead: ['The workshop, 9 pm. The windows are taped shut against the smoke. On the shelf stands a small lamp with a cracked shade.', 'Sama does something simple. When the air turns bad, it decides which residents volunteers should call first. Three months ago, the team replaced Kaya\'s old rules with a machine learning model. Everyone agreed that it was better. It was 94% accurate.'],
     scenes: [
       { n: 'Evidence', h: 'What the log says', use: 'order', p: ['The printer has mixed up the pages and cut off the times. Put the day back in order, and notice who acted at each step.'],

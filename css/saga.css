@@ -79,3 +79,4 @@
 .sg-heart .choice[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sg-heart .heart-out:not(:empty){background:var(--bg);border:2px solid var(--line)}
 .rank th{vertical-align:middle}.rank .sorter{color:inherit;font-size:inherit;line-height:inherit;min-height:44px}
+[data-level=g2] .sg-cover{object-position:22% 50%}

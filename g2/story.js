@@ -1,6 +1,6 @@
 // The Story edition of G2. One object holds the whole story. js/saga.js turns it into pages.
 const SAGA = {
-  title: 'Who Else Is Awake?', shape: 'night', pics: [],
+  title: 'Who Else Is Awake?', shape: 'night', pics: ['parts'],
   lead: ['In the block across the road, one window on the twelfth floor is lit all night. Every night. Kaya has watched it since she was nine.', 'Tonight, her father is taking her along in his delivery van, from 7 pm to 7 am. Seventeen stops. Somebody out there must know who lives behind that window.'],
   start: 'Get in the van',
   mark: '<svg viewBox="0 0 520 420"><rect x="90" y="20" width="340" height="400" fill="#1d2760"/><g fill="#2b3778">' + Array.from({ length: 30 }, (_, i) => `<rect x="${120 + (i % 5) * 60}" y="${50 + Math.floor(i / 5) * 60}" width="38" height="34"/>`).join('') + '</g><rect x="300" y="110" width="38" height="34" fill="#ffb43b"/></svg>',

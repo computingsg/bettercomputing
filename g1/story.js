@@ -1,7 +1,7 @@
 // The Story edition of G1. One object holds the whole story. js/saga.js turns it into pages.
 // To add an episode: write it in episodes, using the topic id of its Classic topic.
 const SAGA = {
-  title: 'One Rubber Band', shape: 'chain', pics: [],
+  title: 'One Rubber Band', shape: 'chain', pics: ['inside'],
   lead: ['Kaya empties her pockets. She has one rubber band, left over from a game of zero point.', 'By the end of this story, it will have become the key to a room. She will not buy anything, and she will not trick anyone. She will only make things that people need.'],
   start: 'Make the first swap',
   mark: '<svg viewBox="0 0 520 420"><g fill="none" stroke="#ff5d7c" stroke-width="13" stroke-linecap="round"><path d="M112 214C70 96 214 34 300 74s176 24 162 142-150 156-236 118S76 326 112 214Z"/><path d="M150 214C124 128 226 84 296 118s128 34 120 108-116 104-180 78-70-28-86-90Z" stroke="#ffc93d"/></g></svg>',

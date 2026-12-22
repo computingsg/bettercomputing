@@ -731,7 +731,7 @@ const TOPICS = [
 ];
 
 // Topics whose picture is ready: img/c-<id>.jpg (1280 by 853) and img/c-<id>-s.jpg (480 by 320). The others show a plain tile.
-const PICS = ['architecture', 'data', 'logic', 'problem', 'python', 'control', 'collections', 'testing', 'algorithms', 'spreadsheets', 'networks', 'internet', 'security', 'society'];
+const PICS = ['architecture', 'data', 'logic', 'problem', 'python', 'control', 'collections', 'testing', 'algorithms', 'spreadsheets', 'networks', 'internet', 'security', 'society', 'ai', 'project', 'genai'];
 
 // The case that opens each topic.
 const CASES = {

@@ -71,3 +71,12 @@ Progress and reflections stay in the learner's own browser. The site has no acco
 ## Levels
 
 The site root is the G3 course. Every other level has its own folder with `index.html`, `level.js` and `topics.js`, and shares the code in `js/` and `css/`. Progress is stored separately for each level, in the learner's own browser. To add a level, copy the `g2` folder, change those two scripts, and add a link to the `<nav class="levels">` bar in every `index.html`. Pictures for a level are named `img/c-<level>-<topic id>.jpg`, with a small `-s.jpg` copy.
+
+## The stories in G1, G2 and H2
+
+Each level subsite has its own story beside its Classic edition: "One Rubber Band" (G1), "Who Else Is Awake?" (G2) and "It Did Not Ring" (H2). Only the first episode of each is written so far.
+
+- `g1/story.js`, `g2/story.js`, `h2/story.js` hold one object, `SAGA`: the plan of all episodes, and the episodes that are written.
+- `js/saga.js` turns it into pages, and holds the interactives made for the stories. `css/saga.css` gives each story its own colours.
+
+To add an episode, add an object to `episodes` with the topic id of its Classic topic. The plan, the book and the Story | Classic switch pick it up. Give each episode a real Singapore place or practice that shapes the task, check its facts, and never reuse a case from another edition or level.

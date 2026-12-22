@@ -1075,7 +1075,7 @@ function topicPage(t) {
       h('section', { class: 'case' + (PICS.includes(t.id) ? '' : ' plain') }, PICS.includes(t.id) ? h('img', { src: `${LV.root}img/c-${LV.pic || ''}${t.id}.jpg`, alt: c.alt, width: 1280, height: 853 }) : null, h('div', {}, h('h2', {}, c.t), para(c.p), h('p', {}, h('b', {}, c.q)), h('p', { class: 'row' }, btn('Compare your idea', (e) => { think.hidden = !think.hidden; e.currentTarget.setAttribute('aria-expanded', !think.hidden); }, 'chip')), think)),
       h('section', { class: 'goals' }, h('h2', {}, 'Learning outcomes'), h('ul', { class: 'pts-list' }, ...t.outcomes.map((o) => h('li', {}, o)))),
       ...parts.map(([id, no, name, kids]) => h('section', { class: 'c-sec', id: 'c-' + id, tabindex: '-1' }, h('h2', {}, no ? h('span', { class: 'no' }, no) : null, name), ...kids)),
-      h('p', { class: 'row noprint' }, st ? h('a', { class: 'chip', href: '#' + st.id }, 'See this idea in the Story edition: ' + st.place) : '', btn('Print this topic', () => window.print(), 'quiet')))),
+      h('p', { class: 'row noprint' }, st ? h('a', { class: 'chip', href: '#' + st.id }, 'See this idea in the Story edition: ' + st.place) : LV.root && SAGA.episodes.some((e) => e.id === t.id) ? h('a', { class: 'chip', href: '#ep-' + t.id }, 'See this idea in the Story edition') : '', btn('Print this topic', () => window.print(), 'quiet')))),
     h('nav', { class: 'next', 'aria-label': 'Topics' }, prev ? h('a', { href: '#topic-' + prev.id }, `Back: ${i}. ${prev.title}`) : h('a', { href: '#topics' }, 'Back to all topics'), next ? h('a', { href: '#topic-' + next.id }, `Next: ${i + 2}. ${next.title}`) : h('a', { href: '#progress' }, 'Next: your progress')),
   ];
 }

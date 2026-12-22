@@ -180,7 +180,8 @@ table.plain{width:auto;margin:10px 0 18px}.plain th,.plain td{text-align:center;
 /* Charts, project plan and practice papers */
 .fig .hair{stroke:var(--line);stroke-width:1}.fig .mk{fill:var(--coral)}.fig .ring{stroke:var(--soft);stroke-width:2}.fig .cut{stroke:var(--soft);stroke-width:3}.fig .tr{fill:none;stroke:var(--coral);stroke-width:2;stroke-linejoin:round}
 .plan{margin:18px 0}.plan label{font-weight:800}.plan p{margin:2px 0 6px}.plan textarea{width:100%}
-.timer{position:sticky;top:64px;z-index:2;background:var(--soft);border-radius:10px;padding:10px 16px;font-size:18px;width:fit-content}
+.timer{margin-left:auto;position:sticky;top:64px;z-index:2;background:var(--soft);border-radius:10px;padding:10px 16px;font-size:18px;width:fit-content}
 .mine{white-space:pre-wrap;border-left:4px solid var(--line);padding:4px 14px}
 .low{background:var(--hmm);font-weight:600}
 @media(max-width:820px){.timer{top:8px}}
+.plain td:has(+.low:last-child),.lab-box>.plain td:first-child{text-align:left}

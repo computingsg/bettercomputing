@@ -1125,7 +1125,7 @@ const classicPages = {
   },
 };
 const PAIR = { home: 'topics', map: 'topics', tomorrow: 'topic-ai', passport: 'progress', teachers: 'syllabus' };
-const BACK = { topics: 'home', glossary: 'home', paper: 'passport', progress: 'passport', syllabus: 'teachers' };
+const BACK = { topics: 'home', glossary: 'home', paper: 'passport', practical: 'passport', progress: 'passport', syllabus: 'teachers' };
 const isClassic = (id) => id.startsWith('topic-') || id in classicPages;
 // The same idea in the other edition.
 let lastSwap = null; // so that switching twice returns to where you were

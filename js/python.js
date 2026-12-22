@@ -164,16 +164,17 @@ function codeLab(root, lab, done, sid) {
       if (tries >= 2) hint.hidden = false;
       return;
     }
-    fb.good(lab.win);
+    if (!lab.exam) fb.good(lab.win);
     done();
   };
   const run = btn('Run', go, 'go');
-  const hintText = h('p', { hidden: true, html: rich('**Hint.** ' + lab.hint) });
+  const hintText = h('p', { hidden: true, html: rich('**Hint.** ' + (lab.hint || '')) });
   const answer = h('pre', { class: 'answer', hidden: true, html: paintPython(lab.solution) });
   const hint = btn('Give me a hint', () => { hintText.hidden = false; see.hidden = false; hint.hidden = true; }, 'quiet');
   const see = btn('Show one way to do it', () => { answer.hidden = !answer.hidden; }, 'quiet');
   see.hidden = true;
-  root.append(para(lab.story), h('p', { class: 'ask', html: rich((sid.startsWith('t-') ? '**Task.** ' : '**Your job.** ') + lab.task) }),
+  hint.hidden = !!lab.exam;
+  root.append(lab.exam ? '' : para(lab.story), lab.exam ? '' : h('p', { class: 'ask', html: rich((sid.startsWith('t-') ? '**Task.** ' : '**Your job.** ') + lab.task) }),
     h('div', { class: 'lab' }, h('div', { class: 'ed' }, under, ta), out),
     h('p', { class: 'row' }, run, hint, see, btn('Put the starter back', () => { put(lab.starter); keep(); }, 'quiet')), hintText, answer, fb);
   put(store.s.code[sid] || lab.starter);

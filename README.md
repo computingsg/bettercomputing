@@ -32,7 +32,7 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | `content/stations.js` | The ten stops: all text, labs, questions and links |
 | `content/guide.js` | The Tomorrow line, pathway, values, syllabus map and gaps |
 | `content/topics.js` | The Classic topics and project: cases, notes, questions and key terms |
-| `content/paper.js` | The full practice paper |
+| `content/paper.js`, `content/practical.js` | The written and practical practice papers |
 | `js/classic.js` | Classic pages, working models, practice generators and the edition switch |
 | `js/classic-more.js` | Lookups, Goal Seek, charts, the project and the practice papers |
 | `css/classic.css` | The Classic look, and print styles |

@@ -1,5 +1,44 @@
 // More Classic interactives: lookups, Goal Seek, charts, project milestones and the timed practice paper.
 
+// A small working spreadsheet. entered(cell, contents) runs after each entry; copy: the last row that Copy down fills.
+function sheetUI(cells, o, entered) {
+  let sel = o.start;
+  const table = h('table', { class: 'sheet' });
+  const bar = h('input', { id: o.id, type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Contents of the selected cell' });
+  const tag = h('label', { for: o.id });
+  const L = o.cols.split('');
+  const draw = () => {
+    const get = calcAll(cells);
+    table.replaceChildren(h('thead', {}, h('tr', {}, h('th', {}), ...L.map((c) => h('th', { scope: 'col' }, c)))), h('tbody', {}, ...Array.from({ length: o.rows }, (_, k) => k + 1).map((n) => h('tr', {}, h('th', { scope: 'row' }, n), ...L.map((c) => {
+      const k = c + n;
+      let v;
+      try { v = get(k); } catch (e) { v = 'Error'; }
+      if (typeof v === 'number') v = Math.round(v * 100) / 100;
+      return h('td', { class: (k === sel ? 'sel ' : '') + (o.head(c, n) ? 'hd' : '') }, h('button', { type: 'button', 'aria-label': `${k}: ${v === '' ? 'empty' : v}`, onclick: () => choose(k) }, String(v)));
+    })))));
+    tag.textContent = sel;
+  };
+  const choose = (k) => { sel = k; bar.value = cells[k] || ''; draw(); };
+  const enter = () => {
+    cells[sel] = bar.value.trim().replace(/[\u201c\u201d]/g, '"');
+    draw();
+    entered(sel, cells[sel]);
+  };
+  const copy = () => {
+    const r = +sel.slice(1);
+    const src = cells[sel] || '';
+    if (src[0] !== '=' || r >= o.copy) return;
+    for (let n = r + 1; n <= o.copy; n++) cells[sel[0] + n] = src.replace(/(\$?[A-Za-z])(\$?)(\d+)/g, (m, a, d, x) => a + d + (d ? x : +x + n - r));
+    draw();
+    entered(sel, src);
+  };
+  bar.addEventListener('keydown', (e) => { if (e.key === 'Enter') enter(); });
+  const el = h('div', {}, h('div', { class: 'fx' }, tag, bar, btn('Enter', enter, 'go'), o.copy ? btn('Copy down', copy, 'chip') : ''), h('div', { class: 'scroll' }, table));
+  el.choose = choose;
+  choose(sel);
+  return el;
+}
+
 /* ---------- Lookup sheet ---------- */
 USE.lookup = (root, d, done) => {
   const cells = {
@@ -19,41 +58,21 @@ USE.lookup = (root, d, done) => {
     ['D11', 'In **D11**, do the same in one formula: put the MATCH inside the INDEX, without using B11.', () => T({ B11: '1' }, 'D11') === 'Arjun' && T({ A11: '9', B11: '1' }, 'D11') === 'Hana', 'One formula finds the row and reads the name.', 'Replace B11 in your last formula with `MATCH(A11,C6:C8,0)`.'],
   ];
   let g = 0;
-  let sel = 'B10';
   const fb = feedback();
   const ask = h('p', { class: 'ask' });
-  const table = h('table', { class: 'sheet' });
-  const bar = h('input', { id: 'lx', type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Contents of the selected cell' });
-  const tag = h('label', { for: 'lx' });
-  const draw = () => {
-    const get = calcAll(cells);
-    table.replaceChildren(h('thead', {}, h('tr', {}, h('th', {}), ...'ABCD'.split('').map((c) => h('th', { scope: 'col' }, c)))), h('tbody', {}, ...Array.from({ length: 11 }, (_, k) => k + 1).map((n) => h('tr', {}, h('th', { scope: 'row' }, n), ...'ABCD'.split('').map((c) => {
-      const k = c + n;
-      let v;
-      try { v = get(k); } catch (e) { v = 'Error'; }
-      return h('td', { class: (k === sel ? 'sel ' : '') + (n === 1 || n === 5 || (n < 4 && c === 'A') ? 'hd' : '') }, h('button', { type: 'button', 'aria-label': `${k}: ${v === '' ? 'empty' : v}`, onclick: () => choose(k) }, String(v)));
-    })))));
-    tag.textContent = sel;
-  };
-  const choose = (k) => { sel = k; bar.value = cells[k] || ''; draw(); };
+  const sheet = sheetUI(cells, { cols: 'ABCD', rows: 11, start: 'B10', id: 'lx', head: (c, n) => n === 1 || n === 5 || (n < 4 && c === 'A') }, (sel, v) => {
+    fb.clear();
+    if (v[0] === '=') { try { calcAll(cells)(sel); } catch (e) { fb.hmm(e.message.replace(/</g, '&lt;') + '.'); return; } }
+    if (!step() && g < goals.length && sel === goals[g][0]) fb.hmm(v[0] === '=' ? goals[g][4] : 'Start with `=` so that the cell calculates.');
+  });
   const step = () => {
     let last = '';
     while (g < goals.length && goals[g][2]()) { last = goals[g][3]; g++; }
     if (g === goals.length) { ask.innerHTML = rich('**All five found.** Change A10 to Sat or A11 to 14, and watch every answer follow.'); done(); } else ask.innerHTML = rich(`**Task ${g + 1} of ${goals.length}.** ` + goals[g][1]);
-    if (last) { fb.good(last); if (g < goals.length) choose(goals[g][0]); }
+    if (last) { fb.good(last); if (g < goals.length) sheet.choose(goals[g][0]); }
     return last;
   };
-  const enter = () => {
-    const v = bar.value.trim().replace(/[\u201c\u201d]/g, '"');
-    cells[sel] = v;
-    draw();
-    fb.clear();
-    if (v[0] === '=') { try { calcAll(cells)(sel); } catch (e) { fb.hmm(e.message.replace(/</g, '&lt;') + '.'); return; } }
-    if (!step() && g < goals.length && sel === goals[g][0]) fb.hmm(v[0] === '=' ? goals[g][4] : 'Start with `=` so that the cell calculates.');
-  };
-  bar.addEventListener('keydown', (e) => { if (e.key === 'Enter') enter(); });
-  root.append(ask, h('div', { class: 'fx' }, tag, bar, btn('Enter', enter, 'go')), h('div', { class: 'scroll' }, table), h('p', { class: 'row' }, btn('Give me a hint', () => { if (g < goals.length) fb.hmm(goals[g][4]); }, 'quiet')), fb);
-  choose('B10');
+  root.append(ask, sheet, h('p', { class: 'row' }, btn('Give me a hint', () => { if (g < goals.length) fb.hmm(goals[g][4]); }, 'quiet')), fb);
   step();
 };
 
@@ -183,24 +202,27 @@ classicPages.paper = () => {
     h('p', { class: 'row' }, timed, h('label', { for: 'timed' }, 'Use a timer')),
     h('div', { class: 'cols' },
       h('section', { class: 'lab-box' }, h('h2', {}, 'Full paper'), para(`${PAPER.length} questions, ${full} marks, 2 hours. The questions appear nowhere else on this site.`), btn('Start the full paper', begin(PAPER.map((_, i) => ['full', i]), 120), 'go')),
-      h('section', { class: 'lab-box' }, h('h2', {}, 'Short paper'), para('Up to 20 marks in 30 minutes, drawn from different topics. You get a new mix each time.'), btn('Start a short paper', (e) => begin(quick(), 30)(e), 'go'))),
+      h('section', { class: 'lab-box' }, h('h2', {}, 'Short paper'), para('Up to 20 marks in 30 minutes, drawn from different topics. You get a new mix each time.'), btn('Start a short paper', (e) => begin(quick(), 30)(e), 'go')),
+      h('section', { class: 'lab-box' }, h('h2', {}, 'Practical paper'), para(`One spreadsheet task and three Python tasks. ${pracTotal()} marks in ${PRACTICAL.mins} minutes, marked for you.`), h('a', { class: 'go', href: '#practical' }, store.s.prac ? 'Return to the practical' : 'Open the practical paper'))),
     para('These papers were written for this site. They are not from an exam board, and a real paper may look different.', 'small'))];
 };
 function paperQuestion(x, i, ...rest) {
   return h('li', {}, h('p', { html: rich(x.q).replace(/\n/g, '<br>') + ` <span class="pts">[${x.s.length}]</span>` }), x.code ? h('pre', { class: 'answer', html: paintPython(x.code) }) : '', x.table ? block({ table: x.table, plain: 1 }) : '', ...rest);
 }
-function paperSit(P) {
-  const its = paperItems(P.keys);
+function paperTimer(P) {
   const clock = h('b', { role: 'timer' });
   const over = h('p', { class: 'fb hmm', role: 'status', hidden: true }, 'Time is up. Finish now, or carry on without the timer.');
   const tick = () => {
-    if (!clock.isConnected && tick.on) return clearInterval(paperClock);
-    tick.on = true;
+    if (!clock.isConnected) return clearInterval(paperClock);
     const s = P.mins * 60 - Math.floor((Date.now() - P.start) / 1000);
     clock.textContent = !P.mins ? 'No timer' : s > 0 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} left` : 'Time is up';
     if (P.mins && s <= 0) { over.hidden = false; clearInterval(paperClock); }
   };
-  if (P.mins) paperClock = setInterval(tick, 1000);
+  return [clock, over, () => { clearInterval(paperClock); paperClock = P.mins ? setInterval(tick, 1000) : 0; setTimeout(tick); }];
+}
+function paperSit(P) {
+  const its = paperItems(P.keys);
+  const [clock, over, start] = paperTimer(P);
   const finish = btn('Finish and mark', () => {
     const blank = its.filter((_, i) => !(P.ans[i] || '').trim()).length;
     if (blank && !finish.sure) { finish.sure = true; finish.textContent = `${blank} not answered. Press again to finish`; return; }
@@ -208,7 +230,7 @@ function paperSit(P) {
     store.save();
     route();
   }, 'go');
-  setTimeout(tick);
+  start();
   return [band('', h('h1', {}, P.keys[0][0] === 'full' ? 'Full paper' : 'Short paper'), h('p', { class: 'timer' }, clock, ` ${paperMarks(its)} marks`), over,
     h('ol', { class: 'exam' }, ...its.map((x, i) => {
       const ta = h('textarea', { rows: Math.min(9, x.s.length + 2), spellcheck: 'false', 'aria-label': `Your answer to question ${i + 1}`, oninput: () => { P.ans[i] = ta.value; store.save(); } });
@@ -246,3 +268,82 @@ function paperResult(P) {
         show();
       } }), h('span', { html: rich(t) }))))))), h('h2', {}, 'Your result'), sum, tips, h('p', { class: 'row' }, again, btn('Print', () => window.print(), 'quiet')))];
 }
+
+/* ---------- Practical paper ---------- */
+const sheetMarks = (cells) => {
+  const T = (over, k) => { try { return calcAll({ ...cells, ...over })(k); } catch (e) { return NaN; } };
+  const near = (a, b) => typeof a === 'number' && Math.abs(a - b) < 0.006;
+  const rows = [4, 5, 6, 7, 8, 9];
+  const big = { B7: '500' }; // makes Maze the best stall
+  const sum = (over) => rows.reduce((n, r) => n + +(over['B' + r] || cells['B' + r]) * +(over['C' + r] || cells['C' + r]), 0);
+  const hit = (over, goal) => rows.filter((r) => +(over['B' + r] || cells['B' + r]) * +(over['C' + r] || cells['C' + r]) >= goal).length;
+  return [
+    ['D4 multiplies tickets by price', 1, near(T({ B4: '7', C4: '3' }, 'D4'), 21)],
+    ['The formula is copied to every stall', 1, rows.every((r) => near(T({ ['B' + r]: '7', ['C' + r]: '3' }, 'D' + r), 21))],
+    ['E4 shows the correct award, including exactly on target', 2, T({ B4: '100' }, 'E4') === 'Star' && T({ B4: '99' }, 'E4') === 'Good'],
+    ['Column E still compares with B1 after copying', 1, rows.every((r) => T({ B1: '1' }, 'E' + r) === 'Star' && T({ B1: '99999' }, 'E' + r) === 'Good')],
+    ['B11 gives the total takings', 1, near(T({}, 'B11'), sum({})) && near(T(big, 'B11'), sum(big))],
+    ['B12 counts the stalls that reached the target', 2, T({}, 'B12') === hit({}, 200) && T({ B1: '250' }, 'B12') === hit({}, 250)],
+    ['B13 names the best stall, even when the data changes', 2, T({}, 'B13') === 'Popcorn' && T(big, 'B13') === 'Maze'],
+  ];
+};
+const pracTotal = () => sheetMarks(PRACTICAL.sheet.cells).reduce((n, m) => n + m[1], 0) + PRACTICAL.tasks.reduce((n, t) => n + t.marks.reduce((a, m) => a + m[1], 0), 0);
+const pracCheck = (t) => 'def _t(f):\n    try:\n        return bool(f())\n    except Exception:\n        return False\n_r = [' + t.marks.map((m) => `_t(lambda: ${m[2]})`).join(', ') + ']\nassert False, "R" + "".join("1" if x else "0" for x in _r)\n';
+classicPages.practical = () => {
+  clearInterval(paperClock);
+  const P = store.s.prac;
+  const S = PRACTICAL.sheet;
+  const head = h('h1', {}, 'Practical paper');
+  if (!P) {
+    const timed = h('input', { type: 'checkbox', id: 'timed', checked: true });
+    return [band('', head, para(`One spreadsheet task and three Python tasks: ${pracTotal()} marks in ${PRACTICAL.mins} minutes. You can run your code as often as you like, but nobody tells you whether it is right until you finish.`), para('The tests mark what your work does, not how it is written. A teacher may also give marks for a good method. This paper was written for this site and is not from an exam board.', 'small'), h('p', { class: 'row' }, timed, h('label', { for: 'timed' }, 'Use a timer')), h('p', { class: 'row' }, btn('Start the practical', () => {
+      PRACTICAL.tasks.forEach((t) => { delete store.s.code['prac-' + t.id]; });
+      store.s.prac = { mins: timed.checked ? PRACTICAL.mins : 0, start: Date.now(), end: 0, cells: { ...S.cells }, res: null };
+      store.save();
+      route();
+    }, 'go'), h('a', { class: 'chip', href: '#paper' }, 'Written papers')))];
+  }
+  if (P.end) {
+    const parts = [[S.title, P.res[0], h('ul', { class: 'pts-list' }, ...S.answers.map((x) => h('li', {}, h('code', {}, x)))), ''], ...PRACTICAL.tasks.map((t, i) => [t.title, P.res[i + 1], h('pre', { class: 'answer', html: paintPython(t.solution) }), P.note[i]])];
+    const sum = (r) => r.reduce((n, m) => n + (m[2] ? m[1] : 0), 0);
+    const m = Math.max(1, Math.round((P.end - P.start) / 60000));
+    const again = btn('Clear and start again', () => {
+      if (!again.sure) { again.sure = true; again.textContent = 'This clears your work. Press again'; return; }
+      store.s.prac = null;
+      store.save();
+      route();
+    }, 'chip');
+    return [band('', h('h1', {}, 'Practical paper: your result'), h('p', { class: 'mark' }, `${parts.reduce((n, p) => n + sum(p[1]), 0)} out of ${pracTotal()} marks. You took ${m} ${m === 1 ? 'minute' : 'minutes'}.`),
+      ...parts.map(([name, r, ans, note]) => h('section', { class: 'lab-box' }, h('h2', {}, `${name}: ${sum(r)} of ${r.reduce((n, x) => n + x[1], 0)}`), note ? para(note, 'keypt') : '',
+        h('table', { class: 'plain' }, h('tbody', {}, ...r.map((x) => h('tr', {}, h('td', { html: rich(x[0]) }), h('td', { class: x[2] ? '' : 'low' }, `${x[2] ? x[1] : 0} of ${x[1]}`))))), h('details', {}, h('summary', {}, 'Show one correct answer'), ans))),
+      h('p', { class: 'row' }, again, h('a', { class: 'chip', href: '#paper' }, 'Written papers')))];
+  }
+  const [clock, over, start] = paperTimer(P);
+  const fb = feedback();
+  const finish = btn('Finish and mark', async () => {
+    if (!finish.sure) { finish.sure = true; finish.textContent = 'Finish now? Press again to mark'; return; }
+    finish.disabled = true;
+    fb.hmm('Marking. The first time needs a download, so this can take a little while.');
+    const res = [sheetMarks(P.cells)];
+    const note = [];
+    for (const t of PRACTICAL.tasks) {
+      const r = await PY.run(store.s.code['prac-' + t.id] || t.starter, pracCheck(t), () => {});
+      if (r.fail) { finish.disabled = false; return fb.hmm('Python did not load, so nothing was marked. Your work is saved. Check your connection and press the button again.'); }
+      const bits = /^R[01]+$/.test(r.msg || '') ? r.msg.slice(1) : '';
+      res.push(t.marks.map((m, i) => [m[0], m[1], bits[i] === '1']));
+      note.push(r.loop ? 'The program did not finish within 6 seconds, so it could not be marked. Look for a loop that never ends.' : r.err ? `The program stopped with an error, so it could not be marked: \`${r.err}\`` : '');
+    }
+    Object.assign(P, { res, note, end: Date.now() });
+    store.save();
+    if (location.hash === '#practical') route();
+  }, 'go');
+  start();
+  return [band('', head, h('p', { class: 'timer' }, clock, ` ${pracTotal()} marks`), over,
+    h('section', { class: 'lab-box' }, h('h2', {}, S.title), para(S.intro), h('ol', { class: 'pts-list' }, ...S.todo.map((x) => h('li', { html: rich(x) }))),
+      sheetUI(P.cells, { cols: 'ABCDE', rows: 13, start: 'D4', id: 'px', copy: 9, head: (c, n) => n === 3 || c === 'A' }, () => store.save())),
+    ...PRACTICAL.tasks.map((t) => {
+      const box = h('div', { class: 'act' });
+      codeLab(box, { exam: true, starter: t.starter, solution: '', task: '' }, () => {}, 'prac-' + t.id);
+      return h('section', { class: 'lab-box' }, h('h2', {}, t.title), h('p', { html: rich(t.intro).replace(/\n/g, '<br>') }), box);
+    }), h('p', { class: 'row' }, finish), fb)];
+};

@@ -1,7 +1,7 @@
 // Small helpers shared by every page: DOM builder, saved progress, celebration.
 const KEY = 'howah1';
 const store = (() => {
-  const blank = { done: {}, notes: {}, choices: {}, gems: [], ideas: [], code: {}, top: {}, plan: {}, paper: null, edition: 'story' };
+  const blank = { done: {}, notes: {}, choices: {}, gems: [], ideas: [], code: {}, top: {}, plan: {}, paper: null, prac: null, edition: 'story' };
   let s = blank;
   try {
     s = Object.assign({}, blank, JSON.parse(localStorage.getItem(KEY) || '{}'));
@@ -17,7 +17,7 @@ const store = (() => {
     get s() { return s; },
     save,
     reset() {
-      s = JSON.parse(JSON.stringify({ done: {}, notes: {}, choices: {}, gems: [], ideas: [], code: {}, top: {}, plan: {}, paper: null, edition: 'story' }));
+      s = JSON.parse(JSON.stringify({ done: {}, notes: {}, choices: {}, gems: [], ideas: [], code: {}, top: {}, plan: {}, paper: null, prac: null, edition: 'story' }));
       save();
     },
   };

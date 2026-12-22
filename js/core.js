@@ -1,5 +1,5 @@
 // Small helpers shared by every page: DOM builder, saved progress, celebration.
-const KEY = 'howah1';
+const KEY = window.LEVEL ? 'howah1-' + LEVEL.id : 'howah1'; // each level keeps its own progress
 const store = (() => {
   const blank = { done: {}, notes: {}, choices: {}, gems: [], ideas: [], code: {}, top: {}, plan: {}, paper: null, prac: null, edition: 'story' };
   let s = blank;

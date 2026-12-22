@@ -206,7 +206,7 @@ function drill(root, kinds, id) {
   const next = () => {
     cur = DRILLS[kind].f();
     over = false;
-    q.replaceChildren(para(cur.q, 'ask'), cur.code ? h('pre', { class: 'answer', html: codeLines(cur.code, true) }) : '');
+    q.replaceChildren(para(cur.q, 'ask'), cur.code ? h('pre', { class: 'answer', html: codeLines(cur.code, true) }) : '', cur.blocks ? blockView(cur.blocks) : '');
     inp.value = '';
     fb.clear();
     show();
@@ -299,7 +299,7 @@ function examSet(root, items, id) {
       b.textContent = scheme.hidden ? 'Show mark scheme' : 'Hide mark scheme';
     }, 'chip');
     const note = h('p', { class: 'small', hidden: true }, 'Try an answer first. It helps you remember. Press again to see the mark scheme anyway.');
-    return h('li', {}, h('p', { html: rich(x.q).replace(/\n/g, '<br>') + ` <span class="pts">[${x.s.length}]</span>` }), ta, h('p', { class: 'row' }, b), note, scheme);
+    return h('li', {}, h('p', { html: rich(x.q).replace(/\n/g, '<br>') + ` <span class="pts">[${x.s.length}]</span>` }), x.blocks ? blockView(x.blocks) : '', ta, h('p', { class: 'row' }, b), note, scheme);
   })), sum);
   show();
 }
@@ -566,6 +566,12 @@ function calc(src, get) {
     COUNTIF: (r, c) => flat([r]).filter((v) => test(v, c)).length,
     SUMIF: (r, c, s = r) => { const v = flat([s]); return add(flat([r]).map((x, k) => (test(x, c) && typeof v[k] === 'number' ? v[k] : 0))); },
     AVERAGEIF: (r, c, s = r) => F.SUMIF(r, c, s) / F.COUNTIF(r, c),
+    ROUNDUP: (x, k = 0) => Math.sign(num(x)) * Math.ceil(Math.abs(num(x)) * 10 ** k - 1e-9) / 10 ** k, ROUNDDOWN: (x, k = 0) => Math.trunc(num(x) * 10 ** k + Math.sign(num(x)) * 1e-9) / 10 ** k,
+    'CEILING.MATH': (x, m = 1) => Math.ceil(num(x) / m - 1e-9) * m, 'FLOOR.MATH': (x, m = 1) => Math.floor(num(x) / m + 1e-9) * m,
+    'MODE.SNGL': (...a) => { const v = ns(a); const n = (x) => v.filter((y) => y === x).length; const b = v.reduce((x, y) => (n(y) > n(x) ? y : x)); if (n(b) < 2) throw new Error('No value is repeated (#N/A)'); return b; },
+    'RANK.EQ': (x, r, up = 0) => 1 + ns([r]).filter((y) => (up ? y < x : y > x)).length,
+    FIND: (t, x) => { const k = String(x).indexOf(t); if (k < 0) throw new Error('That text was not found (#VALUE!)'); return k + 1; }, SEARCH: (t, x) => F.FIND(String(t).toLowerCase(), String(x).toLowerCase()),
+    DAYS: (a, b) => { const day = (x) => { const m = String(x).match(/^(\d+)\/(\d+)\/(\d{4})$/); if (!m) throw new Error('Write dates as day/month/year'); return Date.UTC(m[3], m[2] - 1, m[1]) / 864e5; }; return day(a) - day(b); },
     VLOOKUP: (v, r, c, near = true) => {
       const rows = r.rows;
       const hit = near ? rows.filter((x) => x[0] !== '' && x[0] <= v).pop() : rows.find((x) => same(x[0], v));
@@ -1018,13 +1024,16 @@ const partOk = (t, p) => {
   const s = topState(t.id);
   return p === 'read' ? Object.keys(s.did).length >= t.body.flatMap((x) => x.b).filter((x) => x.use).length : p === 'quick' ? s.quick >= 4 : p === 'drill' ? s.drill >= 5 : p === 'lab' ? !!s.lab : s.marks >= t.exam.reduce((n, x) => n + x.s.length, 0) / 2;
 };
-const PNAMES = { read: 'Interactives', quick: 'Quick check', drill: 'Practice', lab: 'Python', marks: 'Structured questions' };
+const PNAMES = { read: 'Interactives', quick: 'Quick check', drill: 'Practice', ...(TOPICS.some((t) => t.lab) ? { lab: 'Python' } : {}), marks: 'Structured questions' };
+// Each level has its own folder and sets LEVEL. The G3 course, at the top of the site, does not need to.
+const LV = window.LEVEL || { name: 'G3', root: '' };
 const topicPct = (t) => Math.round(partsOf(t).filter((p) => partOk(t, p)).length / partsOf(t).length * 100);
 
 function block(b, t) {
   if (typeof b === 'string') return para(b);
   if (b.ul || b.ol) return h(b.ul ? 'ul' : 'ol', { class: 'pts-list' }, ...(b.ul || b.ol).map((x) => h('li', { html: rich(x) })));
   if (b.code) return h('pre', { class: 'answer', html: codeLines(b.code, true) });
+  if (b.blocks) return blockView(b.blocks);
   if (b.key) return h('p', { class: 'keypt', html: '<b>Key point.</b> ' + rich(b.key) });
   if (b.table) {
     const [heads, ...rows] = b.table;
@@ -1059,14 +1068,14 @@ function topicPage(t) {
   const think = h('p', { class: 'think', hidden: true, html: rich(c.a) });
   const prev = TOPICS[i - 1];
   const next = TOPICS[i + 1];
-  const st = byId(t.story);
+  const st = LV.root ? null : byId(t.story);
   return [
-    h('header', { class: 'c-head' }, h('div', { class: 'wrap' }, h('p', { class: 'crumb' }, h('a', { href: '#topics' }, 'All topics'), ` / ${UNITS[t.unit].n}`), h('h1', {}, `${n}. ${t.title}`), para(t.intro, 'lead'), h('p', { class: 'small' }, `G3 Computing ${t.ref}. IB ${t.ib}.`))),
+    h('header', { class: 'c-head' }, h('div', { class: 'wrap' }, h('p', { class: 'crumb' }, h('a', { href: '#topics' }, 'All topics'), ` / ${UNITS[t.unit].n}`), h('h1', {}, `${n}. ${t.title}`), para(t.intro, 'lead'), h('p', { class: 'small' }, LV.root ? `${LV.name} Computing ${t.ref}.` : `G3 Computing ${t.ref}. IB ${t.ib}.`))),
     h('div', { class: 'c-page wrap' }, toc, h('div', { class: 'c-body' },
-      h('section', { class: 'case' + (PICS.includes(t.id) ? '' : ' plain') }, PICS.includes(t.id) ? h('img', { src: `img/c-${t.id}.jpg`, alt: c.alt, width: 1280, height: 853 }) : null, h('div', {}, h('h2', {}, c.t), para(c.p), h('p', {}, h('b', {}, c.q)), h('p', { class: 'row' }, btn('Compare your idea', (e) => { think.hidden = !think.hidden; e.currentTarget.setAttribute('aria-expanded', !think.hidden); }, 'chip')), think)),
+      h('section', { class: 'case' + (PICS.includes(t.id) ? '' : ' plain') }, PICS.includes(t.id) ? h('img', { src: `${LV.root}img/c-${LV.pic || ''}${t.id}.jpg`, alt: c.alt, width: 1280, height: 853 }) : null, h('div', {}, h('h2', {}, c.t), para(c.p), h('p', {}, h('b', {}, c.q)), h('p', { class: 'row' }, btn('Compare your idea', (e) => { think.hidden = !think.hidden; e.currentTarget.setAttribute('aria-expanded', !think.hidden); }, 'chip')), think)),
       h('section', { class: 'goals' }, h('h2', {}, 'Learning outcomes'), h('ul', { class: 'pts-list' }, ...t.outcomes.map((o) => h('li', {}, o)))),
       ...parts.map(([id, no, name, kids]) => h('section', { class: 'c-sec', id: 'c-' + id, tabindex: '-1' }, h('h2', {}, no ? h('span', { class: 'no' }, no) : null, name), ...kids)),
-      h('p', { class: 'row noprint' }, h('a', { class: 'chip', href: '#' + st.id }, 'See this idea in the Story edition: ' + st.place), btn('Print this topic', () => window.print(), 'quiet')))),
+      h('p', { class: 'row noprint' }, st ? h('a', { class: 'chip', href: '#' + st.id }, 'See this idea in the Story edition: ' + st.place) : '', btn('Print this topic', () => window.print(), 'quiet')))),
     h('nav', { class: 'next', 'aria-label': 'Topics' }, prev ? h('a', { href: '#topic-' + prev.id }, `Back: ${i}. ${prev.title}`) : h('a', { href: '#topics' }, 'Back to all topics'), next ? h('a', { href: '#topic-' + next.id }, `Next: ${i + 2}. ${next.title}`) : h('a', { href: '#progress' }, 'Next: your progress')),
   ];
 }
@@ -1076,9 +1085,9 @@ const classicPages = {
     const cont = TOPICS.find((t) => topicPct(t) > 0 && topicPct(t) < 100) || TOPICS.find((t) => topicPct(t) < 100) || TOPICS[0];
     const fresh = TOPICS.every((t) => topicPct(t) === 0);
     return [
-      h('section', { class: 'c-hero' }, h('img', { src: 'img/c-hero.jpg', alt: 'Kaya writes in a notebook at a study desk beside a circuit board, with Otah the otter peeking over her books', width: 1600, height: 900 }),
-        h('div', {}, h('h1', {}, 'Computing, topic by topic'), para('Clear notes, worked examples, working models and practice questions for upper secondary Computing.'), h('p', { class: 'row' }, h('a', { class: 'go', href: '#topic-' + cont.id }, fresh ? 'Start with topic 1' : `Continue: ${TOPICS.indexOf(cont) + 1}. ${cont.title}`)))),
-      ...UNITS.map((u, k) => band('unit', h('h2', {}, u.n), para(u.t), h('div', { class: 'cards' }, ...TOPICS.filter((t) => t.unit === k).map((t) => h('a', { class: 'card', href: '#topic-' + t.id }, PICS.includes(t.id) ? h('img', { src: `img/c-${t.id}-s.jpg`, alt: '', loading: 'lazy', width: 480, height: 320 }) : h('i', { class: 'tile', 'aria-hidden': 'true' }, TOPICS.indexOf(t) + 1), h('b', {}, `${TOPICS.indexOf(t) + 1}. ${t.title}`), h('span', {}, CASES[t.id].t), topicPct(t) ? h('small', {}, topicPct(t) === 100 ? 'Complete' : topicPct(t) + '% complete') : null)), ...(k === UNITS.length - 1 ? [h('a', { class: 'card', href: '#paper' }, h('i', { class: 'tile', 'aria-hidden': 'true' }, '2 h'), h('b', {}, 'Practice papers'), h('span', {}, 'A full paper, or a short one in 30 minutes')) ] : [])))),
+      h('section', { class: 'c-hero' }, h('img', { src: LV.root + 'img/c-hero.jpg', alt: 'Kaya writes in a notebook at a study desk beside a circuit board, with Otah the otter peeking over her books', width: 1600, height: 900 }),
+        h('div', {}, h('h1', {}, 'Computing, topic by topic'), para(LV.lead || 'Clear notes, worked examples, working models and practice questions for upper secondary Computing.'), h('p', { class: 'row' }, h('a', { class: 'go', href: '#topic-' + cont.id }, fresh ? 'Start with topic 1' : `Continue: ${TOPICS.indexOf(cont) + 1}. ${cont.title}`)))),
+      ...UNITS.map((u, k) => band('unit', h('h2', {}, u.n), para(u.t), h('div', { class: 'cards' }, ...TOPICS.filter((t) => t.unit === k).map((t) => h('a', { class: 'card', href: '#topic-' + t.id }, PICS.includes(t.id) ? h('img', { src: `${LV.root}img/c-${LV.pic || ''}${t.id}-s.jpg`, alt: '', loading: 'lazy', width: 480, height: 320 }) : h('i', { class: 'tile', 'aria-hidden': 'true' }, TOPICS.indexOf(t) + 1), h('b', {}, `${TOPICS.indexOf(t) + 1}. ${t.title}`), h('span', {}, CASES[t.id].t), topicPct(t) ? h('small', {}, topicPct(t) === 100 ? 'Complete' : topicPct(t) + '% complete') : null)), ...(k === UNITS.length - 1 ? [h('a', { class: 'card', href: '#paper' }, h('i', { class: 'tile', 'aria-hidden': 'true' }, LV.root ? '30 min' : '2 h'), h('b', {}, LV.root ? 'Short papers' : 'Practice papers'), h('span', {}, LV.root ? 'A new mix of questions each time' : 'A full paper, or a short one in 30 minutes')) ] : [])))),
     ];
   },
   glossary() {

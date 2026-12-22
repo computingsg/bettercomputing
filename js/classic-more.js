@@ -137,7 +137,7 @@ const CHARTS = {
   },
 };
 USE.chart = (root, d, done) => {
-  const sets = [
+  const sets = d && d.sets ? d.sets : [
     { q: 'The club wants to compare how many tickets each class bought.', data: [['3A', 28], ['3B', 41], ['3C', 35], ['3D', 12]], ok: 'Column', why: 'Column heights are easy to compare, and the classes are separate groups.', no: { Line: 'The line suggests that 3A turns into 3B. Classes have no order or in-between values.', Pie: 'The slices for 28 and 35 look almost alike. Heights are easier to compare than angles.' } },
     { q: 'The treasurer wants to see whether weekly sales are speeding up.', data: [['Wk 1', 9], ['Wk 2', 14], ['Wk 3', 16], ['Wk 4', 30], ['Wk 5', 47]], ok: 'Line', why: 'Time runs along the axis, so the slope shows the change. It gets steeper from week 3.', no: { Column: 'This is readable, but the question is about change over time. A line shows the slope directly.', Pie: 'A pie hides the order of the weeks, so the trend disappears.' } },
     { q: 'The principal asks: "What share of the budget goes on costumes?"', data: [['Costumes', 250], ['Hall', 150], ['Lights', 100]], ok: 'Pie', why: 'Costumes fill half the circle. A pie suits a few parts of one whole.', no: { Column: 'You can see that costumes cost the most, but not that they are half of the total.', Line: 'Budget items are not steps in time, so joining them means nothing.' } },
@@ -183,7 +183,7 @@ classicPages.paper = () => {
   clearInterval(paperClock);
   const P = store.s.paper;
   if (P) return P.end ? paperResult(P) : paperSit(P);
-  const full = paperMarks(PAPER);
+  const full = LV.root ? 0 : paperMarks(PAPER);
   const begin = (keys, mins) => () => {
     store.s.paper = { keys, mins: timed.checked ? mins : 0, start: Date.now(), ans: {}, got: {}, end: 0 };
     store.save();
@@ -201,13 +201,13 @@ classicPages.paper = () => {
   return [band('', h('h1', {}, 'Practice papers'), para('Answer first, then mark your own work with the mark scheme. Your answers stay in this browser.'),
     h('p', { class: 'row' }, timed, h('label', { for: 'timed' }, 'Use a timer')),
     h('div', { class: 'cols' },
-      h('section', { class: 'lab-box' }, h('h2', {}, 'Full paper'), para(`${PAPER.length} questions, ${full} marks, 2 hours. The questions appear nowhere else on this site.`), btn('Start the full paper', begin(PAPER.map((_, i) => ['full', i]), 120), 'go')),
+      LV.root ? '' : h('section', { class: 'lab-box' }, h('h2', {}, 'Full paper'), para(`${PAPER.length} questions, ${full} marks, 2 hours. The questions appear nowhere else on this site.`), btn('Start the full paper', begin(PAPER.map((_, i) => ['full', i]), 120), 'go')),
       h('section', { class: 'lab-box' }, h('h2', {}, 'Short paper'), para('Up to 20 marks in 30 minutes, drawn from different topics. You get a new mix each time.'), btn('Start a short paper', (e) => begin(quick(), 30)(e), 'go')),
-      h('section', { class: 'lab-box' }, h('h2', {}, 'Practical paper'), para(`One spreadsheet task and three Python tasks. ${pracTotal()} marks in ${PRACTICAL.mins} minutes, marked for you.`), h('a', { class: 'go', href: '#practical' }, store.s.prac ? 'Return to the practical' : 'Open the practical paper'))),
+      LV.root ? '' : h('section', { class: 'lab-box' }, h('h2', {}, 'Practical paper'), para(`One spreadsheet task and three Python tasks. ${pracTotal()} marks in ${PRACTICAL.mins} minutes, marked for you.`), h('a', { class: 'go', href: '#practical' }, store.s.prac ? 'Return to the practical' : 'Open the practical paper'))),
     para('These papers were written for this site. They are not from an exam board, and a real paper may look different.', 'small'))];
 };
 function paperQuestion(x, i, ...rest) {
-  return h('li', {}, h('p', { html: rich(x.q).replace(/\n/g, '<br>') + ` <span class="pts">[${x.s.length}]</span>` }), x.code ? h('pre', { class: 'answer', html: codeLines(x.code, true) }) : '', x.table ? block({ table: x.table, plain: 1 }) : '', ...rest);
+  return h('li', {}, h('p', { html: rich(x.q).replace(/\n/g, '<br>') + ` <span class="pts">[${x.s.length}]</span>` }), x.code ? h('pre', { class: 'answer', html: codeLines(x.code, true) }) : '', x.blocks ? blockView(x.blocks) : '', x.table ? block({ table: x.table, plain: 1 }) : '', ...rest);
 }
 function paperTimer(P) {
   const clock = h('b', { role: 'timer' });

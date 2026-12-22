@@ -3,7 +3,7 @@
 One computing course for Singapore secondary school learners, in two editions. A **Story | Classic** switch at the top of every page moves between them, landing on the matching idea in the other edition.
 
 - **Story: "How Ah?"** A journey through ten everyday places. "How ah?" is Singlish for "how does it work?"
-- **Classic: "Better Computing"** Fifteen topics in syllabus order, plus a guided project and practice papers. Each topic has notes, worked examples, working models, practice questions and structured questions with mark schemes.
+- **Classic: "Better Computing"** Sixteen G3 topics in syllabus order, plus a guided project and practice papers. Each topic has notes, worked examples, working models, practice questions and structured questions with mark schemes.
 
 ## The Story edition
 
@@ -35,6 +35,12 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | `content/paper.js`, `content/practical.js` | The written and practical practice papers |
 | `js/classic.js` | Classic pages, working models, practice generators and the edition switch |
 | `js/classic-more.js` | Lookups, Goal Seek, charts, the project and the practice papers |
+| `g2/` | The G2 course: `topics.js` holds the content, `level.js` the settings and Teachers page text |
+| `js/sub.js` | Page router and Teachers page for the level courses |
+| `js/blocks.js` | Block programming, with a sprite stage and a simulated microcontroller |
+| `js/media.js` | Interactives for spreadsheets, vector, raster, video, documents and forms |
+| `css/blocks.css` | The level bar, the block editor and the media interactives |
+| `js/sql.js` | A small teaching version of SQL, and its interactive |
 | `css/classic.css` | The Classic look, and print styles |
 | `js/sims-a.js`, `js/sims-b.js` | The working models |
 | `js/widgets.js` | Shared activities: sort, match, guess, heart check |
@@ -60,3 +66,7 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 ## Privacy
 
 Progress and reflections stay in the learner's own browser. The site has no accounts and no tracking. Fonts load from Google Fonts and Python from the jsDelivr CDN, so those two services receive ordinary web requests.
+
+## Levels
+
+The site root is the G3 course. Every other level has its own folder with `index.html`, `level.js` and `topics.js`, and shares the code in `js/` and `css/`. Progress is stored separately for each level, in the learner's own browser. To add a level, copy the `g2` folder, change those two scripts, and add a link to the `<nav class="levels">` bar in every `index.html`. Pictures for a level are named `img/c-<level>-<topic id>.jpg`, with a small `-s.jpg` copy.

@@ -106,7 +106,7 @@ const pages = {
     showPass(0);
     return [
       band('guide', h('h1', {}, 'For teachers'),
-        para('Most courses go topic by topic. This one goes place by place. Each stop starts with a question a 13 year old might really ask, opens the thing up, and ends with a choice about people. The computing is rigorous; the way in is familiar.'),
+        para('Prefer a course that goes topic by topic? Switch to **Classic** at the top of any page. It covers the syllabus in the usual order, with notes, worked examples and exam-style practice. This Story edition goes place by place. Each stop starts with a question a 13 year old might really ask, opens the thing up, and ends with a choice about people. The computing is rigorous; the way in is familiar.'),
         h('div', { class: 'cols' },
           h('div', {}, h('h3', {}, 'Four commitments'), h('ul', {}, ...['Play comes before explanation, and a guess comes before play.', 'Every idea is built from first principles. No step is "just magic".', 'Every stop has a person in it, and a values question without a tidy answer.', 'Progress is never timed or ranked. Mistakes are kept because they are useful.'].map((t) => h('li', {}, t)))),
           h('div', {}, h('h3', {}, 'One stop, two lessons'), h('ul', {}, ...['Lesson 1: Look, guess, Play, then share what surprised you.', 'Lesson 2: Under the hood, Make in pairs, Heart check as a class discussion.', 'Between lessons: Take it home. Open the next lesson with what families said.', 'No laptops? Look, Play and Heart check work well on one phone between two.'].map((t) => h('li', {}, t)))))),
@@ -115,7 +115,7 @@ const pages = {
       band('', h('h2', {}, 'Values run through everything'), h('div', { class: 'passes' }, ...VALUES.map(([a, b, c]) => h('div', {}, h('b', {}, a), h('span', {}, b + ' ', ...c.split(', ').flatMap((id, i) => [i ? ', ' : 'See ', h('a', { href: '#' + id }, byId(id).place)]), '.'))))),
       band('guide', h('h2', {}, 'How it maps to syllabuses'), para('G3 numbers follow the 2027 SEC syllabus K349 (7155 in 2026). G1 is K127 and G2 is K237. IB codes are from the course first assessed in 2027. The match is ours, for planning, and has not been endorsed by any exam board.'),
         table(['Stop', 'G3 Computing', 'G1 and G2 Computing', 'IB'], COVER.map(([id, ...r]) => [h('a', { href: '#' + id }, byId(id).place), ...r])),
-        h('h3', { style: 'margin-top:36px' }, 'Not covered yet'), para('This first edition is a foundation, not a full exam course. Still to build:'), h('ul', { class: 'gems' }, ...GAPS.map((g) => h('li', {}, g)))),
+        h('h3', { style: 'margin-top:36px' }, 'Not covered yet'), para('The Classic edition fills many gaps in this one, including files, trace tables, validation, licences and home networks. Still to build in either edition:'), h('ul', { class: 'gems' }, ...GAPS.map((g) => h('li', {}, g)))),
       band('mango guide', h('h2', {}, 'Good ideas we borrowed'), table(['From', 'The idea', 'Where it lives here'], BORROWED.map(([a, b, c, u]) => [h('a', { href: u, target: '_blank', rel: 'noopener' }, a), b, c]))),
       band('guide', h('h2', {}, 'How to watch dispositions grow'), para('Listen for these. They matter as much as a correct program.'),
         table(['Disposition', 'You might hear', 'Try asking'], [
@@ -215,12 +215,50 @@ function stationPage(s) {
   ];
 }
 
+// The header, footer and colours change with the edition.
+const FACE = {
+  story: { name: 'How Ah?', home: '#home', nav: [['map', 'Map'], ['tomorrow', 'Tomorrow'], ['passport', 'Passport'], ['teachers', 'Teachers']], foot: 'A computing journey through everyday Singapore.' },
+  classic: { name: 'Better Computing', home: '#topics', nav: [['topics', 'Topics'], ['glossary', 'Glossary'], ['progress', 'Progress'], ['syllabus', 'Teachers']], foot: 'Computing for upper secondary students, topic by topic.' },
+};
+function setEdition(classic, id) {
+  const ed = classic ? 'classic' : 'story';
+  const f = FACE[ed];
+  document.documentElement.dataset.edition = ed;
+  if (store.s.edition !== ed) {
+    store.s.edition = ed;
+    store.save();
+  }
+  const brand = document.querySelector('.brand');
+  brand.href = f.home;
+  brand.querySelector('b').textContent = f.name;
+  document.querySelector('.top nav').replaceChildren(...f.nav.map(([a, b]) => h('a', { href: '#' + a }, b)));
+  document.getElementById('foot-name').textContent = f.name;
+  document.getElementById('foot-line').textContent = f.foot;
+  document.getElementById('foot-links').replaceChildren(...f.nav.map(([a, b]) => h('a', { href: '#' + a }, b)));
+  document.querySelectorAll('.edition button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ed === ed));
+}
+document.querySelectorAll('.edition button').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.ed === document.documentElement.dataset.edition) return;
+  const id = location.hash.slice(1) || (store.s.edition === 'classic' ? 'topics' : 'home');
+  location.hash = otherSide(id);
+  say(b.dataset.ed === 'classic' ? 'Classic edition' : 'Story edition');
+}));
+
 function route() {
-  const id = location.hash.slice(1) || 'home';
+  const id = location.hash.slice(1) || (store.s.edition === 'classic' ? 'topics' : 'home');
+  const classic = isClassic(id);
+  setEdition(classic, id);
   const s = byId(id);
-  const page = pages[id] ? id : 'home';
-  main.replaceChildren(...(s ? stationPage(s) : pages[page]()));
-  document.title = (s ? s.place + ' | ' : page !== 'home' ? page[0].toUpperCase() + page.slice(1) + ' | ' : '') + 'How Ah? Computing';
+  if (classic) {
+    const t = topicById(id.slice(6));
+    const page = classicPages[id] ? id : 'topics';
+    main.replaceChildren(...(t ? topicPage(t) : classicPages[page]()));
+    document.title = (t ? t.title + ' | ' : page !== 'topics' ? page[0].toUpperCase() + page.slice(1) + ' | ' : '') + 'Better Computing';
+  } else {
+    const page = pages[id] ? id : 'home';
+    main.replaceChildren(...(s ? stationPage(s) : pages[page]()));
+    document.title = (s ? s.place + ' | ' : page !== 'home' ? page[0].toUpperCase() + page.slice(1) + ' | ' : '') + 'How Ah? Computing';
+  }
   document.querySelectorAll('.top nav a').forEach((a) => {
     if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');

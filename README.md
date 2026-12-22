@@ -1,8 +1,17 @@
-# How Ah?
+# How Ah? and Better Computing
 
-A computing journey through everyday Singapore, for secondary school learners. "How ah?" is Singlish for "how does it work?"
+One computing course for Singapore secondary school learners, in two editions. A **Story | Classic** switch at the top of every page moves between them, landing on the matching idea in the other edition.
+
+- **Story: "How Ah?"** A journey through ten everyday places. "How ah?" is Singlish for "how does it work?"
+- **Classic: "Better Computing"** Fifteen topics in syllabus order, each with notes, worked examples, working models, practice questions and structured questions with mark schemes.
+
+## The Story edition
 
 Kaya, 13, and Otah the otter open up ten ordinary places, from a kopitiam to a durian stall, to see the computing inside. Each stop has a picture to explore, two activities, a Python lab, a values question and something to try at home.
+
+## The Classic edition
+
+Each topic opens with a real case, such as a vaccine freezer or a car park, and none of the cases repeat the Story ones. The mark schemes are written for this site and are not official ones.
 
 Teachers: the pathway, the syllabus map (SEC G1 to G3, IB) and what is not covered yet are on the site's **Teachers** page.
 
@@ -22,6 +31,9 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | --- | --- |
 | `content/stations.js` | The ten stops: all text, labs, questions and links |
 | `content/guide.js` | The Tomorrow line, pathway, values, syllabus map and gaps |
+| `content/topics.js` | The fifteen Classic topics: cases, notes, questions and key terms |
+| `js/classic.js` | Classic pages, working models, practice generators and the edition switch |
+| `css/classic.css` | The Classic look, and print styles |
 | `js/sims-a.js`, `js/sims-b.js` | The working models |
 | `js/widgets.js` | Shared activities: sort, match, guess, heart check |
 | `js/python.js` | The Python editor and runner |
@@ -35,6 +47,13 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 3. Pick a model that exists, or write a new one in `js/sims-b.js`.
 4. Set `at`, its position on the map, and extend the matching line in `js/app.js` if needed.
 5. Raise the `?v=` number in `index.html` so browsers fetch the new files.
+
+## Add a Classic topic
+
+1. Add an object to `TOPICS` and a case to `CASES` in `content/topics.js`, copying the shape of an existing topic.
+2. Set `story` to the id of the matching Story stop, so the switch knows where to go.
+3. Add `img/c-<id>.jpg` (1280 by 853) and `img/c-<id>-s.jpg` (480 by 320), then add the id to `PICS`. Until the id is in `PICS`, the topic shows a plain numbered tile.
+4. Raise the `?v=` number in `index.html`.
 
 ## Privacy
 

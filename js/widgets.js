@@ -70,7 +70,7 @@ W.match = (root, d, done, sid) => {
       fb.good(p[2] + (left ? '' : ' **All matched.** ' + (d.end || '')));
       if (!left) done();
     } else {
-      fb.hmm('Those two would not work together. What does the thing on the left need to notice?');
+      fb.hmm(d.hint || 'Those two would not work together. What does the thing on the left need to notice?');
       gem(sid, p[2]);
     }
   };

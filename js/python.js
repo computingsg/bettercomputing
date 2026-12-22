@@ -149,7 +149,7 @@ function codeLab(root, lab, done, sid) {
     }
     if (r.loop) {
       out.textContent = 'Stopped after 6 seconds.';
-      fb.hmm('Your code was still going, so Otah pulled the plug. Is there a loop that never ends? Check what changes on each pass.');
+      fb.hmm('Your code was still going, so ' + (sid.startsWith('t-') ? 'it was stopped' : 'Otah pulled the plug') + '. Is there a loop that never ends? Check what changes on each pass.');
       return;
     }
     out.textContent = r.text || (r.err ? '' : '(nothing printed)');
@@ -173,7 +173,7 @@ function codeLab(root, lab, done, sid) {
   const hint = btn('Give me a hint', () => { hintText.hidden = false; see.hidden = false; hint.hidden = true; }, 'quiet');
   const see = btn('Show one way to do it', () => { answer.hidden = !answer.hidden; }, 'quiet');
   see.hidden = true;
-  root.append(para(lab.story), h('p', { class: 'ask', html: rich('**Your job.** ' + lab.task) }),
+  root.append(para(lab.story), h('p', { class: 'ask', html: rich((sid.startsWith('t-') ? '**Task.** ' : '**Your job.** ') + lab.task) }),
     h('div', { class: 'lab' }, h('div', { class: 'ed' }, under, ta), out),
     h('p', { class: 'row' }, run, hint, see, btn('Put the starter back', () => { put(lab.starter); keep(); }, 'quiet')), hintText, answer, fb);
   put(store.s.code[sid] || lab.starter);

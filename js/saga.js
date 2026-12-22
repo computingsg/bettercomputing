@@ -231,6 +231,73 @@ USE.rank = (root, d, done, id) => {
   root.append(ask, table, form, fb);
 };
 
+// A picture turned into squares, like a mural painted from a grid. The learner chooses how many squares and how many colours.
+// d: { goals: [{ q, test({ w, n }), why, hint, do: [w, n] }], end }. One wall is w squares wide, and n colours are used.
+const PAINTS = ['#f3e3bd', '#4a2f22', '#8fc9e0', '#4f8a4a', '#c9985f', '#cf4632', '#f3bd3b', '#ffffff', '#8a5a36', '#2c5b3a', '#b77a52', '#c5e6f0', '#1f7f7a', '#8d8d86', '#e58538', '#17181c'];
+USE.mural = (root, d, done, id) => {
+  const S = { w: 16, n: 2 };
+  const src = h('canvas', { width: 640, height: 400 });
+  const g = src.getContext('2d');
+  const fill = (c, ...p) => { g.fillStyle = c; g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.fill(); };
+  const disc = (c, x, y, r, s = 1) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, r, r * s, 0, 0, 7); g.fill(); };
+  // The village: sky, sun, trees, a house on stilts, a path, a bicycle in the shade, a child and a hen.
+  fill(PAINTS[2], 0, 0, 640, 0, 640, 270, 0, 270);
+  fill(PAINTS[11], 0, 170, 640, 140, 640, 270, 0, 270);
+  disc(PAINTS[6], 560, 70, 38);
+  for (const [x, y, r] of [[40, 235, 62], [130, 245, 48], [590, 240, 60], [510, 250, 44]]) { disc(PAINTS[9], x, y, r, 0.8); disc(PAINTS[3], x - 8, y - 10, r * 0.78, 0.75); }
+  fill(PAINTS[4], 0, 262, 640, 262, 640, 400, 0, 400);
+  fill(PAINTS[0], 250, 400, 420, 400, 366, 300, 318, 300);
+  fill(PAINTS[8], 96, 290, 112, 290, 128, 60, 118, 60);
+  g.lineCap = 'round';
+  g.lineWidth = 17;
+  [[34, 46], [26, 92], [70, 4], [128, -8], [186, 10], [222, 52], [216, 104]].forEach(([x, y], i) => { g.strokeStyle = PAINTS[i % 2 ? 9 : 3]; g.beginPath(); g.moveTo(122, 60); g.quadraticCurveTo((x + 122) / 2, Math.min(y, 60) - 14, x, y + 14); g.stroke(); });
+  g.lineCap = 'butt';
+  disc(PAINTS[14], 116, 72, 8); disc(PAINTS[14], 132, 74, 8);
+  fill(PAINTS[1], 226, 262, 500, 262, 500, 306, 226, 306);
+  fill(PAINTS[8], 220, 170, 506, 170, 506, 264, 220, 264);
+  for (let x = 240; x < 500; x += 22) { g.fillStyle = PAINTS[1]; g.fillRect(x, 172, 2, 90); }
+  fill(PAINTS[1], 190, 178, 536, 178, 470, 88, 256, 88);
+  fill(PAINTS[4], 214, 168, 512, 168, 460, 98, 266, 98);
+  fill(PAINTS[12], 256, 196, 312, 196, 312, 238, 256, 238);
+  fill(PAINTS[12], 424, 196, 480, 196, 480, 238, 424, 238);
+  fill(PAINTS[1], 340, 190, 396, 190, 396, 264, 340, 264);
+  disc(PAINTS[10], 368, 212, 10); fill(PAINTS[5], 354, 224, 382, 224, 388, 262, 348, 262);
+  for (const x of [236, 326, 404, 488]) { g.fillStyle = PAINTS[8]; g.fillRect(x, 262, 9, 52); }
+  g.strokeStyle = PAINTS[13]; g.lineWidth = 5; for (const x of [262, 302]) { g.beginPath(); g.arc(x, 294, 14, 0, 7); g.stroke(); }
+  disc(PAINTS[10], 462, 306, 14); disc(PAINTS[15], 462, 299, 13, 0.6); fill(PAINTS[6], 444, 322, 480, 322, 486, 362, 438, 362); g.fillStyle = PAINTS[10]; g.fillRect(448, 362, 9, 22); g.fillRect(467, 362, 9, 22);
+  disc(PAINTS[7], 190, 346, 25, 0.72); disc(PAINTS[7], 214, 326, 11); fill(PAINTS[6], 223, 324, 236, 329, 223, 333); disc(PAINTS[5], 212, 314, 6);
+  const RGB = PAINTS.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)));
+  const c = h('canvas', { width: 640, height: 400, role: 'img', 'aria-label': 'A village house on stilts with a coconut tree, a child and a white hen, made of squares' });
+  const q = c.getContext('2d');
+  const tins = h('p', { class: 'tins', 'aria-hidden': 'true' });
+  const o = h('p', { class: 'mark', role: 'status' });
+  const draw = () => {
+    const H = S.w * 5 / 8;
+    const s = h('canvas', { width: S.w, height: H });
+    const k = s.getContext('2d', { willReadFrequently: true });
+    k.imageSmoothingQuality = 'high';
+    k.drawImage(src, 0, 0, S.w, H);
+    const im = k.getImageData(0, 0, S.w, H);
+    for (let i = 0; i < im.data.length; i += 4) {
+      let best = 0;
+      let near = 1e9;
+      for (let j = 0; j < S.n; j++) { const e = (RGB[j][0] - im.data[i]) ** 2 + (RGB[j][1] - im.data[i + 1]) ** 2 + (RGB[j][2] - im.data[i + 2]) ** 2; if (e < near) { near = e; best = j; } }
+      im.data.set(RGB[best], i);
+    }
+    k.putImageData(im, 0, 0);
+    q.imageSmoothingEnabled = false;
+    q.drawImage(s, 0, 0, 640, 400);
+    const N = S.w * H;
+    const bits = Math.log2(S.n);
+    tins.replaceChildren(...PAINTS.slice(0, S.n).map((x) => h('i', { style: `background:${x}` })));
+    o.textContent = `${S.w} × ${H} = ${N.toLocaleString('en')} squares, or ${(N / 600).toFixed(1)} days. ${S.n} colours need ${bits} ${bits === 1 ? 'bit' : 'bits'} for each square: ${(N * bits).toLocaleString('en')} bits.`;
+  };
+  const pick = (k, label, L, say) => h('label', { for: `mu-${id}-${k}` }, h('b', {}, label), h('select', { id: `mu-${id}-${k}`, onchange: (e) => { S[k] = +e.target.value; draw(); } }, ...L.map((x) => h('option', { value: x, selected: x === S[k] }, say(x)))));
+  const t = tasks(root, d.goals.map((x) => ({ ...x, ok: () => x.test(S) })), done, d.end);
+  draw();
+  root.append(t.ask, h('div', { class: 'stage pxl' }, c), tins, h('div', { class: 'kit' }, pick('w', 'Squares', [16, 32, 64, 96, 160], (x) => `${x} across, ${x * 5 / 8} down`), pick('n', 'Colours', [2, 4, 8, 16], (x) => `${x} colours`)), o, h('p', { class: 'row' }, btn('Check the wall', () => t.check(), 'go'), t.hint), t.fb);
+};
+
 // A satellite picture made of four measurements. The learner chooses which one drives each colour.
 // d: { goals: [{ q, test({ r, g, b }), why, hint, do: [r, g, b] }], end }
 const BANDS = ['Blue light', 'Red light', 'Near infrared', 'Short-wave infrared'];

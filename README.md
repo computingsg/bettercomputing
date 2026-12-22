@@ -83,5 +83,5 @@ To add an episode, add an object to `episodes` with the topic id of its Classic 
 
 Two interactives in `js/saga.js` suit most episodes. `kit` lets learners choose a set of parts or rules, then shows what each choice causes. `shift` gives live decisions one after another, each with a consequence. Give a `kit` exactly one working combination where you can, and make sure that the default choice fails.
 
-`kit` can also have a `budget`, in dollars or in any `unit`, such as seconds. `bands` shows a satellite picture in false colour: the learner chooses which measurement is shown as red, green and blue.
+`kit` can also have a `budget`, in dollars or in any `unit`, such as seconds. `bands` shows a satellite picture in false colour: the learner chooses which measurement is shown as red, green and blue. `mural` turns a drawing into squares: the learner chooses how many squares and how many colours.
 

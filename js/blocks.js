@@ -190,6 +190,12 @@ const ART = {
   door: '<rect x="-16" y="-24" width="32" height="48" rx="3" fill="#c8402b" stroke="#14233b" stroke-width="2"/><circle cx="9" cy="2" r="3" fill="#ffc02e"/>',
   drum: '<path d="M-24-12v24q24 14 48 0v-24z" fill="#c8402b"/><ellipse cy="-12" rx="24" ry="9" fill="#fff3d6" stroke="#6b4218" stroke-width="2"/>',
   drumlit: '<path d="M-24-12v24q24 14 48 0v-24z" fill="#c8402b"/><ellipse cy="-12" rx="24" ry="9" fill="#ffc02e" stroke="#6b4218" stroke-width="2"/><path d="M-30-26-24-20M0-34v8M30-26 24-20" stroke="#ffc02e" stroke-width="4"/>',
+  robot: '<rect x="-24" y="-20" width="44" height="40" rx="9" fill="#13837a" stroke="#14233b" stroke-width="2"/><rect x="6" y="-13" width="20" height="26" rx="6" fill="#fff" stroke="#14233b" stroke-width="2"/><circle cx="18" cy="-6" r="3.5" fill="#14233b"/><circle cx="18" cy="6" r="3.5" fill="#14233b"/><g fill="#14233b"><rect x="-20" y="-26" width="16" height="6"/><rect x="-20" y="20" width="16" height="6"/></g>',
+  band: '<ellipse rx="19" ry="14" fill="none" stroke="#c8402b" stroke-width="6"/><path d="M-13-8q8-6 18-4" fill="none" stroke="#ffb3a3" stroke-width="2"/>',
+  stone: '<path d="M0-13 14 9-14 9z" fill="#c8402b" stroke="#14233b" stroke-width="2" stroke-linejoin="round"/><path d="M0-13 3 9" stroke="#ffc02e" stroke-width="2"/>',
+  pebble: '<path d="M0-13 14 9-14 9z" fill="#2a7f8f" stroke="#14233b" stroke-width="2" stroke-linejoin="round"/><path d="M0-13 3 9" stroke="#fff" stroke-width="2"/>',
+  hand: '<path d="M-24 4q-2-8 6-7l8 3v-14q0-5 4-5t4 5v-3q0-5 4-5t4 5v3q0-4 4-4t4 4v5q0-3 4-3t4 4v14q0 16-18 16h-6q-8 0-12-7z" fill="#e8b98d" stroke="#14233b" stroke-width="2" stroke-linejoin="round"/>',
+  van: '<path d="M-30-14h38l16 13v14h-54z" fill="#fff" stroke="#14233b" stroke-width="2"/><path d="M8-10v9h12z" fill="#7cc4e8"/><path d="M-28 2H6" stroke="#13837a" stroke-width="5"/><circle cx="-16" cy="14" r="6" fill="#14233b"/><circle cx="12" cy="14" r="6" fill="#14233b"/>',
   guide: '<circle cy="-14" r="13" fill="#e8b98d"/><path d="M-14-16a14 14 0 0 1 28 0l-4-4h-20z" fill="#14233b"/><path d="M-15 24q0-24 15-24t15 24z" fill="#13837a"/><circle cx="-5" cy="-13" r="1.8"/><circle cx="5" cy="-13" r="1.8"/><path d="M-4-7q4 4 8 0" fill="none" stroke="#14233b" stroke-width="1.6"/>',
 };
 const DROPS = {

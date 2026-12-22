@@ -35,7 +35,7 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | `content/paper.js`, `content/practical.js` | The written and practical practice papers |
 | `js/classic.js` | Classic pages, working models, practice generators and the edition switch |
 | `js/classic-more.js` | Lookups, Goal Seek, charts, the project and the practice papers |
-| `g2/` | The G2 course: `topics.js` holds the content, `level.js` the settings and Teachers page text |
+| `g1/`, `g2/` | The G1 and G2 courses: `topics.js` holds the content, `level.js` the settings and Teachers page text |
 | `js/sub.js` | Page router and Teachers page for the level courses |
 | `js/blocks.js` | Block programming, with a sprite stage and a simulated microcontroller |
 | `js/media.js` | Interactives for spreadsheets, vector, raster, video, documents and forms |

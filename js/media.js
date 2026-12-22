@@ -297,3 +297,53 @@ DRILLS.fps = { n: 'Frames', f() {
   const s = rand(3, 20);
   return { q: `A video runs at ${f} frames per second for ${s} seconds. How many frames does it hold?`, a: f * s, how: `${f} × ${s} = ${f * s}.` };
 } };
+
+/* ---------- Brightness and contrast. d: { goals: [{ q, test({ b, c, face, white, black }), why, hint }], end } ---------- */
+USE.tone = (root, d, done) => {
+  const W = 240;
+  const H = 150;
+  // A camp fire at night, drawn dark on purpose.
+  const src = h('canvas', { width: W, height: H });
+  const g = src.getContext('2d', { willReadFrequently: true });
+  const disc = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  g.fillStyle = '#15182a'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#1c2433'; for (let x = -10; x < W; x += 34) { g.beginPath(); g.moveTo(x, 92); g.lineTo(x + 22, 18 + (x * 7) % 26); g.lineTo(x + 44, 92); g.fill(); }
+  g.fillStyle = '#231d1c'; g.fillRect(0, 90, W, 60);
+  const people = [[42, 74, '#4a3022', '#1d3a3a'], [82, 66, '#573a2a', '#3a2438'], [160, 66, '#3f281d', '#28344a'], [200, 74, '#5a3d2c', '#3a3420']];
+  for (const [x, y, skin, coat] of people) { g.fillStyle = coat; g.beginPath(); g.ellipse(x, y + 40, 21, 28, 0, Math.PI, 0); g.fill(); g.fillRect(x - 21, y + 39, 42, 14); disc(x, y - 2, 14, '#120e10'); disc(x, y + 1, 12, skin); g.fillStyle = '#120e10'; g.fillRect(x - 5, y - 1, 2, 3); g.fillRect(x + 4, y - 1, 2, 3); g.strokeStyle = '#2a1512'; g.beginPath(); g.arc(x, y + 4, 4, 0.3, 2.8); g.stroke(); }
+  g.fillStyle = '#b8481c'; g.beginPath(); g.moveTo(106, 128); g.quadraticCurveTo(102, 100, 121, 80); g.quadraticCurveTo(140, 104, 136, 128); g.fill();
+  g.fillStyle = '#d58a2c'; g.beginPath(); g.moveTo(113, 128); g.quadraticCurveTo(112, 108, 121, 96); g.quadraticCurveTo(131, 110, 129, 128); g.fill();
+  g.fillStyle = '#33211a'; g.fillRect(98, 126, 46, 7);
+  const base = g.getImageData(0, 0, W, H);
+  const out = h('canvas', { width: W, height: H, role: 'img', 'aria-label': 'Four friends around a camp fire at night' });
+  const q = out.getContext('2d');
+  const T = { b: 0, c: 0, face: 0, white: 0, black: 0 };
+  const o = h('p', { class: 'mark', role: 'status' });
+  const paint = () => {
+    const im = q.createImageData(W, H);
+    const k = 1 + T.c / 50;
+    let white = 0;
+    let black = 0;
+    let face = 0;
+    let n = 0;
+    const f = (v) => Math.max(0, Math.min(255, (v + T.b - 128) * k + 128));
+    for (let i = 0; i < base.data.length; i += 4) {
+      const p = [0, 1, 2].map((j) => f(base.data[i + j]));
+      im.data.set([...p, 255], i);
+      if (Math.min(...p) >= 255) white++;
+      if (Math.max(...p) <= 0) black++;
+      const x = (i / 4) % W;
+      const y = Math.floor(i / 4 / W);
+      if (people.some(([a, b]) => Math.hypot(x - a, y - b - 1) < 11)) { face += (p[0] + p[1] + p[2]) / 3; n++; }
+    }
+    q.putImageData(im, 0, 0);
+    T.face = Math.round(face / n);
+    T.white = Math.round(1000 * white / (W * H)) / 10;
+    T.black = Math.round(1000 * black / (W * H)) / 10;
+    o.textContent = `Faces: ${T.face} out of 255. Lost to white: ${T.white}%. Lost to black: ${T.black}%.`;
+  };
+  const dial = (label, k, lo, hi) => { const v = h('output', {}, '0'); return h('label', { class: 'dial' }, h('span', {}, `${label} `, v), h('input', { type: 'range', min: lo, max: hi, value: 0, oninput: (e) => { T[k] = +e.target.value; v.textContent = (T[k] > 0 ? '+' : '') + T[k]; paint(); } })); };
+  const t = tasks(root, d.goals.map((x) => ({ ...x, ok: () => x.test(T) })), done, d.end);
+  paint();
+  root.append(t.ask, h('div', { class: 'stage pxl' }, out), dial('Brightness', 'b', -50, 150), dial('Contrast', 'c', -30, 50), o, h('p', { class: 'row' }, btn('Check the photo', () => t.check(), 'go'), t.hint), t.fb);
+};

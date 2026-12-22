@@ -52,6 +52,6 @@ const COVER = [
 ];
 
 const GAPS = [
-  'Block programming, vector graphics and video, which are in the separate G2 course. A G1 course is being written.',
+  'Block programming, vector graphics, video, document processing and web forms, which are in the separate G1 and G2 courses.',
   'Databases, object-oriented programming and abstract data types, which will be in an H2 (A-Level) course.',
 ];

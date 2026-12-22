@@ -1,0 +1,180 @@
+// Python in the browser, using Pyodide inside a worker so an endless loop can be stopped.
+const PY = (() => {
+  const base = 'https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
+  const src = `
+    let py;
+    onmessage = async (e) => {
+      const { code, check, id } = e.data;
+      try {
+        if (!py) {
+          importScripts('${base}pyodide.js');
+          py = await loadPyodide({ indexURL: '${base}' });
+        }
+        postMessage({ id, ready: true });
+      } catch (err) {
+        postMessage({ id, fail: String(err) });
+        return;
+      }
+      py.globals.set('_code', code);
+      py.globals.set('_check', check || '');
+      const out = await py.runPythonAsync(RUN);
+      postMessage({ id, out });
+    };
+    const RUN = ${JSON.stringify(`
+import io, json, sys, contextlib, traceback
+_buf = io.StringIO()
+_ns = {'__name__': '__main__'}
+_err = ''
+_msg = ''
+_line = 0
+with contextlib.redirect_stdout(_buf):
+    try:
+        exec(compile(_code, 'your code', 'exec'), _ns)
+    except BaseException as e:
+        _err = type(e).__name__ + ': ' + str(e)
+        _line = getattr(e, 'lineno', 0) or 0
+        for f in traceback.extract_tb(e.__traceback__):
+            if f.filename == 'your code':
+                _line = f.lineno
+_text = _buf.getvalue()
+if not _err and _check:
+    with contextlib.redirect_stdout(io.StringIO()):
+        try:
+            exec(_check, {**_ns, 'OUT': _text, 'CODE': _code})
+        except AssertionError as e:
+            _msg = str(e) or 'Not yet.'
+        except BaseException as e:
+            _msg = 'The test could not use your code: ' + type(e).__name__ + ': ' + str(e)
+json.dumps({'text': _text[:4000], 'err': _err, 'line': _line, 'msg': _msg})
+`)};
+  `;
+  let w = null;
+  let n = 0;
+  const kill = () => { if (w) w.terminate(); w = null; };
+  const run = (code, check, onready) => new Promise((ok) => {
+    if (!w) {
+      try {
+        w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+      } catch (e) {
+        return ok({ fail: 'no worker' });
+      }
+    }
+    const id = ++n;
+    let timer = setTimeout(() => { kill(); ok({ fail: 'slow' }); }, 60000);
+    w.onerror = () => { clearTimeout(timer); kill(); ok({ fail: 'error' }); };
+    w.onmessage = (e) => {
+      if (e.data.id !== id) return;
+      clearTimeout(timer);
+      if (e.data.fail) { kill(); return ok({ fail: e.data.fail }); }
+      if (e.data.ready) {
+        onready();
+        timer = setTimeout(() => { kill(); ok({ loop: true }); }, 6000);
+        return;
+      }
+      ok(JSON.parse(e.data.out));
+    };
+    w.postMessage({ id, code, check });
+  });
+  return { run };
+})();
+
+// Colours for the editor.
+function paintPython(t) {
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const re = /(#[^\n]*)|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?)|\b(def|return|if|elif|else|for|while|in|not|and|or|import|from|True|False|None|break|continue)\b|\b(print|len|range|str|int|float|round|abs|min|max|sum|sorted|ord|chr|append)\b|\b(\d+\.?\d*)\b/g;
+  let out = '';
+  let i = 0;
+  for (const m of t.matchAll(re)) {
+    out += esc(t.slice(i, m.index)) + `<span class="${m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'f' : 'n'}">${esc(m[0])}</span>`;
+    i = m.index + m[0].length;
+  }
+  return out + esc(t.slice(i)) + '\n';
+}
+
+function codeLab(root, lab, done, sid) {
+  const fb = feedback();
+  const under = h('pre', { 'aria-hidden': 'true' });
+  const ta = h('textarea', { id: 'code-' + sid, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', wrap: 'off', 'aria-label': 'Python editor' });
+  const out = h('pre', { class: 'out', role: 'status' }, 'Your output will appear here.');
+  const sync = () => {
+    under.innerHTML = paintPython(ta.value);
+    ta.style.height = under.style.height = (ta.value.split('\n').length + 1) * 24 + 28 + 'px';
+  };
+  const keep = () => { store.s.code[sid] = ta.value; store.save(); };
+  const put = (t) => { ta.value = t; sync(); };
+  ta.addEventListener('input', () => { sync(); keep(); });
+  ta.addEventListener('scroll', () => { under.scrollLeft = ta.scrollLeft; });
+  let esc = false;
+  ta.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { esc = true; return; }
+    if (e.key === 'Tab' && !esc && !e.shiftKey) {
+      e.preventDefault();
+      ta.setRangeText('    ', ta.selectionStart, ta.selectionEnd, 'end');
+      sync();
+      keep();
+    }
+    if (e.key === 'Enter' && !(e.ctrlKey || e.metaKey)) {
+      const line = ta.value.slice(0, ta.selectionStart).split('\n').pop();
+      const pad = line.match(/^ */)[0] + (line.trimEnd().endsWith(':') ? '    ' : '');
+      if (pad) {
+        e.preventDefault();
+        ta.setRangeText('\n' + pad, ta.selectionStart, ta.selectionEnd, 'end');
+        sync();
+        keep();
+      }
+    }
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) go();
+    esc = false;
+  });
+  const help = {
+    IndentationError: 'Python uses the spaces at the start of a line to know what belongs together. Check them.',
+    SyntaxError: 'Python could not read that line. Look for a missing colon, bracket or quote mark.',
+    NameError: 'Python does not know that name. Check the spelling, or create it first.',
+    TypeError: 'Two kinds of value are being mixed. Is one of them text and the other a number?',
+    IndexError: 'You reached past the end of a list.',
+    KeyError: 'That key is not in the dictionary.',
+  };
+  let tries = 0;
+  const go = async () => {
+    if (run.disabled) return;
+    run.disabled = true;
+    out.textContent = 'Waking up Python. The first time needs a download and can take a little while...';
+    fb.clear();
+    const r = await PY.run(ta.value, lab.check, () => { out.textContent = 'Running...'; });
+    run.disabled = false;
+    if (r.fail) {
+      out.textContent = 'Python could not start here.';
+      fb.hmm('Python did not load. Check your connection and press Run again. You can also copy this code into any Python editor.');
+      return;
+    }
+    if (r.loop) {
+      out.textContent = 'Stopped after 6 seconds.';
+      fb.hmm('Your code was still going, so Otah pulled the plug. Is there a loop that never ends? Check what changes on each pass.');
+      return;
+    }
+    out.textContent = r.text || (r.err ? '' : '(nothing printed)');
+    if (r.err) {
+      out.textContent += (r.text ? '\n' : '') + (r.line ? 'Line ' + r.line + '. ' : '') + r.err;
+      fb.hmm((help[r.err.split(':')[0]] || 'Read the message: it names the line and the problem.') + ' Errors are clues, and every programmer meets them daily.');
+      return;
+    }
+    if (r.msg) {
+      tries++;
+      fb.hmm('It runs. ' + r.msg.replace(/</g, '&lt;'));
+      if (tries >= 2) hint.hidden = false;
+      return;
+    }
+    fb.good(lab.win);
+    done();
+  };
+  const run = btn('Run', go, 'go');
+  const hintText = h('p', { hidden: true, html: rich('**Hint.** ' + lab.hint) });
+  const answer = h('pre', { class: 'answer', hidden: true, html: paintPython(lab.solution) });
+  const hint = btn('Give me a hint', () => { hintText.hidden = false; see.hidden = false; hint.hidden = true; }, 'quiet');
+  const see = btn('Show one way to do it', () => { answer.hidden = !answer.hidden; }, 'quiet');
+  see.hidden = true;
+  root.append(para(lab.story), h('p', { class: 'ask', html: rich('**Your job.** ' + lab.task) }),
+    h('div', { class: 'lab' }, h('div', { class: 'ed' }, under, ta), out),
+    h('p', { class: 'row' }, run, hint, see, btn('Put the starter back', () => { put(lab.starter); keep(); }, 'quiet')), hintText, answer, fb);
+  put(store.s.code[sid] || lab.starter);
+}

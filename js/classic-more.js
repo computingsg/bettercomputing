@@ -347,3 +347,43 @@ classicPages.practical = () => {
       return h('section', { class: 'lab-box' }, h('h2', {}, t.title), h('p', { html: rich(t.intro).replace(/\n/g, '<br>') }), box);
     }), h('p', { class: 'row' }, finish), fb)];
 };
+
+/* ---------- A tiny language model ---------- */
+const TINY = ['the show starts at seven', 'the show ends at nine', 'the choir sings first', 'the choir sings a folk song', 'the band plays last', 'the band plays a loud song'];
+USE.nextword = (root, d, done) => {
+  const next = {};
+  for (const s of TINY) { const w = [...s.split(' '), '(end)']; w.slice(0, -1).forEach((x, i) => { (next[x] ||= []).push(w[i + 1]); }); }
+  const odds = (w) => { const n = {}; for (const x of next[w]) n[x] = (n[x] || 0) + 1; return Object.entries(n).sort((a, b) => b[1] - a[1]); };
+  let words;
+  const fb = feedback();
+  const line = h('p', { class: 'mark', role: 'status' });
+  const bars = h('div', { class: 'odds' });
+  const auto = btn('Let the model choose', () => add(pick(next[words.at(-1)])), 'go');
+  const draw = () => {
+    line.textContent = words.join(' ') + ' ...';
+    const all = next[words.at(-1)].length;
+    bars.replaceChildren(h('p', {}, `Words that followed "${words.at(-1)}" in the training text:`), ...odds(words.at(-1)).map(([w, n]) => h('button', { type: 'button', onclick: () => add(w) }, h('b', {}, w), h('i', {}, h('u', { style: `width:${100 * n / all}%` })), h('span', {}, Math.round(100 * n / all) + '%'))));
+  };
+  const add = (w) => {
+    fb.clear();
+    if (w !== '(end)') { words.push(w); return draw(); }
+    const s = words.join(' ');
+    line.textContent = s + '.';
+    bars.replaceChildren();
+    auto.disabled = true;
+    if (TINY.includes(s)) fb.hmm(`"${s}" is copied from the training text. Start again, and take a different turning.`);
+    else { fb.good(`**A new sentence.** Nobody wrote "${s}". Every step was likely, and it reads well. Is it true? ${/ at /.test(s) ? 'No: the training text gives a different time. The model has mixed two facts.' : /sings|plays/.test(s) ? 'The model cannot tell. It has never heard the concert.' : ''}`); done(); }
+  };
+  const start = () => { words = ['the']; auto.disabled = false; fb.clear(); draw(); };
+  root.append(h('ul', { class: 'pts-list' }, ...TINY.map((s) => h('li', {}, s))), line, bars, h('p', { class: 'row' }, auto, btn('Start again', start, 'quiet')), fb);
+  start();
+};
+DRILLS.nextword = { n: 'Next word', f() {
+  const [w, ...opts] = pick([['red', 'bus', 'light', 'car'], ['ice', 'cream', 'water', 'cube'], ['school', 'hall', 'bag', 'bell'], ['night', 'market', 'sky', 'bus']]);
+  const all = pick([10, 20, 50]);
+  const a = rand(1, all - 3);
+  const b = rand(1, all - a - 1);
+  const n = [a, b, all - a - b];
+  const i = rand(0, 2);
+  return { q: `In a training text, "${w}" is followed by "${opts[0]}" ${n[0]}, "${opts[1]}" ${n[1]} and "${opts[2]}" ${n[2]} time(s). What percentage chance does a simple model give "${opts[i]}" after "${w}"? Type the number only.`, a: String(100 * n[i] / all), how: `There are ${n.join(' + ')} = ${all} examples, and ${n[i]} ÷ ${all} = ${100 * n[i] / all}%.` };
+} };

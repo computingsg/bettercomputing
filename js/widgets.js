@@ -16,6 +16,7 @@ W.bins = (root, d, done, sid) => {
   };
   for (const it of items) {
     const b = btn(it.t, () => pick(b, it), 'chip');
+    b.innerHTML = `<span>${rich(it.t)}</span>`;
     b.setAttribute('aria-pressed', 'false');
     tray.append(b);
   }
@@ -25,7 +26,7 @@ W.bins = (root, d, done, sid) => {
       if (!held) return fb.hmm('Pick a card above first, then tap a group.');
       const { b, it } = held;
       if (it.b === i) {
-        list.append(h('li', {}, it.t));
+        list.append(h('li', { html: rich(it.t) }));
         b.remove();
         held = null;
         left--;
@@ -76,11 +77,13 @@ W.match = (root, d, done, sid) => {
   };
   shuffle(d.pairs.map((_, i) => i)).forEach((i) => {
     const b = btn(d.pairs[i][0], () => tap('l', i, b), 'chip');
+    b.innerHTML = `<span>${rich(d.pairs[i][0])}</span>`;
     b.setAttribute('aria-pressed', 'false');
     L.append(b);
   });
   shuffle(d.pairs.map((_, i) => i)).forEach((i) => {
     const b = btn(d.pairs[i][1], () => tap('r', i, b), 'chip');
+    b.innerHTML = `<span>${rich(d.pairs[i][1])}</span>`;
     R.append(b);
   });
   root.append(h('div', { class: 'match' }, L, R), fb);

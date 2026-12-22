@@ -52,9 +52,7 @@ const COVER = [
 ];
 
 const GAPS = [
-  'Charts, Goal Seek, HLOOKUP and INDEX with MATCH as hands-on spreadsheet tasks',
-  'A guided programming project, from requirements to release',
   'Vector graphics, video, document processing and visual (block) programming for G1 and G2',
   'Hands-on SQL, object-oriented programming and abstract data types for IB and A-Level depth',
-  'Full-length timed papers',
+  'A timed practical paper, done on a computer',
 ];

@@ -3,7 +3,7 @@
 One computing course for Singapore secondary school learners, in two editions. A **Story | Classic** switch at the top of every page moves between them, landing on the matching idea in the other edition.
 
 - **Story: "How Ah?"** A journey through ten everyday places. "How ah?" is Singlish for "how does it work?"
-- **Classic: "Better Computing"** Fifteen topics in syllabus order, each with notes, worked examples, working models, practice questions and structured questions with mark schemes.
+- **Classic: "Better Computing"** Fifteen topics in syllabus order, plus a guided project and practice papers. Each topic has notes, worked examples, working models, practice questions and structured questions with mark schemes.
 
 ## The Story edition
 
@@ -31,8 +31,10 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | --- | --- |
 | `content/stations.js` | The ten stops: all text, labs, questions and links |
 | `content/guide.js` | The Tomorrow line, pathway, values, syllabus map and gaps |
-| `content/topics.js` | The fifteen Classic topics: cases, notes, questions and key terms |
+| `content/topics.js` | The Classic topics and project: cases, notes, questions and key terms |
+| `content/paper.js` | The full practice paper |
 | `js/classic.js` | Classic pages, working models, practice generators and the edition switch |
+| `js/classic-more.js` | Lookups, Goal Seek, charts, the project and the practice papers |
 | `css/classic.css` | The Classic look, and print styles |
 | `js/sims-a.js`, `js/sims-b.js` | The working models |
 | `js/widgets.js` | Shared activities: sort, match, guess, heart check |

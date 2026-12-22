@@ -218,7 +218,7 @@ function stationPage(s) {
 // The header, footer and colours change with the edition.
 const FACE = {
   story: { name: 'How Ah?', home: '#home', nav: [['map', 'Map'], ['tomorrow', 'Tomorrow'], ['passport', 'Passport'], ['teachers', 'Teachers']], foot: 'A computing journey through everyday Singapore.' },
-  classic: { name: 'Better Computing', home: '#topics', nav: [['topics', 'Topics'], ['glossary', 'Glossary'], ['progress', 'Progress'], ['syllabus', 'Teachers']], foot: 'Computing for upper secondary students, topic by topic.' },
+  classic: { name: 'Better Computing', home: '#topics', nav: [['topics', 'Topics'], ['paper', 'Papers'], ['glossary', 'Glossary'], ['progress', 'Progress'], ['syllabus', 'Teachers']], foot: 'Computing for upper secondary students, topic by topic.' },
 };
 function setEdition(classic, id) {
   const ed = classic ? 'classic' : 'story';

@@ -572,6 +572,18 @@ function calc(src, get) {
       if (!hit) throw new Error('No match was found (#N/A)');
       return hit[c - 1];
     },
+    HLOOKUP: (v, r, c, near = true) => F.VLOOKUP(v, { rows: r.rows[0].map((_, k) => r.rows.map((x) => x[k])) }, c, near),
+    MATCH: (v, r, kind = 1) => {
+      const list = flat([r]);
+      const at = num(kind) === 0 ? list.findIndex((x) => same(x, v)) : list.findLastIndex((x) => x !== '' && x <= v);
+      if (at < 0) throw new Error('No match was found (#N/A)');
+      return at + 1;
+    },
+    INDEX: (r, row, col = 1) => {
+      const v = r.rows.length === 1 && col === 1 ? r.rows[0][row - 1] : r.rows[row - 1]?.[col - 1];
+      if (v === undefined) throw new Error('That position is outside the range (#REF!)');
+      return v;
+    },
     LEN: (t) => String(t).length, LEFT: (t, n = 1) => String(t).slice(0, n), RIGHT: (t, n = 1) => String(t).slice(-n), MID: (t, a, n) => String(t).substr(a - 1, n), CONCAT: (...a) => flat(a).join(''),
   };
   const atom = () => {
@@ -1066,7 +1078,7 @@ const classicPages = {
     return [
       h('section', { class: 'c-hero' }, h('img', { src: 'img/c-hero.jpg', alt: 'Kaya writes in a notebook at a study desk beside a circuit board, with Otah the otter peeking over her books', width: 1600, height: 900 }),
         h('div', {}, h('h1', {}, 'Computing, topic by topic'), para('Clear notes, worked examples, working models and practice questions for upper secondary Computing.'), h('p', { class: 'row' }, h('a', { class: 'go', href: '#topic-' + cont.id }, fresh ? 'Start with topic 1' : `Continue: ${TOPICS.indexOf(cont) + 1}. ${cont.title}`)))),
-      ...UNITS.map((u, k) => band('unit', h('h2', {}, u.n), para(u.t), h('div', { class: 'cards' }, ...TOPICS.filter((t) => t.unit === k).map((t) => h('a', { class: 'card', href: '#topic-' + t.id }, PICS.includes(t.id) ? h('img', { src: `img/c-${t.id}-s.jpg`, alt: '', loading: 'lazy', width: 480, height: 320 }) : h('i', { class: 'tile', 'aria-hidden': 'true' }, TOPICS.indexOf(t) + 1), h('b', {}, `${TOPICS.indexOf(t) + 1}. ${t.title}`), h('span', {}, CASES[t.id].t), topicPct(t) ? h('small', {}, topicPct(t) === 100 ? 'Complete' : topicPct(t) + '% complete') : null))))),
+      ...UNITS.map((u, k) => band('unit', h('h2', {}, u.n), para(u.t), h('div', { class: 'cards' }, ...TOPICS.filter((t) => t.unit === k).map((t) => h('a', { class: 'card', href: '#topic-' + t.id }, PICS.includes(t.id) ? h('img', { src: `img/c-${t.id}-s.jpg`, alt: '', loading: 'lazy', width: 480, height: 320 }) : h('i', { class: 'tile', 'aria-hidden': 'true' }, TOPICS.indexOf(t) + 1), h('b', {}, `${TOPICS.indexOf(t) + 1}. ${t.title}`), h('span', {}, CASES[t.id].t), topicPct(t) ? h('small', {}, topicPct(t) === 100 ? 'Complete' : topicPct(t) + '% complete') : null)), ...(k === UNITS.length - 1 ? [h('a', { class: 'card', href: '#paper' }, h('i', { class: 'tile', 'aria-hidden': 'true' }, '2 h'), h('b', {}, 'Practice papers'), h('span', {}, 'A full paper, or a short one in 30 minutes')) ] : [])))),
     ];
   },
   glossary() {
@@ -1113,7 +1125,7 @@ const classicPages = {
   },
 };
 const PAIR = { home: 'topics', map: 'topics', tomorrow: 'topic-ai', passport: 'progress', teachers: 'syllabus' };
-const BACK = { topics: 'home', glossary: 'home', progress: 'passport', syllabus: 'teachers' };
+const BACK = { topics: 'home', glossary: 'home', paper: 'passport', progress: 'passport', syllabus: 'teachers' };
 const isClassic = (id) => id.startsWith('topic-') || id in classicPages;
 // The same idea in the other edition.
 let lastSwap = null; // so that switching twice returns to where you were

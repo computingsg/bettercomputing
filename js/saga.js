@@ -141,27 +141,57 @@ USE.probe = (root, d, done) => {
   root.append(pic, about, h('p', {}, h('b', {}, 'Run some tests')), tests, log, h('p', { class: 'row' }, accuse), fb);
 };
 
-/* ---------- G2: choose parts, then live through the night. d: { budget, rows: [{ n, o: [[name, cost], ..] }], events: [[time, test(choice), good, bad]], good } ---------- */
+/* ---------- Choose a set of parts or rules, then see what happens. d: { rows: [{ n, o: [[name, cost], ..] }], events: [[time, test(choice), good, bad]], good, budget?, run?, again? } ---------- */
 USE.kit = (root, d, done, id) => {
   const pickd = d.rows.map(() => 0);
   const fb = feedback();
-  const cost = h('p', { class: 'mark', role: 'status' });
+  const cost = h('p', { class: 'mark', role: 'status', hidden: !d.budget });
   const out = h('ol', { class: 'nightlog', role: 'status' });
   const total = () => d.rows.reduce((s, r, i) => s + r.o[pickd[i]][1], 0);
-  const say = () => { cost.textContent = `Cost: $${total()} of $${d.budget}`; };
-  const form = h('div', { class: 'kit' }, ...d.rows.map((r, i) => h('label', { for: `k-${id}-${i}` }, h('b', {}, r.n), h('select', { id: `k-${id}-${i}`, onchange: (e) => { pickd[i] = +e.target.value; say(); fb.clear(); } }, ...r.o.map(([n, c], k) => h('option', { value: k }, `${n}, $${c}`))))));
+  const say = () => { if (d.budget) cost.textContent = `Cost: $${total()} of $${d.budget}`; };
+  const form = h('div', { class: 'kit' }, ...d.rows.map((r, i) => h('label', { for: `k-${id}-${i}` }, h('b', {}, r.n), h('select', { id: `k-${id}-${i}`, onchange: (e) => { pickd[i] = +e.target.value; say(); fb.clear(); } }, ...r.o.map((o, k) => h('option', { value: k }, d.budget ? `${o[0]}, $${o[1]}` : o))))));
   const go = () => {
     out.replaceChildren();
-    if (total() > d.budget) return fb.hmm(`That is $${total() - d.budget} over the budget. Which part is better than the job needs?`);
-    const R = d.events.map(([t, f, a, b]) => [t, f(pickd), a, b]);
+    if (d.budget && total() > d.budget) return fb.hmm(`That is $${total() - d.budget} over the budget. Which part is better than the job needs?`);
+    const R = d.events.map(([t, f, a, b]) => [t, f(pickd), a, typeof b === 'function' ? b(pickd) : b]);
     out.append(...R.map(([t, ok, a, b]) => h('li', { class: ok ? 'ok' : 'bad' }, h('b', {}, t), h('span', {}, `${ok ? 'Fine.' : 'Problem.'} ${ok ? a : b}`))));
     const bad = R.filter((x) => !x[1]).length;
-    if (bad) return fb.hmm(`${bad} ${bad === 1 ? 'thing' : 'things'} went wrong tonight. Read what happened, change one part, and drive the night again.`);
+    if (bad) return fb.hmm(`${bad} ${bad === 1 ? 'thing' : 'things'} went wrong. ${d.again || 'Read what happened, change one part, and drive the night again.'}`);
     fb.good(d.good);
     done();
   };
   say();
-  root.append(form, cost, h('p', { class: 'row' }, btn('Drive through the night', go, 'go')), out, fb);
+  root.append(form, cost, h('p', { class: 'row' }, btn(d.run || 'Drive through the night', go, 'go')), out, fb);
+};
+
+/* ---------- Live decisions, one after another, each with a consequence.
+   d: { meter, start, pass, events: [{ at, t, o: [[choice, what happens, change to the meter], ..] }], good, again } ---------- */
+USE.shift = (root, d, done) => {
+  let i = 0;
+  let m = d.start;
+  const fb = feedback();
+  const log = h('ol', { class: 'nightlog' });
+  const now = h('div', { class: 'turn', role: 'status' });
+  const bar = h('div', { class: 'meter' });
+  const draw = () => {
+    bar.replaceChildren(h('b', {}, `${d.meter}: ${m} out of 10`), h('div', { 'aria-hidden': 'true' }, h('i', { style: `width:${m * 10}%` })));
+    const e = d.events[i];
+    if (e) {
+      now.replaceChildren(h('p', { class: 'ask', html: rich(`**${e.at}.** ${e.t}`) }), h('div', { class: 'turns' }, ...e.o.map((o) => btn(o[0], () => choose(e, o), 'chip'))));
+      return;
+    }
+    now.replaceChildren(btn('Play it again', () => { i = 0; m = d.start; log.replaceChildren(); fb.clear(); draw(); }, 'quiet'));
+    if (m >= d.pass) { fb.good(d.good); done(); } else fb.hmm(d.again);
+  };
+  const choose = (e, [t, then, by]) => {
+    m = Math.max(0, Math.min(10, m + by));
+    log.append(h('li', { class: by > 0 ? 'ok' : 'bad' }, h('b', {}, e.at), h('span', { html: rich(`**${t}.** ${then}`) })));
+    i++;
+    draw();
+    now.querySelector('button').focus({ preventScroll: true });
+  };
+  draw();
+  root.append(bar, now, log, fb);
 };
 
 /* ---------- H2: question a ranking. d: { heads, rows: [[name, age, asked, score, needed]], called, ask: [..tasks], end } ---------- */

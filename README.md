@@ -80,3 +80,6 @@ Each level subsite has its own story beside its Classic edition: "One Rubber Ban
 - `js/saga.js` turns it into pages, and holds the interactives made for the stories. `css/saga.css` gives each story its own colours.
 
 To add an episode, add an object to `episodes` with the topic id of its Classic topic. The plan, the book and the Story | Classic switch pick it up. Give each episode a real Singapore place or practice that shapes the task, check its facts, and never reuse a case from another edition or level.
+
+Two interactives in `js/saga.js` suit most episodes. `kit` lets learners choose a set of parts or rules, then shows what each choice causes. `shift` gives live decisions one after another, each with a consequence. Give a `kit` exactly one working combination where you can, and make sure that the default choice fails.
+

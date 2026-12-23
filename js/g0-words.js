@@ -108,6 +108,7 @@ function wordCases(x) {
     const ask = [['Yes', 1], ['No', 0]].map(([t, v]) => btn(t, (e) => {
       ask.forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
       fb[v === c[1] ? 'good' : 'hmm']((c[1] ? '**Yes.** ' : '**No.** ') + c[2]);
+      if (v !== c[1]) missed('w:' + x.id, 1);
       left.delete(c);
       if (!left.size) { store.s.done['word-' + x.id] = 1; store.save(); }
     }, 'chip'));
@@ -168,6 +169,7 @@ function whichWord() {
           e.currentTarget.parentNode.querySelectorAll('button').forEach((b) => { b.disabled = true; });
           on.hidden = false;
         } else {
+          if (!tries) missed('w:' + x.id, 0);
           fb.hmm(`**${y.w}** means something else: ${y.m.replace(/^./, (c) => c.toLowerCase())} Try again.`);
         }
         tries++;

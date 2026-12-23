@@ -226,3 +226,8 @@ ol.order{font:600 17px/1.45 Figtree,sans-serif;max-width:720px}
 @media print{.wstrip{display:none}}
 @media(max-width:600px){.top nav a[href="#teachers"]{display:none}}
 @media(max-width:350px){.top nav a[href="#why"]{display:none}}
+/* Explore, missions and ideas to look at again */
+.mission{border:2px solid var(--line);border-radius:14px;padding:0 18px;margin:10px 0}.mission summary{padding:13px 0;font-weight:700;cursor:pointer}.mission[open]{padding-bottom:14px}.wstrip .mission{background:#fff;color:#17325c}.wstrip .mission textarea{background:#fff;color:#17325c;border-color:#17325c}
+.explore{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:22px 0}.explore a{display:grid;gap:6px;align-content:start;border:2px solid var(--line);border-radius:18px;padding:20px 22px;color:inherit;text-decoration:none;min-height:130px}.explore b{font-size:22px}.explore a:hover{background:var(--soft)}
+.again-note{background:var(--hmm);padding-block:14px}.again-note p{margin:0}
+.mission{background:none;color:inherit}.mission summary{font:600 18px/1.4 Figtree,sans-serif}.wstrip .mission[open] :is(p,li,b,label){color:#17325c}

@@ -117,7 +117,7 @@ Every level has its own folder, and shares the code in `js/`, `css/` and `img/`.
 
 G0 has two stories that teach the same ideas in different worlds, so that learners can choose. The second is "Anything But the Stage", behind the curtain of a school show. `#stories` is the page where they choose, `#story` opens the first and `#stage` the second.
 
-- `g0/stage.js` holds `STAGE`, in the same form as `SAGA`. `js/g0-stage.js` holds its activities. `js/g0.js` points `SAGA` at the story that is open, and remembers it.
+- `g0/stage.js` holds `STAGE`, in the same form as `SAGA`, and Act 1. Acts 2 to 4 are in `g0/stage2.js`, `g0/stage3.js` and `g0/stage4.js`. `js/g0-stage.js` to `js/g0-stage4.js` hold their activities. `js/g0.js` points `SAGA` at the story that is open, and remembers it.
 - Episode ids must be unique across both stories, because progress is saved by id. Pictures are `img/s-g0-<episode id>.jpg` for both.
 - Episodes that are in `plan` but not yet in `episodes` show as "Being written".
 

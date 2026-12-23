@@ -52,7 +52,6 @@ const COVER = [
 ];
 
 const GAPS = [
-  'A full-length practical paper. K349 Paper 2 has 70 marks in 2 hours 30 minutes. Ours has 40 marks in 75 minutes, and learners do not open, save or submit files.',
   'Written questions with more than one correct option, matching questions and passages with gaps, which K349 Paper 1 also uses.',
   'Block programming, vector graphics, video, document processing and web forms, which are in the separate G1 and G2 courses.',
   'Databases, object-oriented programming and abstract data types, which are in the separate H2 (A-Level) course.',

@@ -4,6 +4,7 @@ window.LEVEL = {
   reviewed: 'December 2026', next: 'January 2027',
   // Add a line at the top each time the course changes because something changed in the world.
   changes: [
+    ['December 2026', 'All 28 lessons rewritten after feedback. Each recall question now carries its own context, predictions need a reason and are tested before the answer is shown, and every lesson explains its idea in full.'],
     ['December 2026', 'Second half of Secondary 1 published: Unit 3, Unit 4 and Heat Watch 2. The sleep unit uses the figures that MOE gave Parliament in September 2026.'],
     ['December 2026', 'First half-year published: Unit 1, Unit 2 and Heat Watch 1. Planned with England\'s draft computing curriculum of 30 November 2026 in view. That draft is open for comment until 7 February 2027, and it may still change.'],
   ],

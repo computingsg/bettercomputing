@@ -135,6 +135,7 @@ USE.fill = (root, d, done, id) => {
     }, 'go')), fb);
 };
 
+const mini5 = (bits) => h('span', { class: 'mini5', 'aria-hidden': 'true' }, ...[...bits].map((b) => h('i', { class: b === '1' ? 'on' : '' })));
 /* ---------- The closest example decides. d: { ex: [[label, bits]], extra, tests } ---------- */
 const farOf = (a, b) => [...a].filter((x, i) => x !== b[i]).length;
 const nearestOf = (E, bits) => E.map((e) => [farOf(e[1], bits), e]).sort((a, b) => a[0] - b[0])[0];
@@ -142,7 +143,7 @@ USE.nearest = (root, d, done) => {
   const E = [...d.ex.map((e) => ({ e, on: true })), ...d.extra.map((e) => ({ e, on: false, late: true }))];
   let added = false;
   let mine = '0'.repeat(25);
-  const pic = (bits) => h('span', { class: 'mini5', 'aria-hidden': 'true' }, ...[...bits].map((b) => h('i', { class: b === '1' ? 'on' : '' })));
+  const pic = mini5;
   const live = () => E.filter((x) => x.on).map((x) => x.e);
   const score = () => d.tests.filter(([l, b]) => live().length && nearestOf(live(), b)[1][0] === l).length;
   let tested = false;
@@ -219,6 +220,12 @@ USE.show3 = (root, d, done) => {
     }, 'chip')), fb);
 };
 
+// Two bars on an axis that starts at s.
+function barSvg([a, b], s, top = 10, unit = 'hours') {
+  const y = (v) => 250 - ((v - s) / (top - s)) * 220;
+  const ticks = Array.from({ length: 5 }, (_, i) => s + (i * (top - s)) / 4);
+  return `<svg viewBox="0 0 420 300" class="axisfig" role="img" aria-label="Bar chart. The axis starts at ${s}. ${a[0]} ${a[1]}, ${b[0]} ${b[1]}.">${ticks.map((v) => `<path d="M50 ${y(v)}H400" stroke="var(--line)"/><text x="42" y="${y(v) + 5}" text-anchor="end">${+v.toFixed(1)}</text>`).join('')}${[a, b].map((x, i) => `<rect x="${95 + i * 160}" y="${y(x[1])}" width="90" height="${250 - y(x[1])}" fill="#1f5fae"/><text x="${140 + i * 160}" y="${y(x[1]) - 8}" text-anchor="middle" font-weight="800">${x[1]} ${unit}</text><text x="${140 + i * 160}" y="274" text-anchor="middle">${x[0]}</text>`).join('')}<path d="M50 250H400" stroke="var(--ink)" stroke-width="2"/></svg>`;
+}
 /* ---------- Where does the axis start? d: { bars: [[name, value]], goals: [{ q, ok(ratio, start), why, hint }] } ---------- */
 USE.axis = (root, d, done, id) => {
   let s = 4;
@@ -229,9 +236,7 @@ USE.axis = (root, d, done, id) => {
   const t = tasks(root, d.goals.map((g) => ({ ...g, ok: () => g.ok(ratio(), s) })), done, 'Which version would a newspaper choose? Which would you?');
   const read = h('p', { role: 'status' });
   const draw = () => {
-    const y = (v) => 250 - ((v - s) / (top - s)) * 220;
-    const ticks = Array.from({ length: 5 }, (_, i) => s + (i * (top - s)) / 4);
-    fig.innerHTML = `<svg viewBox="0 0 420 300" class="axisfig" role="img" aria-label="Bar chart of hours of sleep. The axis starts at ${s}. ${a[0]} ${a[1]}, ${b[0]} ${b[1]}.">${ticks.map((v) => `<path d="M50 ${y(v)}H400" stroke="var(--line)"/><text x="42" y="${y(v) + 5}" text-anchor="end">${+v.toFixed(1)}</text>`).join('')}${[a, b].map((x, i) => `<rect x="${95 + i * 160}" y="${y(x[1])}" width="90" height="${250 - y(x[1])}" fill="#1f5fae"/><text x="${140 + i * 160}" y="${y(x[1]) - 8}" text-anchor="middle" font-weight="800">${x[1]} hours</text><text x="${140 + i * 160}" y="274" text-anchor="middle">${x[0]}</text>`).join('')}<path d="M50 250H400" stroke="var(--ink)" stroke-width="2"/></svg>`;
+    fig.innerHTML = barSvg(d.bars, s, top);
     read.innerHTML = rich(`The second bar looks **${ratio().toFixed(1)} times** as tall. The number is **${(b[1] / a[1]).toFixed(1)} times** as large.`);
   };
   const out = h('output', {}, String(s));

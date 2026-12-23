@@ -294,19 +294,23 @@ USE.arrive = (root, d, done, id) => {
 };
 
 /* ---------- The heat flowchart. d: { days: [{ t, a }] } ---------- */
+const HEATQ = [['Is anyone', 'unwell?', 'stop', 'Stop. Get help.'], ['Is the level', 'high?', 'shade', 'Move somewhere cool.'], ['Is the level', 'moderate?', 'rest', 'Play, with more rest.']];
+// The sample heat rule as a drawing. to: the box where the path ends, if it is to be lit.
+function flowSvg(to) {
+  const Q = HEATQ;
+  const k = Q.findIndex((q) => q[2] === to);
+  const last = to === 'play' ? 3 : k;
+  const hot = (n) => (to && n <= last ? ' class="hot"' : '');
+  return `<svg viewBox="0 0 440 530" role="img" aria-label="Flowchart. Is anyone unwell? If yes, stop and get help. If no, is the level high? If yes, move somewhere cool. If no, is the level moderate? If yes, play with more rest. If no, play."><path d="M110 34V50" class="wire"/><rect x="60" y="4" width="100" height="32" rx="16" class="cap"/><text x="110" y="26">Start</text>${Q.map((q, n) => { const y = 105 + n * 140; const yes = to === q[2]; return `<g${hot(n)}><path d="M110 ${y - 55}L212 ${y}L110 ${y + 55}L8 ${y}Z" class="dia"/><text x="110" y="${y - 3}">${q[0]}</text><text x="110" y="${y + 17}">${q[1]}</text></g><g${yes ? ' class="hot"' : ''}><path d="M212 ${y}H256" class="wire"/><text x="233" y="${y - 8}">Yes</text><rect x="256" y="${y - 25}" width="180" height="50" rx="6" class="act"/><text x="346" y="${y + 6}">${q[3]}</text></g><g${to && n < last ? ' class="hot"' : ''}><path d="M110 ${y + 55}V${y + 85}" class="wire"/><text x="132" y="${y + 75}">No</text></g>`; }).join('')}<g${to === 'play' ? ' class="hot"' : ''}><rect x="20" y="470" width="180" height="50" rx="6" class="act"/><text x="110" y="501">Play.</text></g></svg>`;
+}
 USE.heatflow = (root, d, done) => {
-  const Q = [['Is anyone', 'unwell?', 'stop', 'Stop. Get help.'], ['Is the level', 'high?', 'shade', 'Move somewhere cool.'], ['Is the level', 'moderate?', 'rest', 'Play, with more rest.']];
+  const Q = HEATQ;
   const END = ['play', 'Play.'];
   let i = 0;
   const fb = feedback();
   const ask = h('p', { class: 'ask' });
   const fig = h('div', { class: 'fig flowfig' });
-  const draw = (to) => {
-    const k = Q.findIndex((q) => q[2] === to);
-    const last = to === 'play' ? 3 : k;
-    const hot = (n) => (to && n <= last ? ' class="hot"' : '');
-    fig.innerHTML = `<svg viewBox="0 0 440 530" role="img" aria-label="Flowchart. Is anyone unwell? If yes, stop and get help. If no, is the level high? If yes, move somewhere cool. If no, is the level moderate? If yes, play with more rest. If no, play."><path d="M110 34V50" class="wire"/><rect x="60" y="4" width="100" height="32" rx="16" class="cap"/><text x="110" y="26">Start</text>${Q.map((q, n) => { const y = 105 + n * 140; const yes = to === q[2]; return `<g${hot(n)}><path d="M110 ${y - 55}L212 ${y}L110 ${y + 55}L8 ${y}Z" class="dia"/><text x="110" y="${y - 3}">${q[0]}</text><text x="110" y="${y + 17}">${q[1]}</text></g><g${yes ? ' class="hot"' : ''}><path d="M212 ${y}H256" class="wire"/><text x="233" y="${y - 8}">Yes</text><rect x="256" y="${y - 25}" width="180" height="50" rx="6" class="act"/><text x="346" y="${y + 6}">${q[3]}</text></g><g${to && n < last ? ' class="hot"' : ''}><path d="M110 ${y + 55}V${y + 85}" class="wire"/><text x="132" y="${y + 75}">No</text></g>`; }).join('')}<g${to === 'play' ? ' class="hot"' : ''}><rect x="20" y="470" width="180" height="50" rx="6" class="act"/><text x="110" y="501">Play.</text></g></svg>`;
-  };
+  const draw = (to) => { fig.innerHTML = flowSvg(to); };
   const title = () => { ask.innerHTML = rich(i < d.days.length ? `**${d.days[i].t}** Where does the flowchart end?` : '**All four days done.** Look at Thursday again. Why did the low level not matter?'); };
   const acts = h('div', { class: 'row' }, ...[...Q.map((q) => [q[2], q[3]]), END].map(([k, t]) => btn(t, () => {
     if (i >= d.days.length) return draw(k);
@@ -324,18 +328,64 @@ USE.heatflow = (root, d, done) => {
 };
 
 /* ---------- Pages ---------- */
-// One multiple-choice question. o[0] is right.
-function ask1([q, o, why], onright) {
-  const fb = feedback();
-  const box = h('div', { class: 'choices' }, ...shuffle(o).map((t) => h('button', { type: 'button', class: 'choice', 'aria-pressed': 'false', onclick: (e) => {
-    box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    e.currentTarget.setAttribute('aria-pressed', 'true');
-    if (t === o[0]) { fb.good('Yes. ' + why); if (onright) onright(); } else fb.hmm('Not that one. Think back, then try again.');
-  } }, t)));
-  return h('div', { class: 'dq' }, para(q, 'ask'), box, fb);
+// A small drawing that belongs to a question, so that nobody has to remember an earlier page.
+function figOf(f) {
+  if (!f) return null;
+  let el;
+  if (f.msg) el = h('blockquote', { class: 'msg' }, h('b', {}, f.by), f.msg);
+  else if (f.bits) el = h('div', { class: 'beats still', role: 'img', 'aria-label': `Eight boxes: ${f.bits.split('').join(' ')}` }, ...[...f.bits].map((b, i) => h('span', { class: 'beat' + (b === '1' ? ' on' : '') }, h('small', {}, String(i + 1)), h('i'))));
+  else if (f.steps) el = h('ol', { class: 'stepbox' }, ...f.steps.map((t) => h('li', {}, t)));
+  else if (f.blocks) el = /"(drum|rest)"/.test(JSON.stringify(f.blocks)) ? beatBlocks(f.blocks) : blockView(f.blocks);
+  else if (f.table) el = block({ table: f.table, plain: f.plain });
+  else if (f.flow) el = h('div', { class: 'flowfig small-flow', html: flowSvg() });
+  else if (f.grid) el = h('div', { class: 'bigmini', role: 'img', 'aria-label': 'A smile made of 64 cards' }, miniFrame(f.grid.join('')));
+  else if (f.chain) el = h('ol', { class: 'chainfig' }, ...f.chain.map((t) => h('li', {}, t)));
+  else if (f.cards) el = h('div', { class: 'exs' }, ...f.cards.map(([t, b]) => h('div', {}, mini5(b), h('small', {}, t))));
+  else if (f.bars) el = h('div', { html: barSvg(f.bars, f.from, f.top, f.unit) });
+  return h('figure', { class: 'qfig' }, el, f.cap ? h('figcaption', {}, f.cap) : null);
 }
-// Spaced recall: the last lesson, the one three back, and one from about a unit ago.
-const recallFor = (n) => [...new Set([n - 1, n - 3, n - 6])].filter((k) => k >= 0).map((k) => ALL[k]);
+// One question for memory. d: { p, fig, q, o: [[choice, reply]] }. The first choice is right.
+function ask1(d) {
+  const fb = feedback();
+  const box = h('div', { class: 'choices' }, ...shuffle(d.o).map((o) => h('button', { type: 'button', class: 'choice', 'aria-pressed': 'false', onclick: (e) => {
+    box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+    fb[o === d.o[0] ? 'good' : 'hmm'](o[1]);
+  } }, h('span', { html: rich(o[0]) }))));
+  return h('div', { class: 'dq' }, para(d.p), figOf(d.fig), para('**' + d.q.replace(/\*\*/g, '') + '**', 'ask'), box, fb);
+}
+// The prediction is kept until the activity is over. Then the learner compares it with what happened.
+function prediction(x) {
+  const d = DEEP[x.id].predict;
+  const key = 'pre-' + x.id;
+  const v = Object.assign({ k: -1, why: '', locked: false }, store.s.notes[key]);
+  const keep = () => { store.s.notes[key] = v; store.save(); };
+  const fb = feedback();
+  const back = h('div', { class: 'lookback' });
+  const box = h('div', { class: 'choices' }, ...d.o.map((o, k) => h('button', { type: 'button', class: 'choice', onclick: () => { if (v.locked) return; v.k = k; keep(); fb.clear(); draw(); } }, h('span', { html: rich(o[0]) }))));
+  const why = h('textarea', { id: 'why-' + x.id, rows: 2, placeholder: 'I think so because ...', oninput: (e) => { v.why = e.target.value; keep(); } }, v.why);
+  const lock = btn('Lock in my prediction', () => {
+    if (v.k < 0) return fb.hmm('Choose the answer that you believe most. You are allowed to be wrong.');
+    if (v.why.trim().split(/\s+/).filter(Boolean).length < 4) { why.focus(); return fb.hmm('Now give your reason in a sentence. The reason is what you will test.'); }
+    v.locked = true; keep(); draw(); say('Prediction locked in');
+  }, 'go');
+  const again = btn('Change my prediction', () => { v.locked = false; keep(); fb.clear(); draw(); }, 'quiet');
+  const seen = h('div', { hidden: true });
+  const show = btn('Show what happened, and why', () => { seen.hidden = false; show.hidden = true; }, 'go');
+  function draw() {
+    [...box.children].forEach((b, k) => { b.setAttribute('aria-pressed', String(k === v.k)); b.disabled = v.locked && k !== v.k; });
+    why.readOnly = v.locked;
+    lock.hidden = v.locked;
+    again.hidden = !v.locked;
+    if (v.locked) fb.good('Locked in. You will not see the answer yet. Go and test your idea in part 3, then come back to it in part 4.');
+    back.replaceChildren(h('h3', {}, 'Go back to your prediction'), para(d.q), v.locked ? h('div', { class: 'mine' }, h('p', {}, h('b', {}, 'You chose: '), h('span', { html: rich(d.o[v.k][0]) })), h('p', {}, h('b', {}, 'Your reason: '), v.why)) : para('You have not locked in a prediction. Scroll up to part 2 and make one first. It takes a minute, and it makes the answer much easier to remember.'), show, seen);
+    seen.replaceChildren(v.locked ? para((v.k === d.a ? '**Your prediction was right.** ' : '**Your prediction was different from what happens.** ') + d.o[v.k][1], v.k === d.a ? 'fb good' : 'fb hmm') : '', para('**The answer:** ' + d.o[d.a][0].replace(/[.]$/, '') + '.'), para(d.why));
+  }
+  draw();
+  return { front: [h('p', { class: 'small' }, 'One minute alone, two minutes with a partner who chose something else, and two minutes together.'), para(d.p), figOf(d.fig), para('**' + d.q.replace(/\*\*/g, '') + '**', 'ask'), box, h('label', { class: 'saybox', for: why.id }, h('b', {}, 'My reason'), why), h('p', { class: 'row' }, lock, again), fb], back };
+}
+// Spaced recall: one question from the last lesson, and a different one from three lessons ago.
+const recallFor = (n) => [[n - 1, 0], [n - 3, 1]].filter(([k]) => k >= 0).map(([k, i]) => [ALL[k], DEEP[ALL[k].id].recall[i]]);
+const learnBlock = (b) => (b.fig ? figOf(b.fig) : block(b));
 const outText = (s) => s.split(' ').map((c) => THREADS[c[0]][0]).join(', ');
 const tags = (l) => h('p', { class: 'tags' }, l.core ? h('span', { class: 'core' }, 'Core') : null, l.live ? h('span', { class: 'live' }, 'Refreshed every term') : null, h('span', {}, outText(l.out)));
 const box = (k, label, rows = 3) => h('label', { class: 'saybox', for: 'n-' + k }, h('b', {}, label), h('textarea', { id: 'n-' + k, rows, oninput: (e) => { store.s.notes[k] = e.target.value; store.save(); } }, store.s.notes[k] || ''));
@@ -381,7 +431,7 @@ const pages = {
       para('G0 is our name for a lower secondary course that leads to G1, G2 and G3 Computing. It is **not** an MOE subject or syllabus. It is designed for Secondary 1 and 2, as 56 one-hour lessons in four turns. The first ' + ALL.length + ' are on this site.'),
       para('Lessons marked **Core** make a shorter course for schools that have only a few hours. There are 20 in the full plan, and ' + ALL.filter((x) => x.l.core).length + ' on this site.'),
       h('div', { class: 'cols' },
-        h('div', {}, h('h3', {}, 'The shape of a lesson'), h('ul', {}, ...['**Remember**, 5 minutes: questions from earlier lessons, spaced on purpose.', '**Predict**, 5 minutes: commit to an answer before seeing it.', '**Investigate and change**, 30 minutes: on screen, in pairs.', '**Make**, 15 minutes: usually away from the screen.', '**Say it**, 5 minutes: one question, in the learner\'s own words.'].map((x) => h('li', { html: rich(x) })))),
+        h('div', {}, h('h3', {}, 'The shape of a lesson'), h('ul', {}, ...['**Remember**, 5 minutes: two questions from earlier lessons. Each has its own context, and a reply to every wrong answer.', '**Predict**, 5 minutes: learners choose, write a reason and lock it in. Pair up people who chose differently. Do not give the answer yet.', '**Investigate and change**, 20 minutes: on screen, in pairs.', '**Explain**, 10 minutes: go back to the prediction, then read the idea together.', '**Make**, 15 minutes: usually away from the screen.', '**Say it**, 5 minutes: one question, in the learner\'s own words, with a list of what a strong answer includes.'].map((x) => h('li', { html: rich(x) })))),
         h('div', {}, h('h3', {}, 'Care'), h('ul', {}, ...['Use invented names and invented travel records only. Never ask a learner to show their own.', 'No generative AI is used in Turns 1 and 2. Learners meet the idea of a learning machine by being one, and then by teaching one.', 'Learners do not need phones. One shared laptop or tablet for each pair is enough.', 'Unit 1 uses kompang vocabulary. If you can, invite a kompang player to hear the lesson and correct us.', 'In Unit 4, use the invented answers, or run a survey that nobody has to join. Watch for a learner who seems worried about sleep, and follow up quietly.', 'In Heat Watch, your school\'s own heat advice always comes first.'].map((x) => h('li', {}, x)))),
         h('div', {}, h('h3', {}, 'Habits: curiosity, then persistence'), h('ul', {}, ...['Keep a question wall in the room. Learners can also keep one in My book.', 'Praise a good question as you would praise a good answer.', 'Return to one question from the wall each week.', 'In Turn 2, let learners share their favourite mistake, and what it taught them.'].map((x) => h('li', {}, x)))))),
     band('guide', h('h2', {}, 'Lesson plan'), h('table', { class: 'stack' }, h('thead', {}, h('tr', {}, ...['Lesson', 'Aim', 'You need', 'If learners need a start', 'If learners need more'].map((x) => h('th', { scope: 'col' }, x)))),
@@ -407,18 +457,18 @@ function lessonPage(x) {
   const n = ALL.indexOf(x);
   const past = recallFor(n);
   const next = ALL[n + 1];
-  const g = l.guess;
-  const gfb = feedback();
-  const gbox = h('div', { class: 'choices' }, ...g.options.map((t, k) => h('button', { type: 'button', class: 'choice', 'aria-pressed': 'false', onclick: (e) => { gbox.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); gfb[k === g.a ? 'good' : 'hmm'](`${k === g.a ? 'You saw it coming.' : 'Many people think so.'} ${g.why}`); } }, t)));
+  const D = DEEP[x.id];
+  const P = prediction(x);
   return [h('header', { class: 'c-head' }, h('p', { class: 'crumb' }, h('a', { href: '#home' }, 'Home'), ' / ', h('a', { href: '#' + u.id }, `${u.no}: ${u.title}`)), h('h1', {}, l.t), para(l.aim, 'lead'), tags(l),
     h('nav', { class: 'hops', 'aria-label': 'Lessons in this unit' }, ...u.lessons.map((y, k) => h('a', { href: `#${u.id}-${k + 1}`, 'aria-label': `Lesson ${k + 1}: ${y.t}`, 'aria-current': k === i ? 'page' : null }, String(k + 1))))),
   h('div', { class: 'wrap c-body g0-body' },
-    past.length ? sec('recall', '1', 'Remember', 5, ...past.map((y) => h('div', {}, h('p', { class: 'small from' }, 'From ', h('a', { href: '#' + y.id }, y.l.t)), ask1(y.l.recall)))) : sec('recall', '1', 'Look around', 5, para('Tap a rhythm on the table with one finger. Ask the person next to you to copy it. How do they know when to tap?')),
-    sec('guess', '2', 'Predict', 5, para(g.q, 'ask'), gbox, gfb),
-    sec('try', '3', 'Investigate and change', 30, ...l.p.map((b) => block(b)), lab(x, 0, l), ...moreOf(l).flatMap((m, k) => [h('h3', { class: 'gap' }, m.title), para(m.p), lab(x, k + 1, m)]), para(l.after, 'keypt'),
-      l.live ? para(`The examples in this lesson were last checked in ${l.live}. They are replaced every term.`, 'small') : null),
-    sec('make', '4', 'Make', 15, para(`**You need:** ${l.need}.`), h('ol', { class: 'pts-list' }, ...l.make.map((t) => h('li', { html: rich(t) }))), h('details', { class: 'ways' }, h('summary', {}, 'An easier start, or a harder end'), para('**Easier:** ' + l.start), para('**Harder:** ' + l.further))),
-    sec('say', '5', 'Say it', 5, box('say-' + x.id, l.say), para('This is saved in My book. It stays in this browser.', 'small')),
+    para(D.scene, 'scene'),
+    past.length ? sec('recall', '1', 'Remember', 5, para('Answer from memory first. Look back at the earlier lesson only if you are stuck.', 'small'), ...past.map(([y, d]) => h('div', { class: 'recall' }, h('p', { class: 'small from' }, 'Earlier lesson: ', h('a', { href: '#' + y.id }, y.l.t)), ask1(d)))) : sec('recall', '1', 'Look around', 5, para('Tap a rhythm on the table with one finger. Ask the person next to you to copy it. How do they know when to tap?')),
+    sec('guess', '2', 'Predict', 5, ...P.front),
+    sec('try', '3', 'Investigate and change', 20, ...l.p.map((b) => block(b)), lab(x, 0, l), ...moreOf(l).flatMap((m, k) => [h('h3', { class: 'gap' }, m.title), para(m.p), lab(x, k + 1, m)])),
+    sec('learn', '4', 'Explain', 10, P.back, h('h3', { class: 'gap' }, 'The idea'), ...D.learn.map(learnBlock), l.live ? para(`The examples in this lesson were last checked in ${l.live}. They are replaced every term.`, 'small') : null),
+    sec('make', '5', 'Make', 15, para(`**You need:** ${l.need}.`), h('ol', { class: 'pts-list' }, ...l.make.map((t) => h('li', { html: rich(t) }))), h('details', { class: 'ways' }, h('summary', {}, 'An easier start, or a harder end'), para('**Easier:** ' + l.start), para('**Harder:** ' + l.further))),
+    sec('say', '6', 'Say it', 5, box('say-' + x.id, l.say), h('div', { class: 'strong' }, h('b', {}, 'A strong answer includes'), h('ul', {}, ...D.strong.map((t) => h('li', { html: rich(t) })))), para('This is saved in My book. It stays in this browser.', 'small')),
     h('p', { class: 'row next-l' }, next ? h('a', { class: 'go', href: '#' + next.id }, `Next: ${next.l.t}`) : h('a', { class: 'go', href: '#book' }, 'All lessons complete. Open My book'), h('a', { class: 'quiet', href: '#' + u.id }, 'Back to the unit')))];
 }
 

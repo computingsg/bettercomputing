@@ -60,6 +60,12 @@ G0 follows a spiral of eight threads over four turns. Turns 1 and 2 (Secondary 1
 3. Lessons with `live` are refreshed every term. Check the examples, then set `live` to the new month.
 4. To write a planned unit, add it to `G0` and remove it from `AHEAD`.
 
+Multiple-choice options, at every level, must not give the answer away:
+
+- Each wrong option is a mistake that a learner could really make, and its reply answers that mistake. Leave out anything that common sense rules out.
+- The right option is the longest about as often as chance. `node tools/mcq.js` counts this, and `node tools/mcq.js g0 list` lists the questions to look at.
+- Vary the place of the right option wherever options are shown in written order (predictions and sets to choose). Don't keep "because" for right options, or "always" and "never" for wrong ones.
+
 ## Add a stop
 
 1. Add an object to `STATIONS` in `content/stations.js`, copying the shape of an existing stop.

@@ -9,6 +9,8 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const LEVELS = { g0: ['g0/level.js', 'g0/units.js', 'g0/turn2.js', 'g0/deep.js'], ...Object.fromEntries(['g1', 'g2', 'h2'].map((l) => [l, ['level', 'topics', 'story', 'paper'].map((f) => `${l}/${f}.js`)])), g3: ['topics', 'stations', 'paper', 'practical'].map((f) => `content/${f}.js`) };
 const len = (s) => String(s).replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim().length;
+// In a run of live decisions, the third value is the change to the meter, so the right choice has the largest.
+const best = (o) => (typeof o[0][2] === 'number' ? o.reduce((b, p, i) => (p[2] > o[b][2] ? i : b), 0) : 0);
 const text = (x) => typeof x === 'string' || typeof x === 'number';
 
 function questions(level) {
@@ -19,6 +21,7 @@ function questions(level) {
   const data = vm.runInNewContext(`(function(__s){ with(__s){ return (function(){ ${src}\n; return {${names.join(',')}}; })(); } })`)(box);
   const out = [];
   const seen = new Set();
+  // Left out: rows of a set to choose (`n`), and table cells (no question), because nothing in the data says which is right.
   const put = (at, q, opts, right, kind) => out.push({ at, q: String(q || '').slice(0, 110), opts: opts.map(String), right, kind });
   (function walk(x, at) {
     if (!x || typeof x !== 'object' || x === any || seen.has(x)) return;
@@ -29,9 +32,9 @@ function questions(level) {
       return;
     }
     const o = x.o;
-    if (Array.isArray(o) && o.length > 1) {
+    if (Array.isArray(o) && o.length > 1 && (x.q || x.t)) {
       if (o.every(text)) put(at, x.q || x.t, o, typeof x.a === 'number' ? x.a : x.a !== undefined && o.includes(x.a) ? o.indexOf(x.a) : 0, 'options');
-      else if (o.every((p) => Array.isArray(p) && text(p[0]) && text(p[1]))) put(at, x.q, o.map((p) => p[0]), typeof x.a === 'number' ? x.a : 0, 'replies');
+      else if (o.every((p) => Array.isArray(p) && text(p[0]) && text(p[1]))) put(at, x.q, o.map((p) => p[0]), typeof x.a === 'number' ? x.a : best(o), typeof x.a === 'number' ? 'in order' : 'replies');
     }
     for (const k of Object.keys(x)) walk(x[k], `${at}.${(x[k] && x[k].id) || k}`);
   })(data, level);
@@ -53,6 +56,8 @@ if (require.main === module) {
     const pc = (n) => `${Math.round((100 * n) / Q.length)}%`;
     const sum = (f) => J.filter(f).length;
     console.log(`${lv}: ${Q.length} questions. Right option is longest in ${pc(sum((j) => j.longest))}, shortest in ${pc(sum((j) => j.shortest))}, chance ${pc(Q.reduce((a, m) => a + 1 / m.opts.length, 0))}. Clearly longest: ${sum((j) => j.flag)}. Kinds: ${JSON.stringify(Q.reduce((a, m) => ({ ...a, [m.kind]: (a[m.kind] || 0) + 1 }), {}))}`);
+    const P = Q.filter((m) => m.kind === 'in order');
+    if (P.length) console.log(`  Shown in written order: ${P.length}. The right option is first in ${P.filter((m) => m.right === 0).length}, last in ${P.filter((m) => m.right === m.opts.length - 1).length}.`);
     if (list) Q.forEach((m, i) => { if (list === 'all' || J[i].flag) console.log(`\n${m.at}  ${m.q}\n${m.opts.map((t, k) => `  ${k === m.right ? '*' : ' '} [${J[i].L[k]}] ${t}`).join('\n')}`); });
   }
 }

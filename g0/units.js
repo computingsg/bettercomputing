@@ -89,13 +89,13 @@ const G0 = [
     { t: 'Who is the sign for?', out: 'M1 S1', aim: 'Look at a system from the side of the people who use it.',
       p: ['Four people wait at the same stop. Choose how the stop should tell them about the next bus. Then see what the morning is like for each of them.'],
       use: 'kit', d: { run: 'Start the morning', again: 'Read what happened, change one part, and start the morning again.', rows: [
-        { n: 'How the time is shown', o: ['Small numbers on a screen', 'Large numbers with strong contrast'] },
-        { n: 'Sound', o: ['No sound', 'A long recording that never stops', 'A button that reads out the next bus'] },
-        { n: 'If the system breaks', o: ['The screen goes dark', 'The screen keeps the last time it showed', 'A printed timetable is always there too'] }], events: [
+        { n: 'How the time is shown', o: ['Small numbers, so that more fits on the screen', 'Large numbers with strong contrast'] },
+        { n: 'Sound', o: ['No sound', 'A button that reads out the next bus', 'A recording that repeats the times without stopping'] },
+        { n: 'If the system breaks', o: ['The screen goes dark', 'A printed timetable is always there too', 'The screen keeps the last time it showed'] }], events: [
         ['Mdm Tan, 74, left her glasses at home', (p) => p[0] === 1, 'She reads the large numbers from the bench.', 'She cannot read the small numbers, and she does not like to ask.'],
-        ['Hafiz, 16, is blind', (p) => p[1] === 2, 'He presses the button and hears "Bus 88, four minutes".', (p) => (p[1] === 1 ? 'The recording covers the sound of the bus itself, which he needs to hear.' : 'The screen tells him nothing.')],
-        ['Mr Kumar is on the phone to his mother', (p) => p[1] !== 1, 'The stop is quiet enough to talk.', 'He walks away from the noise and misses his bus.'],
-        ['At 7:40, the power fails', (p) => p[2] === 2, 'People look at the printed timetable and wait calmly.', (p) => (p[2] === 1 ? 'The screen says "2 min" for half an hour. Nobody knows that it is wrong.' : 'The screen is dark. Nobody knows if the bus is still running.')]],
+        ['Hafiz, 16, is blind', (p) => p[1] === 1, 'He presses the button and hears "Bus 88, four minutes".', (p) => (p[1] === 2 ? 'The recording covers the sound of the bus itself, which he needs to hear.' : 'The screen tells him nothing.')],
+        ['Mr Kumar is on the phone to his mother', (p) => p[1] !== 2, 'The stop is quiet enough to talk.', 'He walks away from the noise and misses his bus.'],
+        ['At 7:40, the power fails', (p) => p[2] === 1, 'People look at the printed timetable and wait calmly.', (p) => (p[2] === 2 ? 'The screen says "2 min" for half an hour. Nobody knows that it is wrong.' : 'The screen is dark. Nobody knows if the bus is still running.')]],
         good: 'It worked for all four. The last answer was paper. A good design sometimes uses **no computer at all**.' },
       make: ['Draw your own journey to school as a line. Mark every machine that you meet.', 'Under each machine, write who uses it and what could get in their way.', 'Circle one place where a machine is not needed.'],
       need: 'Paper', start: 'Draw three stops only.', further: 'Interview someone much older or younger than you about the same journey.',
@@ -143,8 +143,8 @@ const G0 = [
         { t: 'The same good passphrase for every account', b: 1, why: 'If one site leaks it, every account is open.' }, { t: 'A random one, kept in a password manager', b: 0, why: 'You only need to remember one strong passphrase, for the manager.' }] },
       more: { title: 'Three messages before dinner', p: 'Kaya gets three messages on one evening. What should she do?', use: 'shift', d: { meter: 'Kaya\'s account is safe', start: 5, pass: 8, events: [
         { at: '5:10 pm', t: '"School IT here. Your student account will be deleted today. Log in with this link to keep it."', o: [['Log in quickly, before it is deleted', 'The page looked right, but the address was wrong. Somebody now has her password.', -4], ['Leave it, and ask a teacher in person', 'The school had sent nothing. Hurry is a warning sign, because it stops people from thinking.', 1], ['Reply: "Is this real?"', '"Yes, very real." It was never going to say no.', -1]] },
-        { at: '5:45 pm', t: 'A classmate writes: "Send me the 6-digit code that you just got. I typed your number by mistake."', o: [['Send it. It is only a number', 'The code was the key to her own account. Her classmate\'s account had already been stolen.', -4], ['Send nothing, and phone the classmate', 'The classmate knew nothing about it. Now two people can get help.', 1]] },
-        { at: '6:20 pm', t: 'A friend is upset. He clicked on the link and typed in his password. He is afraid of being scolded.', o: [['Tell him to keep quiet about it', 'The thief has all night.', -3], ['Help him to change the password, then tell a trusted adult together', 'He is scared for ten minutes, and safe after that. Getting help early is the brave choice.', 1]] }],
+        { at: '5:45 pm', t: 'A classmate writes: "Send me the 6-digit code that you just got. I typed your number by mistake."', o: [['Send it, because a number cannot hurt anyone', 'The code was the key to her own account. Her classmate\'s account had already been stolen.', -4], ['Send nothing, and phone the classmate', 'The classmate knew nothing about it. Now two people can get help.', 1], ['Send it, but ask what the code is for', 'The code was used at once. By the time she read the reply, she was locked out.', -4]] },
+        { at: '6:20 pm', t: 'A friend is upset. He clicked on the link and typed in his password. He is afraid of being scolded.', o: [['Help him to tell an adult he trusts', 'He is scared for ten minutes, and safe after that. Getting help early is the brave choice.', 1], ['Tell him to delete the message with the link', 'The message is gone, but the thief still has his password.', -2], ['Promise to keep it secret until tomorrow', 'The thief has all night.', -3]] }],
         good: 'She stopped, checked in a different way, and told someone. Those three steps work for almost every scam.', again: 'Look back at the red lines. In each one, somebody was hurried, or stayed silent. Try the evening again.' } },
       make: ['As a class, look at one real warning from this term on the ScamShield website.', 'Find the words that hurry the reader, and the thing that it asks for.', 'Practise saying one sentence that asks for help without shame. For example: "I think I clicked on something. Can you look at it with me?"'],
       need: 'One screen for the class', start: 'Use the three messages above.', further: 'Write a warning that your grandparents would read to the end.',
@@ -170,15 +170,15 @@ const G0 = [
     { t: 'The day with no number', core: 1, out: 'A1 D1 I1', aim: 'Test a rule with awkward cases, and find where it stops being useful.',
       p: ['Write the rule yourself. Then test it on five days. A good rule gives a sensible answer on every one of them.'],
       use: 'kit', d: { run: 'Test it on five days', again: 'Read what happened, change one line, and test it again.', rows: [
-        { n: 'Ask this first', o: ['Is it raining?', 'What is the heat level?', 'Is anyone unwell?'] },
-        { n: 'If the level is high', o: ['Play as usual', 'Move to a cooler place'] },
-        { n: 'If the level is moderate', o: ['Play as usual', 'Play, with more rest and water'] },
-        { n: 'If there is no reading', o: ['Play as usual', 'Use the reading from last week', 'Ask the teacher to check in another way'] }], events: [
+        { n: 'Ask this first', o: ['Is it raining?', 'Is anyone unwell?', 'What is the heat level?'] },
+        { n: 'If the level is high', o: ['Move to a cooler place', 'Play as usual, but drink more'] },
+        { n: 'If the level is moderate', o: ['Play as usual, for the full lesson', 'Play, with more rest and water'] },
+        { n: 'If there is no reading', o: ['Play as usual', 'Ask the teacher to check', 'Use the last reading that we have'] }], events: [
         ['Monday: low', () => true, 'The class plays.', ''],
-        ['Tuesday: high', (p) => p[1] === 1, 'The class moves to the hall.', 'Forty people run in dangerous heat.'],
+        ['Tuesday: high', (p) => p[1] === 0, 'The class moves to the hall.', 'Forty people run in dangerous heat.'],
         ['Wednesday: moderate', (p) => p[2] === 1, 'They play, with a break every ten minutes.', 'Nobody rests, and by 11:30 two pupils have headaches.'],
-        ['Thursday: low, but one pupil is dizzy', (p) => p[0] === 2, 'The game stops at once, and the pupil gets help.', 'The rule says "low, so play". It never asked about people.'],
-        ['Friday: no reading', (p) => p[3] === 2, 'The teacher steps outside, and phones another school nearby.', (p) => (p[3] === 1 ? 'Last week it rained. Today it did not.' : 'The rule treats "I do not know" as "safe".')]],
+        ['Thursday: low, but one pupil is dizzy', (p) => p[0] === 1, 'The game stops at once, and the pupil gets help.', 'The rule says "low, so play". It never asked about people.'],
+        ['Friday: no reading', (p) => p[3] === 1, 'The teacher steps outside, and phones another school nearby.', (p) => (p[3] === 2 ? 'The last reading is from yesterday. It was low then, and today is far hotter.' : 'The rule treats "I do not know" as "safe".')]],
         good: 'Five sensible answers. Notice that the last one hands the decision to a **person**. A good rule knows when to do that.' },
       more: { title: 'Can a rule answer this?', p: 'Some questions fit a written rule. Others need many examples, or a person.', use: 'bins', d: { bins: ['A written rule can do this', 'Examples would help', 'A person must decide'], end: 'In two years, you will build and compare all three.', items: [
         { t: 'If the level is high, move indoors', b: 0, why: 'It is clear, and it is the same every time.' }, { t: 'How hot will the field be at 2 pm, from what we see at 10 am?', b: 1, why: 'Many past days could show a pattern.' }, { t: 'Which clouds usually bring rain within the hour?', b: 1, why: 'It is hard to write as a rule, but there are many examples to learn from.' }, { t: 'Is this pupil well enough to join in again?', b: 2, why: 'It needs care, conversation and responsibility.' }, { t: 'Sound a reminder to drink every 15 minutes', b: 0, why: 'It is a simple loop.' }] } },

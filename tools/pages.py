@@ -26,6 +26,7 @@ SHARE = {
     'g2': ('Better G2 Computing', 'Program games, lights and small machines that help real people. For Secondary 3 and 4.', 'Kaya wires up a small windmill'),
     'g3': ('Better G3 Computing', 'Python, algorithms, networks and AI, through real cases and ten Singapore places. For Secondary 3 and 4.', 'Kaya plans a program with cards and string'),
     'tasks': ('Independent tasks', 'One task for each level, done alone, with real files and a marking guide for teachers.', 'Kaya and three friends build a train track at sunrise'),
+    'python': ('Python from zero', 'Learn Python from the very beginning, one small idea at a time.', 'Kaya and three friends build a train track at sunrise'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
 }
 
@@ -67,7 +68,7 @@ def guard(key):
 
 def share(key):
     title, line, alt = SHARE[key]
-    art = 'home' if key == 'tasks' else key  # the tasks have no pictures of their own
+    art = 'home' if key in ('tasks', 'python') else key  # these have no pictures of their own
     up = '' if key == 'home' else '../'
     url = SITE + ('' if key == 'home' else key + '/')
     tags = [('og:type', 'website'), ('og:site_name', 'Better Computing'), ('og:title', title), ('og:description', line), ('og:url', url),
@@ -151,6 +152,6 @@ if __name__ == '__main__':
     V = sys.argv[1]
     for k in COURSES:
         (ROOT / k / 'index.html').write_text(course(k, V))
-    for k in ('g0', 'g3', 'tasks'):
+    for k in ('g0', 'g3', 'tasks', 'python'):
         stamp(ROOT / k / 'index.html', V, k)
     stamp(ROOT / 'index.html', V)

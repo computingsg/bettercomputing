@@ -1,0 +1,39 @@
+/* Python from zero */
+.z-lesson,.z-plan{padding:clamp(20px,3vw,40px) 0;width:calc(100% - 2*var(--side))}
+.z-tools{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.z-bar{margin:0;font-weight:700}
+.z-step,.z-end{scroll-margin-top:72px;margin-bottom:clamp(38px,5vw,64px);max-width:980px}.z-step:focus,.z-end:focus{outline:0}
+.z-step>h2{margin-bottom:14px}.z-step>h2 .no{color:var(--coral);margin-right:.2em}
+@media(prefers-color-scheme:dark){[data-edition=classic]:not([data-theme=light]) .z-step>h2 .no{color:#8bbcf5}}
+.z-two,.z-walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:18px 32px;align-items:center;margin:16px 0}
+.z-two{align-items:start}
+.z-walk.blind{grid-template-columns:minmax(0,1fr);border:2px solid var(--line);border-radius:16px;padding:16px;max-width:640px}
+.z-tell{grid-column:1/-1}.z-tell p{margin-bottom:.5em}.z-said{min-height:3.4em}
+.z-code{margin:0 0 14px;max-width:640px}
+.z-prog{list-style:none;counter-reset:z;margin:0;padding:10px 0;border-radius:14px;background:#0b2b29;color:#e8fbf5;font:400 16px/1.6 var(--mono);font-variant-ligatures:none}
+.z-prog li{counter-increment:z;position:relative;padding:5px 12px 5px 44px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:5px solid transparent}
+.z-prog li::before{content:counter(z);position:absolute;left:14px;color:#8fb3ac}
+.z-mine li::before{top:12px}.z-mine .z-none{padding-left:16px}
+.z-prog .now{background:#1d4d49;border-color:var(--mango)}
+.z-prog .z-none{color:#a9c9c4}.z-prog .z-none::before{content:none}
+:is(.z-prog,.z-line,.z-code) .s{color:#ffd479}:is(.z-prog,.z-line,.z-code) .f{color:#7fd8f5}:is(.z-prog,.z-line,.z-code) .k{color:#ff9e8c}:is(.z-prog,.z-line,.z-code) .n{color:#b7f08a}
+.z-names{border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:12px;min-height:88px}.z-names p{margin:8px 0 2px;display:flex;flex-wrap:wrap;align-items:center}
+.z-name,.z-val{font:600 16px/1.3 var(--mono);padding:7px 12px;border:2px solid #b07908}
+.z-name{background:var(--mango);color:#14233b;border-radius:9px 0 0 9px}.z-val{background:#fff;color:#14233b;border-radius:0 9px 9px 0;border-left:0}
+.z-cart{position:relative;width:100%;max-width:320px;margin:0 auto}.z-cart svg{display:block;width:100%;height:auto}
+.z-sign{position:absolute;left:11%;right:11%;top:46.5%;height:36%;margin:0;display:grid;align-content:center;background:#10181f;color:#ffd75e;border:3px solid #e9d9b0;border-radius:8px;padding:2px 10px;font:600 14px/1.35 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;text-align:center}
+.z-key{background:var(--hmm);border-radius:14px;padding:14px 20px 14px 38px;margin:0 0 16px;max-width:68ch}.z-key li+li{margin-top:6px}
+.z-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:12px 0}
+.z-opt{border:2px solid #7f95b5;border-radius:12px;background:#fff;color:#14233b;min-height:48px;padding:10px 16px;text-align:left;line-height:1.4}
+.z-opt pre,.z-opt.mono{margin:0;font:600 16px/1.5 var(--mono);font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.z-opt:hover:enabled{border-color:#1f5fae}.z-opt[aria-pressed=true]{border-color:#1f5fae;box-shadow:0 0 0 3px #1f5fae}
+.z-opt:disabled{opacity:1}.z-opt.right{background:#d9f3df;border-color:#1d8a4a}.z-opt.right::after{content:"Answer";display:block;font:700 14px/1.6 Figtree,sans-serif;color:#125c30}
+.z-lab{font-weight:700;margin:0 0 8px}.z-prog+.row{margin-bottom:0}
+.z-bank{display:grid;gap:8px;justify-items:start;min-height:52px;margin-bottom:18px}
+.z-line{border:0;border-radius:10px;background:#0b2b29;color:#e8fbf5;font:400 16px/1.5 var(--mono);font-variant-ligatures:none;min-height:46px;padding:8px 14px;text-align:left;overflow-wrap:anywhere}
+.z-line:hover{background:#1d4d49}.z-mine .z-line{min-height:40px;padding:4px 8px;width:100%}
+.z-goal{max-width:320px;margin:8px 0 18px}
+.z-qs{padding-left:1.3em}.z-qs>li{margin-bottom:26px}.z-qs>li::marker{font-weight:700}
+.z-end{background:var(--good);border-radius:16px;padding:20px 24px}.z-end[hidden]{display:none}
+.z-plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:34px 44px}
+.z-plan h2{font-size:24px}.z-plan ol{padding-left:1.8em;margin:8px 0}.z-plan li{padding:7px 0}.z-plan li code{display:table;margin-top:3px}.z-plan a{font-weight:700}
+@media(max-width:700px){.z-two,.z-walk{grid-template-columns:minmax(0,1fr)}.z-walk .z-cart{max-width:270px}.z-said{min-height:0}}

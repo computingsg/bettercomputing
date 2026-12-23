@@ -8,10 +8,17 @@ const store = (() => {
   } catch (e) {
     s = blank;
   }
+  // A browser can refuse to keep anything, for example in private mode. Say so once, before the learner loses work.
+  let warned = false;
+  const warn = () => {
+    if (warned || !document.body) return;
+    warned = true;
+    document.body.prepend(h('p', { class: 'nosave', role: 'alert' }, 'This browser is not saving your work, so it will be lost when you close or reload this page. Copy or print anything that you want to keep.'));
+  };
   const save = () => {
     try {
       localStorage.setItem(KEY, JSON.stringify(s));
-    } catch (e) { /* private mode: progress lasts for this visit only */ }
+    } catch (e) { warn(); }
   };
   return {
     get s() { return s; },

@@ -74,11 +74,16 @@ const sagaPages = {
 // G0 shows the problem and the job, and folds away the rest, so that learners reach the first activity sooner.
 const shortBrief = (e) => h('section', { class: 'band sg-brief short', 'aria-label': 'This episode in brief' }, h('div', { class: 'wrap' }, h('dl', {}, ...[['The problem', 2], ['Your job', 3]].map(([x, k]) => h('div', { class: k === 3 ? 'job' : '' }, h('dt', {}, x), h('dd', { html: rich(e.brief[k]) })))), h('details', {}, h('summary', {}, 'Where are we, and who is here?'), para(e.brief[0]), para(e.brief[1]))));
 
+// Each scene has its own address, such as #ep-micro/2, so that a teacher can share it.
+const toScene = (k) => { const s = document.getElementById('sc-' + k); if (!s) return; s.scrollIntoView(); s.querySelector('h2').focus({ preventScroll: true }); };
+
 function episodePage(e) {
   const i = SAGA.plan.findIndex((p) => p[0] === e.id);
   const next = SAGA.plan[i + 1];
   const nav = h('nav', { class: 'steps', 'aria-label': 'Parts of this episode' });
-  const draw = () => nav.replaceChildren(...e.scenes.map((s, k) => h('a', { href: '#ep-' + e.id, class: store.s.done[`ep-${e.id}:${k}`] ? 'ok' : '', onclick: (ev) => { ev.preventDefault(); document.getElementById('sc-' + k).scrollIntoView(); } }, s.n)));
+  // Two scenes can share a name, such as "Take over". Then the link adds the heading of the scene.
+  const called = (s) => (e.scenes.filter((x) => x.n === s.n).length > 1 ? `${s.n}: ${s.h}` : s.n);
+  const draw = () => nav.replaceChildren(...e.scenes.map((s, k) => h('a', { href: `#ep-${e.id}/${k + 1}`, class: store.s.done[`ep-${e.id}:${k}`] ? 'ok' : '', onclick: (ev) => { ev.preventDefault(); history.replaceState(null, '', ev.currentTarget.href); toScene(k); } }, called(s), store.s.done[`ep-${e.id}:${k}`] ? h('span', { class: 'sr' }, ' (done)') : '')));
   const finish = h('section', { class: 'band sg-end' });
   const close = () => {
     if (epDone(e) < e.scenes.length) return finish.replaceChildren(h('div', { class: 'wrap' }, para(`Finish every part to see how this episode ends. ${epDone(e)} of ${e.scenes.length} are done.`)));
@@ -96,10 +101,10 @@ function episodePage(e) {
     else if (s.use === 'lab') codeLab(act, s.d, mark(k), 'ep-' + e.id);
     else USE[s.use](act, s.d, mark(k), `ep-${e.id}-${k}`);
     if (s.idea) { ideas[k] = h('aside', { class: 'sg-idea' }, h('h3', {}, s.idea[0]), ...s.idea[1].map((t) => para(t))); named(k); }
-    return h('section', { class: 'band sg-scene' + (s.use === 'heart' ? ' sg-heart' : ''), id: 'sc-' + k, 'data-scene': s.use }, h('div', { class: 'wrap' + (LEVEL.id === 'g0' ? ' g0-body' : '') }, h('h2', {}, s.h), ...s.p.map((t) => para(t)), s.sheet ? h('dl', { class: 'dossier' }, ...s.sheet.flatMap(([a, b]) => [h('dt', {}, a), h('dd', { html: rich(b) })])) : null, s.code ? markedCode(s.code) : null, act, ideas[k]));
+    return h('section', { class: 'band sg-scene' + (s.use === 'heart' ? ' sg-heart' : ''), id: 'sc-' + k, 'data-scene': s.use }, h('div', { class: 'wrap' + (LEVEL.id === 'g0' ? ' g0-body' : '') }, h('h2', { tabindex: '-1' }, s.h), ...s.p.map((t) => para(t)), s.sheet ? h('dl', { class: 'dossier' }, ...s.sheet.flatMap(([a, b]) => [h('dt', {}, a), h('dd', { html: rich(b) })])) : null, s.code ? markedCode(s.code) : null, act, ideas[k]));
   };
   const pic = sagaPic(e.id, e.alt);
-  return [h('header', { class: 'sg-head' + (pic ? ' has-pic' : '') }, h('div', {}, h('p', { class: 'crumb' }, h('a', { href: '#' + (SAGA.home || 'story') }, SAGA.title), ` / ${SAGA.plan[i][1]}`), h('h1', {}, e.title), ...e.lead.map((t) => para(t)), LEVEL.id === 'g0' ? h('p', { class: 'row' }, btn('Start playing', () => document.getElementById('sc-0').scrollIntoView(), 'go')) : null), pic), e.brief && LEVEL.id === 'g0' ? shortBrief(e) : e.brief ? h('section', { class: 'band sg-brief', 'aria-label': 'This episode in brief' }, h('dl', { class: 'wrap' }, ...['Where', 'Who', 'The problem', 'Your job'].flatMap((x, k) => [h('div', { class: k === 3 ? 'job' : '' }, h('dt', {}, x), h('dd', { html: rich(e.brief[k]) }))]))) : null, nav, ...e.scenes.map(scene), finish];
+  return [h('header', { class: 'sg-head' + (pic ? ' has-pic' : '') }, h('div', {}, h('p', { class: 'crumb' }, h('a', { href: '#' + (SAGA.home || 'story') }, SAGA.title), ` / ${SAGA.plan[i][1]}`), h('h1', {}, e.title), ...e.lead.map((t) => para(t)), h('p', { class: 'row' }, btn(LEVEL.id === 'g0' ? 'Start playing' : 'Go to the first task', () => toScene(0), 'go'))), pic), e.brief && LEVEL.id === 'g0' ? shortBrief(e) : e.brief ? h('section', { class: 'band sg-brief', 'aria-label': 'This episode in brief' }, h('dl', { class: 'wrap' }, ...['Where', 'Who', 'The problem', 'Your job'].flatMap((x, k) => [h('div', { class: k === 3 ? 'job' : '' }, h('dt', {}, x), h('dd', { html: rich(e.brief[k]) }))]))) : null, nav, ...e.scenes.map(scene), finish];
 }
 
 /* ---------- Write a line for the swap book, the clue book or the case file. d: { label, ask, min, good, sample } ---------- */
@@ -110,10 +115,11 @@ USE.line = (root, d, done, id) => {
   box.value = store.s.notes[key] || '';
   const eg = h('p', { class: 'think', hidden: true }, d.sample);
   root.append(h('label', { for: box.id }, d.label), box, h('p', { class: 'row' }, btn('Keep this', () => {
-    if (box.value.trim().split(/\s+/).length < d.min) return fb.hmm(d.short);
+    // A short note can hold good evidence, and a long one can hold none. So the page asks for a few words, keeps them, and never says that they are right.
+    if (box.value.trim().split(/\s+/).length < Math.min(d.min, 5)) return fb.hmm(d.short);
     store.s.notes[key] = box.value.trim();
     store.save();
-    fb.good(d.good);
+    fb.good(`${d.good} **Now check it yourself.** This page keeps your words, but it cannot judge them. ${d.short}`);
     done();
   }, 'go'), btn('Show an example', () => { eg.hidden = !eg.hidden; }, 'quiet')), eg, fb);
 };

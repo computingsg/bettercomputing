@@ -83,7 +83,7 @@ const DRILLS = {
     const w = pick(['PYTHON', 'NETWORK', 'BINARY', 'SENTOSA', 'KEYBOARD', 'ORCHARD']);
     const i = rand(1, 3);
     const j = rand(i + 1, w.length - 1);
-    return Object.assign({ quote: true }, pick([
+    return Object.assign({ exact: true }, pick([
       { q: `What is \`"${w}"[${i}:${j}]\`?`, a: w.slice(i, j), how: `Start at index ${i}, which is ${w[i]}, and stop before index ${j}.` },
       { q: `What is \`"${w}"[${i}]\`?`, a: w[i], how: `Indexes begin at 0, so index ${i} is the character ${w[i]}.` },
       { q: `What is \`len("${w}")\`?`, a: w.length, how: `There are ${w.length} characters.` },
@@ -109,7 +109,7 @@ const DRILLS = {
     const t = pick([5, 10, 12, 18, 20]);
     const v = pick([t - 1, t, t + 1, t + 15]);
     const r = v < t ? 'red' : v < t + 10 ? 'amber' : 'green';
-    return { quote: true, q: 'What does this program print?', code: `n = ${v}\nif n < ${t}:\n    print("red")\nelif n < ${t + 10}:\n    print("amber")\nelse:\n    print("green")`, a: r, how: `${v} < ${t} is ${v < t ? 'True, so the first branch runs' : `False. ${v} < ${t + 10} is ${v < t + 10 ? 'True, so the second branch runs' : 'also False, so else runs'}`}.` };
+    return { exact: true, q: 'What does this program print?', code: `n = ${v}\nif n < ${t}:\n    print("red")\nelif n < ${t + 10}:\n    print("amber")\nelse:\n    print("green")`, a: r, how: `${v} < ${t} is ${v < t ? 'True, so the first branch runs' : `False. ${v} < ${t + 10} is ${v < t + 10 ? 'True, so the second branch runs' : 'also False, so else runs'}`}.` };
   } },
   pylist: { n: 'Lists and dictionaries', f() {
     const L = Array.from({ length: 5 }, () => rand(2, 30));
@@ -191,20 +191,49 @@ const DRILLS = {
     return { q: `Distances from an unknown bird: ${shuffle(D).map((x) => `${x[0]} ${x[1]}`).join(', ')}. What is its class when k = ${k}?`, a: r, how: `The closest ${k === 1 ? 'is' : k + ' are'} ${D.slice(0, k).map((x) => `${x[0]} (${x[1]})`).join(', ')}. The answer is ${r}.` };
   } },
 };
+// Is a typed answer right? With `exact`, the answer is text from a program: capital letters and spaces count, and one matching pair of quotes is allowed.
+function drillOk(cur, typed) {
+  if (cur.exact && typeof cur.a === 'string') {
+    const t = typed.trim().replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'");
+    const bare = /^(["']).*\1$/.test(t) && t.length > 1 ? t.slice(1, -1) : t;
+    return { ok: bare === cur.a, near: bare.toLowerCase() === cur.a.toLowerCase() };
+  }
+  const mine = norm(typed);
+  return { ok: mine === norm(cur.a) || (!isNaN(+mine) && !isNaN(+norm(cur.a)) && !/^[01]{8}$/.test(String(cur.a)) && +mine === +norm(cur.a)) };
+}
 const norm = (t) => String(t).trim().toLowerCase().replace(/[\s,]/g, '').replace(/[\u2212\u2013]/g, '-').replace(/[\u201c\u201d]/g, '"');
+
+// Practice counts each skill apart, so that five answers of one type do not stand for the whole set.
+// `broad` keeps the tick of learners who finished before the skills were counted.
+function drillWon(id, kind) {
+  const s = topState(id);
+  if (!s.kinds) { s.kinds = {}; if (s.drill >= 5) s.broad = 1; }
+  s.kinds[kind] = (s.kinds[kind] || 0) + 1;
+  s.drill++;
+}
+const drillTried = (t) => t.drill.filter((k) => (topState(t.id).kinds || {})[k]).length;
+const drillDone = (t) => { const s = topState(t.id); return s.drill >= 5 && (!!s.broad || !s.kinds || drillTried(t) === t.drill.length); };
 
 function drill(root, kinds, id) {
   const fb = feedback();
   const q = h('div', { class: 'dq' });
   const inp = h('input', { type: 'text', id: 'ans', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
   const score = h('p', { class: 'small', role: 'status' });
+  const MIX = 'mix'; // takes the skill with the fewest right answers so far
   let kind = kinds[0];
+  let now = kind; // the skill of the question on show
   let cur;
   let over;
   let row = 0;
-  const show = () => { const n = topState(id).drill; score.textContent = `Correct answers in this topic: ${n}. In a row now: ${row}.`; };
+  const won = (k) => (topState(id).kinds || {})[k] || 0;
+  const show = () => {
+    const tried = kinds.filter(won).length;
+    score.textContent = `${topState(id).drill} correct${kinds.length > 1 ? `, ${tried} of ${kinds.length} skills answered correctly at least once` : ''}. In a row now: ${row}.`;
+    picks.querySelectorAll('[data-k]').forEach((b) => { const n = won(b.dataset.k); b.textContent = DRILLS[b.dataset.k].n + (n ? ` (${n} right)` : ''); });
+  };
   const next = () => {
-    cur = DRILLS[kind].f();
+    now = kind === MIX ? shuffle(kinds).reduce((a, b) => (won(b) < won(a) ? b : a)) : kind;
+    cur = DRILLS[now].f();
     over = false;
     q.replaceChildren(para(cur.q, 'ask'), cur.code ? h('pre', { class: 'answer', html: codeLines(cur.code, true) }) : '', cur.blocks ? blockView(cur.blocks) : '');
     inp.value = '';
@@ -213,24 +242,22 @@ function drill(root, kinds, id) {
   };
   const check = () => {
     if (!inp.value.trim()) return fb.hmm('Type an answer first.');
-    let mine = norm(inp.value);
-    if (cur.quote) mine = mine.replace(/["']/g, '');
-    const ok = mine === norm(cur.a) || (!isNaN(+mine) && !isNaN(+norm(cur.a)) && !/^[01]{8}$/.test(String(cur.a)) && +mine === +norm(cur.a));
+    const { ok, near } = drillOk(cur, inp.value);
     if (ok) {
-      if (!over) { row++; topState(id).drill++; store.save(); }
+      if (!over) { row++; drillWon(id, now); store.save(); }
       over = true;
       fb.good('**Correct.** ' + cur.how);
     } else {
       row = 0;
-      fb.hmm('Not yet. Check your working and try again, or press Show working.');
+      fb.hmm(near ? 'These are the right letters, but Python keeps capital and small letters apart. Type them exactly as the program would show them.' : 'Not yet. Check your working and try again, or press Show working.');
     }
     show();
   };
-  const picks = h('div', { class: 'seg', role: 'group', 'aria-label': 'Type of question' }, ...kinds.map((k) => h('button', { type: 'button', 'aria-pressed': k === kind ? 'true' : 'false', onclick: (e) => {
+  const picks = h('div', { class: 'seg', role: 'group', 'aria-label': 'Type of question' }, ...[...kinds, MIX].map((k) => h('button', { type: 'button', 'data-k': k === MIX ? null : k, 'aria-pressed': k === kind ? 'true' : 'false', onclick: (e) => {
     kind = k;
     picks.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === e.currentTarget));
     next();
-  } }, DRILLS[k].n)));
+  } }, k === MIX ? 'Mixed' : DRILLS[k].n)));
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { if (over) next(); else check(); } });
   root.append(kinds.length > 1 ? picks : '', q,
     h('p', { class: 'row' }, h('label', { for: 'ans' }, 'Answer'), inp, btn('Check', check, 'go')),
@@ -263,9 +290,10 @@ function quickCheck(root, items, id) {
         else fb.hmm(`${replies[opts.indexOf(o) - 1] || ''} **The answer is ${opts[0]}.** ${why}`.trim());
         if (!left) {
           const s = topState(id);
+          if (s.first === undefined && !s.quick) s.first = right;
           s.quick = Math.max(s.quick, right);
           store.save();
-          end.replaceChildren(h('p', { class: 'mark' }, `You scored ${right} out of ${items.length}.`), para(right === items.length ? 'Full marks. Go on to the structured questions.' : 'Read the explanations, then try again. The questions stay the same and the options move.'), btn('Try again', paint, 'chip'));
+          end.replaceChildren(h('p', { class: 'mark' }, `You scored ${right} out of ${items.length}.${s.first !== undefined && (s.first !== right || s.quick !== right) ? ` First try: ${s.first}. Best: ${s.quick}.` : ''}`), para(right === items.length ? 'Full marks. Go on to the structured questions.' : 'Read the explanations, then try again. You have now seen these questions, so a second try shows what you remember. Come back in a few days for a fairer test.'), btn('Try again', paint, 'chip'));
         }
       }, 'opt')));
       return h('li', {}, para(q), box, fb);
@@ -276,19 +304,23 @@ function quickCheck(root, items, id) {
 
 function examSet(root, items, id) {
   const total = items.reduce((n, x) => n + x.s.length, 0);
-  const got = items.map(() => new Set());
+  // Answers and ticks are kept, so that a mark can go down as well as up. `old` is a best mark from before ticks were kept.
+  const S = topState(id);
+  if (!S.ticks) { S.ticks = {}; S.said = {}; if (S.marks) S.old = S.marks; }
+  const got = items.map((x, i) => new Set((S.ticks[i] || []).filter((k) => k < x.s.length)));
   const sum = h('p', { class: 'mark', role: 'status' });
   const show = () => { sum.textContent = `Marks you have given yourself: ${got.reduce((n, g) => n + g.size, 0)} out of ${total}`; };
   root.append(h('ol', { class: 'exam' }, ...items.map((x, i) => {
     const scheme = h('div', { class: 'scheme', hidden: true }, h('p', {}, h('b', {}, 'Mark scheme. '), 'Tick each point your answer makes.'),
-      ...x.s.map((t, k) => h('label', {}, h('input', { type: 'checkbox', onchange: (e) => {
+      ...x.s.map((t, k) => h('label', {}, h('input', { type: 'checkbox', checked: got[i].has(k), onchange: (e) => {
         got[i][e.target.checked ? 'add' : 'delete'](k);
-        const s = topState(id);
-        s.marks = Math.max(s.marks, got.reduce((n, g) => n + g.size, 0));
+        S.ticks[i] = [...got[i]];
+        S.marks = Math.max(S.old || 0, got.reduce((n, g) => n + g.size, 0));
         store.save();
         show();
       } }), h('span', { html: rich(t) }))));
-    const ta = h('textarea', { rows: Math.min(6, x.s.length + 2), 'aria-label': `Your answer to question ${i + 1}` });
+    const ta = h('textarea', { rows: Math.min(6, x.s.length + 2), 'aria-label': `Your answer to question ${i + 1}`, oninput: () => { S.said[i] = ta.value; store.save(); } });
+    ta.value = S.said[i] || '';
     const b = btn('Show mark scheme', () => {
       if (scheme.hidden && ta.value.trim().length < 2) {
         note.hidden = false;
@@ -556,16 +588,22 @@ function calc(src, get) {
   const flat = (a) => a.flatMap((x) => (x && x.rows ? x.rows.flat() : [x]));
   const ns = (a) => flat(a).filter((x) => typeof x === 'number');
   const add = (a) => a.reduce((x, y) => x + y, 0);
+  // As in Excel: a half rounds away from zero, and the last places of a stored decimal do not change the answer.
+  const round = (x, k) => { const n = Math.abs(x) * 10 ** k; return Math.sign(x) * Math.round(n * (1 + Number.EPSILON)) / 10 ** k; };
+  const some = (n) => { if (num(n) < 0) throw new Error('The number of characters cannot be negative (#VALUE!)'); return Math.trunc(num(n)); };
+  const mean = (a) => { if (!a.length) throw new Error('There are no numbers to average (#DIV/0!)'); return add(a) / a.length; };
+  const nth = (a, k) => { if (!(k >= 1 && k <= a.length)) throw new Error('There are not that many numbers (#NUM!)'); return a[Math.ceil(k) - 1]; };
   const F = {
-    SUM: (...a) => add(ns(a)), AVERAGE: (...a) => add(ns(a)) / ns(a).length, MIN: (...a) => Math.min(...ns(a)), MAX: (...a) => Math.max(...ns(a)),
+    SUM: (...a) => add(ns(a)), AVERAGE: (...a) => mean(ns(a)), MIN: (...a) => (ns(a).length ? Math.min(...ns(a)) : 0), MAX: (...a) => (ns(a).length ? Math.max(...ns(a)) : 0),
     COUNT: (...a) => ns(a).length, COUNTA: (...a) => flat(a).filter((x) => x !== '').length, COUNTBLANK: (a) => flat([a]).filter((x) => x === '').length,
     MEDIAN: (...a) => { const s = ns(a).sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; },
-    LARGE: (a, k) => ns([a]).sort((x, y) => y - x)[k - 1], SMALL: (a, k) => ns([a]).sort((x, y) => x - y)[k - 1],
-    ROUND: (x, k = 0) => Math.round((num(x) + Number.EPSILON) * 10 ** k) / 10 ** k, MOD: (a, b) => num(a) % num(b), SQRT: (a) => Math.sqrt(num(a)), POWER: (a, b) => num(a) ** num(b), QUOTIENT: (a, b) => Math.trunc(num(a) / num(b)),
+    LARGE: (a, k) => nth(ns([a]).sort((x, y) => y - x), num(k)), SMALL: (a, k) => nth(ns([a]).sort((x, y) => x - y), num(k)),
+    ROUND: (x, k = 0) => round(num(x), num(k)), MOD: (a, b) => { const [x, y] = [num(a), num(b)]; if (!y) throw new Error('A number cannot be divided by zero (#DIV/0!)'); return x - y * Math.floor(x / y); }, SQRT: (a) => Math.sqrt(num(a)), POWER: (a, b) => num(a) ** num(b), QUOTIENT: (a, b) => Math.trunc(num(a) / num(b)),
     IF: (c, a, b = false) => (c ? a : b), AND: (...a) => flat(a).every(Boolean), OR: (...a) => flat(a).some(Boolean), NOT: (a) => !a,
     COUNTIF: (r, c) => flat([r]).filter((v) => test(v, c)).length,
     SUMIF: (r, c, s = r) => { const v = flat([s]); return add(flat([r]).map((x, k) => (test(x, c) && typeof v[k] === 'number' ? v[k] : 0))); },
-    AVERAGEIF: (r, c, s = r) => F.SUMIF(r, c, s) / F.COUNTIF(r, c),
+    // An empty cell is not a zero, so it is left out of the average.
+    AVERAGEIF: (r, c, s = r) => { const v = flat([s]); return mean(flat([r]).map((x, k) => (test(x, c) ? v[k] : '')).filter((x) => typeof x === 'number')); },
     ROUNDUP: (x, k = 0) => Math.sign(num(x)) * Math.ceil(Math.abs(num(x)) * 10 ** k - 1e-9) / 10 ** k, ROUNDDOWN: (x, k = 0) => Math.trunc(num(x) * 10 ** k + Math.sign(num(x)) * 1e-9) / 10 ** k,
     'CEILING.MATH': (x, m = 1) => Math.ceil(num(x) / m - 1e-9) * m, 'FLOOR.MATH': (x, m = 1) => Math.floor(num(x) / m + 1e-9) * m,
     'MODE.SNGL': (...a) => { const v = ns(a); const n = (x) => v.filter((y) => y === x).length; const b = v.reduce((x, y) => (n(y) > n(x) ? y : x)); if (n(b) < 2) throw new Error('No value is repeated (#N/A)'); return b; },
@@ -590,7 +628,7 @@ function calc(src, get) {
       if (v === undefined) throw new Error('That position is outside the range (#REF!)');
       return v;
     },
-    LEN: (t) => String(t).length, LEFT: (t, n = 1) => String(t).slice(0, n), RIGHT: (t, n = 1) => String(t).slice(-n), MID: (t, a, n) => String(t).substr(a - 1, n), CONCAT: (...a) => flat(a).join(''),
+    LEN: (t) => String(t).length, LEFT: (t, n = 1) => String(t).slice(0, some(n)), RIGHT: (t, n = 1) => { const x = String(t); return x.slice(Math.max(0, x.length - some(n))); }, MID: (t, a, n) => String(t).substr(a - 1, n), CONCAT: (...a) => flat(a).join(''),
   };
   const atom = () => {
     const t = tok[i];
@@ -620,9 +658,20 @@ function calc(src, get) {
       i++;
       eat('(');
       const a = [];
-      while (tok[i] !== ')') { a.push(cmp()); if (tok[i] === ',') i++; else if (tok[i] !== ')') throw new Error('A closing bracket or comma is missing'); }
+      while (tok[i] !== ')') {
+        const from = i;
+        // IF works out only the branch that it needs, so an error in the other branch does no harm.
+        try { a.push(cmp()); } catch (e) {
+          if (f !== 'IF' || !a.length) throw e;
+          a.push({ err: e });
+          for (let deep = i = from; i < tok.length && !(deep === from && /^[,)]$/.test(tok[i])); i++) deep += tok[i] === '(' ? 1 : tok[i] === ')' ? -1 : 0;
+        }
+ if (tok[i] === ',') i++; else if (tok[i] !== ')') throw new Error('A closing bracket or comma is missing');
+      }
       i++;
-      return F[f](...a);
+      const v = F[f](...a);
+      if (v && v.err) throw v.err;
+      return v;
     }
     throw new Error(`${f} is not a function in this small spreadsheet`);
   };
@@ -635,8 +684,12 @@ function calc(src, get) {
     const o = tok[i];
     if (!['<', '>', '<=', '>=', '=', '<>'].includes(o)) return a;
     i++;
+    // As in Excel: an empty cell equals 0 beside a number, capital letters do not matter, and any number comes before any text.
     const b = cat();
-    return { '<': a < b, '>': a > b, '<=': a <= b, '>=': a >= b, '=': same(a, b), '<>': !same(a, b) }[o];
+    const rank = (x) => (typeof x === 'number' ? 0 : typeof x === 'string' ? 1 : 2);
+    let [p, q] = [a === '' && typeof b === 'number' ? 0 : a, b === '' && typeof a === 'number' ? 0 : b].map((x) => (typeof x === 'string' ? x.toLowerCase() : x));
+    if (rank(p) !== rank(q)) [p, q] = [rank(p), rank(q)];
+    return { '<': p < q, '>': p > q, '<=': p <= q, '>=': p >= q, '=': p === q, '<>': p !== q }[o];
   };
   const v = cmp();
   if (i < tok.length) throw new Error('There is something extra at the end');
@@ -679,7 +732,7 @@ USE.grid = (root, d, done) => {
   const table = h('table', { class: 'sheet' });
   const bar = h('input', { id: 'gx', type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Contents of the selected cell' });
   const tag = h('label', { for: 'gx' });
-  const show = (v) => (typeof v === 'number' ? (Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100)) : typeof v === 'boolean' ? String(v).toUpperCase() : v);
+  const show = (v) => (typeof v === 'number' ? (!Number.isFinite(v) ? 'Error' : Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100)) : typeof v === 'boolean' ? String(v).toUpperCase() : v);
   const draw = () => {
     const get = calcAll(cells);
     table.replaceChildren(h('thead', {}, h('tr', {}, h('th', {}), ...'ABCDE'.split('').map((c) => h('th', { scope: 'col' }, c)))), h('tbody', {}, ...Array.from({ length: 10 }, (_, k) => k + 1).map((n) => h('tr', {}, h('th', { scope: 'row' }, n), ...'ABCDE'.split('').map((c) => {
@@ -1022,9 +1075,9 @@ USE.lister = (root, d, done) => {
 const partsOf = (t) => [...(t.body.some((x) => x.b.some((y) => y.use)) ? ['read'] : []), 'quick', ...(t.drill ? ['drill'] : []), ...(t.lab ? ['lab'] : []), 'marks'];
 const partOk = (t, p) => {
   const s = topState(t.id);
-  return p === 'read' ? Object.keys(s.did).length >= t.body.flatMap((x) => x.b).filter((x) => x.use).length : p === 'quick' ? s.quick >= 4 : p === 'drill' ? s.drill >= 5 : p === 'lab' ? !!s.lab : s.marks >= t.exam.reduce((n, x) => n + x.s.length, 0) / 2;
+  return p === 'read' ? Object.keys(s.did).length >= t.body.flatMap((x) => x.b).filter((x) => x.use).length : p === 'quick' ? s.quick >= 4 : p === 'drill' ? drillDone(t) : p === 'lab' ? !!s.lab : s.marks >= t.exam.reduce((n, x) => n + x.s.length, 0) / 2;
 };
-const PNAMES = { read: 'Interactives', quick: 'Quick check', drill: 'Practice', ...(TOPICS.some((t) => t.lab) ? { lab: 'Python' } : {}), marks: 'Structured questions' };
+const PNAMES = { read: 'Interactives', quick: 'Quick check', drill: 'Practice', ...(TOPICS.some((t) => t.lab) ? { lab: 'Python' } : {}), marks: 'Structured questions (self-marked)' };
 // Each level has its own folder and sets LEVEL. The G3 course, at the top of the site, does not need to.
 // The home picture of each level. G1, G2 and G3 share one layout on purpose, so that no level looks above another.
 const HERO_ALT = {
@@ -1062,7 +1115,7 @@ function topicPage(t) {
     ['quick', '', 'Quick check', [para('Five questions, with an explanation for each.'), h('div', {})]],
     ...(t.drill ? [['drill', '', 'Practice', [para('These questions use new numbers every time, so you can practise as often as you like.'), h('div', { class: 'lab-box' })]]] : []),
     ...(t.lab ? [['lab', '', 'Python task', [h('div', { class: 'act' })]]] : []),
-    ['exam', '', 'Structured questions', [para('Write your answer, then mark it yourself. The number in brackets shows the marks.'), h('div', {})]],
+    ['exam', '', 'Structured questions', [para('Write your answer, then mark it yourself. The number in brackets shows the marks. Your answers and ticks are saved in this browser.'), h('div', {})]],
     ['terms', '', 'Key terms', [h('dl', { class: 'terms' }, ...t.terms.flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)]))]],
   ];
   const put = (id) => parts.find((p) => p[0] === id)[3].at(-1);
@@ -1082,10 +1135,38 @@ function topicPage(t) {
       h('section', { class: 'case' + (PICS.includes(t.id) ? '' : ' plain') }, PICS.includes(t.id) ? h('img', { src: `../img/c-${LV.pic || ''}${t.id}.jpg`, alt: c.alt, width: 1280, height: 853 }) : null, h('div', {}, h('h2', {}, c.t), para(c.p), h('p', {}, h('b', {}, c.q)), h('p', { class: 'row' }, btn('Compare your idea', (e) => { think.hidden = !think.hidden; e.currentTarget.setAttribute('aria-expanded', !think.hidden); }, 'chip')), think)),
       h('section', { class: 'goals' }, h('h2', {}, 'Learning outcomes'), h('ul', { class: 'pts-list' }, ...t.outcomes.map((o) => h('li', {}, o)))),
       ...parts.map(([id, no, name, kids]) => h('section', { class: 'c-sec', id: 'c-' + id, tabindex: '-1' }, h('h2', {}, no ? h('span', { class: 'no' }, no) : null, name), ...kids)),
-      h('p', { class: 'row noprint' }, st ? h('a', { class: 'chip', href: '#' + st.id }, 'See this idea in the Story edition: ' + st.place) : LV.root && SAGA.episodes.some((e) => e.id === t.id) ? h('a', { class: 'chip', href: '#ep-' + t.id }, 'See this idea in the Story edition') : '', btn('Print this topic', () => window.print(), 'quiet')))),
+      h('p', { class: 'row noprint' }, st ? h('a', { class: 'chip', href: '#' + st.id }, (t.near ? 'See a related idea, machine learning, in the Story edition: ' : 'See this idea in the Story edition: ') + st.place) : LV.root && SAGA.episodes.some((e) => e.id === t.id) ? h('a', { class: 'chip', href: '#ep-' + t.id }, 'See this idea in the Story edition') : '', btn('Print this topic', () => window.print(), 'quiet')))),
     h('nav', { class: 'next', 'aria-label': 'Topics' }, prev ? h('a', { href: '#topic-' + prev.id }, `Back: ${i}. ${prev.title}`) : h('a', { href: '#topics' }, 'Back to all topics'), next ? h('a', { href: '#topic-' + next.id }, `Next: ${i + 2}. ${next.title}`) : h('a', { href: '#progress' }, 'Next: your progress')),
   ];
 }
+
+// Everything that the learner wrote in this course, as a plain text file to keep.
+function saveCopy() {
+  const s = store.s;
+  const P = s.paper;
+  const part = (name, rows) => (rows.length ? `${name}\n${'='.repeat(name.length)}\n\n${rows.map(([a, b]) => `${a}\n${b}\n`).join('\n')}\n` : '');
+  const full = (o) => Object.entries(o || {}).filter(([, v]) => typeof v === 'string' && v.trim());
+  const text = [
+    `Better ${LV.name} Computing: my work, saved on ${new Date().toLocaleDateString('en-SG')}\n\n`,
+    part('My structured answers', TOPICS.flatMap((t) => full((s.top[t.id] || {}).said).map(([i, v]) => [`${t.title}, question ${+i + 1}`, v]))),
+    part('My Story notes', full(s.notes)),
+    part('My project plan', full(s.plan).map(([i, v]) => [`Part ${+i + 1}`, v])),
+    part('My practice paper', P ? full(P.ans).map(([i, v]) => [`Question ${+i + 1}`, v]) : []),
+    part('My programs', full(s.code)),
+  ].join('');
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+  const a = h('a', { href: url, download: `better-computing-${(LV.name || 'G3').toLowerCase()}-my-work.txt` });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+const wipe = () => btn('Remove all my work', (e) => {
+  const b = e.currentTarget;
+  if (!b.sure) { b.sure = true; b.textContent = 'This cannot be undone. Press again to remove'; return; }
+  store.reset();
+  route();
+}, 'quiet');
 
 const classicPages = {
   topics() {
@@ -1119,16 +1200,16 @@ const classicPages = {
   },
   progress() {
     const revise = store.s.gems.filter((g) => String(g.s).startsWith('t-'));
-    return [band('', h('h1', {}, 'Your progress'), para('Saved in this browser only. A part is complete when you finish the interactives, score 4 out of 5 in the quick check, get 5 practice answers right, pass the Python tests, or earn half the structured marks.'),
+    return [band('', h('h1', {}, 'Your progress'), para('Saved in this browser only. A part is complete when you finish the interactives, score 4 out of 5 in the quick check, get 5 practice answers right with at least one in every skill, pass the Python tests, or give yourself half the structured marks. A complete part shows that you have practised. To show that you can do it alone, try a new problem without the notes.'),
       h('div', { class: 'scroll' }, h('table', { class: 'stack prog' }, h('thead', {}, h('tr', {}, h('th', {}, 'Topic'), ...Object.values(PNAMES).map((n) => h('th', { scope: 'col' }, n)))), h('tbody', {}, ...TOPICS.map((t, i) => h('tr', {}, h('td', { 'data-l': 'Topic' }, h('a', { href: '#topic-' + t.id }, `${i + 1}. ${t.title}`)), ...Object.keys(PNAMES).map((p) => {
         const s = topState(t.id);
         const tot = t.exam.reduce((n, x) => n + x.s.length, 0);
         const has = partsOf(t).includes(p);
-        const txt = !has ? 'Not in this topic' : p === 'quick' ? `${s.quick} of 5` : p === 'drill' ? `${s.drill} right` : p === 'marks' ? `${s.marks} of ${tot}` : partOk(t, p) ? 'Done' : 'To do';
+        const txt = !has ? 'Not in this topic' : p === 'quick' ? `${s.quick} of 5` + (s.first === undefined ? '' : ` (first try ${s.first})`) : p === 'drill' ? `${s.drill} right` + (t.drill.length > 1 && s.kinds ? `, ${drillTried(t)} of ${t.drill.length} skills` : '') : p === 'marks' ? `${s.marks} of ${tot}` : partOk(t, p) ? 'Done' : 'To do';
         return h('td', { 'data-l': PNAMES[p], class: has && partOk(t, p) ? 'done' : '' }, txt);
       })))))),
       h('h2', { class: 'gap' }, 'Points to revise'), revise.length ? h('ul', { class: 'pts-list' }, ...revise.map((g) => h('li', {}, g.t))) : para('When a sorting or matching activity catches you out, the point appears here.'),
-      h('p', { class: 'row' }, btn('Clear Classic progress', (e) => { const b = e.currentTarget; if (b.textContent !== 'Press again to clear') { b.textContent = 'Press again to clear'; return; } store.s.top = {}; store.s.gems = store.s.gems.filter((g) => !String(g.s).startsWith('t-')); store.save(); route(); }, 'quiet')))];
+      h('p', { class: 'row' }, btn('Save a copy of my work', saveCopy, 'chip'), btn('Clear Classic progress', (e) => { const b = e.currentTarget; if (b.textContent !== 'Press again to clear') { b.textContent = 'Press again to clear'; return; } store.s.top = {}; store.s.gems = store.s.gems.filter((g) => !String(g.s).startsWith('t-')); store.save(); route(); }, 'quiet'), wipe()), para('"Clear Classic progress" clears the table and the points to revise. It keeps your programs, your practice papers and your Story work. "Remove all my work" deletes everything for this course from this browser. On a shared computer, save a copy first, and then remove your work before the next person uses it.', 'small'))];
   },
   syllabus() {
     return [band('guide', h('h1', {}, 'Teaching with the Classic edition'), para('The Classic edition follows the usual order of a Computing syllabus. Each topic can be taught on its own. It covers the same discipline as the Story edition with different examples, so a class can use one for teaching and the other for a fresh look or revision.'),

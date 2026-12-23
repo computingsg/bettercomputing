@@ -1,6 +1,6 @@
 // Settings for the G1 course, read by js/classic.js and js/sub.js.
 window.LEVEL = {
-  id: 'g1', name: 'G1', title: 'Better Computing G1', root: '../', pic: 'g1-',
+  id: 'g1', name: 'G1', title: 'Better G1 Computing', root: '../', pic: 'g1-',
   lead: 'See how computers work, make pages and charts that people understand, and build a game of your own.',
   teach: ['Each topic opens with a real situation and a question. Short notes, interactives, practice and exam-style questions follow, in the order of the G1 syllabus. Topics can also be taught on their own.', 'The programming activities run in the browser and follow the wording of Scratch, so that learners can move on to the real tool.'],
   notes: [

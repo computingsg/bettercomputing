@@ -218,7 +218,7 @@ function stationPage(s) {
 // The header, footer and colours change with the edition.
 const FACE = {
   story: { name: 'How Ah?', home: '#home', nav: [['map', 'Map'], ['tomorrow', 'Tomorrow'], ['passport', 'Passport'], ['teachers', 'Teachers']], foot: 'A computing journey through everyday Singapore.' },
-  classic: { name: 'Better Computing', home: '#topics', nav: [['topics', 'Topics'], ['paper', 'Papers'], ['glossary', 'Glossary'], ['progress', 'Progress'], ['syllabus', 'Teachers']], foot: 'Computing for upper secondary students, topic by topic.' },
+  classic: { name: 'Better G3 Computing', home: '#topics', nav: [['topics', 'Topics'], ['paper', 'Papers'], ['glossary', 'Glossary'], ['progress', 'Progress'], ['syllabus', 'Teachers']], foot: 'Computing for upper secondary students, topic by topic.' },
 };
 function setEdition(classic, id) {
   const ed = classic ? 'classic' : 'story';
@@ -253,7 +253,7 @@ function route() {
     const t = topicById(id.slice(6));
     const page = classicPages[id] ? id : 'topics';
     main.replaceChildren(...(t ? topicPage(t) : classicPages[page]()));
-    document.title = (t ? t.title + ' | ' : page !== 'topics' ? page[0].toUpperCase() + page.slice(1) + ' | ' : '') + 'Better Computing';
+    document.title = (t ? t.title + ' | ' : page !== 'topics' ? page[0].toUpperCase() + page.slice(1) + ' | ' : '') + 'Better G3 Computing';
   } else {
     const page = pages[id] ? id : 'home';
     main.replaceChildren(...(s ? stationPage(s) : pages[page]()));

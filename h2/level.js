@@ -1,6 +1,6 @@
 // Settings for the H2 course, read by js/classic.js and js/sub.js.
 window.LEVEL = {
-  id: 'h2', name: 'H2', title: 'Better Computing H2', root: '../', pic: 'h2-',
+  id: 'h2', name: 'H2', title: 'Better H2 Computing', root: '../', pic: 'h2-',
   lead: 'Structures, algorithms, databases, networks, security and machine learning, for A-Level Computing.',
   teach: ['Each topic opens with a real situation and a question. Notes, worked examples, interactives, a Python lab and exam-style questions follow. The units are arranged for teaching, so their order differs slightly from the syllabus. Topics can also be taught on their own.', 'The Python labs run in the browser and check themselves. They test whether the code works, not how it is written, so please read the code as well.'],
   notes: [

@@ -1,6 +1,6 @@
 // Settings for the G2 course, read by js/classic.js and js/sub.js.
 window.LEVEL = {
-  id: 'g2', name: 'G2', title: 'Better Computing G2', root: '../', pic: 'g2-',
+  id: 'g2', name: 'G2', title: 'Better G2 Computing', root: '../', pic: 'g2-',
   lead: 'Look inside computers and networks, make data speak, and build games and gadgets with blocks.',
   teach: ['Each topic opens with a real situation and a question. Notes, interactives, practice and exam-style questions follow, in the order of the G2 syllabus. Topics can also be taught on their own.', 'The programming activities run in the browser. They follow the ideas and the wording of Scratch and MakeCode, so that learners can move on to the real tools.'],
   notes: [

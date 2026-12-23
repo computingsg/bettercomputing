@@ -3,7 +3,7 @@
 One computing course for Singapore secondary school learners, in two editions. A **Story | Classic** switch at the top of every page moves between them, landing on the matching idea in the other edition.
 
 - **Story: "How Ah?"** A journey through ten everyday places. "How ah?" is Singlish for "how does it work?"
-- **Classic: "Better Computing"** Sixteen G3 topics in syllabus order, plus a guided project and practice papers. Each topic has notes, worked examples, working models, practice questions and structured questions with mark schemes.
+- **Classic: "Better G3 Computing"** Sixteen G3 topics in syllabus order, plus a guided project and practice papers. Each topic has notes, worked examples, working models, practice questions and structured questions with mark schemes.
 
 ## The Story edition
 

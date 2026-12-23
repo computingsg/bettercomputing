@@ -198,3 +198,4 @@ table.plain{width:auto;margin:10px 0 18px}.plain th,.plain td{text-align:center;
 .match select{width:100%;max-width:340px;min-height:44px}
 .flowpic{overflow-x:auto;margin:14px 0}
 .flowpic svg{width:100%;height:auto;display:block}
+@media(max-width:359px){[data-edition=classic]:not([data-level=g0]) .brand{font-size:15.8px}[data-edition=classic]:not([data-level=g0]) .brand img{display:none!important}}

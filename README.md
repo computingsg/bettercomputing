@@ -53,7 +53,7 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 
 ## Keep G0 up to date
 
-G0 follows a spiral of eight threads over four turns. Turns 1 and 2 (Secondary 1) are built, and so is Unit 5, the first unit of Turn 3 (`g0/turn3.js`, with its interactives in `js/g0-build.js`). A Python lab with `ask: 1` may use `input()`, and its check can call `play("yes", "no")` to run the program with those answers. A unit with `nopic` has no picture yet. The Teachers page shows when the course was last reviewed, what is being watched, and what changed.
+G0 follows a spiral of eight threads over four turns. Turns 1 and 2 (Secondary 1) are built, and so are Units 5 and 6, from Turn 3 (`g0/turn3.js` and `g0/turn3b.js`, with its interactives in `js/g0-build.js`). A Python lab with `ask: 1` may use `input()`, and its check can call `play("yes", "no")` to run the program with those answers. A unit with `nopic` has no picture yet. The Teachers page shows when the course was last reviewed, what is being watched, and what changed.
 
 1. When something changes in the world, change the lesson in `g0/units.js`, and add a line at the top of `changes` in `g0/level.js` that says what changed and why.
 2. Update `reviewed` and `next` in `g0/level.js`.

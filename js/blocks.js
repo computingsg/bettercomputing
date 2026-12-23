@@ -414,7 +414,7 @@ USE.blocks = (root, d, done, id) => {
   };
   const slotUI = (L, i) => {
     const on = slot && slot.list === L && slot.i === i;
-    return h('button', { type: 'button', class: 'gap' + (on ? ' on' : ''), 'aria-label': held ? 'Move the selected block here' : on ? 'New blocks go here' : 'Put new blocks here', 'aria-pressed': String(!!on), onclick: () => {
+    const el = h('button', { type: 'button', class: 'gap' + (on ? ' on' : ''), 'aria-label': held ? 'Move the selected block here' : on ? 'New blocks go here' : 'Put new blocks here', 'aria-pressed': String(!!on), onclick: () => {
       if (held) {
         const b = held.list[held.i];
         if (JSON.stringify(b).includes('[') && inside(b, L)) return fb.hmm('A block cannot go inside itself.');
@@ -427,6 +427,8 @@ USE.blocks = (root, d, done, id) => {
       } else slot = { list: L, i };
       paint();
     } });
+    el.at = { L, i };
+    return el;
   };
   const inside = (b, L) => b.some((x) => Array.isArray(x) && (x === L || inside(x, L)));
   const blockUI = (b, L, i) => {
@@ -456,6 +458,7 @@ USE.blocks = (root, d, done, id) => {
     const on = held && held.list === L && held.i === i;
     const grip = h('button', { type: 'button', class: 'grip', 'aria-pressed': String(!!on), 'aria-label': `Select block: ${plainWords(b[0], board).replace(/%[a-z]\d?/g, '...')}`, onclick: () => { held = on ? null : { list: L, i }; paint(); } });
     const el = h('div', { class: `bk c-${cat}${HATS.includes(b[0]) ? ' hat' : ''}${on ? ' held' : ''}` }, h('div', { class: 'bk-h' }, grip, ...parts));
+    el.at = { L, i };
     if (mouths) el.append(bodyUI(b, 1 + vals.length));
     if (mouths === 2) el.append(h('div', { class: 'bk-h' }, 'else'), bodyUI(b, 2 + vals.length));
     return el;
@@ -468,8 +471,7 @@ USE.blocks = (root, d, done, id) => {
     tool.hidden = !held;
     if (held) tool.replaceChildren(h('span', {}, HATS.includes(held.list[held.i][0]) ? 'Script selected.' : 'Block selected. Tap a gap to move it there, or'), btn('Copy', () => { if (HATS.includes(held.list[held.i][0])) held.list.push(cloneBlocks(held.list[held.i])); else held.list.splice(held.i + 1, 0, cloneBlocks(held.list[held.i])); held = null; save(); paint(); }, 'chip'), btn('Delete', () => { held.list.splice(held.i, 1); held = slot = null; save(); paint(); }, 'chip'));
   };
-  const add = (op) => {
-    fb.clear();
+  const fresh1 = (op) => {
     const [, , vals, mouths] = DEF[op];
     const v = cloneBlocks((d.presets || {})[op] || vals);
     if (op === 'if' || op === 'ifelse' || op === 'until' || op === 'while') { if (!(d.presets || {})[op] && (board || (d.conds && !d.conds.includes('touch')))) v[0] = ['>', vars()[0] || 'light level', 10]; }
@@ -479,6 +481,12 @@ USE.blocks = (root, d, done, id) => {
     if ((op === 'send' || op === 'msg') && d.messages) v[0] = d.messages[0];
     if ((op === 'define' || op === 'call') && d.mine) v[0] = d.mine[0];
     const b = [op, ...v, ...Array.from({ length: mouths || 0 }, () => [])];
+    return b;
+  };
+  const add = (op) => {
+    fb.clear();
+    const [, , vals, mouths] = DEF[op];
+    const b = fresh1(op);
     if (HATS.includes(op)) { P[who].push(b); slot = { list: b[b.length - 1], i: 0 }; } else {
       if (!slot) { const s = P[who].at(-1); if (!s) return fb.hmm(`Start with an event block, such as "${plainWords(board ? 'start' : 'flag', board)}". It decides when the script runs.`); const L = s[s.length - 1]; slot = { list: L, i: L.length }; }
       slot.list.splice(slot.i, 0, b);
@@ -488,6 +496,117 @@ USE.blocks = (root, d, done, id) => {
     save();
     paint();
     say('Added ' + plainWords(op, board).replace(/%[a-z]\d?/g, ''));
+  };
+  /* Drag and drop. As in Scratch and MakeCode, a block brings the blocks below it, and a block dropped on the palette is deleted.
+     A mouse drags at once, and so does the dotted grip. A finger must hold a block for a moment first, so that swiping still scrolls the page. */
+  let drag = null;
+  const near = (x, y) => {
+    const R = code.getBoundingClientRect();
+    const pr = pal.getBoundingClientRect();
+    if (x > pr.left - 10 && x < pr.right + 10 && y > pr.top && y < pr.bottom) return drag.op ? null : 'bin';
+    if (x < R.left - 50 || x > R.right + 50 || y < R.top - 50 || y > R.bottom + 40) return null;
+    if (drag.hat) return drag.op ? 'code' : null;
+    const [gx, gy] = [x - drag.dx, y - drag.dy];
+    let best = null;
+    let far = 1e9;
+    code.querySelectorAll('.gap').forEach((g) => {
+      if (g.closest('.lifted') || (!drag.op && g.at.L === drag.L && g.at.i > drag.i)) return;
+      const q = g.getBoundingClientRect();
+      const m = Math.abs(q.top + q.height / 2 - gy) + 0.3 * Math.abs(q.left - gx);
+      if (m < far) { far = m; best = g; }
+    });
+    return best;
+  };
+  const aim = () => {
+    drag.ghost.style.transform = `translate(${drag.x - drag.dx}px,${drag.y - drag.dy}px)`;
+    const t = near(drag.x, drag.y);
+    if (t === drag.to) return;
+    if (drag.to instanceof Element) drag.to.classList.remove('drop');
+    drag.to = t;
+    if (t instanceof Element) t.classList.add('drop');
+    pal.classList.toggle('bin', t === 'bin');
+    code.classList.toggle('drop', t === 'code');
+  };
+  const lift = () => {
+    clearTimeout(drag.wait);
+    const from = drag.from;
+    const els = [from];
+    if (!drag.op && !drag.hat) for (let n = from.nextElementSibling; n; n = n.nextElementSibling) if (n.matches('.bk')) els.push(n);
+    const R = from.getBoundingClientRect();
+    drag.ghost = h('div', { class: 'ghost', 'aria-hidden': 'true' }, ...els.map((x) => {
+      const c = x.cloneNode(true);
+      const old = x.querySelectorAll('select,input');
+      c.querySelectorAll('select,input').forEach((f, k) => { f.value = old[k].value; });
+      return c;
+    }));
+    drag.dx = drag.x0 - R.left;
+    drag.dy = drag.y0 - R.top + (drag.touch ? 34 : 0); // a finger must not hide the block
+    els.forEach((x) => x.classList.add('lifted'));
+    box.append(drag.ghost);
+    box.classList.add('dragging');
+    drag.on = true;
+    if (drag.touch && navigator.vibrate) navigator.vibrate(12);
+    const roll = () => {
+      if (!drag || !drag.on) return;
+      const v = drag.y < 110 ? drag.y - 110 : drag.y > innerHeight - 70 ? drag.y - innerHeight + 70 : 0;
+      if (v) { scrollBy({ top: v / 6, behavior: 'instant' }); aim(); }
+      requestAnimationFrame(roll);
+    };
+    aim();
+    requestAnimationFrame(roll);
+  };
+  const letGo = (drop) => {
+    if (!drag) return;
+    const D = drag;
+    drag = null;
+    clearTimeout(D.wait);
+    ['pointermove', 'pointerup', 'pointercancel', 'keydown'].forEach((n) => window.removeEventListener(n, follow, true));
+    if (!D.on) return;
+    D.ghost.remove();
+    box.classList.remove('dragging');
+    pal.classList.remove('bin');
+    code.classList.remove('drop');
+    const stop = (e) => { e.preventDefault(); e.stopPropagation(); }; // the click that follows a drag is not a press
+    box.addEventListener('click', stop, { capture: true, once: true });
+    setTimeout(() => box.removeEventListener('click', stop, true), 60);
+    if (drop && D.to) {
+      fb.clear();
+      if (D.to === 'code') { const b = fresh1(D.op); P[who].push(b); slot = { list: b[b.length - 1], i: 0 }; say('Block added'); } else if (D.to === 'bin') { D.L.splice(D.i, D.hat ? 1 : Infinity); slot = null; say('Deleted'); } else {
+        const { L, i } = D.to.at;
+        const seg = D.op ? [fresh1(D.op)] : D.L.splice(D.i);
+        L.splice(i, 0, ...seg);
+        const m = DEF[seg[0][0]];
+        slot = D.op && m[3] ? { list: seg[0][1 + m[2].length], i: 0 } : { list: L, i: i + seg.length };
+        say(D.op ? 'Block added' : 'Moved');
+      }
+      held = null;
+      save();
+    } else if (drop && D.op && !D.hat && !P[who].length) fb.hmm(`Start with an event block, such as "${plainWords(board ? 'start' : 'flag', board)}". It decides when the script runs.`);
+    paint();
+  };
+  function follow(e) {
+    if (!drag) return;
+    if (e.type === 'keydown') { if (e.key === 'Escape') { e.preventDefault(); letGo(false); } return; }
+    if (e.pointerId !== drag.id) return;
+    if (e.type === 'pointerup') return letGo(true);
+    if (e.type === 'pointercancel') return letGo(false);
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    const gone = Math.hypot(drag.x - drag.x0, drag.y - drag.y0);
+    if (drag.on) { e.preventDefault(); aim(); } else if (drag.hold && gone > 9) letGo(false); else if (!drag.hold && gone > 5) lift();
+  }
+  const grab = (e) => {
+    if (drag || e.button > 0 || !e.isPrimary) return;
+    const chip = e.target.closest('.palette button');
+    const head = !chip && e.target.closest('.script .bk-h');
+    if (!chip && (!head || (e.target.closest('input,select,button') && !e.target.closest('.grip')))) return;
+    const from = chip || head.closest('.bk');
+    const op = chip ? chip.dataset.op : null;
+    const touch = e.pointerType !== 'mouse';
+    const hold = touch && !e.target.closest('.grip');
+    drag = { id: e.pointerId, from, op, touch, hold, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, L: op ? null : from.at.L, i: op ? 0 : from.at.i, hat: HATS.includes(op || from.at.L[from.at.i][0]), to: null };
+    if (hold) drag.wait = setTimeout(() => { if (drag) lift(); }, 260);
+    ['pointermove', 'pointerup', 'pointercancel', 'keydown'].forEach((n) => window.addEventListener(n, follow, true));
   };
   const show = () => { stage.innerHTML = board ? drawBoard(d, M) : drawStage(d, M); };
   const halt = () => { clearInterval(timer); timer = 0; go.textContent = board ? 'Run' : 'Green flag'; reply.hidden = true; };
@@ -541,8 +660,12 @@ USE.blocks = (root, d, done, id) => {
   const cats = [...new Set(d.palette.map((op) => catOf(op, board)))];
   const CAT = board ? { basic: 'Basic', input: 'Input', music: 'Music', radio: 'Radio', loops: 'Loops', logic: 'Logic', vars: 'Variables', math: 'Math', arrays: 'Arrays', pins: 'Pins', mine: 'Functions', control: 'Loops' } : { event: 'Events', motion: 'Motion', looks: 'Looks', sound: 'Sound', control: 'Control', sensing: 'Sensing', data: 'Variables', list: 'Lists', mine: 'My Blocks' };
   const pal = h('div', { class: 'palette' }, ...cats.map((c) => h('div', {}, h('b', {}, CAT[c]), ...d.palette.filter((op) => catOf(op, board) === c).map((op) => h('button', { type: 'button', class: `c-${c}`, 'data-op': op, onclick: () => add(op) }, plainWords(op, board).replace(/%b/, '...').replace(/ ?%[a-z]\d?/g, ' _').trim() + (op === 'ifelse' ? ' else' : ''))))));
+  pal.prepend(h('p', { class: 'small' }, 'Drag a block into place, or press it to add it. On a touch screen, hold a block for a moment, then drag it. To delete a block, drag it back here.'));
   const undo = btn('Start again', () => { if (!undo.sure) { undo.sure = true; undo.textContent = 'Press again to clear your blocks'; return; } undo.sure = false; undo.textContent = 'Start again'; halt(); P = fresh(); slot = held = null; g = 0; save(); goalText(); M = machine(d, {}); show(); paint(); fb.clear(); }, 'quiet');
   box.append(h('div', { class: 'bk-l' }, stage, reply, h('p', { class: 'row' }, go, ...pads, d.work ? '' : btn('Check my program', check, 'chip')), ...sliders, fb, h('p', { class: 'row' }, ...(d.work ? [] : [btn('Give me a hint', () => { if (g < d.goals.length) fb.hmm(d.goals[g].hint); }, 'quiet'), btn('Load a model answer', () => { if (g < d.goals.length) { halt(); P = { ...fresh(), ...cloneBlocks(d.goals[g].a) }; slot = held = null; save(); paint(); fb.hmm('This is one way to do it. Read it from top to bottom, say what each block does, then change one thing.'); } }, 'quiet')]), undo)), h('div', { class: 'bk-r' }, tabs, tool, code, pal));
+  box.addEventListener('pointerdown', grab);
+  box.addEventListener('touchmove', (e) => { if (drag && drag.on) e.preventDefault(); }, { passive: false });
+  box.addEventListener('contextmenu', (e) => { if (drag) e.preventDefault(); });
   root.append(d.work ? '' : ask, box);
   root.blocks = { load: (p) => { P = { ...fresh(), ...cloneBlocks(p) }; paint(); }, check, get: () => P, goal: () => g };
   M = machine(d, {});

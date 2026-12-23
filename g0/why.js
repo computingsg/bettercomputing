@@ -1,4 +1,4 @@
-// The Why page of G0: why Python starts in Secondary 2. Check every row against its source once a year, and when
+// The Why page of G0: why everyone should learn computing from young, and why Python starts in Secondary 2. Check every row against its source once a year, and when
 // England's new computing curriculum is final (due in 2027). Keep what is required apart from what is optional.
 const WHY = {
   checked: 'December 2026',
@@ -14,21 +14,34 @@ const WHY = {
     ['France', '15 to 16', 'The digital science course in the first year of senior high school [names Python](https://education.gouv.fr/media/27383/download).', 'Part of the general and technological path.'],
   ],
 };
+const WHY_ALL = [
+  ['Using a computer is not the same as understanding it', 'You may be quick with apps already. An international study compared Grade 8 students, aged about 14, in seven countries. From 2013 to 2023, far more of them used computers at school every day. But in six of the seven countries, [their digital skills went down](https://www.iea.nl/sites/default/files/2026-02/Compass%2029%20Digital%20Natives%20ICILS%202023_0.pdf). Across the wider study, about three in four could not list one way to check if a website can be trusted. These skills have to be learnt.', 'Try it: [check an AI-style answer](https://computing.sg/bettercomputing/g0/#badang-5) about an old legend.'],
+  ['You can look after yourself and your family', 'In the first half of 2026, people aged 19 and below were [6.6% of scam victims in Singapore](https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf). They lost $2,336 each on average. When you know how a trick works, you have a better chance of noticing it.', 'Try it: [take a scam call apart](https://computing.sg/bettercomputing/g0/#shot-6), and plan a defence that a grandparent would use.'],
+  ['You practise working problems out', 'In computing, you break a problem into parts, try an idea, find the mistake and try again. A [review of 105 studies](https://nifu.brage.unit.no/nifu-xmlui/handle/11250/2639856) found that people who learnt to program also did better in tests of creative thinking and mathematics. The gains were smaller when the other group had different lessons instead of none, and school results changed the least.', 'Try it: [plan a drum beat](https://computing.sg/bettercomputing/g0/#beat) that a stranger can play from your code.'],
+  ['You can make something that helps people', 'A computer does what somebody decided it should do. That person can be you. In G0, you work on a real question for your school: is it too hot to play outside today?', 'Try it: [begin Heat Watch](https://computing.sg/bettercomputing/g0/#heat1).'],
+];
 const whyPage = () => [
-  band('guide', h('h1', {}, 'Why does Python start in Secondary 2?'),
+  band('guide', h('h1', {}, 'Why should everyone learn computing?'),
+    para('You use computers every day, to message friends, take the bus and look things up. Computing shows you how they work, so that you can make better choices and build things of your own.', 'lead'),
+    h('div', { class: 'cols whyall' }, ...WHY_ALL.map(([t, p, go]) => h('div', {}, h('h2', {}, t), para(p), para(go))))),
+  band('guide', h('h2', {}, 'Why start young, and why everyone?'),
+    para('**It is easier to choose when you have tried it.** In a [study in the United States](https://pmc.ncbi.nlm.nih.gov/articles/PMC8640926), children as young as 8 or 9 already believed that girls are less interested than boys in computer science. Girls who believed this were less interested themselves. We think that everyone should have a real try before an idea like that decides for them.'),
+    para('**It is not only for future programmers.** Nurses, designers, shop owners and athletes work with data and computers too. More than half of the tech jobs in Singapore are outside the information and communications industry, as the [front page](https://computing.sg/bettercomputing/#numbers) shows.'),
+    para('**It belongs to general education.** MOE wants [all students](https://www.moe.gov.sg/news/parliamentary-replies/20260910-offering-computing-in-secondary-schools-and-providing-institutional-support-and-dedicated-curriculum-and-pedagogical-resources) to have basic digital and AI literacy, through their subjects and programmes such as Code for Fun. G0 is one way to go further.')),
+  band('guide', h('h2', { id: 'why-python' }, 'Why does Python start in Secondary 2?'),
     para('Most G0 students are 13 or 14. At that age, students in several countries already type short programs. We think that a gentle start is within reach here too, and that it makes later courses easier to begin.', 'lead'),
     para('G0 does not start with Python. Students spend Secondary 1 with drum beats, flowcharts, blocks and sensors. They meet Python in Secondary 2, when they already know what a loop and a choice are.')),
-  band('guide', h('h2', {}, 'When do students elsewhere start?'),
+  band('guide', h('h3', {}, 'When do students elsewhere start?'),
     para(`Look at the last column as well as the age. A few places ask every student to type code, some leave it to schools, and some offer it as an option. We checked these sources in ${WHY.checked}. Ages are approximate.`),
     h('table', { class: 'stack why' }, h('thead', {}, h('tr', {}, ...['Place', 'Age', 'What students do', 'Who it is for'].map((x) => h('th', { scope: 'col' }, x)))),
       h('tbody', {}, ...WHY.places.map(([a, b, c, d]) => h('tr', {}, h('th', { scope: 'row' }, a), h('td', { 'data-l': 'Age' }, b), h('td', { 'data-l': 'What students do', html: rich(c) }), h('td', { 'data-l': 'Who it is for', html: rich(d) })))))),
-  band('guide', h('h2', {}, 'Is it within reach at 13 or 14?'),
+  band('guide', h('h3', {}, 'Is it within reach at 13 or 14?'),
     para('We think so, if the steps are small and nobody has to guess. Two studies support this kind of start.'),
     h('ul', { class: 'pts-list' }, ...[
       '**Read before you write.** In a [study in 13 schools](https://qmro.qmul.ac.uk/xmlui/handle/123456789/57800), 493 students aged 11 to 14 predicted what a program would do, ran it, studied it and changed it before they made their own. They did better in the final test than a comparison group.',
       '**Link the blocks to the words.** In a [study of 60 high school students](https://www.terpconnect.umd.edu/~weintrop/papers/Weintrop&Wilensky_2019_C&E.pdf), those who began with blocks were ahead after five weeks. After ten more weeks of typed code, the lead was gone. What students learn with blocks does not move across by itself.'].map((x) => h('li', { html: rich(x) }))),
     para('So the [first Python lesson](https://computing.sg/bettercomputing/g0/#badang-2) puts the same program side by side, in blocks and in Python. Students begin by matching lines and filling gaps, not with an empty page.')),
-  band('guide', h('h2', {}, 'What does it prepare students for?'),
+  band('guide', h('h3', {}, 'What does it prepare students for?'),
     h('ul', { class: 'pts-list' }, ...[
       '**G3 Computing** uses Python, and [one of its papers](https://moe.gov.sg/-/media/files/secondary/fsbb/syllabus/2024-g3-computing-syllabus.pdf) is a practical exam in it. A student who has met Python before has less that is new on the first day.',
       '**G1 and G2 Computing** on this site use blocks. The same ideas return there: loops, choices, variables and testing.',
@@ -36,8 +49,9 @@ const whyPage = () => [
       '**IB computer science** can be studied [in Python or in Java](https://ibo.org/university-admission/latest-curriculum-updates/computer-science-updates/).',
       '**Other subjects and hobbies.** Python is also useful for a science investigation, a set of data or a small game.'].map((x) => h('li', { html: rich(x) }))),
     para('Nobody needs G0 to take these courses. It is a chance to try programming before choosing subjects for Secondary 3.')),
-  band('guide', h('h2', {}, 'What we do not know yet'),
+  band('guide', h('h3', {}, 'What we do not know yet'),
     h('ul', { class: 'pts-list' }, ...[
+      'The studies on this page do not settle the best age to begin, and most of them were not done in Singapore.',
       'No class has tried these lessons yet, so we cannot say how well they work. A curriculum elsewhere shows what is asked of students, not how much they learn.',
       'We did not find a country that requires Python by name for every student at 13 or 14.',
       'In Singapore, MOE offers Computing as a choice from Secondary 3, and [has no plans](https://www.moe.gov.sg/news/parliamentary-replies/20260910-offering-computing-in-secondary-schools-and-providing-institutional-support-and-dedicated-curriculum-and-pedagogical-resources) to make it a separate subject earlier. G0 is our own course, not an MOE syllabus.'].map((x) => h('li', { html: rich(x) })))),

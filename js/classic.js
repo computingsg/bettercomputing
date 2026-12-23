@@ -5,6 +5,20 @@ const topState = (id) => {
   if (!all[id]) all[id] = { quick: 0, drill: 0, marks: 0, read: 0, lab: 0, did: {} };
   return all[id];
 };
+// In version 95 the G3 topic on control became two: selection and loops, and functions. Work saved before then moves with its task.
+if (topicById('functions') && store.s.top.control && !store.s.split) {
+  const old = store.s.top.control;
+  const now = topState('functions');
+  if (old.lab) now.lab = 1;
+  for (const k of ['ticks', 'said']) {
+    if (!old[k]) continue;
+    now[k] = now[k] || {};
+    if (old[k][2] !== undefined) { now[k][2] = old[k][2]; delete old[k][2]; }
+  }
+  if (old.ticks) { old.old = old.marks; now.marks = (now.ticks[2] || []).length; }
+  if (store.s.paper) for (const k of store.s.paper.keys) if (k[0] === 'control' && k[1] === 2) k[0] = 'functions';
+}
+if (topicById('functions') && !store.s.split) { store.s.split = 1; store.save(); }
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const bin8 = (n) => (n & 255).toString(2).padStart(8, '0');
@@ -110,6 +124,15 @@ const DRILLS = {
     const v = pick([t - 1, t, t + 1, t + 15]);
     const r = v < t ? 'red' : v < t + 10 ? 'amber' : 'green';
     return { exact: true, q: 'What does this program print?', code: `n = ${v}\nif n < ${t}:\n    print("red")\nelif n < ${t + 10}:\n    print("amber")\nelse:\n    print("green")`, a: r, how: `${v} < ${t} is ${v < t ? 'True, so the first branch runs' : `False. ${v} < ${t + 10} is ${v < t + 10 ? 'True, so the second branch runs' : 'also False, so else runs'}`}.` };
+  } },
+  fcall: { n: 'Functions', f() {
+    const [a, b, c] = [rand(2, 9), rand(2, 6), rand(1, 9)];
+    return pick([
+      { q: 'What does this program print?', code: `def cost(n):\n    return n * ${b} + ${c}\n\nprint(cost(${a}))`, a: a * b + c, how: `n is ${a}, so the function returns ${a} × ${b} + ${c} = ${a * b + c}.` },
+      { q: 'What does this program print?', code: `def add(n):\n    return n + ${c}\n\nx = add(${a})\ny = add(x)\nprint(y)`, a: a + 2 * c, how: `The first call returns ${a + c}, which is stored in x. The second call returns ${a + c} + ${c} = ${a + 2 * c}.` },
+      { q: 'What does this program print?', code: `def change(n):\n    n = n + ${c}\n    return n\n\nn = ${a}\nchange(n)\nprint(n)`, a, how: `The n inside the function is local. The value that it returns is not stored, so the n outside is still ${a}.` },
+      { q: 'What does this program print?', code: `def take(a, b):\n    return a - b\n\nprint(take(${a + 10}, ${b}))`, a: a + 10 - b, how: `The arguments go in order: a is ${a + 10} and b is ${b}. ${a + 10} − ${b} = ${a + 10 - b}.` },
+    ]);
   } },
   pylist: { n: 'Lists and dictionaries', f() {
     const L = Array.from({ length: 5 }, () => rand(2, 30));
@@ -331,7 +354,7 @@ function examSet(root, items, id) {
       b.textContent = scheme.hidden ? 'Show mark scheme' : 'Hide mark scheme';
     }, 'chip');
     const note = h('p', { class: 'small', hidden: true }, 'Try an answer first. It helps you remember. Press again to see the mark scheme anyway.');
-    return h('li', {}, h('p', { html: rich(x.q).replace(/\n/g, '<br>') + ` <span class="pts">[${x.s.length}]</span>` }), x.blocks ? blockView(x.blocks) : '', ta, h('p', { class: 'row' }, b), note, scheme);
+    return h('li', {}, h('p', { html: rich(x.q).replace(/\n/g, '<br>') + ` <span class="pts">[${x.s.length}]</span>` }), x.code ? h('pre', { class: 'answer', html: codeLines(x.code, true) }) : '', x.blocks ? blockView(x.blocks) : '', ta, h('p', { class: 'row' }, b), note, scheme);
   })), sum);
   show();
 }
@@ -996,6 +1019,51 @@ USE.slice = (root, d, done) => {
   draw();
 };
 
+// Follow a program with a function: press the line that runs next.
+USE.calls = (root, d, done) => {
+  const code = ['def to_dollars(ringgit):', '    dollars = ringgit / 3.20', '    return round(dollars, 2)', '', 'shoes = to_dollars(160)', 'lunch = to_dollars(48)', 'print(shoes, lunch)'];
+  // [line, what the main program has stored, what the function has stored (null: it is not running), what happened]
+  const run = [
+    [1, {}, null, 'Python reads the definition and remembers the name `to_dollars`. It does **not** run lines 2 and 3 yet.'],
+    [5, {}, { ringgit: 160 }, 'Line 5 calls the function. 160 goes into the parameter `ringgit`. Line 5 must wait for the answer.'],
+    [2, {}, { ringgit: 160, dollars: 50 }, '`dollars` is a local variable. It exists only inside this call.'],
+    [3, { shoes: 50 }, null, 'The function sends back 50.0. Its local variables are gone, and line 5 stores the answer in `shoes`.'],
+    [6, { shoes: 50 }, { ringgit: 48 }, 'Line 6 calls the same function with a new value. This time `ringgit` is 48.'],
+    [2, { shoes: 50 }, { ringgit: 48, dollars: 15 }, 'The same steps run again, with a new `dollars`.'],
+    [3, { shoes: 50, lunch: 15 }, null, 'The function sends back 15.0, and line 6 stores it in `lunch`.'],
+    [7, { shoes: 50, lunch: 15 }, null, 'The program shows `50.0 15.0`. Seven lines of code, but Python went into the function twice.'],
+  ];
+  const why = (want, got) => {
+    if (want === 1) return 'Python starts at the top.';
+    if (want === 5) return 'Lines 2 and 3 belong to the function, and nothing has called it yet. Find the first line after the function.';
+    if (want === 2) return got === 1 ? 'The definition has been read already. The call goes straight to the first line **inside** the function.' : 'The line that called the function is waiting. Go to the first line **inside** the function.';
+    if (want === 3) return 'The function has not finished. Go to its next line.';
+    return got < 4 ? 'The function has returned, so Python goes back to the main program.' : `Line ${want === 6 ? 5 : 6} has finished. Go to the line below it.`;
+  };
+  let at = 0;
+  const fb = feedback();
+  const view = h('div', { class: 'answer hl calls' });
+  const names = h('div', { class: 'callsee', role: 'status' });
+  const show = (o) => (Object.keys(o).length ? h('ul', {}, ...Object.entries(o).map(([k, v]) => h('li', {}, h('code', {}, `${k} = ${v}${k === 'ringgit' ? '' : '.0'}`)))) : h('p', {}, 'nothing yet'));
+  const draw = () => {
+    const now = run[at - 1];
+    view.replaceChildren(...code.map((t, i) => (t ? h('button', { type: 'button', class: now && now[0] === i + 1 ? 'on' : '', disabled: at === run.length, 'aria-label': `Line ${i + 1}: ${t.trim()}`, onclick: () => press(i + 1) }, h('i', { 'aria-hidden': 'true' }, i + 1), h('code', { html: paintPython(t).trimEnd() })) : h('p', { class: 'gapline', 'aria-hidden': 'true' }))));
+    names.replaceChildren(h('div', {}, h('b', {}, 'Main program'), show(now ? now[1] : {})), h('div', { class: now && now[2] ? '' : 'off' }, h('b', {}, 'Inside to_dollars'), now && now[2] ? show(now[2]) : h('p', {}, 'not running')));
+  };
+  const press = (n) => {
+    const want = run[at][0];
+    if (n !== want) return fb.hmm(why(want, n));
+    at++;
+    draw();
+    fb.good(run[at - 1][3]);
+    if (at === run.length) { again.hidden = false; done(); } else view.children[n - 1].focus({ preventScroll: true });
+  };
+  const again = btn('Go through it again', () => { at = 0; again.hidden = true; fb.clear(); draw(); }, 'quiet');
+  again.hidden = true;
+  root.append(view, names, fb, h('p', { class: 'row' }, again));
+  draw();
+};
+
 // Move the time and watch which lines of the program run.
 USE.park = (root, d, done) => {
   const goals = [['Find the **longest** stay that is free.', 10], ['Find the **longest** stay that costs $1.80.', 90], ['Find the **shortest** stay that costs $2.40.', 91]];
@@ -1121,7 +1189,13 @@ function topicPage(t) {
   const put = (id) => parts.find((p) => p[0] === id)[3].at(-1);
   quickCheck(put('quick'), t.quick, t.id);
   if (t.drill) drill(put('drill'), t.drill, t.id);
-  if (t.lab) codeLab(put('lab'), t.lab, () => { topState(t.id).lab = 1; store.save(); }, 't-' + t.id);
+  // A lab has its own `id` when it replaced an older one, or its own `sid` when it came from another topic, so that saved code stays with its task.
+  if (t.lab) codeLab(put('lab'), t.lab, () => { topState(t.id).lab = 1; store.save(); }, t.lab.sid || 't-' + t.id + (t.lab.id ? '-' + t.lab.id : ''));
+  if (t.more) {
+    const box = h('div', { class: 'act' });
+    parts.find((p) => p[0] === 'lab')[3].push(h('h3', { class: 'gap' }, 'One more, for extra practice'), box);
+    codeLab(box, t.more, () => {}, t.more.sid);
+  }
   examSet(put('exam'), t.exam, t.id);
   const jump = (id) => (e) => { e.preventDefault(); const el = document.getElementById('c-' + id); el.scrollIntoView(); el.focus({ preventScroll: true }); const m = e.currentTarget.closest('details'); if (m && innerWidth < 1101) m.open = false; };
   const toc = h('details', { class: 'toc', open: innerWidth > 1100 }, h('summary', {}, 'On this page'), h('ol', {}, ...parts.map(([id, no, name]) => h('li', {}, h('a', { href: '#topic-' + t.id, onclick: jump(id) }, no ? no + ' ' : '', name)))));
@@ -1133,6 +1207,7 @@ function topicPage(t) {
     h('header', { class: 'c-head' }, h('div', { class: 'wrap' }, h('p', { class: 'crumb' }, h('a', { href: '#topics' }, 'All topics'), ` / ${UNITS[t.unit].n}`), h('h1', {}, `${n}. ${t.title}`), para(t.intro, 'lead'), h('p', { class: 'small' }, LV.root ? `${LV.name} Computing ${t.ref}.` : `G3 Computing ${t.ref}. IB ${t.ib}.`))),
     h('div', { class: 'c-page wrap' }, toc, h('div', { class: 'c-body' },
       h('section', { class: 'case' + (PICS.includes(t.id) ? '' : ' plain') }, PICS.includes(t.id) ? h('img', { src: `../img/c-${LV.pic || ''}${t.id}.jpg`, alt: c.alt, width: 1280, height: 853 }) : null, h('div', {}, h('h2', {}, c.t), para(c.p), h('p', {}, h('b', {}, c.q)), h('p', { class: 'row' }, btn('Compare your idea', (e) => { think.hidden = !think.hidden; e.currentTarget.setAttribute('aria-expanded', !think.hidden); }, 'chip')), think)),
+      t.zero ? h('p', { class: 'fromzero noprint' }, h('b', {}, 'New to Python? '), 'Do these first: ', h('a', { href: '../python/#lesson-' + t.zero[1] }, `${t.zero[0]} of Python from zero`), '. They teach the same ideas in small steps.') : '',
       h('section', { class: 'goals' }, h('h2', {}, 'Learning outcomes'), h('ul', { class: 'pts-list' }, ...t.outcomes.map((o) => h('li', {}, o)))),
       ...parts.map(([id, no, name, kids]) => h('section', { class: 'c-sec', id: 'c-' + id, tabindex: '-1' }, h('h2', {}, no ? h('span', { class: 'no' }, no) : null, name), ...kids)),
       h('p', { class: 'row noprint' }, st ? h('a', { class: 'chip', href: '#' + st.id }, (t.near ? 'See a related idea, machine learning, in the Story edition: ' : 'See this idea in the Story edition: ') + st.place) : LV.root && SAGA.episodes.some((e) => e.id === t.id) ? h('a', { class: 'chip', href: '#ep-' + t.id }, 'See this idea in the Story edition') : '', btn('Print this topic', () => window.print(), 'quiet')))),

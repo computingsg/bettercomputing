@@ -5,7 +5,7 @@ Computing courses for students in Singapore: G0 (Secondary 1 and 2), G1, G2 and 
 G3 comes in two editions, and a **Story | Classic** switch at the top of every page moves between them:
 
 - **Story: "How Ah?"** A journey through ten everyday places. "How ah?" is Singlish for "how does it work?"
-- **Classic: "Better G3 Computing"** Sixteen G3 topics in syllabus order, plus a guided project and practice papers. Each topic has notes, worked examples, working models, practice questions and structured questions with mark schemes.
+- **Classic: "Better G3 Computing"** Seventeen G3 topics in syllabus order, plus a guided project and practice papers. Each topic has notes, worked examples, working models, practice questions and structured questions with mark schemes.
 
 ## The Story edition
 
@@ -102,7 +102,8 @@ Multiple-choice options, at every level, must not give the answer away:
 1. Add an object to `TOPICS` and a case to `CASES` in `g3/topics.js`, copying the shape of an existing topic.
 2. Set `story` to the id of the matching Story stop, so the switch knows where to go.
 3. Add `img/c-<id>.jpg` (1280 by 853) and `img/c-<id>-s.jpg` (480 by 320), then add the id to `PICS`. Until the id is in `PICS`, the topic shows a plain numbered tile.
-4. Raise the version, as below.
+4. If the topic replaces or splits an older one, keep the old topic's id, and give a lab that moved its old `sid` and a new lab its own `id`, so that saved programs stay with their task. `js/classic.js` moves the ticks (see `store.s.split`).
+5. Raise the version, as below.
 
 ## Raise the version
 

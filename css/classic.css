@@ -199,3 +199,7 @@ table.plain{width:auto;margin:10px 0 18px}.plain th,.plain td{text-align:center;
 .flowpic{overflow-x:auto;margin:14px 0}
 .flowpic svg{width:100%;height:auto;display:block}
 @media(max-width:359px){[data-edition=classic]:not([data-level=g0]) .brand{font-size:15.8px}[data-edition=classic]:not([data-level=g0]) .brand img{display:none!important}}
+.fromzero{border-left:5px solid var(--mango);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 16px}
+.calls button{display:flex;gap:14px;width:100%;min-height:44px;align-items:center;text-align:left;background:none;border:0;border-left:5px solid transparent;border-radius:0;color:#e8fbf5;padding:3px 16px}.calls button:not(:disabled):hover{background:#1d4d49}.calls button:focus-visible{outline:3px solid var(--mango);outline-offset:-3px}
+.calls button.on{background:#1d4d49;border-color:var(--mango)}.calls button code{display:inline;opacity:1;padding:0;border:0;background:none}.calls i{font-style:normal;opacity:.7;min-width:1ch}.calls .gapline{height:14px;margin:0}
+.callsee{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.callsee>div{border:2px solid var(--line);border-radius:12px;padding:12px 14px}.callsee p,.callsee ul{margin:6px 0 0;padding:0;list-style:none}.callsee .off{border-style:dashed;color:var(--mute)}

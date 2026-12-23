@@ -1,7 +1,7 @@
 // Pages for the level subsites (G1, G2 and H2). Each has its own topics.js and uses the Classic pages.
 const main = document.getElementById('main');
 const band = (cls, ...kids) => h('section', { class: 'band ' + cls }, h('div', { class: 'wrap' }, ...kids));
-delete classicPages.practical;
+if (typeof PRACTICAL === 'undefined') delete classicPages.practical;
 classicPages.syllabus = () => [
   band('guide', h('h1', {}, `Teaching ${LEVEL.name} Computing`), ...LEVEL.teach.map((t) => para(t)),
     h('div', { class: 'cols' }, ...LEVEL.notes.map(([a, l]) => h('div', {}, h('h3', {}, a), h('ul', {}, ...l.map((x) => h('li', { html: rich(x) }))))))),

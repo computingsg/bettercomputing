@@ -34,6 +34,7 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | `content/topics.js` | The Classic topics and project: cases, notes, questions and key terms |
 | `content/paper.js`, `content/practical.js` | The written and practical practice papers |
 | `js/classic.js` | Classic pages, working models, practice generators and the edition switch |
+| `<level>/paper.js`, `js/exam.js` | A level's own practice papers (G2 so far), and the page that runs and marks its practical |
 | `js/classic-more.js` | Lookups, Goal Seek, charts, the project and the practice papers |
 | `g1/`, `g2/`, `h2/` | The G1, G2 and H2 (A-Level) courses: `topics.js` holds the content, `level.js` the settings and Teachers page text |
 | `g0/`, `js/g0.js`, `css/g0.css` | The G0 course (Secondary 1 and 2): `units.js` holds the lessons and the eight threads, `level.js` the review date, the watch list and the change log |

@@ -1,0 +1,103 @@
+// The practical paper for the level subsites. <level>/paper.js holds PRACTICAL: { mins, about, extra, tasks: [{ title, intro, parts: [part] }] }.
+// A part: { id, use, title, intro, todo: [text], d, marks: [[what is checked, marks, test]], answer }. Nothing is marked until the learner finishes.
+// Each tool has ui(root, part, work, save), and facts(part, work), which gives the value that every test receives.
+const EXAM = {
+  // Spreadsheet. A test receives T(changes, cell): the value of a cell after some other cells change, and the cells themselves.
+  sheet: {
+    begin: (x) => ({ cells: { ...x.d.cells } }),
+    ui: (root, x, work, save) => root.append(sheetUI(work.cells, { cols: x.d.cols, rows: x.d.rows, copy: x.d.copy, start: x.d.start, id: 'xs-' + x.id, head: (c, n) => x.d.heads.includes(c) || x.d.heads.includes(String(n)) || x.d.heads.includes(c + n) }, save)),
+    facts: (x, work) => [(over, k) => { try { return calcAll({ ...work.cells, ...over })(k); } catch (e) { return NaN; } }, work.cells],
+  },
+  // Drawing with shapes. A test receives the shapes, back to front.
+  vector: {
+    begin: () => ({ L: [], n: 0 }),
+    ui: (root, x, work, save) => USE.vector(root, { ...x.d, goals: [], work, save }, () => {}),
+    facts: (x, work) => [work.L],
+  },
+  // A document with paragraphs. A test receives the paragraphs, with the header and the page number.
+  doc: {
+    begin: () => ({}),
+    ui: (root, x, work, save) => USE.doc(root, { ...x.d, goals: [], work, save }, () => {}),
+    facts: (x, work) => [Object.assign((work.paras || x.d.paras.map((p) => ({ left: 0, first: 0, tab: 0, brk: '', cols: 1, wide: false, ...p }))).slice(), { head: work.head || '', num: work.num || 0 })],
+  },
+  // Brightness and contrast. A test receives the measurements of the photo.
+  tone: {
+    begin: () => ({ b: 0, c: 0 }),
+    ui: (root, x, work, save) => USE.tone(root, { goals: [], work, save }, () => {}),
+    facts: (x, work) => [work],
+  },
+  // Blocks. A test receives T(plan, parts): a rehearsal of the program, and the program itself.
+  blocks: {
+    begin: () => ({ code: null }),
+    ui: (root, x, work, save) => USE.blocks(root, { ...x.d, id: x.id, goals: [], work, save }, () => {}, 'exam'),
+    facts: (x, work) => {
+      const P = cloneBlocks(work.code || { ...Object.fromEntries(Object.keys(x.d.sprites || { board: {} }).map((n) => [n, []])), ...x.d.start });
+      return [(plan = {}, parts = {}) => { const M = rehearse({ ...x.d, ...parts }, parts.scripts ? { ...P, ...parts.scripts } : P, plan); if (M.error) throw new Error(M.error); return M; }, P];
+    },
+  },
+  // Choices and short answers. d.fields: [{ q, opts or unit, a, why }]. Each field carries its own marks.
+  fields: {
+    begin: () => ({ v: {} }),
+    ui: (root, x, work, save) => root.append(h('ol', { class: 'fields' }, ...x.d.fields.map((f, i) => {
+      const id = `xf-${x.id}-${i}`;
+      const set = (e) => { work.v[i] = e.target.value; save(); };
+      const box = f.opts ? h('select', { id, onchange: set }, h('option', { value: '' }, 'Choose'), ...f.opts.map((o) => h('option', { value: o, selected: work.v[i] === o }, o))) : h('input', { id, type: 'text', autocomplete: 'off', autocapitalize: 'off', value: work.v[i] || '', oninput: set });
+      return h('li', {}, h('label', { for: id, html: rich(f.q) + ` <span class="pts">[${f.m}]</span>` }), h('span', { class: 'row' }, box, f.unit || ''));
+    }))),
+    facts: (x, work) => [work.v],
+  },
+};
+const examMarks = (x) => (x.use === 'fields' ? x.d.fields.map((f, i) => [f.short, f.m, (v) => [].concat(f.a).some((a) => norm(a) === norm(v[i] || ''))]) : x.marks);
+const examParts = () => PRACTICAL.tasks.flatMap((t) => t.parts);
+const examTotal = (parts) => parts.reduce((n, x) => n + examMarks(x).reduce((a, m) => a + m[1], 0), 0);
+function examMark(x, work) {
+  const facts = EXAM[x.use].facts(x, work);
+  return examMarks(x).map(([t, n, test]) => { let ok = false; try { ok = test(...facts) === true; } catch (e) { /* the work stops with an error, so it does not earn this mark */ } return [t, n, ok]; });
+}
+
+classicPages.practical = () => {
+  clearInterval(paperClock);
+  const P = store.s.prac;
+  const all = examParts();
+  const total = examTotal(all);
+  if (!P) {
+    const timed = h('input', { type: 'checkbox', id: 'timed', checked: true });
+    return [band('', h('h1', {}, 'Practical paper'), para(`${PRACTICAL.about} ${total} marks in ${PRACTICAL.mins} minutes.`), para('You can try your work as often as you like, but nobody tells you whether it is right until you finish. Then it is marked for you.'),
+      h('ul', { class: 'pts-list' }, ...PRACTICAL.tasks.map((t) => h('li', {}, `${t.title}: ${examTotal(t.parts)} marks`))),
+      para(PRACTICAL.extra, 'small'), h('p', { class: 'row' }, timed, h('label', { for: 'timed' }, 'Use a timer')), h('p', { class: 'row' }, btn('Start the practical', () => {
+        store.s.prac = { mins: timed.checked ? PRACTICAL.mins : 0, start: Date.now(), end: 0, work: Object.fromEntries(all.map((x) => [x.id, EXAM[x.use].begin(x)])), res: null };
+        store.save();
+        route();
+      }, 'go'), h('a', { class: 'chip', href: '#paper' }, 'Written papers')))];
+  }
+  if (P.end) {
+    const sum = (r) => r.reduce((n, m) => n + (m[2] ? m[1] : 0), 0);
+    const m = Math.max(1, Math.round((P.end - P.start) / 60000));
+    const again = btn('Clear and start again', () => {
+      if (!again.sure) { again.sure = true; again.textContent = 'This clears your work. Press again'; return; }
+      store.s.prac = null;
+      store.save();
+      route();
+    }, 'chip');
+    return [band('', h('h1', {}, 'Practical paper: your result'), h('p', { class: 'mark' }, `${all.reduce((n, x) => n + sum(P.res[x.id]), 0)} out of ${total} marks. You took ${m} ${m === 1 ? 'minute' : 'minutes'}.`),
+      ...all.map((x) => h('section', { class: 'lab-box' }, h('h2', {}, `${x.title}: ${sum(P.res[x.id])} of ${examTotal([x])}`),
+        h('table', { class: 'plain' }, h('tbody', {}, ...P.res[x.id].map((r) => h('tr', {}, h('td', { html: rich(r[0]) }), h('td', { class: r[2] ? '' : 'low' }, `${r[2] ? r[1] : 0} of ${r[1]}`))))),
+        h('details', {}, h('summary', {}, 'Show one correct answer'), x.use === 'blocks' ? h('div', {}, ...Object.entries(x.answer).flatMap(([n, S]) => [h('h3', {}, n), ...S.map((s) => blockView(s))])) : h('ul', { class: 'pts-list' }, ...(x.answer || x.d.fields.map((f) => `**${f.short}:** ${[].concat(f.a)[0]}${f.unit ? ' ' + f.unit : ''}. ${f.why}`)).map((a) => h('li', { html: rich(a) })))))),
+      h('p', { class: 'row' }, again, btn('Print', () => window.print(), 'quiet'), h('a', { class: 'chip', href: '#paper' }, 'Written papers')))];
+  }
+  const [clock, over, start] = paperTimer(P);
+  const finish = btn('Finish and mark', () => {
+    if (!finish.sure) { finish.sure = true; finish.textContent = 'Finish now? Press again to mark'; return; }
+    P.res = Object.fromEntries(all.map((x) => [x.id, examMark(x, P.work[x.id])]));
+    P.end = Date.now();
+    store.save();
+    route();
+  }, 'go');
+  start();
+  return [band('', h('h1', {}, 'Practical paper'), h('p', { class: 'timer' }, clock, ` ${total} marks`), over,
+    ...PRACTICAL.tasks.flatMap((t) => [h('h2', { class: 'gap' }, `${t.title} [${examTotal(t.parts)}]`), para(t.intro), ...t.parts.map((x) => {
+      const box = h('div', { class: 'act' });
+      EXAM[x.use].ui(box, x, P.work[x.id], () => store.save());
+      return h('section', { class: 'lab-box' }, h('h3', {}, `${x.title} [${examTotal([x])}]`), x.intro ? para(x.intro) : '', x.todo ? h('ol', { class: 'pts-list' }, ...x.todo.map((q) => h('li', { html: rich(q) }))) : '', box);
+    })]), h('p', { class: 'row' }, finish))];
+};

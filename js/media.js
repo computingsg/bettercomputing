@@ -96,9 +96,10 @@ function vecShape(o, sel) {
   return `<g transform="translate(${o.x} ${o.y})" ${sel ? 'opacity=".75"' : ''}>${mask}<rect x="-400" y="-400" width="1200" height="1100" fill="${o.fill}" mask="url(#${i})"/></g>`;
 }
 USE.vector = (root, d, done) => {
-  let L = [];
+  // d.work and d.save: a practical paper keeps the drawing and gives no feedback.
+  let L = d.work ? d.work.L : [];
   let sel = [];
-  let n = 0;
+  let n = d.work ? d.work.n : 0;
   const pic = h('div', { class: 'stage vec' });
   if (d.back) pic.style.background = d.back;
   const layers = h('ol', { class: 'layers', 'aria-label': 'Objects, front first' });
@@ -107,6 +108,7 @@ USE.vector = (root, d, done) => {
   const draw = () => {
     pic.innerHTML = `<svg viewBox="0 0 400 300" role="img" aria-label="Drawing with ${L.length} objects">${L.map((o) => `<g data-o="${o.id}">${vecShape(o, sel.includes(o.id))}</g>`).join('')}</svg>`;
     layers.replaceChildren(...L.slice().reverse().map((o) => h('li', {}, h('button', { type: 'button', 'aria-pressed': String(sel.includes(o.id)), onclick: () => toggle(o.id) }, h('i', { style: `background:${o.fill}` }), o.name))));
+    if (d.work) { Object.assign(d.work, { L, n }); d.save(); }
   };
   const range = (o, label, k, lo, hi) => h('label', { class: 'dial' }, label, h('input', { type: 'range', min: lo, max: hi, value: o[k] ?? 0, oninput: (e) => { o[k] = +e.target.value; draw(); } }));
   const panel = () => {
@@ -132,7 +134,7 @@ USE.vector = (root, d, done) => {
   const toggle = (id) => { sel = sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id].slice(-2); draw(); panel(); };
   pic.addEventListener('click', (e) => { const g = e.target.closest('[data-o]'); if (g) toggle(+g.dataset.o); else { sel = []; draw(); panel(); } });
   const t = tasks(root, d.goals.map((g) => ({ ...g, ok: () => g.test(L) })), done, d.end || 'Now design one of your own.');
-  root.append(t.ask, h('p', { class: 'row' }, h('span', {}, 'Add'), ...Object.keys(SHAPES).map((k) => btn(k, () => { L.push({ id: ++n, kind: k, name: `${k} ${n}`, x: 200, y: 150, w: 100, h: 100, a: 0, fill: '#1f5fae' }); sel = [n]; draw(); panel(); }, 'chip'))), h('div', { class: 'vecs' }, pic, h('div', {}, h('p', { class: 'small' }, 'Front'), layers, h('p', { class: 'small' }, 'Back'))), props, h('p', { class: 'row' }, btn('Check my drawing', () => t.check(), 'go'), t.hint), t.fb);
+  root.append(d.work ? '' : t.ask, h('p', { class: 'row' }, h('span', {}, 'Add'), ...Object.keys(SHAPES).map((k) => btn(k, () => { L.push({ id: ++n, kind: k, name: `${k} ${n}`, x: 200, y: 150, w: 100, h: 100, a: 0, fill: '#1f5fae' }); sel = [n]; draw(); panel(); }, 'chip'))), h('div', { class: 'vecs' }, pic, h('div', {}, h('p', { class: 'small' }, 'Front'), layers, h('p', { class: 'small' }, 'Back'))), props, ...(d.work ? [] : [h('p', { class: 'row' }, btn('Check my drawing', () => t.check(), 'go'), t.hint), t.fb]));
   root.vec = { put: (x) => { L = x.map((o) => ({ id: ++n, name: 'x', a: 0, ...o })); sel = []; draw(); panel(); } };
   draw();
   panel();
@@ -214,9 +216,9 @@ USE.frames = (root, d, done) => {
 
 /* ---------- Document layout. d: { title, paras: [text], goals: [{ q, test(state), why, hint }] } ---------- */
 USE.doc = (root, d, done) => {
-  const S = d.paras.map((p) => ({ left: 0, first: 0, tab: 0, brk: '', cols: 1, wide: false, ...p }));
-  S.head = '';
-  S.num = 0;
+  const S = (d.work && d.work.paras) || d.paras.map((p) => ({ left: 0, first: 0, tab: 0, brk: '', cols: 1, wide: false, ...p }));
+  S.head = (d.work && d.work.head) || '';
+  S.num = (d.work && d.work.num) || 0;
   let at = 0;
   const pages = h('div', { class: 'pages' });
   const tools = h('div', { class: 'props' });
@@ -232,6 +234,7 @@ USE.doc = (root, d, done) => {
     });
     out.forEach((p, i) => p.append(h('p', { class: 'pgf' }, S.num ? String(S.num + i) : '')));
     pages.replaceChildren(...out);
+    if (d.work) { Object.assign(d.work, { paras: S, head: S.head, num: S.num }); d.save(); }
     const p = S[at];
     const step = (label, k, lo, hi, unit) => h('span', { class: 'stepper' }, `${label} `, h('button', { type: 'button', class: 'mini', 'aria-label': `${label} less`, onclick: () => { p[k] = Math.max(lo, p[k] - 1); draw(); } }, '−'), h('output', {}, `${p[k]}${unit}`), h('button', { type: 'button', class: 'mini', 'aria-label': `${label} more`, onclick: () => { p[k] = Math.min(hi, p[k] + 1); draw(); } }, '+'));
     const flip = (label, on, f) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(on), onclick: () => { f(); draw(); } }, label);
@@ -241,7 +244,7 @@ USE.doc = (root, d, done) => {
   };
   const t = tasks(root, d.goals.map((g) => ({ ...g, ok: () => g.test(S) })), done, d.end);
   draw();
-  root.append(t.ask, tools, pages, h('p', { class: 'row' }, btn('Check the layout', () => t.check(), 'go'), t.hint), t.fb);
+  root.append(...(d.work ? [tools, pages] : [t.ask, tools, pages, h('p', { class: 'row' }, btn('Check the layout', () => t.check(), 'go'), t.hint), t.fb]));
   root.doc = { S, draw };
 };
 
@@ -318,7 +321,7 @@ USE.tone = (root, d, done) => {
   const base = g.getImageData(0, 0, W, H);
   const out = h('canvas', { width: W, height: H, role: 'img', 'aria-label': 'Four friends around a camp fire at night' });
   const q = out.getContext('2d');
-  const T = { b: 0, c: 0, face: 0, white: 0, black: 0 };
+  const T = d.work || { b: 0, c: 0, face: 0, white: 0, black: 0 };
   const o = h('p', { class: 'mark', role: 'status' });
   const paint = () => {
     const im = q.createImageData(W, H);
@@ -343,8 +346,8 @@ USE.tone = (root, d, done) => {
     T.black = Math.round(1000 * black / (W * H)) / 10;
     o.textContent = `Faces: ${T.face} out of 255. Lost to white: ${T.white}%. Lost to black: ${T.black}%.`;
   };
-  const dial = (label, k, lo, hi) => { const v = h('output', {}, '0'); return h('label', { class: 'dial' }, h('span', {}, `${label} `, v), h('input', { type: 'range', min: lo, max: hi, value: 0, oninput: (e) => { T[k] = +e.target.value; v.textContent = (T[k] > 0 ? '+' : '') + T[k]; paint(); } })); };
+  const dial = (label, k, lo, hi) => { const v = h('output', {}, T[k] > 0 ? '+' + T[k] : T[k]); return h('label', { class: 'dial' }, h('span', {}, `${label} `, v), h('input', { type: 'range', min: lo, max: hi, value: T[k], oninput: (e) => { T[k] = +e.target.value; v.textContent = (T[k] > 0 ? '+' : '') + T[k]; paint(); if (d.work) d.save(); } })); };
   const t = tasks(root, d.goals.map((x) => ({ ...x, ok: () => x.test(T) })), done, d.end);
   paint();
-  root.append(t.ask, h('div', { class: 'stage pxl' }, out), dial('Brightness', 'b', -50, 150), dial('Contrast', 'c', -30, 50), o, h('p', { class: 'row' }, btn('Check the photo', () => t.check(), 'go'), t.hint), t.fb);
+  root.append(d.work ? '' : t.ask, h('div', { class: 'stage pxl' }, out), dial('Brightness', 'b', -50, 150), dial('Contrast', 'c', -30, 50), o, ...(d.work ? [] : [h('p', { class: 'row' }, btn('Check the photo', () => t.check(), 'go'), t.hint), t.fb]));
 };

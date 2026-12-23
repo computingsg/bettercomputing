@@ -196,6 +196,8 @@ const ART = {
   pebble: '<path d="M0-13 14 9-14 9z" fill="#2a7f8f" stroke="#14233b" stroke-width="2" stroke-linejoin="round"/><path d="M0-13 3 9" stroke="#fff" stroke-width="2"/>',
   hand: '<path d="M-24 4q-2-8 6-7l8 3v-14q0-5 4-5t4 5v-3q0-5 4-5t4 5v3q0-4 4-4t4 4v5q0-3 4-3t4 4v14q0 16-18 16h-6q-8 0-12-7z" fill="#e8b98d" stroke="#14233b" stroke-width="2" stroke-linejoin="round"/>',
   van: '<path d="M-30-14h38l16 13v14h-54z" fill="#fff" stroke="#14233b" stroke-width="2"/><path d="M8-10v9h12z" fill="#7cc4e8"/><path d="M-28 2H6" stroke="#13837a" stroke-width="5"/><circle cx="-16" cy="14" r="6" fill="#14233b"/><circle cx="12" cy="14" r="6" fill="#14233b"/>',
+  arrow: '<path d="M-26 0H18" stroke="#8a5a2b" stroke-width="4"/><path d="M16-7 30 0 16 7z" fill="#14233b"/><path d="M-28-8-16 0-28 8-22 0z" fill="#c8402b" stroke="#c8402b" stroke-width="2"/>',
+  target: '<g stroke="#14233b"><circle r="28" fill="#fff" stroke-width="2"/><circle r="20" fill="#1f5fae" stroke="none"/><circle r="12" fill="#d8452f" stroke="none"/><circle r="5" fill="#ffc02e" stroke="none"/></g>',
   guide: '<circle cy="-14" r="13" fill="#e8b98d"/><path d="M-14-16a14 14 0 0 1 28 0l-4-4h-20z" fill="#14233b"/><path d="M-15 24q0-24 15-24t15 24z" fill="#13837a"/><circle cx="-5" cy="-13" r="1.8"/><circle cx="5" cy="-13" r="1.8"/><path d="M-4-7q4 4 8 0" fill="none" stroke="#14233b" stroke-width="1.6"/>',
 };
 const DROPS = {
@@ -265,7 +267,7 @@ USE.blocks = (root, d, done, id) => {
   const fresh = () => cloneBlocks({ ...Object.fromEntries(names.map((n) => [n, []])), ...d.start });
   const key = `b-${id}-${d.id}`;
   let P = fresh();
-  try { if (store.s.code[key]) P = { ...P, ...JSON.parse(store.s.code[key]) }; } catch (e) { /* saved work unreadable: begin again */ }
+  if (d.work) { if (d.work.code) P = d.work.code; } else try { if (store.s.code[key]) P = { ...P, ...JSON.parse(store.s.code[key]) }; } catch (e) { /* saved work unreadable: begin again */ }
   let who = d.edit || names[0];
   let g = 0;
   let slot = null; // { list, i }: where the next block goes
@@ -280,7 +282,7 @@ USE.blocks = (root, d, done, id) => {
   const tool = h('p', { class: 'row bk-tools', hidden: true });
   const reply = h('p', { class: 'row', hidden: true });
   const vars = () => [...new Set([...Object.keys(d.vars || {}), ...Object.values(P).flatMap(function f(x) { return Array.isArray(x) ? (['set', 'random', 'calc', 'for', 'lget', 'llen'].includes(x[0]) ? [x[1]] : []).concat(...x.map(f)) : []; })])];
-  const save = () => { store.s.code[key] = JSON.stringify(P); store.save(); };
+  const save = () => { if (d.work) { d.work.code = P; d.save(); return; } store.s.code[key] = JSON.stringify(P); store.save(); };
   const list = (vals, now, label, set) => h('select', { 'aria-label': label, onchange: (e) => { set(e.target.value); save(); } }, ...[...new Set([...vals, now])].map((v) => h('option', { value: v, selected: v === now }, v || '(choose)')));
   const free = (now, label, set) => h('input', { type: 'text', value: String(now), 'aria-label': label, size: Math.max(2, String(now).length), autocomplete: 'off', autocapitalize: 'off', list: 'names-' + key, oninput: (e) => { const v = e.target.value; e.target.size = Math.max(2, v.length); set(v.trim() !== '' && !isNaN(+v) ? +v : v); save(); } });
   const condUI = (c, set) => {
@@ -431,8 +433,8 @@ USE.blocks = (root, d, done, id) => {
   const CAT = { event: 'Events', motion: 'Motion', looks: board ? 'Display' : 'Looks', sound: 'Sound', control: 'Control', sensing: 'Sensing', data: 'Variables', list: 'Lists', mine: 'My blocks', pins: 'Pins', radio: 'Radio' };
   const pal = h('div', { class: 'palette' }, ...cats.map((c) => h('div', {}, h('b', {}, CAT[c]), ...d.palette.filter((op) => DEF[op][0] === c).map((op) => h('button', { type: 'button', class: `c-${c}`, 'data-op': op, onclick: () => add(op) }, DEF[op][1].replace(/%b/, '...').replace(/ ?%[a-z]/g, ' _').trim() + (op === 'ifelse' ? ' else' : ''))))));
   const undo = btn('Start again', () => { if (!undo.sure) { undo.sure = true; undo.textContent = 'Press again to clear your blocks'; return; } undo.sure = false; undo.textContent = 'Start again'; halt(); P = fresh(); slot = held = null; g = 0; save(); goalText(); M = machine(d, {}); show(); paint(); fb.clear(); }, 'quiet');
-  box.append(h('div', { class: 'bk-l' }, stage, reply, h('p', { class: 'row' }, go, ...pads, btn('Check my program', check, 'chip')), ...sliders, fb, h('p', { class: 'row' }, btn('Give me a hint', () => { if (g < d.goals.length) fb.hmm(d.goals[g].hint); }, 'quiet'), btn('Load a model answer', () => { if (g < d.goals.length) { halt(); P = { ...fresh(), ...cloneBlocks(d.goals[g].a) }; slot = held = null; save(); paint(); fb.hmm('This is one way to do it. Read it from top to bottom, say what each block does, then change one thing.'); } }, 'quiet'), undo)), h('div', { class: 'bk-r' }, tabs, tool, code, pal, names_));
-  root.append(ask, box);
+  box.append(h('div', { class: 'bk-l' }, stage, reply, h('p', { class: 'row' }, go, ...pads, d.work ? '' : btn('Check my program', check, 'chip')), ...sliders, fb, h('p', { class: 'row' }, ...(d.work ? [] : [btn('Give me a hint', () => { if (g < d.goals.length) fb.hmm(d.goals[g].hint); }, 'quiet'), btn('Load a model answer', () => { if (g < d.goals.length) { halt(); P = { ...fresh(), ...cloneBlocks(d.goals[g].a) }; slot = held = null; save(); paint(); fb.hmm('This is one way to do it. Read it from top to bottom, say what each block does, then change one thing.'); } }, 'quiet')]), undo)), h('div', { class: 'bk-r' }, tabs, tool, code, pal, names_));
+  root.append(d.work ? '' : ask, box);
   root.blocks = { load: (p) => { P = { ...fresh(), ...cloneBlocks(p) }; paint(); }, check, get: () => P, goal: () => g };
   M = machine(d, {});
   goalText();

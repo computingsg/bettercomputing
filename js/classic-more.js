@@ -176,14 +176,30 @@ USE.plan = (root, d, done) => {
 };
 
 /* ---------- Timed practice paper ---------- */
-const paperItems = (k) => k.map(([t, i]) => (t === 'full' ? PAPER[i] : { ...topicById(t).exam[i], t }));
+// A question with o has four options, the correct one first. It is worth one mark and is marked for the learner.
+const paperItems = (k) => k.map(([t, i]) => (t === 'full' ? { ...PAPER[i], s: PAPER[i].o ? [`${PAPER[i].o[0]}. ${PAPER[i].why}`] : PAPER[i].s } : { ...topicById(t).exam[i], t }));
+const hasPaper = typeof PAPER !== 'undefined';
+const paperMins = (LV.paper && LV.paper.mins) || 120;
+// The options move, but stay in the same places when the page is opened again.
+const paperOpts = (x, i) => x.o.map((_, k) => x.o[(k * (i % 2 ? 1 : 3) + i * 5 + 2) % 4]);
+// Numbered questions under their section headings.
+const paperList = (its, item) => {
+  const out = [];
+  its.forEach((x, i) => {
+    if (x.sec) out.push(h('h2', { class: 'gap' }, x.sec));
+    if (!i || x.sec) out.push(h('ol', { class: 'exam', start: i + 1 }));
+    out.at(-1).append(item(x, i));
+  });
+  return out;
+};
 const paperMarks = (its) => its.reduce((n, x) => n + x.s.length, 0);
 let paperClock;
 classicPages.paper = () => {
   clearInterval(paperClock);
   const P = store.s.paper;
   if (P) return P.end ? paperResult(P) : paperSit(P);
-  const full = LV.root ? 0 : paperMarks(PAPER);
+  const all = hasPaper ? PAPER.map((_, i) => ['full', i]) : [];
+  const full = paperMarks(paperItems(all));
   const begin = (keys, mins) => () => {
     store.s.paper = { keys, mins: timed.checked ? mins : 0, start: Date.now(), ans: {}, got: {}, end: 0 };
     store.save();
@@ -201,9 +217,9 @@ classicPages.paper = () => {
   return [band('', h('h1', {}, 'Practice papers'), para('Answer first, then mark your own work with the mark scheme. Your answers stay in this browser.'),
     h('p', { class: 'row' }, timed, h('label', { for: 'timed' }, 'Use a timer')),
     h('div', { class: 'cols' },
-      LV.root ? '' : h('section', { class: 'lab-box' }, h('h2', {}, 'Full paper'), para(`${PAPER.length} questions, ${full} marks, 2 hours. The questions appear nowhere else on this site.`), btn('Start the full paper', begin(PAPER.map((_, i) => ['full', i]), 120), 'go')),
+      hasPaper ? h('section', { class: 'lab-box' }, h('h2', {}, 'Full paper'), para(`${LV.paper ? LV.paper.about + ' ' : ''}${PAPER.length} questions, ${full} marks, ${LV.paper ? LV.paper.time : '2 hours'}. The questions appear nowhere else on this site.`), btn('Start the full paper', begin(all, paperMins), 'go')) : '',
       h('section', { class: 'lab-box' }, h('h2', {}, 'Short paper'), para('Up to 20 marks in 30 minutes, drawn from different topics. You get a new mix each time.'), btn('Start a short paper', (e) => begin(quick(), 30)(e), 'go')),
-      LV.root ? '' : h('section', { class: 'lab-box' }, h('h2', {}, 'Practical paper'), para(`One spreadsheet task and three Python tasks. ${pracTotal()} marks in ${PRACTICAL.mins} minutes, marked for you.`), h('a', { class: 'go', href: '#practical' }, store.s.prac ? 'Return to the practical' : 'Open the practical paper'))),
+      typeof PRACTICAL === 'undefined' ? '' : h('section', { class: 'lab-box' }, h('h2', {}, 'Practical paper'), para(LV.root ? `${PRACTICAL.about} ${examTotal(examParts())} marks in ${PRACTICAL.mins} minutes, marked for you.` : `One spreadsheet task and three Python tasks. ${pracTotal()} marks in ${PRACTICAL.mins} minutes, marked for you.`), h('a', { class: 'go', href: '#practical' }, store.s.prac ? 'Return to the practical' : 'Open the practical paper'))),
     para('These papers were written for this site. They are not from an exam board, and a real paper may look different.', 'small'))];
 };
 function paperQuestion(x, i, ...rest) {
@@ -226,17 +242,19 @@ function paperSit(P) {
   const finish = btn('Finish and mark', () => {
     const blank = its.filter((_, i) => !(P.ans[i] || '').trim()).length;
     if (blank && !finish.sure) { finish.sure = true; finish.textContent = `${blank} not answered. Press again to finish`; return; }
+    its.forEach((x, i) => { if (x.o) P.got[i] = P.ans[i] === x.o[0] ? [0] : []; });
     P.end = Date.now();
     store.save();
     route();
   }, 'go');
   start();
   return [band('', h('h1', {}, P.keys[0][0] === 'full' ? 'Full paper' : 'Short paper'), h('p', { class: 'timer' }, clock, ` ${paperMarks(its)} marks`), over,
-    h('ol', { class: 'exam' }, ...its.map((x, i) => {
+    ...paperList(its, (x, i) => {
+      if (x.o) return paperQuestion(x, i, h('fieldset', { class: 'pick' }, h('legend', { class: 'sr' }, `Options for question ${i + 1}`), ...paperOpts(x, i).map((o) => h('label', {}, h('input', { type: 'radio', name: 'pq' + i, checked: P.ans[i] === o, onchange: () => { P.ans[i] = o; store.save(); } }), h('span', { html: rich(o) })))));
       const ta = h('textarea', { rows: Math.min(9, x.s.length + 2), spellcheck: 'false', 'aria-label': `Your answer to question ${i + 1}`, oninput: () => { P.ans[i] = ta.value; store.save(); } });
       ta.value = P.ans[i] || '';
       return paperQuestion(x, i, ta);
-    })), h('p', { class: 'row' }, finish))];
+    }), h('p', { class: 'row' }, finish))];
 }
 function paperResult(P) {
   const its = paperItems(P.keys);
@@ -258,15 +276,16 @@ function paperResult(P) {
     route();
   }, 'chip');
   show();
-  return [band('', h('h1', {}, 'Mark your paper'), para('Tick each point your answer makes. Be as strict as an examiner would be.'),
-    h('ol', { class: 'exam' }, ...its.map((x, i) => paperQuestion(x, i, h('p', { class: 'mine' }, (P.ans[i] || '').trim() || 'No answer'),
+  return [band('', h('h1', {}, 'Mark your paper'), para((its.some((x) => x.o) ? 'The multiple-choice questions are marked for you. For the rest, tick' : 'Tick') + ' each point your answer makes. Be as strict as an examiner would be.'),
+    ...paperList(its, (x, i) => paperQuestion(x, i, x.o && P.ans[i] ? h('p', { class: 'mine', html: rich(P.ans[i]) }) : h('p', { class: 'mine' }, (P.ans[i] || '').trim() || 'No answer'),
+      x.o ? h('p', { class: 'fb ' + (P.ans[i] === x.o[0] ? 'good' : 'hmm'), html: rich(P.ans[i] === x.o[0] ? `**Correct.** ${x.why}` : `**The answer is ${x.o[0]}.** ${x.why}`) }) :
       h('div', { class: 'scheme' }, ...x.s.map((t, k) => h('label', {}, h('input', { type: 'checkbox', checked: (P.got[i] || []).includes(k), onchange: (e) => {
         const g = new Set(P.got[i] || []);
         g[e.target.checked ? 'add' : 'delete'](k);
         P.got[i] = [...g];
         store.save();
         show();
-      } }), h('span', { html: rich(t) }))))))), h('h2', {}, 'Your result'), sum, tips, h('p', { class: 'row' }, again, btn('Print', () => window.print(), 'quiet')))];
+      } }), h('span', { html: rich(t) })))))), h('h2', {}, 'Your result'), sum, tips, h('p', { class: 'row' }, again, btn('Print', () => window.print(), 'quiet')))];
 }
 
 /* ---------- Practical paper ---------- */

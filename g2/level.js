@@ -8,5 +8,5 @@ window.LEVEL = {
     ['Use the real tools too', ['Spreadsheets: repeat the trip budget in Microsoft Excel, including charts.', 'Media: draw the crest, and make the one-minute film.', 'Programming: rebuild the chapteh game in Scratch. Load the bicycle light onto a micro:bit.']],
   ],
   match: 'Numbers follow the MOE G2 Computing syllabus, first examined as K237 in 2027. The match and the mark schemes are ours, for planning. They have not been endorsed by any exam board, so please check them before a class relies on them.',
-  gaps: ['Practice in the examined software itself: Excel, PowerPoint, Scratch and MakeCode. The interactives here teach the ideas, not every menu.', 'Recording, trimming and adjusting sound, and editing a photo or a video.', 'A full practice paper for each of the two exam papers.', 'External sensors on a real microcontroller.'],
+  gaps: ['Practice in the examined software itself: Excel, PowerPoint, Scratch and MakeCode. The interactives here teach the ideas, not every menu.', 'Recording, trimming and adjusting sound, and editing a photo or a video.', 'More than one version of each practice paper. A teacher should check the papers and their mark schemes.', 'External sensors on a real microcontroller.'],
 };

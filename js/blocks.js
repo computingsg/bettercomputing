@@ -444,7 +444,7 @@ USE.blocks = (root, d, done, id) => {
         case 'c': return list(d.costumes || [], b[j], 'Costume', set);
         case 'd': return list(d.backdrops || [], b[j], 'Backdrop', set);
         case 'z': return list(['pop', 'drum', 'bell', 'cheer', 'splash'], b[j], 'Sound', set);
-        case 'i': return h('span', { class: 'slot' }, board ? iconPic(b[j]) : null, list(Object.keys(ICONS), b[j], 'Picture', (v) => { set(v); paint(); }));
+        case 'i': return h('span', { class: 'slot' }, board ? iconPic(b[j]) : null, list(Object.keys(ICONS), b[j], 'Picture', (v) => { set(v); paint(); }, 'i'));
         case 'j': return list(Object.keys(d.parts || { P0: '' }), b[j], 'Pin', set);
         case 'o': return list(['+', '-', '*', '/'], b[j], 'Operator', set, 'o');
         case 'm': return list(d.messages || ['go', ...hats('msg')], b[j], 'Message', set);
@@ -534,7 +534,7 @@ USE.blocks = (root, d, done, id) => {
   const sliders = Object.entries(d.dials || {}).map(([n, [lo, hi, now]]) => {
     sense[n] = now;
     const o = h('output', {}, now);
-    return h('label', { class: 'dial' }, `${n} `, o, h('input', { type: 'range', min: lo, max: hi, value: now, oninput: (e) => { sense[n] = +e.target.value; o.textContent = sense[n]; if (M) M.sensors[n] = sense[n]; } }));
+    return h('label', { class: 'dial' }, `${(REPS[n] || [])[1] || n} `, o, h('input', { type: 'range', min: lo, max: hi, value: now, oninput: (e) => { sense[n] = +e.target.value; o.textContent = sense[n]; if (M) M.sensors[n] = sense[n]; } }));
   });
   const box = h('div', { class: board ? 'blocks mc' : 'blocks', tabindex: '-1', onkeydown: (e) => { const k = Object.keys(KEYNAMES).find((x) => KEYNAMES[x] === e.key); if (k && timer && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); M.press(k); } }, onkeyup: (e) => { const k = Object.keys(KEYNAMES).find((x) => KEYNAMES[x] === e.key); if (k && M) M.release(k); } });
   stage.addEventListener('click', (e) => { const s = e.target.closest('[data-s]'); if (s && timer) M.click(s.dataset.s); });

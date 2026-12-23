@@ -13,9 +13,9 @@ const RADAR = [
 ];
 
 const PASSES = [
-  { n: 'Notice', who: 'Lower secondary', t: 'Meet the idea in daily life. Use the picture, the guess, the main model and the heart check. No code needed.' },
-  { n: 'Tinker', who: 'Upper secondary, first look', t: 'Return to the same stop. Change the model, explain why it behaves so, complete the second activity.' },
-  { n: 'Build', who: 'Upper secondary, G2 to G3 depth', t: 'Write and test the Python. Meet the formal words, notation and edge cases. Adapt the program to a new problem.' },
+  { n: 'Notice', who: 'Everyone, first visit', t: 'Meet the idea in daily life. Use the picture, the guess, the main model and the heart check. No code needed.' },
+  { n: 'Tinker', who: 'Everyone, second visit', t: 'Return to the same stop. Change the model, explain why it behaves so, complete the second activity.' },
+  { n: 'Build', who: 'G2 to G3 depth', t: 'Write and test the Python. Meet the formal words, notation and edge cases. Adapt the program to a new problem.' },
   { n: 'Stretch', who: 'Curious learners, IB and pre-university', t: 'Open "Go deeper". Prove, measure, compare, research. Propose a new stop.' },
 ];
 

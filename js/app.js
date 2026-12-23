@@ -37,7 +37,7 @@ const pages = {
         para('Ride in order, or get off wherever you are curious. Where two lines cross, two big ideas meet.'), ...mapView())),
       band('mango', h('div', { class: 'meet' }, h('img', { src: 'img/kaya.webp', alt: 'Kaya, a girl in a teal jacket and yellow backpack, holding up a magnifying glass' }),
         h('div', {}, h('h2', {}, 'Meet Kaya'),
-          para('Kaya is 13. Her real name is on her EZ-Link card, but she has put kaya on everything since she was three, so the name stuck. She takes things apart. Most of them go back together.'),
+          para('Kaya is 15. Her real name is on her EZ-Link card, but she has put kaya on everything since she was three, so the name stuck. She takes things apart. Most of them go back together.'),
           para('She wants to understand the world from the bottom up, and then use what she knows to make somebody\'s day easier. Usually her Ah Ma\'s.'),
           para('**Otah** is a smooth-coated otter from the canal downstairs. He carries a screwdriver, asks the awkward questions, and does most things the slow way first so that Kaya can find a better one.')))),
       band('', h('h2', {}, 'What happens at every stop'),
@@ -106,7 +106,7 @@ const pages = {
     showPass(0);
     return [
       band('guide', h('h1', {}, 'For teachers'),
-        para('Prefer a course that goes topic by topic? Switch to **Classic** at the top of any page. It covers the syllabus in the usual order, with notes, worked examples and exam-style practice. This Story edition goes place by place. Each stop starts with a question a 13 year old might really ask, opens the thing up, and ends with a choice about people. The computing is rigorous; the way in is familiar.'),
+        para('Prefer a course that goes topic by topic? Switch to **Classic** at the top of any page. It covers the syllabus in the usual order, with notes, worked examples and exam-style practice. This Story edition goes place by place. Each stop starts with a question a 15 year old might really ask, opens the thing up, and ends with a choice about people. The computing is rigorous; the way in is familiar.'),
         h('div', { class: 'cols' },
           h('div', {}, h('h3', {}, 'Four commitments'), h('ul', {}, ...['Play comes before explanation, and a guess comes before play.', 'Every idea is built from first principles. No step is "just magic".', 'Every stop has a person in it, and a values question without a tidy answer.', 'Progress is never timed or ranked. Mistakes are kept because they are useful.'].map((t) => h('li', {}, t)))),
           h('div', {}, h('h3', {}, 'One stop, two lessons'), h('ul', {}, ...['Lesson 1: Look, guess, Play, then share what surprised you.', 'Lesson 2: Under the hood, Make in pairs, Heart check as a class discussion.', 'Between lessons: Take it home. Open the next lesson with what families said.', 'No laptops? Look, Play and Heart check work well on one phone between two.'].map((t) => h('li', {}, t)))))),

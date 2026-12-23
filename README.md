@@ -7,7 +7,7 @@ One computing course for Singapore secondary school learners, in two editions. A
 
 ## The Story edition
 
-Kaya, 13, and Otah the otter open up ten ordinary places, from a kopitiam to a durian stall, to see the computing inside. Each stop has a picture to explore, two activities, a Python lab, a values question and something to try at home.
+Kaya, 15, and Otah the otter open up ten ordinary places, from a kopitiam to a durian stall, to see the computing inside. Each stop has a picture to explore, two activities, a Python lab, a values question and something to try at home.
 
 ## The Classic edition
 

@@ -48,7 +48,6 @@ const ageBar = (age, must) => {
   return h('div', { class: 'w-age' }, h('span', {}, age), h('div', { 'aria-hidden': 'true' }, h('i', { class: must ? 'must' : '', style: `left:${(a - 10) / 0.06}%;width:${(b - a) / 0.06}%` })));
 };
 const jump = (label, id) => btn(label, () => document.getElementById(id).scrollIntoView(), 'chip');
-const list = (items) => h('ul', { class: 'pts-list' }, ...items.map((x) => h('li', { html: rich(x) })));
 const whyPage = () => [
   h('section', { class: 'w-hero' }, h('div', {}, h('h1', {}, 'Why should everyone learn computing?'),
     para('You use computers every day, to message friends, take the bus and look things up. Computing shows you how they work, so that you can make better choices and build things of your own.'),
@@ -57,11 +56,28 @@ const whyPage = () => [
   h('section', { class: 'band w-four', id: 'why-four' }, h('h2', { class: 'sr' }, 'Four reasons'), ...WHY_ALL.map(([pic, alt, t, p, proof, [go, to]]) => h('article', {},
     h('img', { src: `../img/c-g0-${pic}.jpg`, alt, loading: 'lazy', width: 1280, height: 853 }),
     h('div', {}, h('h3', {}, t), para(p), proof(), h('p', { class: 'row' }, h('a', { class: 'go', href: '#' + to }, go)))))),
-  h('section', { class: 'band w-soft', id: 'why-young' }, h('h2', {}, 'Why start young, and why everyone?'), h('div', { class: 'w-three' }, ...[
-    ['It is easier to choose when you have tried it', 'In a [study in the United States](https://pmc.ncbi.nlm.nih.gov/articles/PMC8640926), children as young as 8 or 9 already believed that girls are less interested than boys in computer science. Girls who believed this were less interested themselves. We think that everyone should have a real try before an idea like that decides for them.'],
-    ['It is not only for future programmers', 'Nurses, designers, shop owners and athletes work with data and computers too. More than half of the tech jobs in Singapore are outside the information and communications industry, as the [front page](https://computing.sg/bettercomputing/#numbers) shows.'],
-    ['It belongs to general education', 'MOE wants [all students](https://www.moe.gov.sg/news/parliamentary-replies/20260910-offering-computing-in-secondary-schools-and-providing-institutional-support-and-dedicated-curriculum-and-pedagogical-resources) to have basic digital and AI literacy, through their subjects and programmes such as Code for Fun. G0 is one way to go further.'],
-  ].map(([t, p]) => h('div', {}, h('h3', {}, t), para(p))))),
+  h('section', { class: 'band w-soft w-young', id: 'why-young' }, h('h2', {}, 'Why start young, and why everyone?'),
+    h('div', { class: 'w-try' }, h('div', {}, h('h3', {}, 'It is easier to choose when you have tried it'),
+      para('What people say about computing can steer you before you have even begun. We think that everyone should have a real try first, while there is still time to choose subjects.'),
+      para('In a [study in the United States](https://pmc.ncbi.nlm.nih.gov/articles/PMC8640926), 122 children aged 8 and 9 were shown two computing activities. They heard that girls were much less interested in one of them, and that girls and boys were equally interested in the other. Then each child could take one home. Boys were split evenly. Girls were not.', 'small')),
+    h('figure', { class: 'w-pick' }, h('figcaption', {}, 'Which activity did the girls take home?'),
+      h('div', { style: 'width:35%' }, h('b', {}, '35%')), h('span', {}, 'The one that girls were said to be much less interested in'),
+      h('div', { class: 'more', style: 'width:65%' }, h('b', {}, '65%')), h('span', {}, 'The one said to interest girls and boys equally'))),
+    h('h3', {}, 'It is not only for future programmers'),
+    para('People in many kinds of work use computing. More than half of the tech jobs in Singapore are outside the information and communications industry, as the [front page](https://computing.sg/bettercomputing/#numbers) shows. You will meet these people in our other courses.'),
+    h('ul', { class: 'w-people' }, ...[
+      ['h2-checking', '../h2/#topic-checking', 'A nurse', 'needs a computer to notice one wrong digit on a blood bag.'],
+      ['h2-learning', '../h2/#topic-learning', 'A marine biologist', 'has thousands of photos, and wants to know which corals are ill.'],
+      ['g2-video', '../g2/#topic-video', 'A batik artist', 'has one minute of film to make a stranger care.'],
+      ['h2-design', '../h2/#topic-design', 'A charity', 'has three addresses for one volunteer, and only one is right.'],
+    ].map(([pic, to, who, what]) => h('li', {}, h('a', { href: to }, h('img', { src: `../img/c-${pic}.jpg`, alt: '', loading: 'lazy', width: 1280, height: 853 }), h('b', {}, who), h('span', {}, what))))),
+    h('h3', {}, 'It belongs to general education'),
+    para('MOE wants [all students](https://www.moe.gov.sg/news/parliamentary-replies/20260910-offering-computing-in-secondary-schools-and-providing-institutional-support-and-dedicated-curriculum-and-pedagogical-resources) to have basic digital and AI literacy. Computing itself is a subject that you can choose from Secondary 3. G0 is our own course, not an MOE syllabus, and it fits between the two.'),
+    h('ol', { class: 'w-steps' }, ...[
+      ['For every student', 'Digital and AI literacy', 'Through school subjects, and programmes such as Code for Fun'],
+      ['For anyone who is curious', 'G0 Computing', 'In lower secondary, two years to try things before you choose', 1],
+      ['For those who choose it', 'G1, G2 or G3 Computing', 'A subject in Secondary 3 and 4, in schools that offer it'],
+    ].map(([who, t, p, here]) => h('li', { class: here ? 'here' : '' }, h('small', {}, who), h('b', {}, t), h('span', {}, p))))),
   h('section', { class: 'band w-deep', id: 'why-python' }, h('h2', {}, 'Why does Python start in Secondary 2?'),
     para('G0 does not begin with Python. Most students are 13 or 14 when they meet it, and by then they already know what a loop and a choice are. Students in several countries type short programs at that age. We think that a gentle start is within reach here too.'),
     h('ol', { class: 'w-path' }, ...G0_PATH.map(([y, t, p, here]) => h('li', { class: here ? 'here' : '' }, h('small', {}, y), h('b', {}, t), h('span', {}, p))))),
@@ -87,9 +103,4 @@ const whyPage = () => [
       ['ib', 'https://computing.sg/ibcs/', 'IB computer science', 'Students can take it [in Python or in Java](https://ibo.org/university-admission/latest-curriculum-updates/computer-science-updates/).'],
     ].map(([pic, to, t, p]) => h('li', {}, h('img', { src: `../img/home-${pic}.jpg`, alt: '', loading: 'lazy', width: 880, height: 660 }), h('h3', {}, h('a', { href: to }, t)), para(p)))),
     para('Python is also useful for a science investigation, a set of data or a small game.')),
-  h('section', { class: 'band w-soft' }, h('h2', {}, 'What we do not know yet'), list([
-    'No class has tried these lessons yet, so we cannot say how well they work.',
-    'The studies on this page do not settle the best age to begin, and most of them were not done in Singapore. A curriculum shows what is asked of students, not how much they learn.',
-    'We did not find a country that requires Python by name for every student at 13 or 14.',
-    'In Singapore, MOE offers Computing as a choice from Secondary 3, and [has no plans](https://www.moe.gov.sg/news/parliamentary-replies/20260910-offering-computing-in-secondary-schools-and-providing-institutional-support-and-dedicated-curriculum-and-pedagogical-resources) to make it a separate subject earlier. G0 is our own course, not an MOE syllabus.'])),
 ];

@@ -4,12 +4,15 @@ const PY = (() => {
   const src = `
     let py;
     onmessage = async (e) => {
-      const { code, check, id } = e.data;
+      const { code, check, id, files } = e.data;
       try {
         if (!py) {
           importScripts('${base}pyodide.js');
           py = await loadPyodide({ indexURL: '${base}' });
         }
+        // Downloads numpy, scikit-learn or sqlite3 only when the code imports them.
+        await py.loadPackagesFromImports(code + '\\n' + (check || ''));
+        for (const [name, text] of Object.entries(files || {})) py.FS.writeFile(name, text);
         postMessage({ id, ready: true });
       } catch (err) {
         postMessage({ id, fail: String(err) });
@@ -51,7 +54,8 @@ json.dumps({'text': _text[:4000], 'err': _err, 'line': _line, 'msg': _msg})
   let w = null;
   let n = 0;
   const kill = () => { if (w) w.terminate(); w = null; };
-  const run = (code, check, onready) => new Promise((ok) => {
+  // files: { name: text } for programs that read text files. secs: how long the program may run.
+  const run = (code, check, onready, { files, secs = 6, wait = 60 } = {}) => new Promise((ok) => {
     if (!w) {
       try {
         w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
@@ -60,7 +64,7 @@ json.dumps({'text': _text[:4000], 'err': _err, 'line': _line, 'msg': _msg})
       }
     }
     const id = ++n;
-    let timer = setTimeout(() => { kill(); ok({ fail: 'slow' }); }, 60000);
+    let timer = setTimeout(() => { kill(); ok({ fail: 'slow' }); }, wait * 1000);
     w.onerror = () => { clearTimeout(timer); kill(); ok({ fail: 'error' }); };
     w.onmessage = (e) => {
       if (e.data.id !== id) return;
@@ -68,12 +72,12 @@ json.dumps({'text': _text[:4000], 'err': _err, 'line': _line, 'msg': _msg})
       if (e.data.fail) { kill(); return ok({ fail: e.data.fail }); }
       if (e.data.ready) {
         onready();
-        timer = setTimeout(() => { kill(); ok({ loop: true }); }, 6000);
+        timer = setTimeout(() => { kill(); ok({ loop: true }); }, secs * 1000);
         return;
       }
       ok(JSON.parse(e.data.out));
     };
-    w.postMessage({ id, code, check });
+    w.postMessage({ id, code, check, files });
   });
   return { run };
 })();
@@ -147,7 +151,7 @@ function codeLab(root, lab, done, sid) {
     run.disabled = true;
     out.textContent = 'Waking up Python. The first time needs a download and can take a little while...';
     fb.clear();
-    const r = await PY.run(ta.value, lab.check, () => { out.textContent = 'Running...'; });
+    const r = await PY.run(ta.value, lab.check, () => { out.textContent = 'Running...'; }, lab);
     run.disabled = false;
     if (r.fail) {
       out.textContent = 'Python could not start here.';
@@ -155,7 +159,7 @@ function codeLab(root, lab, done, sid) {
       return;
     }
     if (r.loop) {
-      out.textContent = 'Stopped after 6 seconds.';
+      out.textContent = `Stopped after ${lab.secs || 6} seconds.`;
       fb.hmm('Your code was still going, so ' + (sid.startsWith('t-') ? 'it was stopped' : 'Otah pulled the plug') + '. Is there a loop that never ends? Check what changes on each pass.');
       return;
     }

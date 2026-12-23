@@ -261,12 +261,14 @@ USE.web = (root, d, done, id) => {
   const key = `w-${id}-${d.id}`;
   const box = h('textarea', { class: 'code-in', rows: d.rows || 14, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'HTML and CSS' });
   const frame = h('iframe', { class: 'preview', title: 'Preview of your page', sandbox: '' });
-  box.value = store.s.code[key] || d.start;
+  // d.work and d.save: a practical paper keeps the page and gives no feedback.
+  box.value = (d.work ? d.work.src : store.s.code[key]) || d.start;
   let timer = 0;
   const show = () => { frame.srcdoc = `<meta name="viewport" content="width=device-width"><style>body{font:16px system-ui;margin:16px;color:#14233b;background:#fff}</style>${box.value}`; };
-  box.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(show, 300); store.s.code[key] = box.value; store.save(); });
+  box.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(show, 300); if (d.work) { d.work.src = box.value; d.save(); return; } store.s.code[key] = box.value; store.save(); });
   const t = tasks(root, d.goals.map((g) => ({ ...g, ok: () => g.test(new DOMParser().parseFromString(box.value, 'text/html'), box.value.toLowerCase().replace(/\s+/g, ' ')) })), done, d.end);
   show();
+  if (d.work) return root.append(h('div', { class: 'webs' }, box, frame));
   root.append(t.ask, h('div', { class: 'webs' }, box, frame), h('p', { class: 'row' }, btn('Check the page', () => t.check(), 'go'), t.hint, btn('Show a model answer', () => { const g = d.goals[Math.min(t.n(), d.goals.length - 1)]; box.value = g.a; show(); }, 'quiet'), btn('Start again', () => { box.value = d.start; show(); }, 'quiet')), t.fb);
 };
 

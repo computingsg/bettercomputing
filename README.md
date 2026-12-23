@@ -74,12 +74,12 @@ The site root is the G3 course. Every other level has its own folder with `index
 
 ## The stories in G1, G2 and H2
 
-Each level subsite has its own story beside its Classic edition: "One Rubber Band" (G1), "Who Else Is Awake?" (G2) and "It Did Not Ring" (H2). Only the first episode of each is written so far.
+Each level subsite has its own story beside its Classic edition: "One Rubber Band" (G1), "Who Else Is Awake?" (G2) and "It Did Not Ring" (H2). All 55 episodes are written.
 
 - `g1/story.js`, `g2/story.js`, `h2/story.js` hold one object, `SAGA`: the plan of all episodes, and the episodes that are written.
 - `js/saga.js` turns it into pages, and holds the interactives made for the stories. `css/saga.css` gives each story its own colours.
 
-To add an episode, add an object to `episodes` with the topic id of its Classic topic. The plan, the book and the Story | Classic switch pick it up. Give each episode a real Singapore place or practice that shapes the task, check its facts, and never reuse a case from another edition or level.
+To add an episode, add an object to `episodes` with the topic id of its Classic topic. Give it a `brief` of four plain sentences: where we are, who is there, what the problem is, and what the learner will do. Learners at G1, G2 and G3 are in upper secondary, so choose people and places that suit them. Explain every detail that the story uses, and never leave a reader to guess who or what is meant. The plan, the book and the Story | Classic switch pick it up. Give each episode a real Singapore place or practice that shapes the task, check its facts, and never reuse a case from another edition or level.
 
 Two interactives in `js/saga.js` suit most episodes. `kit` lets learners choose a set of parts or rules, then shows what each choice causes. `shift` gives live decisions one after another, each with a consequence. Give a `kit` exactly one working combination where you can, and make sure that the default choice fails.
 

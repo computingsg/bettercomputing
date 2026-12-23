@@ -144,7 +144,7 @@ One page, `#book`, collects what a student writes in Classic and in both stories
 
 ## Explore in G0
 
-`#more` lists five pages that belong to both editions: `EXPLORE` in `js/g0-extra.js`.
+`#more` lists five pages that belong to both editions: `EXPLORE` in `js/g0-extra.js`. Each part shows a piece of the real thing: this week's question, the learner's own studio work (or a sample), one mission, and some words. The weekly news item appears there by itself.
 
 - **What's new?** (`#new`): `g0/new.js`, one item each Friday, the newest first. Keep the older items. Open every source first, and say when it was checked. Choose news that a 13-year-old can connect with, explain it in plain words, link two or three glossary words, and give three choices with no single right answer. Do not use sad or frightening news, or advertise a product.
 - **Look at this again** (`#again`): a wrong answer to a question saves its idea in `store.s.again`. It comes back after 1, 3 and 7 days, each time with another question. Lessons use their two `recall` questions, and words use their cases and meanings.

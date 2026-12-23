@@ -202,12 +202,88 @@ function workBox() {
     h('p', { class: 'row' }, btn('Save my work to a file', saveWork, 'chip'), btn('Open a saved file', () => inp.click(), 'chip'), clear), inp, note, ask);
 }
 
-/* ---------- Explore: the way into all of these ---------- */
-const EXPLORE = [
-  ['new', 'What\'s new?', () => `This week: ${NEWS[0].t}.`],
-  ['again', 'Look at this again', () => { const n = againDue().length; return n ? `${n} ${n === 1 ? 'idea is' : 'ideas are'} ready for you today.` : 'Ideas that caught you out come back here a few days later, with a new question.'; }],
-  ['studio', 'Free-play studio', () => 'Make a light show, a jacket patch or a beat. There is no right answer.'],
-  ['missions', 'Missions at home', () => 'Try a computing idea with your family, away from the screen.'],
-  ['words', 'Glossary', () => `Find out what ${WORDS.length} computing words mean, and play with them.`],
-];
-const morePage = () => [band('', h('h1', {}, 'Explore'), para('You can do these in any order, at any time.', 'lead'), h('div', { class: 'explore' }, ...EXPLORE.map(([id, t, say]) => h('a', { href: '#' + id }, h('b', {}, t), h('span', {}, say())))))];
+/* ---------- Explore: the way into all of these. Each part shows a piece of the real thing. ---------- */
+const EXPLORE = [['new', 'What\'s new?'], ['studio', 'Free-play studio'], ['missions', 'Missions at home'], ['again', 'Look at this again'], ['words', 'Glossary']];
+// The samples show until the learner has made something. One character is one square: 0 to 7 is the paint.
+const HEART = ['000000000000001100110000011111111000011111111000001111110000000111100000000011000000000000000000', '000000000000000000000000000330330000000333330000000033300000000003000000000000000000000000000000'];
+const CAT = ['0000000000000000', '0033000000003300', '0032300000032300', '0032233333322300', '0033333333333300', '0333333333333330', '0337733333377330', '0337133333371330', '0337733333377330', '0333333223333330', '0113333773333110', '0333373773733330', '0033337337333300', '0003333333333000', '0000000000000000', '0000000000000000'].join('');
+const SAMPLE = {
+  light: () => ({ speed: 2, frames: HEART.map((f) => [...f].map((c) => (c === '1' ? 2 : +c))) }),
+  patch: () => ({ pal: ['#1f7a72', '#ffffff', '#f29ab0', '#ffb52e', '#2a9d6f', '#3d8bff', '#8a4fd3', '#14233b'], px: [...CAT].map(Number) }),
+  beat: () => ({ bpm: 100, on: ['1000100010001000', '0000100000001010', '1010101010101010', '0000001000000010'].map((r) => [...r].map(Number)) }),
+};
+// Round lights on a dark background, large enough to stay sharp on every screen.
+function bulbs(c, cells) {
+  const s = 48;
+  c.width = LW * s;
+  c.height = LH * s;
+  const x = c.getContext('2d');
+  cells.forEach((v, i) => { x.fillStyle = v ? LIGHTS[v] : '#24345c'; x.beginPath(); x.arc((i % LW) * s + s / 2, Math.floor(i / LW) * s + s / 2, v ? 20 : 13, 0, 7); x.fill(); });
+}
+function studioTiles() {
+  const work = (kind) => { const w = draftOf(kind); return KINDS[kind].empty(w) ? [SAMPLE[kind](), false] : [w, true]; };
+  const tile = (kind, pic, mine, text, more) => h('li', {}, pic, h('h3', {}, KINDS[kind].t), para(mine ? 'This is the one that you are making.' : text), h('p', { class: 'row' }, h('a', { class: 'go', href: '#studio/' + kind }, mine ? 'Go on with it' : 'Make your own'), more));
+  const [show, myShow] = work('light');
+  const lights = h('canvas', { class: 'x-pic', role: 'img', 'aria-label': myShow ? 'Your light show' : 'A light show of a heart that beats' });
+  let k = 0;
+  bulbs(lights, show.frames[0]);
+  if (show.frames.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const id = setInterval(() => { if (!lights.isConnected) { clearInterval(id); return; } k = (k + 1) % show.frames.length; bulbs(lights, show.frames[k]); }, 1000 / show.speed);
+  }
+  const [patch, myPatch] = work('patch');
+  const cloth = h('canvas', { role: 'img', 'aria-label': myPatch ? 'Your jacket patch' : 'A jacket patch of an orange cat' });
+  KINDS.patch.draw(cloth, patch);
+  const [beat, myBeat] = work('beat');
+  const cells = beat.on.map((r, i) => r.map((v) => h('i', { class: v ? 'on t' + i : '' })));
+  const pads = h('div', { class: 'x-pic x-pads', role: 'img', 'aria-label': myBeat ? 'Your beat' : 'A beat with four sounds, on 16 steps' }, ...cells.flat());
+  let at = -1;
+  const light = () => cells.forEach((r) => r.forEach((c, i) => c.classList.toggle('now', i === at)));
+  const play = btn('Play it', () => (T.on ? T.stop() : T.start()), 'chip');
+  const T = ticker(pads, () => 15000 / beat.bpm, () => { at = (at + 1) % 16; TRACKS.forEach(([, s], r) => { if (beat.on[r][at]) hit(s); }); light(); }, () => { play.textContent = T.on ? 'Stop' : 'Play it'; if (!T.on) { at = -1; light(); } });
+  return h('ul', { class: 'x-tiles' },
+    tile('light', lights, myShow, 'Every light is one person in a stadium. Draw the pictures that they make.'),
+    tile('patch', h('div', { class: 'x-pic x-cloth' }, cloth), myPatch, 'Paint a patch for a jacket, one square at a time.'),
+    tile('beat', pads, myBeat, 'Switch sounds on and off, and listen to it repeat.', play));
+}
+function newsTaste() {
+  const n = NEWS[0];
+  const [, date, month] = n.day.split(' ');
+  const key = 'new-' + n.id;
+  const thought = h('p', { class: 'x-say', role: 'status' });
+  const buttons = n.choose.o.map(([t], i) => btn(t, () => show(i), 'choice'));
+  const show = (i) => { store.s.choices[key] = i; store.save(); buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); thought.textContent = n.choose.o[i][1]; };
+  buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(store.s.choices[key] === i)));
+  if (store.s.choices[key] >= 0) show(store.s.choices[key]);
+  return h('div', { class: 'x-news' },
+    h('div', {}, h('p', { class: 'x-leaf' }, h('span', {}, 'Friday'), h('b', {}, date), h('span', {}, month)), h('h3', {}, n.t), para(n.p[0]), h('p', { class: 'row' }, h('a', { class: 'go', href: '#new' }, 'Read about it'))),
+    h('div', { class: 'x-ask act' }, h('h3', {}, 'What would you decide?'), para(n.choose.q), para('There is no single right answer.', 'small'), h('div', { class: 'choices' }, ...buttons), thought));
+}
+function missionTaste() {
+  const room = h('div', { role: 'status' });
+  let m;
+  const next = () => { m = pick(MISSIONS.filter((x) => x !== m)); room.replaceChildren(h('h3', {}, m.t), h('p', { class: 'x-facts' }, h('span', {}, `${m.mins} minutes`), h('span', {}, `With: ${m.who[0].toLowerCase() + m.who.slice(1)}`)), h('ol', {}, ...m.do.map((x) => h('li', {}, x)))); };
+  next();
+  return h('div', { class: 'x-card' }, room, h('p', { class: 'row' }, btn('Show me another', next, 'go'), h('a', { class: 'quiet', href: '#missions' }, `See all ${MISSIONS.length}`)));
+}
+function wordTaste() {
+  const out = h('div', { class: 'x-mean', role: 'status' }, para('Choose a word to see what it means.'));
+  const some = ['pixel', 'algorithm', 'bug', 'sensor', 'bit', 'loop', 'variable', 'data', 'system', 'function', 'flowchart', 'condition'].map(wordById).filter(Boolean);
+  const wall = h('div', { class: 'x-wall', role: 'group', 'aria-label': 'Some words from the glossary' }, ...some.map((w) => { const b = btn(w.w, () => { [...wall.children].forEach((x) => x.setAttribute('aria-pressed', String(x === b))); out.replaceChildren(h('b', {}, w.w), para(w.m), para('For example: ' + w.eg), h('a', { href: '#words/' + w.id }, 'Try some cases')); }, 'x-word'); b.setAttribute('aria-pressed', 'false'); return b; }));
+  return h('div', { class: 'x-words' }, wall, out);
+}
+const morePage = () => {
+  const due = againDue().length;
+  const part = (id, cls, say, ...body) => h('section', { class: 'band ' + cls, id: 'x-' + id }, h('h2', {}, EXPLORE.find((x) => x[0] === id)[1]), para(say, 'x-lead'), ...body);
+  return [
+    h('section', { class: 'w-hero x-hero' }, h('div', {}, h('h1', {}, 'Explore'), para('Here you can make things, try computing at home and find out what is new. You can do these in any order, at any time.'),
+      h('p', { class: 'row' }, ...EXPLORE.map(([id, t]) => btn(t, () => document.getElementById('x-' + id).scrollIntoView(), 'chip')))),
+    h('img', { src: '../img/s-g0-errand.jpg', alt: 'Kaya and a friend laugh and run along a wooden walkway at night, each with a drink', width: 1280, height: 853 })),
+    part('new', '', 'Every Friday, there is something new from the world of computing, and a question to talk about.', newsTaste()),
+    part('studio', 'w-deep', 'Make anything you like. There is no right answer, and nobody gives you a mark.', studioTiles()),
+    part('missions', '', 'Try a computing idea with your family, away from the screen.', h('div', { class: 'x-two' }, h('img', { src: '../img/s-g0-loud.jpg', alt: 'At home in the evening, Kaya holds a small device at an open window, beside a boy with a notebook and his grandmother', loading: 'lazy', width: 1280, height: 853 }), missionTaste())),
+    part('again', 'w-soft', 'When you miss a question, its idea comes back three times. Each time, you get another question.',
+      h('ol', { class: 'x-days' }, ...[['Today', 'You miss a question'], ['1 day later', 'Try the idea again'], ['3 days later', 'See if you still know it'], ['7 days later', 'You are likely to remember it']].map(([a, b]) => h('li', {}, h('b', {}, a), h('span', {}, b)))),
+      h('p', { class: 'row' }, h('a', { class: 'go', href: '#again' }, due ? `Look at ${due} ${due === 1 ? 'idea' : 'ideas'} now` : 'See your ideas'))),
+    part('words', '', `Find out what ${WORDS.length} computing words mean, and play with them.`, wordTaste(), h('p', { class: 'row' }, h('a', { class: 'go', href: '#words' }, 'Open the glossary'))),
+  ];
+};

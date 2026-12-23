@@ -79,11 +79,11 @@ USE.crowd = (root, d, done) => {
     S.P.forEach((p, i) => { if (p.in) return; g.fillStyle = ['#4be3d0', '#ffc857', '#ff8fb1', '#b9a5ff'][i % 4]; g.beginPath(); g.arc(p.x, p.y, 7, 0, 7); g.fill(); g.fillStyle = '#141a3f'; g.fillRect(p.x + 1, p.y - 3, 4, 2); });
   };
   const t = tasks(root, [
-    { q: 'Run the city as you found it, with **no extra rule**. Every villager has one instruction: walk east.', ok: () => last && !on.some(Boolean), hint: 'Leave all three boxes empty and press "Let them walk".', why: 'Only the few who happened to stand opposite the gap arrive. Nobody is broken: all forty follow the rule exactly. The rule says nothing about walls, so the others walk into one for ever.' },
-    { q: 'Add **one** rule, so that all 40 reach the bus stop.', ok: () => last && last.home === 40, hint: 'What does the wall have that they do not know about?', why: 'All 40 arrive. Now look at the second number. They walk **through** one another, like ghosts.' },
-    { q: 'Players complain that the villagers melt together. Get all 40 there, with no more than **8** squashed pairs at the worst moment.', ok: () => last && last.home === 40 && last.squash <= 8, hint: 'Keep the rule that you have. One of the other two rules changes how close they get.', why: 'Nobody planned this crowd. There is no leader, and no rule about queues. The queue at the gap **comes from** forty people following two small rules.' },
-    { q: 'Now try the polite rule: also tell them to **stop and wait** when somebody is near. Predict first: will it be calmer, or worse?', ok: () => last && on[2] && last.home < 40, hint: 'Tick the third box too, and run it.', why: 'Everybody waits for everybody else, so hardly anybody moves. Programmers call this a **deadlock**. It is polite, and it is a bug.' },
-  ], done, 'You changed three short sentences and got four different cities.');
+    { q: 'Run the city as it is, with **no extra rule**. Every villager has one instruction: walk east.', ok: () => last && !on.some(Boolean), hint: 'Leave all three boxes empty and press "Let them walk".', why: 'Only the villagers who start opposite the gap arrive. All forty follow their rule exactly, but it does not say what to do at a wall.' },
+    { q: 'Add **one** rule, so that all 40 reach the bus stop.', ok: () => last && last.home === 40, hint: 'The villagers do not know where the gap is. Which rule would help them?', why: 'All 40 arrive. Now look at the second number. The villagers walk **through** one another.' },
+    { q: 'Get all 40 to the bus stop, with no more than **8** squashed pairs at any moment.', ok: () => last && last.home === 40 && last.squash <= 8, hint: 'Keep the first rule. Which of the other two makes the villagers keep a distance, but still lets them walk?', why: 'Now there is a queue at the gap. No rule mentions a queue. It **appears** because forty people follow two simple rules.' },
+    { q: 'Now also tell them to **stop and wait** when somebody is near. What do you think will happen?', ok: () => last && on[2] && last.home < 40, hint: 'Tick the third box too, and run it.', why: 'Everybody waits for somebody else, so almost nobody moves. Programmers call this a **deadlock**.' },
+  ], done, 'You changed three simple rules, and the crowd behaved differently each time.');
   const run = () => {
     cancelAnimationFrame(raf);
     last = null;
@@ -134,11 +134,11 @@ USE.ocean = (root, d, done, id) => {
   };
   const set = (k) => (v) => { S[k] = v; t.fb.clear(); say(); draw(); if (timer) play(); };
   const t = tasks(root, [
-    { q: 'For the first beat of the song, the whole hall must light up **together**.', ok: () => S.num === 0, hint: 'If all lights should do the same thing at the same time, what must be the same in all of them?', why: 'Every light has the same number, so every light makes the same decision.' },
-    { q: 'Now make a **wave** that travels sideways, from seat to seat. Every row must look the same.', ok: () => S.num === 1 && S.n > 0, hint: 'Neighbours in a row must have different numbers. Then choose a gap that is wide enough to see: more than 2.', why: 'Nobody sends the wave. Each light only knows its own seat number and the beat. The wave is something that **we** see.' },
-    { q: 'The song gets louder. Make the wave run **diagonally**, across seats and rows at once.', ok: () => S.num === 3 && S.n > 0, hint: 'The number must change when you move one seat, and also when you move one row.', why: 'One plus sign turned a wave into a diagonal wave.' },
-    { q: 'The drummer plays **8** beats a second. Keep that speed, but no light may flash more than **3** times a second, so that nobody in the hall is put at risk.', ok: () => B[S.bps] === 8 && flashes() <= 3, hint: 'The beats are fixed. Let each light rest for more beats between two flashes.', why: 'For some people with epilepsy, fast flashing can start a seizure. Designers use a limit of three flashes a second. This rule belongs in the program from the first day.' },
-  ], done, 'Four shows, and in each one all 448 lights run the same short program.');
+    { q: 'At the first beat of the song, all the lights must shine **together**.', ok: () => S.num === 0, hint: 'If all lights do the same thing at the same time, which number must be the same for all of them?', why: 'Every light uses the same number, so they all shine at the same time.' },
+    { q: 'Now make a **wave** that moves sideways, from seat to seat. Every row must look the same.', ok: () => S.num === 1 && S.n > 0, hint: 'Neighbours in a row need different numbers, so use the seat number. Then choose a gap of more than 2 beats.', why: 'Each light knows only its own seat number and the beat. Together, the lights look like a wave.' },
+    { q: 'Now make the wave run **diagonally**, across seats and rows.', ok: () => S.num === 3 && S.n > 0, hint: 'The number must change when you move one seat, and also when you move one row.', why: 'The rule now uses the seat number and the row number, so the wave moves in both directions.' },
+    { q: 'The drummer plays **8** beats a second. Keep this speed, but no light may flash more than **3** times a second. Faster flashing is not safe for Aisyah.', ok: () => B[S.bps] === 8 && flashes() <= 3, hint: 'You cannot change the beats. But each light can wait for more beats between two flashes.', why: 'For some people with epilepsy, fast flashing can start a seizure. So designers use a limit of three flashes a second.' },
+  ], done, 'You made four shows. In each one, all 448 lights follow the same short rule.');
   say();
   draw();
   root.append(t.ask, h('div', { class: 'kit' }, pickBox(`oc-${id}-n`, 'Each light uses', NUM.map((x) => x[0]), 0, set('num')), pickBox(`oc-${id}-e`, 'It shines once in every', N.map((x) => `${x} beats`), 0, set('n')), pickBox(`oc-${id}-b`, 'Speed of the song', B.map((x) => `${x} ${x === 1 ? 'beat' : 'beats'} a second`), 0, set('bps'))), info, h('div', { class: 'stage pxl' }, c), h('p', { class: 'row' }, btn('Play', play, 'chip'), btn('Pause', () => { clearInterval(timer); timer = 0; }, 'chip'), btn('Check the show', () => t.check(), 'go'), t.hint), t.fb);
@@ -170,13 +170,13 @@ USE.feed = (root, d, done) => {
   };
   const tail = () => seen.slice(-6);
   const t = tasks(root, [
-    { q: 'Use the feed as you would on a normal evening, for **12 clips**. Watch what you like, and swipe away the rest.', ok: () => seen.length >= 12, hint: 'Keep going until 12.', why: 'You never told it what you like. Look below: it wrote something down after every clip, even when you swiped.' },
-    { q: 'Now you know its secret. **Teach it to love trains.** Do this until at least 4 of the last 6 clips are about trains.', ok: () => tail().filter((x) => x === 'Trains').length >= 4, hint: 'Watch every train to the end, and swipe everything else away. It learns from both.', why: 'It does not know what a train is. It only knows that this number is now the largest. And once it shows only trains, trains are nearly all that you can choose.' },
-    { q: 'You are stuck in a tunnel of trains. **Get out**, until the last 6 clips hold at least 4 different topics.', ok: () => new Set(tail()).size >= 4, hint: 'Swipe away whatever you have just seen, not only trains, or you will land in the next tunnel. Or use the button that makes it forget.', why: 'Getting in was easy, and getting out took effort. Knowing about the numbers gave you a way to do it.' },
+    { q: 'Use the feed as you would on a normal evening, for **12 videos**. Watch what you like, and swipe away the others.', ok: () => seen.length >= 12, hint: 'Keep going until 12.', why: 'You did not tell the program what you like. But look at its numbers below: they changed after every video, even when you swiped.' },
+    { q: 'Now you know how it works. **Make it show you trains**, until at least 4 of the last 6 videos are about trains.', ok: () => tail().filter((x) => x === 'Trains').length >= 4, hint: 'Watch every video about trains to the end, and swipe the others away. It learns from both.', why: 'The program does not know what a train is. It only knows that this number is now the highest. When it shows mostly trains, you cannot choose much else.' },
+    { q: 'Now it shows you almost only trains. **Change this**, until the last 6 videos have at least 4 different topics.', ok: () => new Set(tail()).size >= 4, hint: 'Swipe away every topic that you have just seen, and not only trains. Or use the button that makes it forget.', why: 'It took more work to get out than to get in. But you know how the program works, so you could change it.' },
   ], done, d.end);
   const draw = () => {
     const max = Math.max(...T.map((x) => score[x]));
-    book.replaceChildren(h('b', {}, `What the feed wrote down after ${seen.length} ${seen.length === 1 ? 'clip' : 'clips'}`), ...T.map((x) => h('div', { class: 'fbar' }, h('span', {}, x), h('i', { style: `width:${score[x] / max * 55}%` }), h('small', {}, score[x].toFixed(1)))));
+    book.replaceChildren(h('b', {}, `The program's numbers after ${seen.length} ${seen.length === 1 ? 'video' : 'videos'}`), ...T.map((x) => h('div', { class: 'fbar' }, h('span', {}, x), h('i', { style: `width:${score[x] / max * 55}%` }), h('small', {}, score[x].toFixed(1)))));
     book.hidden = seen.length < 12 && !t.n();
   };
   const act = (f) => () => { seen.push(now); score[now] = f(score[now]); next(); t.fb.clear(); t.check(true); draw(); };
@@ -207,9 +207,9 @@ USE.jacket = (root, d, done, id) => {
   };
   const c = () => v.pal[p];
   const t = tasks(root, [
-    { q: 'Mix a clean, bright **yellow** in one of the paints. There is no yellow slider. Which of the three lights will you need?', ok: () => c()[0] > 225 && c()[1] > 205 && c()[2] < 90, hint: 'This is light, and not paint from a tube. Turn red and green fully up. What should blue do?', why: 'Red light and green light together look yellow. If you mixed those two paints on paper, you would get brown.' },
-    { q: 'Mix a **grey** in another paint: not black, and not white.', ok: () => Math.max(...c()) - Math.min(...c()) <= 12 && c()[0] > 50 && c()[0] < 215, hint: 'When no light is stronger than the others, there is no colour left. Set all three to nearly the same number.', why: 'Equal amounts of all three lights give grey. All at 0 is black, and all at 255 is white.' },
-    { q: 'Now draw **your own patch**. Use at least 3 paints and fill at least 20 squares. It will come back in the last episode.', ok: () => new Set(v.px).size >= 3 && [...v.px].filter((x) => x !== '0').length >= 20, hint: 'Choose a paint, then tap squares, or draw across them with a mouse. Begin with one simple shape.', why: 'Kept. There is only one like it.' },
+    { q: 'Mix a bright **yellow** in one of the paints. There is no yellow slider. Which of the three lights do you need?', ok: () => c()[0] > 225 && c()[1] > 205 && c()[2] < 90, hint: 'This works with light, and not like paint on paper. Turn red and green up to full. What should blue be?', why: 'Red light and green light together look yellow. If you mix red and green paint on paper, you get brown.' },
+    { q: 'Mix a **grey** in another paint: not black, and not white.', ok: () => Math.max(...c()) - Math.min(...c()) <= 12 && c()[0] > 50 && c()[0] < 215, hint: 'If one light is stronger, you see a colour. For grey, set all three to nearly the same number.', why: 'Equal amounts of all three lights give grey. All at 0 is black, and all at 255 is white.' },
+    { q: 'Now draw **your own patch**. Use at least 3 paints and fill at least 20 squares. It will come back in the last episode.', ok: () => new Set(v.px).size >= 3 && [...v.px].filter((x) => x !== '0').length >= 20, hint: 'Choose a paint, then tap squares, or draw across them with a mouse. Begin with one simple shape.', why: 'Your patch is saved.' },
   ], done, d.end);
   draw();
   root.append(t.ask, h('div', { class: 'jacket' }, grid, h('div', {}, paints, h('div', { class: 'mix' }, ...S.map((s) => s.box)), h('p', { class: 'row' }, btn('Check', () => t.check(), 'go'), t.hint))), t.fb);
@@ -224,8 +224,8 @@ USE.boxes = (root, d, done) => {
   const all = () => n.reduce((a, b) => a + b, 0);
   const fig = h('div', { class: 'boxbars', role: 'status' });
   const t = tasks(root, [
-    { q: 'All six ordinary figures are equally likely. Open **10** boxes. Do you expect about the same number of each?', ok: () => all() >= 10, hint: 'Press "Open 10".', why: 'Equal chances, and still uneven bars. With only 10 boxes, this is normal. It does not show that the game cheats.' },
-    { q: 'Open many more, until you have at least **500**. Watch the six ordinary bars.', ok: () => all() >= 500, hint: 'Press "Open 100" a few times.', why: 'The bars have become more even. A pattern in a few boxes is luck. A pattern in hundreds is evidence. Look at the money, too.' },
+    { q: 'All six ordinary figures are equally likely. Open **10** boxes. Do you expect about the same number of each?', ok: () => all() >= 10, hint: 'Press "Open 10".', why: 'The chances are equal, but the bars are not. With only 10 boxes, this is normal. It does not mean that the shop cheats.' },
+    { q: 'Open many more, until you have at least **500**. Watch the six ordinary bars.', ok: () => all() >= 500, hint: 'Press "Open 100" a few times.', why: 'The bars are more even now. With more boxes, you get closer to the real chances. Look at how much money you have spent, too.' },
   ], done, d.end);
   const draw = () => {
     const max = Math.max(1, ...n);
@@ -248,8 +248,8 @@ USE.keeper = (root, d, done, id) => {
   const out = h('div', { role: 'status' });
   const draw = (k, b, moved) => { const X = (x) => 40 + x * 80; pic.innerHTML = `<svg viewBox="0 0 640 230" role="img" aria-label="Keeper in lane ${k}, ball in lane ${b}"><rect width="640" height="230" fill="#1c6b43"/><path d="M80 150V24H560V150" fill="none" stroke="#fff" stroke-width="8"/>${[1, 2, 3, 4, 5, 6, 7].map((i) => `<text x="${X(i)}" y="218" text-anchor="middle" fill="#fff" font-size="20">${i}</text>`).join('')}<g transform="translate(${X(k)} 96)"><circle cy="-34" r="16" fill="#e8b98d"/><path d="M-16-36a16 16 0 0 1 32 0z" fill="#14233b"/><rect x="-20" y="-18" width="40" height="44" rx="9" fill="${moved ? '#ff8a5c' : '#ffc857'}"/><path d="M-20-8L-34-26M20-8L34-26M-9 26v26M9 26v26" stroke="#14233b" stroke-width="9" stroke-linecap="round"/></g><circle cx="${X(b)}" cy="178" r="14" fill="#fff" stroke="#14233b" stroke-width="3"/></svg>`; };
   const t = tasks(root, [
-    { q: 'Run the keeper **as it is**. Watch its feet when the ball stays in one lane.', ok: () => last && R.join() === '1,0,0', hint: 'Press "Send 24 balls" before you change anything.', why: 'It twitches. When the ball is straight in front, the ball is **not** to the right, so the rule for "otherwise" sends it left. Then the ball is to the right again.' },
-    { q: 'Change one rule so that it **never twitches**.', ok: () => last && !last.twitch, hint: 'There are three cases: right, left, and neither. What should it do when it is already in the right place?', why: 'Two cases had been written, and there were three. Many bugs live in the case that nobody thought about.' },
+    { q: 'Run the program **as it is**. Watch the goalkeeper when the ball stays in one lane.', ok: () => last && R.join() === '1,0,0', hint: 'Press "Send 24 balls" before you change anything.', why: 'He moves left and right. When the ball is straight in front, it is **not** to the right. So the program uses the other rule and sends him left. Then the ball is to the right again.' },
+    { q: 'Change one rule, so that he **stands still** when the ball is in front of him.', ok: () => last && !last.twitch, hint: 'There are three cases: the ball is to the right, to the left, or in front. What should he do in the third case?', why: 'The program had rules for two cases, but there are three. Many bugs happen because somebody forgot a case.' },
   ], done, d.end);
   const run = () => {
     clearInterval(timer);
@@ -285,8 +285,8 @@ USE.pet = (root, d, done, id) => {
   const log = h('ol', { class: 'nightlog', role: 'status' });
   const same = () => [...on].sort().join() === '0,1,2,3,4';
   const t = tasks(root, [
-    { q: 'Test Kerupuk with the five examples that its first owner used. Whom does it treat badly?', ok: () => last >= 0 && same(), hint: 'Do not change the examples yet. Press "Six visitors arrive".', why: 'It growls at a quiet person in a poncho, and it **greets the thief**. Look at the examples: every poncho was a growl, and nobody who ran and shouted was among them. It did not learn "danger". It learned "**poncho**".' },
-    { q: 'Teach it better, until all **6** visitors are treated well. You may use at most 6 examples.', ok: () => last === 6 && on.size <= 6, hint: 'Take away the example that teaches it to growl at a quiet poncho. Then show it what it **should** growl at: somebody who runs and shouts.', why: 'The program is exactly the same as before. Only the examples have changed.' },
+    { q: 'Test Kerupuk with the five examples from its first owner. Which visitors does it treat wrongly?', ok: () => last >= 0 && same(), hint: 'Do not change the examples yet. Press "Six visitors arrive".', why: 'It growls at `lampu`, who is quiet, and it **greets the thief**. In the examples, it always growled at a poncho, and there was nobody who ran and shouted. So it learned that **ponchos** are bad.' },
+    { q: 'Give it better examples, until it treats all **6** visitors well. You may use at most 6 examples.', ok: () => last === 6 && on.size <= 6, hint: 'Take away the example that teaches it to growl at a quiet visitor in a poncho. Then add one that shows what it **should** growl at: somebody who runs and shouts.', why: 'The program is the same as before. Only the examples have changed.' },
   ], done, d.end);
   const test = () => {
     if (on.size < 2) return t.fb.hmm('Give it at least two examples.');
@@ -310,7 +310,7 @@ USE.duel = (root, d, done, id) => {
   const tab = h('div', { class: 'scroll', role: 'status' });
   const t = tasks(root, [
     { q: 'Play **3 rounds** against Meera. Press the big button to start. When it turns yellow, press again as fast as you can.', ok: () => L.length >= 3, hint: 'Wait for yellow. A press before that does not count.', why: 'Look at the rounds that she lost. Did she press later than you?' },
-    { q: 'The server must decide who wins. Which rule is **fair to a player with a slow connection**, and hard to cheat?', ok: () => rule === 2, hint: 'Rule 1 punishes the slow connection. Rule 2 trusts whatever a player\'s own computer claims. A cheat would claim 0.', why: 'The server measures how long a message takes, and takes that time away again. It does not have to trust anyone\'s own clock.' },
+    { q: 'The server must decide who wins. Which rule is **fair to a player with a slow connection**, and hard to cheat?', ok: () => rule === 2, hint: 'Rule 1 is not fair to a slow connection. Rule 2 believes everything that a player\'s computer says, so a cheat could say 0.', why: 'The server measures how long a message takes, and subtracts this time. So it does not need to trust the player\'s computer.' },
   ], done, d.end);
   const draw = () => tab.replaceChildren(L.length ? h('table', { class: 'plain' }, h('thead', {}, h('tr', {}, ...['Round', 'You pressed after', 'Meera pressed after', 'Your message arrived', 'Hers arrived', 'Pressed first', 'Arrived first'].map((x) => h('th', { scope: 'col' }, x)))), h('tbody', {}, ...L.map(([a, b], i) => h('tr', {}, ...[i + 1, `${a} ms`, `${b} ms`, `${a + MINE} ms`, `${b + HERS} ms`, a < b ? 'You' : 'Meera', a + MINE < b + HERS ? 'You' : 'Meera'].map((x) => h('td', {}, String(x))))))) : '');
   const idle = (s) => { lamp.className = 'lampbtn'; lamp.textContent = s; wait = 0; at = 0; };
@@ -356,9 +356,9 @@ USE.lobby = (root, d, done, id) => {
   const o = h('output', {});
   const R = () => lobbySim(gap, widen);
   const t = tasks(root, [
-    { q: 'Method 1: **take the next two people.** With a gap of 60 allowed, almost anybody can meet anybody. Check what it does.', ok: () => gap === 60 && !widen, hint: 'Leave the slider at 60 and press Check.', why: 'It is quick, and everybody plays. But in one game, the players are 58 points apart. One of them is bored, and the other gives up.' },
-    { q: 'Method 2: **only fair games.** Allow a gap of at most **5** points. Look at who is left over.', ok: () => gap <= 5 && !widen, hint: 'Move the slider to 5 or lower.', why: 'The games are perfectly fair, for the few who get one. The others look at a waiting screen. A strict rule is not automatically a good one.' },
-    { q: 'Method 3: start strict, and **become more flexible** for those who have waited. Find a setting in which **nobody is left over**, no gap is above **25** points and nobody waits more than **60** seconds.', ok: () => { const r = R(); return widen && !r.left && r.gap <= 25 && r.wait <= 60; }, hint: 'Tick the box first. Then move the slider slowly, and read all three numbers.', why: 'The best method was neither of the first two. It changes its mind as time passes, and it serves the strongest and the weakest players too.' },
+    { q: 'Method 1: **take the next two people.** They may be up to 60 points apart. Check what happens.', ok: () => gap === 60 && !widen, hint: 'Leave the slider at 60 and press Check.', why: 'It is quick, and everybody can play. But in one game, the players are 58 points apart, so it is not much fun for either of them.' },
+    { q: 'Method 2: **only fair games.** The players may be at most **5** points apart. Who is left over?', ok: () => gap <= 5 && !widen, hint: 'Move the slider to 5 or lower.', why: 'The games are fair, but many players cannot play at all.' },
+    { q: 'Method 3: start with a small gap, and **allow a bigger one** for people who have waited. Find a setting in which **nobody is left over**, no gap is above **25** points, and nobody waits more than **60** seconds.', ok: () => { const r = R(); return widen && !r.left && r.gap <= 25 && r.wait <= 60; }, hint: 'Tick the box first. Then move the slider slowly, and read all three numbers.', why: 'This works better than the first two methods. The longer somebody waits, the bigger the gap can be. So the strongest and the weakest players can play too.' },
   ], done, d.end);
   const draw = () => { const r = R(); o.textContent = gap; out.replaceChildren(meterRow([['Players without a game', r.left], ['Largest gap in points', r.gap], ['Longest wait', `${r.wait} seconds`]])); };
   draw();
@@ -375,9 +375,9 @@ USE.flagged = (root, d, done, id) => {
   const out = h('div', { role: 'status' });
   const R = () => ({ missed: SUSPECTS.filter((x) => x[1] && x[0] < line).length, wrong: SUSPECTS.filter((x) => !x[1] && x[0] >= line).length });
   const t = tasks(root, [
-    { q: 'Move the line until **no cheat is missed**.', ok: () => !R().missed, hint: 'Cheats are the diamonds. Every diamond must be to the right of the line.', why: 'All six cheats are out. So are three people who did nothing wrong. This is a **false alarm**.' },
-    { q: 'Now move it until **nobody is banned by mistake**.', ok: () => !R().wrong, hint: 'Every circle must be to the left of the line.', why: 'No innocent player is banned, and two cheats play on. No line gets both right. Moving it only decides **who** pays for the mistakes.' },
-    { q: 'Go back to a line that catches every cheat. Then press "Show old phones". What do the people banned by mistake have in common?', ok: () => shown && !R().missed, hint: 'Set the line to 58 or lower, and press the button.', why: 'All three play on old phones. An old phone sends its moves in even bursts, and that looks like a machine. The program was trained on players with new phones, so **it had never met them**.' },
+    { q: 'Move the line until **no cheat is missed**.', ok: () => !R().missed, hint: 'Cheats are the diamonds. Every diamond must be to the right of the line.', why: 'All six cheats are banned. But three honest players are banned too. This is called a **false alarm**.' },
+    { q: 'Now move it until **nobody is banned by mistake**.', ok: () => !R().wrong, hint: 'Every circle must be to the left of the line.', why: 'No honest player is banned, but two cheats can still play. There is no line that gets everybody right.' },
+    { q: 'Go back to a line that catches every cheat. Then press "Show old phones". What do the honest players who are banned have in common?', ok: () => shown && !R().missed, hint: 'Set the line to 58 or lower, and press the button.', why: 'All three play on old phones. An old phone sends the moves in even steps, and this looks like a program. The Watchtower learned only from players with new phones, so it **did not know this**.' },
   ], done, d.end);
   const draw = () => {
     const X = (v) => 20 + v * 6;
@@ -455,7 +455,7 @@ function likesBand() {
   draw(0);
   if (SAGA.toy) return SAGA.toy(likesList());
   return band('sg-likes', h('h2', {}, 'Tap the hall'),
-    para('Nobody steers these lights. Each one asks only: **how far away was the tap?** It waits that long, and then it shines.'),
+    para('Each light follows one rule: **how far away was the tap?** It waits for that many beats, and then it shines.'),
     h('div', { class: 'stage pxl hall' }, c), h('p', { class: 'row' }, btn('Send a ring from the middle', () => tap(400, 120), 'quiet')),
     ...likesList());
 }

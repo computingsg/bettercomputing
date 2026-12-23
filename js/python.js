@@ -210,6 +210,7 @@ function codeLab(root, lab, done, sid) {
       return;
     }
     out.textContent = r.text || (r.err ? '' : '(nothing printed)');
+    if (lab.show) lab.show(stage, r.err ? '' : r.text || '');
     if (r.err) {
       out.textContent += (r.text ? '\n' : '') + (r.line ? 'Line ' + r.line + '. ' : '') + r.err;
       fb.hmm((help[r.err.split(':')[0]] || 'Read the message: it names the line and the problem.') + ' Errors are clues, and every programmer meets them daily.');
@@ -233,6 +234,7 @@ function codeLab(root, lab, done, sid) {
     done();
   };
   const run = btn('Run', go, 'go');
+  const stage = h('div', { class: 'labstage', hidden: true });
   const hintText = h('p', { hidden: true, html: rich('**Hint.** ' + (lab.hint || '')) });
   const answer = h('pre', { class: 'answer', hidden: true, html: codeLines(lab.solution, true) });
   const hint = btn('Give me a hint', () => { hintText.hidden = false; see.hidden = false; hint.hidden = true; }, 'quiet');
@@ -241,7 +243,7 @@ function codeLab(root, lab, done, sid) {
   hint.hidden = !!lab.exam;
   root.append(lab.exam ? '' : para(lab.story), lab.exam ? '' : h('p', { class: 'ask', html: rich((sid.startsWith('t-') ? '**Task.** ' : '**Your job.** ') + lab.task) }),
     lab.steps ? h('ol', { class: 'labsteps' }, ...lab.steps.map((x) => h('li', { html: rich(x) }))) : '',
-    h('div', { class: 'lab' }, h('div', { class: 'ed' }, under, ta), out), lab.ask ? asked : '',
+    h('div', { class: 'lab' }, h('div', { class: 'ed' }, under, ta), out), lab.ask ? asked : '', stage,
     h('p', { class: 'row' }, run, hint, see, btn('Put the starter back', () => { put(lab.starter); keep(); }, 'quiet')), hintText, answer, fb);
   put(store.s.code[sid] || lab.starter);
 }

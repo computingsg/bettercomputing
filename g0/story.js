@@ -35,6 +35,15 @@ const SAGA = {
   start: 'Log in',
   planTitle: 'The city',
   planText: 'Sixteen districts, and almost all of them are dark. Each episode brings one back. You do not need to have written code before.',
+  // Doors into the city by interest: [interest, episode, question]. Episodes that need Python say so.
+  likes: [
+    ['Pop music', 'lights', 'How do 10,000 light sticks make one wave?'], ['Short videos', 'feed', 'How does a feed find out what you like?'],
+    ['Football', 'keeper', 'Why does the goalkeeper twitch?'], ['Fashion and drawing', 'jacket', 'How do you design a jacket with 64 squares?'],
+    ['Animals', 'pet', 'How do you teach a pet whom to trust?'], ['Mystery boxes', 'boxes', 'How many boxes until you get the rare one?'],
+    ['Detective stories', 'online', 'Who is the other player?'], ['People watching', 'crowd', 'Why do forty people walk into a wall?'],
+    ['Talking to AI', 'beach', 'Why does it make things up so nicely?', 1], ['Racing', 'first', 'Who really pressed first?', 1],
+    ['Food', 'errand', 'Can you deliver a teh tarik before it goes cold?', 1], ['Arguing about what is fair', 'cheat', 'What if a machine says that you cheated?'],
+  ],
   acts: ['Act 1: Look around', 'Act 2: Change things', 'Act 3: Build', 'Act 4: Decide'],
   actText: ['Term 1. Find out how the city works, by watching it closely.', 'Term 2. Turn the dials, open the boxes, and see what happens.', 'Term 3. Write real programs in Python. Every program has gaps for you to fill, and a hint if you are stuck.', 'Term 4. The city works again. Now somebody must decide how it should treat people.'],
   plan: [

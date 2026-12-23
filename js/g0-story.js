@@ -423,3 +423,52 @@ USE.opening = (root, d, done) => {
     const iv = setInterval(() => { if (!num.isConnected) return clearInterval(iv); n = Math.min(end, Math.ceil(n * 1.35 + 1)); num.textContent = `Players online: ${n.toLocaleString('en')}`; if (n === end) { clearInterval(iv); out.append(para(d.end)); done(); } return undefined; }, 110);
   }, 'go')), out);
 };
+
+/* ---------- The way in by interest, with a hall of lights to tap. ---------- */
+function likesBand() {
+  const [COLS, ROWS] = [40, 12];
+  const c = h('canvas', { width: 800, height: 240, role: 'img', 'aria-label': 'A dark hall with 480 lights. A tap sends a ring of light through it.' });
+  const g = c.getContext('2d');
+  let taps = [];
+  let raf = 0;
+  const PAINT = ['#ffcf5c', '#ff7ab8', '#6fe3d2'];
+  const at = (n, k) => 10 + n * k;
+  const draw = (now) => {
+    g.fillStyle = '#0c1030'; g.fillRect(0, 0, 800, 240);
+    for (let r = 0; r < ROWS; r++) for (let s = 0; s < COLS; s++) {
+      const [x, y] = [at(s, 20), at(r, 20)];
+      // The rule of every light: how far away was the tap? Wait that long, then shine.
+      const hit = taps.find((t) => { const late = (now - t.at) * 0.3 - Math.hypot(x - t.x, y - t.y); return still() ? Math.hypot(x - t.x, y - t.y) % 120 < 24 : late > 0 && late < 60; });
+      g.fillStyle = hit ? hit.paint : '#2a3270';
+      g.beginPath(); g.arc(x, y, hit ? 7.5 : 3.5, 0, 7); g.fill();
+    }
+  };
+  const run = () => {
+    const now = performance.now();
+    taps = still() ? taps.slice(-1) : taps.filter((t) => now - t.at < 3400);
+    draw(now);
+    raf = taps.length && !still() && c.isConnected ? requestAnimationFrame(run) : 0;
+  };
+  let n = 0;
+  const tap = (x, y) => { taps = [...taps.slice(-2), { x, y, at: performance.now(), paint: PAINT[n++ % 3] }]; if (!raf) run(); };
+  c.addEventListener('pointerdown', (e) => { const b = c.getBoundingClientRect(); tap((e.clientX - b.left) * 800 / b.width, (e.clientY - b.top) * 240 / b.height); });
+  draw(0);
+  return band('sg-likes', h('h2', {}, 'Tap the hall'),
+    para('Nobody steers these lights. Each one asks only: **how far away was the tap?** It waits that long, and then it shines.'),
+    h('div', { class: 'stage pxl hall' }, c), h('p', { class: 'row' }, btn('Send a ring from the middle', () => tap(400, 120), 'quiet')),
+    h('h2', {}, 'What are you into?'),
+    para('Start with whatever you like. If you want the mystery of the second player, begin at Bus Stop 14 and go in order.'),
+    h('ul', { class: 'likes' }, ...SAGA.likes.map(([a, id, q, py]) => h('li', {}, h('a', { href: '#ep-' + id }, h('b', {}, a), h('span', {}, q), py ? h('small', {}, 'With Python') : null)))));
+}
+
+/* ---------- What a learner's program does in Errand Road. The words come from the program, so they are only ever set as text. ---------- */
+const showOrders = (el, text) => {
+  const L = [...text.matchAll(/^Bring (.+?) to (.+)$/gm)].slice(0, 8);
+  el.hidden = !L.length;
+  el.replaceChildren(h('p', { class: 'small' }, 'Your quest in the city:'), h('ol', { class: 'road' }, ...L.map(([, what, who], i) => h('li', { style: `--i:${i}` }, h('span', { class: 'carry' }, what), h('i', { 'aria-hidden': 'true' }), h('span', { class: 'giveto' }, who)))));
+};
+const showCups = (el, text) => {
+  const L = [...text.matchAll(/^(\d+) (.+)$/gm)].slice(0, 8);
+  el.hidden = !L.length;
+  el.replaceChildren(h('p', { class: 'small' }, 'Auntie Rokiah at her window:'), h('ul', { class: 'cups' }, ...L.map(([, m, say]) => h('li', { class: /hot/i.test(say) ? 'hot' : /warm/i.test(say) ? 'warm' : 'cold' }, h('b', {}, `${m} min`), h('span', {}, say)))));
+};

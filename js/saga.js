@@ -55,6 +55,7 @@ const sagaPages = {
     const pic = sagaPic(SAGA.cover || SAGA.episodes[0].id, SAGA.coverAlt || SAGA.episodes[0].alt, 'sg-cover');
     return [
       h('section', { class: 'sg-hero' + (pic ? ' has-pic' : '') }, h('div', {}, h('h1', {}, SAGA.title), ...SAGA.lead.map((t) => para(t)), h('p', { class: 'row' }, h('a', { class: 'go', href: '#ep-' + e.id }, SAGA.episodes.some(epDone) ? 'Continue' : SAGA.start))), pic || h('div', { class: 'sg-mark', html: SAGA.mark, 'aria-hidden': 'true' })),
+      SAGA.likes ? likesBand() : null,
       band('sg-plan', h('h2', {}, SAGA.planTitle), para(SAGA.planText), PLOTS[SAGA.shape]()),
       band('sg-how', h('h2', {}, SAGA.howTitle), h('ol', { class: 'sg-steps' }, ...SAGA.how.map(([a, b]) => h('li', {}, h('b', {}, a), h('span', { html: rich(b) }))))),
       SAGA.note ? band('', para(SAGA.note, 'small')) : null,
@@ -67,6 +68,9 @@ const sagaPages = {
       h('p', { class: 'row' }, h('a', { class: 'go', href: '#story' }, 'Back to the story')))];
   },
 };
+
+// G0 shows the problem and the job, and folds away the rest, so that learners reach the first activity sooner.
+const shortBrief = (e) => h('section', { class: 'band sg-brief short', 'aria-label': 'This episode in brief' }, h('div', { class: 'wrap' }, h('dl', {}, ...[['The problem', 2], ['Your job', 3]].map(([x, k]) => h('div', { class: k === 3 ? 'job' : '' }, h('dt', {}, x), h('dd', { html: rich(e.brief[k]) })))), h('details', {}, h('summary', {}, 'Where are we, and who is here?'), para(e.brief[0]), para(e.brief[1]))));
 
 function episodePage(e) {
   const i = SAGA.plan.findIndex((p) => p[0] === e.id);
@@ -93,7 +97,7 @@ function episodePage(e) {
     return h('section', { class: 'band sg-scene' + (s.use === 'heart' ? ' sg-heart' : ''), id: 'sc-' + k, 'data-scene': s.use }, h('div', { class: 'wrap' + (LEVEL.id === 'g0' ? ' g0-body' : '') }, h('h2', {}, s.h), ...s.p.map((t) => para(t)), s.sheet ? h('dl', { class: 'dossier' }, ...s.sheet.flatMap(([a, b]) => [h('dt', {}, a), h('dd', { html: rich(b) })])) : null, s.code ? markedCode(s.code) : null, act, ideas[k]));
   };
   const pic = sagaPic(e.id, e.alt);
-  return [h('header', { class: 'sg-head' + (pic ? ' has-pic' : '') }, h('div', {}, h('p', { class: 'crumb' }, h('a', { href: '#story' }, SAGA.title), ` / ${SAGA.plan[i][1]}`), h('h1', {}, e.title), ...e.lead.map((t) => para(t))), pic), e.brief ? h('section', { class: 'band sg-brief', 'aria-label': 'This episode in brief' }, h('dl', { class: 'wrap' }, ...['Where', 'Who', 'The problem', 'Your job'].flatMap((x, k) => [h('div', { class: k === 3 ? 'job' : '' }, h('dt', {}, x), h('dd', { html: rich(e.brief[k]) }))]))) : null, nav, ...e.scenes.map(scene), finish];
+  return [h('header', { class: 'sg-head' + (pic ? ' has-pic' : '') }, h('div', {}, h('p', { class: 'crumb' }, h('a', { href: '#story' }, SAGA.title), ` / ${SAGA.plan[i][1]}`), h('h1', {}, e.title), ...e.lead.map((t) => para(t)), LEVEL.id === 'g0' ? h('p', { class: 'row' }, btn('Start playing', () => document.getElementById('sc-0').scrollIntoView(), 'go')) : null), pic), e.brief && LEVEL.id === 'g0' ? shortBrief(e) : e.brief ? h('section', { class: 'band sg-brief', 'aria-label': 'This episode in brief' }, h('dl', { class: 'wrap' }, ...['Where', 'Who', 'The problem', 'Your job'].flatMap((x, k) => [h('div', { class: k === 3 ? 'job' : '' }, h('dt', {}, x), h('dd', { html: rich(e.brief[k]) }))]))) : null, nav, ...e.scenes.map(scene), finish];
 }
 
 /* ---------- Write a line for the swap book, the clue book or the case file. d: { label, ask, min, good, sample } ---------- */

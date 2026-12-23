@@ -108,6 +108,7 @@ Every level has its own folder, and shares the code in `js/`, `css/` and `img/`.
 - `g0/story.js` holds `SAGA` and episodes 1 to 8. `g0/story2.js` adds episodes 9 to 16. `js/g0-story.js` holds the activities made for them. `js/g0.js` switches between the editions.
 - Each episode names two of the eight threads in `threads`, so each act meets all eight, and the Classic lessons with the same ideas in `lessons`. The switch and the end of the episode use that list.
 - A scene can have an `idea`, a title and paragraphs. It stays hidden until the scene is done, so learners meet the idea before its name.
+- `likes` in `SAGA` lists the ways in by interest on the first page. A `lab` can have `show(stage, text)`, which draws what the learner's program printed; set that text only through `h()`.
 - Invent every game, band and brand. Real ones belong to other people, and they date quickly.
 - Pictures are `img/s-g0-<episode id>.jpg`, with a small `-s.jpg` copy for the map.
 - The program `LAMPU` appears in episode 1 as a puzzle, and in episode 16 it is read line by line. If you change it, check the line numbers in the `readcode` scene.

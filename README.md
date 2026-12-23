@@ -43,6 +43,7 @@ Then open http://localhost:8000. Python labs run on the copy of [Pyodide](https:
 | `js/classic-more.js` | Lookups, Goal Seek, charts, the project and the practice papers |
 | `g1/`, `g2/`, `h2/` | The G1, G2 and H2 (A-Level) courses: `topics.js` holds the content, `level.js` the settings and Teachers page text |
 | `g0/`, `js/g0.js`, `css/g0.css` | The G0 course (Secondary 1 and 2): `units.js` and `turn2.js` hold the lessons and the eight threads, `deep.js` holds the opening scene, prediction, explanation and recall questions of each lesson (put the right answer first in a recall question), `js/g0-more.js` holds the interactives for Turn 2, `level.js` the review date, the watch list and the change log |
+| `python/`, `js/zero.js`, `css/zero.css` | Python from zero, a beginner path. `lessons.js` holds the plan and the lessons that are written. `tools/zero.py` checks them |
 | `js/sub.js` | Page router and Teachers page for the level courses |
 | `js/blocks.js` | Block programming, with a sprite stage and a simulated micro:bit. The words, shapes and categories follow the real editors: `DEF` for Scratch 3 (package `scratch-blocks`), `MCDEF` for MakeCode (package `pxt-microbit`). Scratch blocks use that editor's high contrast colours. Text such as `Score: [score]` is drawn as a join block. Check both packages before you add a block. Blocks can be dragged (mouse, touch or grip), pressed, or moved with the keyboard: keep all three. The list of blocks must stay in view beside a long program (on a phone, it is docked at the bottom). A Scratch block with a mouth closes round the blocks below the place where it is dropped |
 | `js/media.js` | Interactives for spreadsheets, vector, raster, video, documents and forms |
@@ -78,6 +79,14 @@ Multiple-choice options, at every level, must not give the answer away:
 - One open question at a time (G0 stories). Say plainly everything that is not the puzzle. The brief names one problem, and the job says "First ... Then ...". Answer each question in the episode that asks it: no mystery or hint runs on to the next episode, because students may open any episode on its own.
 - The right option is the longest about as often as chance. `node tools/mcq.js` counts this, and `node tools/mcq.js g0 list` lists the questions to look at.
 - Vary the place of the right option wherever options are shown in written order. Quick checks, papers, `shift` choices and the How Ah? predictions are shuffled by the page. In `kit`, every second row is shown in reverse, and each row starts on the choice shown first, so make sure that this starting set fails. Don't keep "because" for right options, or "always" and "never" for wrong ones.
+
+## Python from zero
+
+`python/` is for people who have never written Python. It has 23 lessons with one new idea each. Lesson 3 is a sample, and the front page does not link to the path yet.
+
+- A learner who has done only the earlier lessons must be able to explain every line. `python3 tools/zero.py` checks this for every program, and checks that walks, predictions and tasks match what Python really does. Run it after any change to `python/lessons.js`.
+- Each lesson has the same seven steps: a problem, the new line explained, a prediction, a change, lines to put in order, a short program to write, and three questions.
+- Explain the new line before you ask about it. Every question has a way to say "I am not sure", which leads to an explanation.
 
 ## Add a stop
 

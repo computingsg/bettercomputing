@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 const ROOT = process.argv[2] || 'http://localhost:8123/';
 const START = ['', '#home', '#story', '#stage', '#stories']; // the Story editions are opened with a button, so no link leads there
-const LEVELS = ['g0/', 'g1/', 'g2/', 'g3/', 'h2/', 'tasks/'];
+const LEVELS = ['g0/', 'g1/', 'g2/', 'g3/', 'h2/', 'tasks/', 'python/'];
 (async () => {
   const b = await chromium.launch();
   let bad = 0;

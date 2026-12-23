@@ -4,7 +4,7 @@ const PY = (() => {
   const src = `
     let py;
     onmessage = async (e) => {
-      const { code, check, id, files, said } = e.data;
+      const { code, check, id, files, said, peek } = e.data;
       try {
         if (!py) {
           importScripts('${base}pyodide.js');
@@ -21,6 +21,7 @@ const PY = (() => {
       py.globals.set('_code', code);
       py.globals.set('_check', check || '');
       py.globals.set('_said', said ? JSON.stringify(said) : '');
+      py.globals.set('_peek', !!peek);
       const out = await py.runPythonAsync(RUN);
       postMessage({ id, out });
     };
@@ -68,7 +69,7 @@ with contextlib.redirect_stdout(_buf):
             if f.filename == 'your code':
                 _line = f.lineno
 _text = _buf.getvalue()
-if not _err and not _wait and _check:
+if not _err and (_peek or not _wait) and _check:
     with contextlib.redirect_stdout(io.StringIO()):
         try:
             exec(_check, {**_ns, 'OUT': _text, 'CODE': _code, 'play': _play})
@@ -84,7 +85,7 @@ json.dumps({'text': _text[:4000], 'err': _err, 'line': _line, 'msg': _msg, 'wait
   const kill = () => { if (w) w.terminate(); w = null; };
   // said: answers for input(), if the program may ask. The result has `wait` when it needs one more.
   // files: { name: text } for programs that read text files. secs: how long the program may run.
-  const run = (code, check, onready, { files, said, secs = 6, wait = 60 } = {}) => new Promise((ok) => {
+  const run = (code, check, onready, { files, said, peek, secs = 6, wait = 60 } = {}) => new Promise((ok) => {
     if (!w) {
       try {
         w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
@@ -106,7 +107,7 @@ json.dumps({'text': _text[:4000], 'err': _err, 'line': _line, 'msg': _msg, 'wait
       }
       ok(JSON.parse(e.data.out));
     };
-    w.postMessage({ id, code, check, files, said });
+    w.postMessage({ id, code, check, files, said, peek });
   });
   return { run };
 })();
@@ -170,7 +171,7 @@ function codeLab(root, lab, done, sid) {
     IndentationError: 'Python uses the spaces at the start of a line to know what belongs together. Check them.',
     SyntaxError: 'Python could not read that line. Look for a missing colon, bracket or quote mark.',
     NameError: 'Python does not know that name. Check the spelling, or create it first.',
-    TypeError: 'Two kinds of value are being mixed. Is one of them text and the other a number?',
+    TypeError: 'A value does not fit what this line does with it. The message above says which kinds of value are involved, or how many were expected.',
     IndexError: 'You reached past the end of a list.',
     KeyError: 'That key is not in the dictionary.',
   };
@@ -187,7 +188,7 @@ function codeLab(root, lab, done, sid) {
     run.disabled = true;
     if (!said.length) out.textContent = 'Waking up Python. The first time needs a download and can take a little while...';
     fb.clear();
-    const r = await PY.run(ta.value, lab.check, () => { if (!said.length) out.textContent = 'Running...'; }, lab.ask ? { ...lab, said } : lab);
+    const r = await PY.run(ta.value, lab.check, () => { if (!said.length) out.textContent = 'Running...'; }, lab.ask ? { ...lab, said, peek: lab.peek && said.length > 2 } : lab);
     run.disabled = false;
     if (r.fail) {
       out.textContent = 'Python could not start here.';
@@ -209,6 +210,8 @@ function codeLab(root, lab, done, sid) {
       asked.hidden = false;
       reply.value = '';
       out.scrollTop = out.scrollHeight;
+      // A loop that never accepts an answer would wait for ever. After three answers, say what is wrong.
+      if (r.msg) fb.hmm('It is still asking. ' + r.msg.replace(/</g, '&lt;'));
       return reply.focus({ preventScroll: true });
     }
     if (r.msg) {

@@ -338,3 +338,6 @@ input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.top,.steps,footer,.next{display:none}}
+
+/* The code font joins != and >= into one symbol. Learners must see the keys that they type. */
+*,*::before,*::after{font-variant-ligatures:no-contextual!important}

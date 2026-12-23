@@ -1026,6 +1026,13 @@ const partOk = (t, p) => {
 };
 const PNAMES = { read: 'Interactives', quick: 'Quick check', drill: 'Practice', ...(TOPICS.some((t) => t.lab) ? { lab: 'Python' } : {}), marks: 'Structured questions' };
 // Each level has its own folder and sets LEVEL. The G3 course, at the top of the site, does not need to.
+// The home picture of each level. G1, G2 and G3 share one layout on purpose, so that no level looks above another.
+const HERO_ALT = {
+  g1: 'In a school design studio, Kaya arranges painted scene cards for her own sea turtle game, while Otah the otter watches',
+  g2: 'In a school workshop, Kaya connects a wire between a small windmill she built and a circuit board, while Otah the otter watches',
+  g3: 'In a library at sunset, Kaya plans a program by joining coloured cards with string beside a laptop, while Otah the otter watches',
+  h2: 'In a study space in the evening, an older Kaya draws a network of linked circles on a glass board, while Otah the otter watches',
+};
 const LV = window.LEVEL || { name: 'G3', root: '' };
 const topicPct = (t) => Math.round(partsOf(t).filter((p) => partOk(t, p)).length / partsOf(t).length * 100);
 
@@ -1085,7 +1092,7 @@ const classicPages = {
     const cont = TOPICS.find((t) => topicPct(t) > 0 && topicPct(t) < 100) || TOPICS.find((t) => topicPct(t) < 100) || TOPICS[0];
     const fresh = TOPICS.every((t) => topicPct(t) === 0);
     return [
-      h('section', { class: 'c-hero' }, h('img', { src: LV.root + 'img/c-hero.jpg', alt: 'Kaya writes in a notebook at a study desk beside a circuit board, with Otah the otter peeking over her books', width: 1600, height: 900 }),
+      h('section', { class: 'c-hero' }, h('img', { src: `${LV.root}img/c-hero-${LV.id || 'g3'}.jpg`, alt: HERO_ALT[LV.id || 'g3'], width: 1600, height: 900 }),
         h('div', {}, h('h1', {}, 'Computing, topic by topic'), para(LV.lead || 'Clear notes, worked examples, working models and practice questions for upper secondary Computing.'), h('p', { class: 'row' }, h('a', { class: 'go', href: '#topic-' + cont.id }, fresh ? 'Start with topic 1' : `Continue: ${TOPICS.indexOf(cont) + 1}. ${cont.title}`)))),
       ...UNITS.map((u, k) => band('unit', h('h2', {}, u.n), para(u.t), h('div', { class: 'cards' }, ...TOPICS.filter((t) => t.unit === k).map((t) => h('a', { class: 'card', href: '#topic-' + t.id }, PICS.includes(t.id) ? h('img', { src: `${LV.root}img/c-${LV.pic || ''}${t.id}-s.jpg`, alt: '', loading: 'lazy', width: 480, height: 320 }) : h('i', { class: 'tile', 'aria-hidden': 'true' }, TOPICS.indexOf(t) + 1), h('b', {}, `${TOPICS.indexOf(t) + 1}. ${t.title}`), h('span', {}, CASES[t.id].t), topicPct(t) ? h('small', {}, topicPct(t) === 100 ? 'Complete' : topicPct(t) + '% complete') : null)), ...(k === UNITS.length - 1 ? [h('a', { class: 'card', href: '#paper' }, h('i', { class: 'tile', 'aria-hidden': 'true' }, LV.root ? '30 min' : '2 h'), h('b', {}, LV.root ? 'Short papers' : 'Practice papers'), h('span', {}, LV.root ? 'A new mix of questions each time' : 'A full paper, or a short one in 30 minutes')) ] : [])))),
     ];

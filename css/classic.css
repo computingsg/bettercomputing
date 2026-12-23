@@ -11,7 +11,7 @@
 [data-edition=classic] h1{font-size:clamp(32px,4.2vw,48px)}
 [data-edition=classic] h2{font-size:clamp(25px,2.6vw,32px)}
 
-.c-hero{position:relative;background:#dbe8f5;color:#14233b;overflow:hidden}
+.c-hero{position:relative;background:#f3ece0;color:#14233b;overflow:hidden}
 .c-hero img{display:block;width:100%;height:min(calc(88svh - 56px),46vw);min-height:360px;object-fit:cover;object-position:70% 55%}
 .c-hero div{position:absolute;left:var(--side);top:50%;transform:translateY(-50%);width:min(32%,480px)}
 .c-hero p{font-size:19px}
@@ -165,8 +165,9 @@ table.plain{width:auto;margin:10px 0 18px}.plain th,.plain td{text-align:center;
  .brand img{display:block!important;height:32px}
 }
 @media(max-height:480px) and (orientation:landscape){
- .c-hero img{min-height:0;height:calc(100svh - 56px)}
- .c-hero p{font-size:16px}
+ .c-hero img{min-height:0;height:calc(100svh - 148px);object-position:70% 22%}
+ .c-hero h1{font-size:26px;margin-block:0 6px}
+ .c-hero p{margin-block:6px;font-size:15px;line-height:1.35}
  .case{grid-template-columns:1fr 1fr}
  .toc{position:static}
 }

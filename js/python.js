@@ -143,7 +143,7 @@ function codeLab(root, lab, done, sid) {
   const out = h('pre', { class: 'out', role: 'status' }, 'Your output will appear here.');
   const sync = () => {
     under.innerHTML = codeLines(ta.value);
-    ta.style.height = Math.max(under.scrollHeight + 24, 148) + 'px';
+    ta.style.height = Math.max(under.scrollHeight + 2, 116) + 'px';
   };
   const keep = () => { store.s.code[sid] = ta.value; store.save(); };
   const put = (t) => { ta.value = t; sync(); };
@@ -243,9 +243,18 @@ function codeLab(root, lab, done, sid) {
   const see = btn('Show one way to do it', () => { answer.hidden = !answer.hidden; }, 'quiet');
   see.hidden = true;
   hint.hidden = !!lab.exam;
-  root.append(lab.exam ? '' : para(lab.story), lab.exam ? '' : h('p', { class: 'ask', html: rich((sid.startsWith('t-') ? '**Task.** ' : '**Your job.** ') + lab.task) }),
-    lab.steps ? h('ol', { class: 'labsteps' }, ...lab.steps.map((x) => h('li', { html: rich(x) }))) : '',
-    h('div', { class: 'lab' }, h('div', { class: 'ed' }, under, ta), out), lab.ask ? asked : '', stage,
-    h('p', { class: 'row' }, run, hint, see, btn('Put the starter back', () => { put(lab.starter); keep(); }, 'quiet')), hintText, answer, fb);
+  // The job and its steps. On a wide screen they stand beside the code. On a narrow one, a button above the code shows them again.
+  const job = () => [h('p', { class: 'ask', html: rich((sid.startsWith('t-') ? '**Task.** ' : '**Your job.** ') + lab.task) }), lab.steps ? h('ol', { class: 'labsteps' }, ...lab.steps.map((x) => h('li', { html: rich(x) }))) : ''];
+  const again = h('div', { class: 'labagain', id: 'job-' + sid, hidden: true }, ...(lab.exam ? [] : job()));
+  const peek = h('button', { type: 'button', class: 'labpeek', 'aria-expanded': 'false', 'aria-controls': again.id, onclick: () => {
+    again.hidden = !again.hidden;
+    peek.setAttribute('aria-expanded', String(!again.hidden));
+    peek.textContent = again.hidden ? 'Show the job again' : 'Hide the job';
+  } }, 'Show the job again');
+  root.append(h('div', { class: 'labwrap' }, h('div', { class: lab.exam ? '' : 'labgrid' },
+    lab.exam ? '' : h('div', { class: 'labinfo' }, para(lab.story), ...job()),
+    h('div', { class: 'labwork' }, h('div', { class: 'lab' }, ...(lab.exam ? [] : [peek, again]), h('div', { class: 'ed' }, under, ta), out), lab.ask ? asked : '', stage,
+      h('p', { class: 'row' }, run, hint, see, btn('Put the starter back', () => { put(lab.starter); keep(); }, 'quiet'))),
+    h('div', { class: 'labnotes' }, hintText, answer, fb))));
   put(store.s.code[sid] || lab.starter);
 }

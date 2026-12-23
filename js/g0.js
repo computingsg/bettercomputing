@@ -96,10 +96,11 @@ USE.codes = (root, d, done) => {
 
 // Turn a small program of drum, rest and repeat into beats.
 const beatsOf = (L) => L.map(([op, n, inner]) => (op === 'drum' ? '1' : op === 'rest' ? '0' : beatsOf(inner).repeat(n))).join('');
+// Drawn with the blocks of Scratch's Music extension.
 const beatBlocks = (script) => {
-  const one = ([op, a, inner]) => (op === 'repeat' ? h('div', { class: 'bk c-control' }, h('div', { class: 'bk-h' }, 'repeat ', h('b', {}, String(a)), ' times'), h('div', { class: 'bk-in' }, ...inner.map(one)))
-    : h('div', { class: `bk c-${op === 'drum' ? 'sound' : 'control'}` }, h('div', { class: 'bk-h' }, op === 'drum' ? 'play drum for 1 beat' : 'rest for 1 beat')));
-  return h('div', { class: 'script ro' }, h('div', { class: 'bk hat c-event' }, h('div', { class: 'bk-h' }, 'when flag clicked'), h('div', { class: 'bk-in' }, ...script[1].map(one))));
+  const one = ([op, a, inner]) => (op === 'repeat' ? h('div', { class: 'bk c-control' }, h('div', { class: 'bk-h' }, 'repeat', h('b', {}, String(a))), h('div', { class: 'bk-in' }, ...inner.map(one)))
+    : h('div', { class: 'bk c-ext' }, h('div', { class: 'bk-h' }, ...(op === 'drum' ? ['play drum', h('b', { class: 'dd' }, '(14) Conga'), 'for'] : ['rest for']), h('b', {}, '1'), 'beats')));
+  return h('div', { class: 'script ro' }, h('div', { class: 'bk hat c-event' }, h('div', { class: 'bk-h' }, ...layout('when ⚑ clicked')), h('div', { class: 'bk-in' }, ...script[1].map(one))));
 };
 // Predict the beats of a program, then run it. d: { rounds: [script] }
 USE.read = (root, d, done) => {
@@ -328,7 +329,6 @@ USE.heatflow = (root, d, done) => {
 };
 
 /* ---------- Pages ---------- */
-DEF.repeat[1] = 'repeat %n times'; // clearer for beginners than Scratch's "repeat 3"
 // A small drawing that belongs to a question, so that nobody has to remember an earlier page.
 function figOf(f) {
   if (!f) return null;
@@ -343,8 +343,8 @@ function figOf(f) {
   else if (f.chain) el = h('ol', { class: 'chainfig' }, ...f.chain.map((t) => h('li', {}, t)));
   else if (f.cards) el = h('div', { class: 'exs' }, ...f.cards.map(([t, b]) => h('div', {}, mini5(b), h('small', {}, t))));
   else if (f.bars) el = h('div', { html: barSvg(f.bars, f.from, f.top, f.unit) });
-  const loop = f.blocks && /"repeat"/.test(JSON.stringify(f.blocks));
-  return h('figure', { class: 'qfig' }, el, loop ? h('figcaption', {}, 'A repeat block runs the blocks inside it, from top to bottom, as many times as its number says.') : null, f.cap ? h('figcaption', {}, f.cap) : null);
+  const loop = f.blocks && (JSON.stringify(f.blocks).match(/"repeat",(\d+)/) || [])[1];
+  return h('figure', { class: 'qfig' }, el, loop ? h('figcaption', {}, `"repeat ${loop}" means: run the blocks inside it ${loop} times, from top to bottom each time. Then carry on below.`) : null, f.cap ? h('figcaption', {}, f.cap) : null);
 }
 // One question for memory. d: { p, fig, q, o: [[choice, reply]] }. The first choice is right.
 function ask1(d) {
@@ -393,10 +393,18 @@ const tags = (l) => h('p', { class: 'tags' }, l.core ? h('span', { class: 'core'
 const box = (k, label, rows = 3) => h('label', { class: 'saybox', for: 'n-' + k }, h('b', {}, label), h('textarea', { id: 'n-' + k, rows, oninput: (e) => { store.s.notes[k] = e.target.value; store.save(); } }, store.s.notes[k] || ''));
 const sec = (id, no, title, mins, ...kids) => h('section', { class: 'c-sec', id: 's-' + id }, h('h2', {}, h('span', { class: 'no' }, no), title, h('small', {}, ` ${mins} min`)), ...kids);
 
+const ALT = {
+  beat: 'Kaya writes in a notebook outside a music room, where four pupils play kompang',
+  bus: 'Before sunrise, Kaya and four other people wait at a bus stop while a bus approaches',
+  heat1: 'Kaya and her classmates stand in the shade beside a sunny field while their teacher checks a phone',
+  cards: 'Kaya directs a stand full of pupils, whose red and white cards form a smile',
+  sleep: 'A classmate drops a folded slip into a box that Kaya is holding, while another pupil yawns',
+  heat2: 'Kaya puts a micro:bit in the shade of a corridor while a friend holds another in the sun',
+};
 function unitCard(u) {
   const L = ALL.filter((x) => x.u === u);
   const n = L.filter(isDone).length;
-  return h('a', { class: 'card', href: '#' + u.id }, h('span', { class: 'tile art-' + u.id, 'aria-hidden': 'true' }, u.id === 'beat' ? h('span', { class: 'mini-beats' }, ...[...'10110010'].map((b) => h('i', { class: b === '1' ? 'on' : '' }))) : u.id === 'cards' ? miniFrame(SMILE.join('')) : { bus: '3 min', sleep: '7 h?', heat1: '32°', heat2: '31 or 34?' }[u.id]), h('small', {}, `${u.no} · ${u.lessons.length} lessons`), h('b', {}, u.title), h('span', {}, u.q), h('small', {}, n ? `${n} of ${L.length} lessons done` : 'Not started'));
+  return h('a', { class: 'card', href: '#' + u.id }, h('img', { src: `../img/c-g0-${u.id}-s.jpg`, alt: '', loading: 'lazy', width: 480, height: 320 }), h('small', {}, `${u.no} · ${u.lessons.length} lessons`), h('b', {}, u.title), h('span', {}, u.q), h('small', {}, n ? `${n} of ${L.length} lessons done` : 'Not started'));
 }
 const spiral = () => h('table', { class: 'stack spiral' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Thread'), ...TURNS.map((t, i) => h('th', { scope: 'col' }, `${i + 1}. ${t}`)))),
   h('tbody', {}, ...Object.values(THREADS).map(([n, q, o]) => h('tr', {}, h('th', { scope: 'row' }, n, h('small', {}, q)), ...o.map((t, i) => h('td', { 'data-l': TURNS[i], class: G0.some((u) => (u.turn || 0) === i) ? 'here' : '' }, t))))));
@@ -445,7 +453,7 @@ const pages = {
   },
 };
 function unitPage(u) {
-  return [h('header', { class: 'c-head' }, h('p', { class: 'crumb' }, h('a', { href: '#home' }, 'Home'), ' / ', u.no), h('h1', {}, u.title), para(u.q, 'lead'), para('Works with ' + u.works + '.', 'small')),
+  return [h('header', { class: 'c-head' }, h('p', { class: 'crumb' }, h('a', { href: '#home' }, 'Home'), ' / ', u.no), h('h1', {}, u.title), para(u.q, 'lead'), para('Works with ' + u.works + '.', 'small'), h('img', { class: 'unitpic', src: `../img/c-g0-${u.id}.jpg`, alt: ALT[u.id], width: 1280, height: 853 })),
     band('', ...(Array.isArray(u.about) ? u.about : [u.about]).map((t) => para(t)), para(u.note, 'keypt'),
       h('ol', { class: 'lessons' }, ...ALL.filter((x) => x.u === u).map((x) => h('li', { class: isDone(x) ? 'ok' : '' }, h('a', { href: '#' + x.id }, h('b', {}, x.l.t), h('span', {}, x.l.aim), tags(x.l), h('em', {}, isDone(x) ? 'Done' : 'Open'))))))];
 }

@@ -2,21 +2,46 @@
 // A block is an array: [op, ...values, body?, elseBody?]. A script is a block whose op is a hat, such as ['flag', [...]].
 // A value is a number, some text, or the name of a variable or sensor. A condition is an array too: ['>', 'score', 10], ['not', c].
 const HATS = ['flag', 'key', 'click', 'msg', 'start', 'always', 'button', 'radio', 'define'];
+// Scratch blocks. The words are those of the Scratch 3 editor (package scratch-blocks). [category, words, starting values, number of mouths]
+// In the words: %x is a space for a value (%x2 names which value), {cat:...} is a round reporter block, ⚑ and ↻ are the icons.
 const DEF = {
-  flag: ['event', 'when green flag clicked', [], 1], key: ['event', 'when %k key pressed', ['up'], 1], click: ['event', 'when this sprite clicked', [], 1], msg: ['event', 'when I receive %m', ['go'], 1],
+  flag: ['event', 'when ⚑ clicked', [], 1], key: ['event', 'when %k key pressed', ['up'], 1], click: ['event', 'when this sprite clicked', [], 1], msg: ['event', 'when I receive %m', ['go'], 1],
   start: ['event', 'on start', [], 1], always: ['event', 'forever', [], 1], button: ['event', 'on button %a pressed', ['A'], 1], radio: ['event', 'on radio received', [], 1], define: ['mine', 'define %f', ['my block'], 1],
-  move: ['motion', 'move %n steps', [10]], turn: ['motion', 'turn %n degrees', [15]], point: ['motion', 'point in direction %n', [90]], goto: ['motion', 'go to x: %n y: %n', [0, 0]], glide: ['motion', 'glide %n secs to x: %n y: %n', [1, 0, 0]],
+  move: ['motion', 'move %n steps', [10]], turn: ['motion', 'turn ↻ %n degrees', [15]], point: ['motion', 'point in direction %n', [90]], goto: ['motion', 'go to x: %n y: %n', [0, 0]], glide: ['motion', 'glide %n secs to x: %n y: %n', [1, 0, 0]],
   addx: ['motion', 'change x by %n', [10]], addy: ['motion', 'change y by %n', [10]], setx: ['motion', 'set x to %n', [0]], sety: ['motion', 'set y to %n', [0]], bounce: ['motion', 'if on edge, bounce', []],
-  say: ['looks', 'say %s', ['Hello!']], sayfor: ['looks', 'say %s for %n secs', ['Hello!', 2]], costume: ['looks', 'switch costume to %c', ['']], backdrop: ['looks', 'switch backdrop to %d', ['']], show: ['looks', 'show', []], hide: ['looks', 'hide', []], size: ['looks', 'set size to %n %', [100]],
-  sound: ['sound', 'play sound %z', ['pop']],
+  say: ['looks', 'say %s', ['Hello!']], sayfor: ['looks', 'say %s for %n seconds', ['Hello!', 2]], costume: ['looks', 'switch costume to %c', ['']], backdrop: ['looks', 'switch backdrop to %d', ['']], show: ['looks', 'show', []], hide: ['looks', 'hide', []], size: ['looks', 'set size to %n %', [100]],
+  sound: ['sound', 'start sound %z', ['pop']],
   send: ['event', 'broadcast %m', ['go']],
-  wait: ['control', 'wait %n secs', [1]], repeat: ['control', 'repeat %n', [10], 1], forever: ['control', 'forever', [], 1], if: ['control', 'if %b then', [['touch', 'edge']], 1], ifelse: ['control', 'if %b then', [['touch', 'edge']], 2], until: ['control', 'repeat until %b', [['touch', 'edge']], 1], while: ['control', 'while %b do', [['>', 'score', 0]], 1], for: ['control', 'for %v from 1 to %n', ['i', 5], 1], stop: ['control', 'stop all', []],
-  ask: ['sensing', 'ask %s and wait', ['What is your name?']],
-  set: ['data', 'set %v to %n', ['score', 0]], change: ['data', 'change %v by %n', ['score', 1]], random: ['data', 'set %v to random %n to %n', ['score', 1, 6]], calc: ['data', 'set %v to %n %o %n', ['score', 'score', '+', 1]], showvar: ['data', 'show variable %v', ['score']], hidevar: ['data', 'hide variable %v', ['score']],
-  ladd: ['list', 'add %s to %l', ['thing', 'list']], lins: ['list', 'insert %s at %n of %l', ['thing', 1, 'list']], ldel: ['list', 'delete %n of %l', [1, 'list']], lset: ['list', 'replace item %n of %l with %s', [1, 'list', 'thing']], lget: ['list', 'set %v to item %n of %l', ['item', 1, 'list']], llen: ['list', 'set %v to length of %l', ['n', 'list']], lclear: ['list', 'delete all of %l', ['list']],
+  wait: ['control', 'wait %n seconds', [1]], repeat: ['control', 'repeat %n', [10], 1], forever: ['control', 'forever', [], 1], if: ['control', 'if %b then', [['touch', 'edge']], 1], ifelse: ['control', 'if %b then', [['touch', 'edge']], 2], until: ['control', 'repeat until %b', [['touch', 'edge']], 1], while: ['control', 'while %b', [['>', 'score', 0]], 1], for: ['control', 'for each %v in %n', ['i', 5], 1], stop: ['control', 'stop %x', []],
+  ask: ['sensing', 'ask %s and wait', ['What\'s your name?']],
+  set: ['data', 'set %v to %s', ['score', 0]], change: ['data', 'change %v by %n', ['score', 1]], random: ['data', 'set %v to {op:pick random %n to %n}', ['score', 1, 6]], calc: ['data', 'set %v to {op:%n %o %n}', ['score', 'score', '+', 1]], showvar: ['data', 'show variable %v', ['score']], hidevar: ['data', 'hide variable %v', ['score']],
+  ladd: ['list', 'add %s to %l', ['thing', 'list']], lins: ['list', 'insert %s at %n of %l', ['thing', 1, 'list']], ldel: ['list', 'delete %n of %l', [1, 'list']], lset: ['list', 'replace item %n of %l with %s', [1, 'list', 'thing']], lget: ['data', 'set %v to {list:item %n of %l}', ['item', 1, 'list']], llen: ['data', 'set %v to {list:length of %l}', ['n', 'list']], lclear: ['list', 'delete all of %l', ['list']],
   call: ['mine', '%f', ['my block']],
-  icon: ['looks', 'show icon %i', ['heart']], num: ['looks', 'show %s', ['score']], clear: ['looks', 'clear screen', []], pin: ['pins', 'digital write pin %j to %n', ['P0', 1]], tone: ['sound', 'play tone %n Hz for 1 beat', [440]], rsend: ['radio', 'radio send %s', ['hello']], pause: ['control', 'pause %n ms', [500]],
+  icon: ['looks', 'show icon %i', ['heart']], num: ['looks', 'show number %s', ['score']], clear: ['looks', 'clear screen', []], pin: ['pins', 'digital write pin %j to %n', ['P0', 1]], tone: ['sound', 'play tone %n for 1 beat until done', [440]], rsend: ['radio', 'radio send string %s', ['hello']], pause: ['control', 'pause (ms) %n', [500]],
 };
+// The same operations on a micro:bit, in the words and categories of the MakeCode editor (package pxt-microbit).
+const MCDEF = {
+  start: ['basic', 'on start'], always: ['basic', 'forever'], button: ['input', 'on button %a pressed'], radio: ['radio', 'on radio received {vars:receivedString}'],
+  icon: ['basic', 'show icon %i'], num: ['basic', 'show number %s'], clear: ['basic', 'clear screen'], pause: ['basic', 'pause (ms) %n'], pin: ['pins', 'digital write pin %j to %n'], tone: ['music', 'play tone %n for 1 beat until done'], rsend: ['radio', 'radio send string %s'],
+  repeat: ['loops', 'repeat %n times'], for: ['loops', 'for %v from 0 to %n'], while: ['loops', 'while %b'], if: ['logic', 'if %b then'], ifelse: ['logic', 'if %b then'],
+  set: ['vars', 'set %v to %s'], change: ['vars', 'change %v by %n'], random: ['vars', 'set %v to {math:pick random %n to %n}'], calc: ['vars', 'set %v to {math:%n %o %n}'],
+  ladd: ['arrays', '%l2 add value %s1 to end'], lins: ['arrays', '%l3 insert at %n2 value %s1'], ldel: ['arrays', '%l2 remove value at %n1'], lset: ['arrays', '%l2 set value at %n1 to %s3'], lget: ['vars', 'set %v1 to {arrays:%l3 get value at %n2}'], llen: ['vars', 'set %v to {arrays:length of array %l}'],
+  define: ['mine', 'function %f'], call: ['mine', 'call %f'],
+};
+const BOARDOPS = ['start', 'always', 'button', 'radio', 'icon', 'num', 'clear', 'pin', 'tone', 'rsend', 'pause'];
+const KEYWORDS = { up: 'up arrow', down: 'down arrow', left: 'left arrow', right: 'right arrow' };
+const REPS = { 'x position': ['motion'], 'y position': ['motion'], answer: ['sensing'], timer: ['sensing'], distance: ['sensing'], 'light level': ['input'], temperature: ['input', 'temperature (°C)'], tilt: ['input', 'rotation (°) roll'], received: ['vars', 'receivedString'] };
+const MCICONS = ['heart', 'happy', 'sad', 'yes', 'no']; // MakeCode has these as icons. Other pictures are drawn with "show leds".
+const catOf = (op, board) => ((board && MCDEF[op]) || DEF[op])[0];
+// The words of a block. A few depend on the value inside: MakeCode has one block for numbers and another for text.
+function wordsOf(b, board, known = () => false) {
+  const op = b[0];
+  const t = ((board && MCDEF[op]) || DEF[op])[1];
+  if (op === 'icon' && board && b.length > 1) return b[1] === 'arrow' ? 'show arrow %i' : MCICONS.includes(b[1]) ? t : 'show leds %i';
+  if ((op === 'num' || op === 'rsend') && b.length > 1) { const text = b[1] === 'received' || /\[/.test(b[1]) || (isNaN(+b[1]) && !known(b[1])); return t.replace(/number|string/, text ? 'string' : 'number'); }
+  return t;
+}
+const plainWords = (op, board) => wordsOf([op], board).replace('⚑', 'green flag').replace('↻ ', '').replace(/\{\w+:|\}/g, '').replace('%x', 'all');
 const ICONS = { heart: '0101011111111110111000100', happy: '0000001010000001000101110', sad: '0000001010000000111010001', yes: '0000000001000101010001000', no: '1000101010001000101010001', sun: '1010101110111110111010101', arrow: '0010001110101010010000100', full: '1111111111111111111111111', drop: '0010001110111111111101110' };
 const SENSORS = ['x position', 'y position', 'answer', 'timer', 'light level', 'temperature', 'tilt', 'distance', 'received'];
 const KEYNAMES = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', space: ' ' };
@@ -31,6 +56,7 @@ function machine(d, scripts, env = {}) {
   for (const [k, v] of Object.entries(d.lists || {})) M.lists[k] = v.slice();
   for (const [k, v] of Object.entries(d.sprites || { board: {} })) M.sprites[k] = { x: 0, y: 0, dir: 90, size: 100, show: true, r: 22, costume: k, ...v, name: k, text: '' };
   const fail = (t) => { M.error = t; throw new Error(t); };
+  const board = d.kind === 'board';
   const val = (v, S) => {
     if (typeof v !== 'string') return v;
     if (v.trim() !== '' && !isNaN(+v)) return +v;
@@ -46,7 +72,9 @@ function machine(d, scripts, env = {}) {
   // Text may contain names in [square brackets], which are replaced by their values.
   const text = (v, S) => { const x = val(v, S); return String(x).replace(/\[([^\]]+)\]/g, (m, n) => (n in M.lists ? M.lists[n].join(', ') : String(val(n, S)))); };
   const list = (n) => M.lists[n] || fail(`There is no list called ${n}`);
-  const at = (L, i) => { if (i < 1 || i > L.length || i % 1) fail(`There is no item ${i}. The list has ${L.length}`); return i - 1; };
+  // Scratch counts list items from 1, and MakeCode counts them from 0.
+  const one = board ? 0 : 1;
+  const at = (L, i) => { if (i < one || i > L.length - 1 + one || i % 1) fail(`There is no item ${i}. The list has ${L.length}`); return i - one; };
   const touch = (S, what) => {
     if (!S.show) return false;
     if (what === 'edge') return Math.abs(S.x) > 240 - S.r * S.size / 100 || Math.abs(S.y) > 180 - S.r * S.size / 100;
@@ -104,7 +132,7 @@ function machine(d, scripts, env = {}) {
         case 'wait': yield* pauseFor(num(a, S)); break;
         case 'pause': yield* pauseFor(num(a, S) / 1000); break;
         case 'repeat': { const n = num(a, S); for (let i = 0; i < n; i++) { yield* run(last, S, depth + 1); yield; } break; }
-        case 'for': { const n = num(c, S); for (let i = 1; i <= n; i++) { M.vars[a] = i; yield* run(last, S, depth + 1); yield; } break; }
+        case 'for': { const n = num(c, S); for (let i = one; i <= n; i++) { M.vars[a] = i; yield* run(last, S, depth + 1); yield; } break; }
         case 'forever': while (true) { yield* run(last, S, depth + 1); yield; }
         case 'until': while (!test(a, S)) { yield* run(last, S, depth + 1); yield; } break;
         case 'while': while (test(a, S)) { yield* run(last, S, depth + 1); yield; } break;
@@ -119,7 +147,7 @@ function machine(d, scripts, env = {}) {
         case 'showvar': M.shown.add(a); break;
         case 'hidevar': M.shown.delete(a); break;
         case 'ladd': list(c).push(val(a, S)); break;
-        case 'lins': { const L = list(e); const i = num(c, S); if (i !== L.length + 1) at(L, i); L.splice(i - 1, 0, val(a, S)); break; }
+        case 'lins': { const L = list(e); const i = num(c, S); if (i !== L.length + one) at(L, i); L.splice(i - one, 0, val(a, S)); break; }
         case 'ldel': { const L = list(c); L.splice(at(L, num(a, S)), 1); break; }
         case 'lset': { const L = list(c); L[at(L, num(a, S))] = val(e, S); break; }
         case 'lget': { const L = list(e); M.vars[a] = L[at(L, num(c, S))]; break; }
@@ -248,20 +276,67 @@ function drawBoard(d, M) {
 
 /* ---------- Showing and editing blocks ---------- */
 const CMP = ['<', '=', '>'];
-// Turns a condition into words.
-const condText = (c) => (c[0] === 'not' ? `not (${condText(c[1])})` : c[0] === 'and' || c[0] === 'or' ? `(${condText(c[1])}) ${c[0]} (${condText(c[2])})` : c[0] === 'touch' ? `touching ${c[1]}?` : c[0] === 'key' ? `key ${c[1]} pressed?` : c[0] === 'held' ? `button ${c[1]} is pressed` : c[0] === 'has' ? `${c[1]} contains ${c[2]}?` : `${c[1]} ${c[0]} ${c[2]}`);
-// Read-only blocks, for notes and questions.
+const FLAG = '<svg viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="green flag"><path d="M4 3v18" stroke="#2f7a28" stroke-width="2.4" stroke-linecap="round"/><path d="M4 4q4-2.4 8 0t8 0v10q-4 2.4-8 0t-8 0z" fill="#4cbf56" stroke="#2f7a28" stroke-width="1.6"/></svg>';
+const TURN = '<svg viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="clockwise"><path d="M17.5 7.5A7.5 7.5 0 1 0 19.5 13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20.5 3v8h-8z" fill="currentColor"/></svg>';
+// Lays out the words of a block. make(type, index) draws the space for one value.
+function layout(words, make) {
+  const st = [[]];
+  let k = 1;
+  for (const t of words.split(/(\{\w+:|\}|%[a-z]\d?|⚑|↻)/)) {
+    if (!t.trim()) continue;
+    if (t[0] === '{') st.push(Object.assign([], { cat: t.slice(1, -1) }));
+    else if (t === '}') { const c = st.pop(); st.at(-1).push(h('span', { class: 'rep c-' + c.cat }, ...c)); } else if (/^%[a-z]/.test(t)) st.at(-1).push(make(t[1], t[2] ? +t[2] : k++));
+    else if (t === '⚑' || t === '↻') st.at(-1).push(h('span', { class: 'ico', html: t === '⚑' ? FLAG : TURN }));
+    else st.at(-1).push(h('span', {}, t.trim()));
+  }
+  return st[0];
+}
+const iconPic = (n) => h('span', { class: 'ledpic', 'aria-hidden': 'true' }, ...[...(ICONS[n] || '')].map((b) => h('i', { class: b === '1' ? 'on' : '' })));
+// How a value in a menu is written in the real editor.
+const shown = (type, v, board) => (type === 'k' ? KEYWORDS[v] || v : type === 'o' && board ? { '*': '×', '/': '÷', '-': '−' }[v] || v : type === 'i' && v === 'arrow' ? 'North' : v);
+// A value is a reporter if it names a variable, a list or a sensor.
+const repCat = (v, board, vars, lists = []) => (vars.includes(v) ? (board ? 'vars' : 'data') : lists.includes(v) ? (board ? 'arrays' : 'list') : REPS[v] && (board || !['light level', 'temperature', 'tilt', 'received'].includes(v)) ? REPS[v][0] : '');
+const repName = (v) => (REPS[v] && REPS[v][1]) || v;
+const SAID = /(\[[^\]]+\])/; // text such as "Score: [score]" is a join block
+const pieces = (v) => String(v).split(SAID).filter(Boolean);
+// Read-only blocks, for notes and questions. The script tells us if it is for Scratch or for a micro:bit.
 function blockView(script) {
-  const one = (b) => {
-    const [cat, label, vals, mouths] = DEF[b[0]];
-    let k = 1;
-    const head = h('div', { class: 'bk-h' }, ...label.split(/(%[a-z])/).filter(Boolean).map((t) => (/^%[a-z]$/.test(t) ? h('b', {}, t === '%b' ? condText(b[k++]) : String(b[k++])) : t)));
-    const el = h('div', { class: `bk c-${cat}${HATS.includes(b[0]) ? ' hat' : ''}` }, head);
-    if (mouths) el.append(h('div', { class: 'bk-in' }, ...b[1 + vals.length].map(one)));
-    if (mouths === 2) el.append(h('div', { class: 'bk-h' }, 'else'), h('div', { class: 'bk-in' }, ...b[2 + vals.length].map(one)));
+  const all = [];
+  (function walk(b) { all.push(b); b.forEach((x) => { if (Array.isArray(x)) walk(x); }); })(script);
+  const board = all.some((b) => BOARDOPS.includes(b[0]));
+  const vars = [...new Set(all.filter((b) => ['set', 'change', 'random', 'calc', 'for', 'lget', 'llen', 'showvar'].includes(b[0])).map((b) => b[1]))];
+  const lists = [...new Set(all.flatMap((b) => ({ ladd: [b[2]], ldel: [b[2]], lset: [b[2]], lins: [b[3]], lget: [b[3]], llen: [b[2]], lclear: [b[1]], has: [b[1]] }[b[0]] || [])))];
+  const one = (v, sure) => {
+    const cat = repCat(v, board, vars, lists) || (sure ? (board ? 'vars' : 'data') : '');
+    return cat ? h('span', { class: 'rep c-' + cat }, repName(v)) : h('b', {}, board && typeof v === 'string' && isNaN(+v) ? `“${v}”` : String(v));
+  };
+  const value = (v, sure) => {
+    const P = pieces(v);
+    const bit = (t) => (SAID.test(t) ? one(t.slice(1, -1), true) : one(t));
+    if (!SAID.test(v)) return one(v, sure);
+    return P.reduceRight((rest, t) => (rest ? h('span', { class: `rep c-${board ? 'text' : 'op'}` }, 'join', bit(t), rest) : bit(t)), null);
+  };
+  const pick_ = (t) => h('b', { class: 'dd' }, t);
+  const cond = (c) => {
+    const hex = (cat, ...x) => h('span', { class: 'hex c-' + cat }, ...x);
+    const logic = board ? 'logic' : 'op';
+    if (c[0] === 'not') return hex(logic, 'not', cond(c[1]));
+    if (c[0] === 'and' || c[0] === 'or') return hex(logic, cond(c[1]), c[0], cond(c[2]));
+    if (c[0] === 'touch') return hex('sensing', 'touching', pick_(c[1]), '?');
+    if (c[0] === 'key') return hex('sensing', 'key', pick_(shown('k', c[1])), 'pressed?');
+    if (c[0] === 'held') return hex('input', 'button', pick_(c[1]), 'is pressed');
+    if (c[0] === 'has') return hex('list', pick_(c[1]), 'contains', value(c[2]), '?');
+    return hex(logic, value(c[1], isNaN(+c[1])), c[0], value(c[2]));
+  };
+  const draw = (b) => {
+    const [, , vals, mouths] = DEF[b[0]];
+    const make = (t, k) => (t === 'b' ? cond(b[k]) : t === 'n' || t === 's' ? value(b[k]) : t === 'o' ? shown('o', b[k], board) : t === 'f' ? h('span', {}, b[k]) : t === 'x' ? pick_('all') : t === 'i' && board && b[k] !== 'arrow' ? iconPic(b[k]) : pick_(shown(t, b[k], board)));
+    const el = h('div', { class: `bk c-${catOf(b[0], board)}${HATS.includes(b[0]) ? ' hat' : ''}` }, h('div', { class: 'bk-h' }, ...layout(wordsOf(b, board, (v) => !!repCat(v, board, vars, lists)), make)));
+    if (mouths) el.append(h('div', { class: 'bk-in' }, ...b[1 + vals.length].map(draw)));
+    if (mouths === 2) el.append(h('div', { class: 'bk-h' }, 'else'), h('div', { class: 'bk-in' }, ...b[2 + vals.length].map(draw)));
     return el;
   };
-  return h('div', { class: 'script ro' }, one(script));
+  return h('div', { class: `script ro${board ? ' mc' : ''}` }, draw(script));
 }
 const cloneBlocks = (x) => JSON.parse(JSON.stringify(x));
 
@@ -287,22 +362,55 @@ USE.blocks = (root, d, done, id) => {
   const reply = h('p', { class: 'row', hidden: true });
   const vars = () => [...new Set([...Object.keys(d.vars || {}), ...Object.values(P).flatMap(function f(x) { return Array.isArray(x) ? (['set', 'random', 'calc', 'for', 'lget', 'llen'].includes(x[0]) ? [x[1]] : []).concat(...x.map(f)) : []; })])];
   const save = () => { if (d.work) { d.work.code = P; d.save(); return; } store.s.code[key] = JSON.stringify(P); store.save(); };
-  const list = (vals, now, label, set) => h('select', { 'aria-label': label, onchange: (e) => { set(e.target.value); save(); } }, ...[...new Set([...vals, now])].map((v) => h('option', { value: v, selected: v === now }, v || '(choose)')));
-  const free = (now, label, set) => h('input', { type: 'text', value: String(now), 'aria-label': label, size: Math.max(2, String(now).length), autocomplete: 'off', autocapitalize: 'off', list: 'names-' + key, oninput: (e) => { const v = e.target.value; e.target.size = Math.max(2, v.length); set(v.trim() !== '' && !isNaN(+v) ? +v : v); save(); } });
+  const list = (vals, now, label, set, type) => h('select', { class: 'dd', 'aria-label': label, onchange: (e) => { set(e.target.value); save(); } }, ...[...new Set([...vals, now])].map((v) => h('option', { value: v, selected: v === now }, shown(type, v, board) || '(choose)')));
+  const reporters = () => [...new Set([...vars(), ...(d.sensors || (board ? ['light level', 'temperature', 'tilt'] : ['x position', 'y position', 'timer', ...(d.palette.includes('ask') ? ['answer'] : [])]))])];
+  // A space for a value: type in it, put a reporter in it, or (for text) join two values.
+  const valueUI = (v, label, text, set) => {
+    const isRep = (x) => !!repCat(x, board, vars(), Object.keys(d.lists || {}));
+    let P = typeof v === 'string' && SAID.test(v) ? pieces(v) : [v];
+    const box = h('span', { class: 'val' });
+    const put = () => { if (P.length === 1) { const t = P[0]; set(typeof t === 'string' && SAID.test(t) && !Object.keys(d.lists || {}).includes(t.slice(1, -1)) ? t.slice(1, -1) : t); } else set(P.join('')); save(); };
+    const bit = (i) => {
+      const x = P[i];
+      const name = typeof x === 'string' ? x.replace(/^\[(.+)\]$/, '$1') : x;
+      const rep = SAID.test(x) || (P.length === 1 && isRep(x));
+      const menu = h('select', { class: rep ? `rep c-${repCat(name, board, vars(), Object.keys(d.lists || {})) || (board ? 'vars' : 'data')}` : 'more', 'aria-label': rep ? label : `${label}: use a variable or sensor`, onchange: (e) => {
+        const c = e.target.value;
+        const names = reporters();
+        if (c === '=type') P[i] = text ? 'text' : 0;
+        else if (c === '=join') P = rep ? ['text ', `[${name}]`] : [`${x} `, `[${names[0]}]`];
+        else P[i] = `[${c.slice(1)}]`;
+        put();
+        render();
+        const f = box.querySelector('input,select');
+        if (f) f.focus();
+      } }, rep ? null : h('option', { value: '', selected: true }, ''), ...[...new Set([...reporters(), ...(rep ? [name] : [])])].map((n) => h('option', { value: '.' + n, selected: rep && n === name }, repName(n))), rep ? h('option', { value: '=type' }, 'type a value') : null, text && P.length === 1 && reporters().length ? h('option', { value: '=join' }, 'join words and a variable') : null);
+      if (rep) return menu;
+      const f = free(x, label, (n) => { P[i] = P.length > 1 ? String(n) : n; });
+      f.oninput = null;
+      f.addEventListener('input', () => { const t = f.value; f.size = Math.max(2, t.length); P[i] = P.length > 1 ? t : t.trim() !== '' && !isNaN(+t) ? +t : t; put(); });
+      f.addEventListener('change', () => { if (P.length === 1 && isRep(P[0])) render(); });
+      return h('span', { class: 'slot' }, f, reporters().length ? menu : null);
+    };
+    const render = () => box.replaceChildren(P.reduceRight((rest, t, i) => (rest ? h('span', { class: `rep c-${board ? 'text' : 'op'}` }, 'join', bit(i), rest) : bit(i)), null));
+    render();
+    return box;
+  };
+  const free = (now, label, set) => h('input', { type: 'text', value: String(now), 'aria-label': label, size: Math.max(2, String(now).length), autocomplete: 'off', autocapitalize: 'off', oninput: (e) => { const v = e.target.value; e.target.size = Math.max(2, v.length); set(v.trim() !== '' && !isNaN(+v) ? +v : v); save(); } });
   const condUI = (c, set) => {
     const kinds = d.conds || (board ? ['>', 'held'] : ['touch', '>', 'key']);
-    const NAMES = { touch: 'touching', key: 'key pressed', '>': 'compare', held: 'button', has: 'list contains', not: 'not', and: 'and', or: 'or' };
+    const NAMES = { touch: 'touching', key: 'key', '>': 'compare', held: 'button', has: 'list', not: 'not', and: 'and', or: 'or' };
     const now = CMP.includes(c[0]) ? '>' : c[0];
     const make = (k) => ({ touch: ['touch', 'edge'], key: ['key', 'up'], '>': ['>', vars()[0] || 'timer', 10], held: ['held', 'A'], has: ['has', Object.keys(d.lists || {})[0], 'thing'], not: ['not', c], and: ['and', c, make2()], or: ['or', c, make2()] }[k]);
     const make2 = () => cloneBlocks(kinds[0] === 'touch' ? ['touch', 'edge'] : ['>', vars()[0] || 'light level', 10]);
     const sel = h('select', { 'aria-label': 'Kind of condition', onchange: (e) => { const k = e.target.value; set(k === 'drop' ? c[1] : make(k)); save(); paint(); } }, ...[...new Set([...kinds, now])].map((k) => h('option', { value: k, selected: k === now }, NAMES[k])), ['not', 'and', 'or'].includes(now) ? h('option', { value: 'drop' }, `remove ${now}`) : null);
     const put = (i) => (v) => { c[i] = v; };
-    const rest = c[0] === 'touch' ? [list(['edge', ...names.filter((n) => n !== who), ...Object.keys(d.zones || {})], c[1], 'What it touches', put(1))]
-      : c[0] === 'key' ? [list(Object.keys(KEYNAMES), c[1], 'Key', put(1))] : c[0] === 'held' ? [list(['A', 'B'], c[1], 'Button', put(1))]
-        : c[0] === 'has' ? [list(Object.keys(d.lists), c[1], 'List', put(1)), free(c[2], 'Item', put(2))]
+    const rest = c[0] === 'touch' ? [list(['edge', ...names.filter((n) => n !== who), ...Object.keys(d.zones || {})], c[1], 'What it touches', put(1)), '?']
+      : c[0] === 'key' ? [list(Object.keys(KEYNAMES), c[1], 'Key', put(1), 'k'), 'pressed?'] : c[0] === 'held' ? [list(['A', 'B'], c[1], 'Button', put(1)), 'is pressed']
+        : c[0] === 'has' ? [list(Object.keys(d.lists), c[1], 'List', put(1)), 'contains', valueUI(c[2], 'Item', false, put(2)), '?']
           : c[0] === 'not' ? [condUI(c[1], put(1))] : c[0] === 'and' || c[0] === 'or' ? [condUI(c[1], put(1)), h('i', {}, c[0]), condUI(c[2], put(2))]
-            : [free(c[1], 'First value', put(1)), list(CMP, c[0], 'Comparison', put(0)), free(c[2], 'Second value', put(2))];
-    return h('span', { class: 'cond' }, sel, ...rest);
+            : [valueUI(c[1], 'First value', false, put(1)), list(CMP, c[0], 'Comparison', put(0)), valueUI(c[2], 'Second value', false, put(2))];
+    return h('span', { class: `hex c-${c[0] === 'touch' || c[0] === 'key' ? 'sensing' : c[0] === 'held' ? 'input' : c[0] === 'has' ? 'list' : board ? 'logic' : 'op'}` }, sel, ...rest);
   };
   const slotUI = (L, i) => {
     const on = slot && slot.list === L && slot.i === i;
@@ -322,32 +430,31 @@ USE.blocks = (root, d, done, id) => {
   };
   const inside = (b, L) => b.some((x) => Array.isArray(x) && (x === L || inside(x, L)));
   const blockUI = (b, L, i) => {
-    const [cat, label, vals, mouths] = DEF[b[0]];
-    let k = 1;
+    const [, , vals, mouths] = DEF[b[0]];
+    const cat = catOf(b[0], board);
     const hats = (n) => [...new Set(Object.values(P).flat().filter((s) => s[0] === n).map((s) => s[1]))];
-    const parts = label.split(/(%[a-z])/).filter(Boolean).map((t) => {
-      if (!/^%[a-z]$/.test(t)) return t;
-      const j = k++;
+    const parts = layout(wordsOf(b, board, (v) => reporters().includes(v)), (t, j) => {
       const set = (v) => { b[j] = v; };
-      switch (t[1]) {
+      switch (t) {
         case 'b': return condUI(b[j], set);
         case 'v': return list(vars(), b[j], 'Variable', set);
         case 'l': return list(Object.keys(d.lists || {}), b[j], 'List', set);
-        case 'k': return list(Object.keys(KEYNAMES), b[j], 'Key', set);
+        case 'k': return list(Object.keys(KEYNAMES), b[j], 'Key', set, 'k');
         case 'a': return list(['A', 'B'], b[j], 'Button', set);
         case 'c': return list(d.costumes || [], b[j], 'Costume', set);
         case 'd': return list(d.backdrops || [], b[j], 'Backdrop', set);
         case 'z': return list(['pop', 'drum', 'bell', 'cheer', 'splash'], b[j], 'Sound', set);
-        case 'i': return list(Object.keys(ICONS), b[j], 'Icon', set);
+        case 'i': return h('span', { class: 'slot' }, board ? iconPic(b[j]) : null, list(Object.keys(ICONS), b[j], 'Picture', (v) => { set(v); paint(); }));
         case 'j': return list(Object.keys(d.parts || { P0: '' }), b[j], 'Pin', set);
-        case 'o': return list(['+', '-', '*', '/'], b[j], 'Operator', set);
+        case 'o': return list(['+', '-', '*', '/'], b[j], 'Operator', set, 'o');
         case 'm': return list(d.messages || ['go', ...hats('msg')], b[j], 'Message', set);
         case 'f': return list(d.mine || ['my block'], b[j], 'Block name', set);
-        default: return free(b[j], t[1] === 'n' ? 'Number' : 'Text', set);
+        case 'x': return h('b', { class: 'dd' }, 'all');
+        default: return valueUI(b[j], t === 'n' ? 'Number' : 'Value', t === 's', set);
       }
     });
     const on = held && held.list === L && held.i === i;
-    const grip = h('button', { type: 'button', class: 'grip', 'aria-pressed': String(!!on), 'aria-label': `Select block: ${label.replace(/%[a-z]/g, '...')}`, onclick: () => { held = on ? null : { list: L, i }; paint(); } });
+    const grip = h('button', { type: 'button', class: 'grip', 'aria-pressed': String(!!on), 'aria-label': `Select block: ${plainWords(b[0], board).replace(/%[a-z]\d?/g, '...')}`, onclick: () => { held = on ? null : { list: L, i }; paint(); } });
     const el = h('div', { class: `bk c-${cat}${HATS.includes(b[0]) ? ' hat' : ''}${on ? ' held' : ''}` }, h('div', { class: 'bk-h' }, grip, ...parts));
     if (mouths) el.append(bodyUI(b, 1 + vals.length));
     if (mouths === 2) el.append(h('div', { class: 'bk-h' }, 'else'), bodyUI(b, 2 + vals.length));
@@ -357,12 +464,10 @@ USE.blocks = (root, d, done, id) => {
   const paint = () => {
     tabs.replaceChildren(...(names.length > 1 ? names.filter((n) => !(d.fixed || []).includes(n)).map((n) => h('button', { type: 'button', 'aria-pressed': String(n === who), onclick: () => { who = n; slot = held = null; paint(); } }, n)) : []));
     const S = P[who];
-    code.replaceChildren(...(S.length ? S.map((s, i) => h('div', { class: 'stack-b' }, blockUI(s, S, i))) : [h('p', { class: 'small' }, `No blocks yet. Add an event first, such as "${DEF[board ? 'start' : 'flag'][1]}".`)]));
+    code.replaceChildren(...(S.length ? S.map((s, i) => h('div', { class: 'stack-b' }, blockUI(s, S, i))) : [h('p', { class: 'small' }, `No blocks yet. Add an event first, such as "${plainWords(board ? 'start' : 'flag', board)}".`)]));
     tool.hidden = !held;
     if (held) tool.replaceChildren(h('span', {}, HATS.includes(held.list[held.i][0]) ? 'Script selected.' : 'Block selected. Tap a gap to move it there, or'), btn('Copy', () => { if (HATS.includes(held.list[held.i][0])) held.list.push(cloneBlocks(held.list[held.i])); else held.list.splice(held.i + 1, 0, cloneBlocks(held.list[held.i])); held = null; save(); paint(); }, 'chip'), btn('Delete', () => { held.list.splice(held.i, 1); held = slot = null; save(); paint(); }, 'chip'));
-    names_.replaceChildren(...[...vars(), ...(d.sensors || (board ? ['light level', 'temperature', 'tilt'] : ['x position', 'y position', 'answer', 'timer']))].map((v) => h('option', { value: v })));
   };
-  const names_ = h('datalist', { id: 'names-' + key });
   const add = (op) => {
     fb.clear();
     const [, , vals, mouths] = DEF[op];
@@ -375,14 +480,14 @@ USE.blocks = (root, d, done, id) => {
     if ((op === 'define' || op === 'call') && d.mine) v[0] = d.mine[0];
     const b = [op, ...v, ...Array.from({ length: mouths || 0 }, () => [])];
     if (HATS.includes(op)) { P[who].push(b); slot = { list: b[b.length - 1], i: 0 }; } else {
-      if (!slot) { const s = P[who].at(-1); if (!s) return fb.hmm(`Start with an event block, such as "${DEF[board ? 'start' : 'flag'][1]}". It decides when the script runs.`); const L = s[s.length - 1]; slot = { list: L, i: L.length }; }
+      if (!slot) { const s = P[who].at(-1); if (!s) return fb.hmm(`Start with an event block, such as "${plainWords(board ? 'start' : 'flag', board)}". It decides when the script runs.`); const L = s[s.length - 1]; slot = { list: L, i: L.length }; }
       slot.list.splice(slot.i, 0, b);
       slot = mouths ? { list: b[1 + vals.length], i: 0 } : { list: slot.list, i: slot.i + 1 };
     }
     held = null;
     save();
     paint();
-    say('Added ' + DEF[op][1].replace(/%[a-z]/g, ''));
+    say('Added ' + plainWords(op, board).replace(/%[a-z]\d?/g, ''));
   };
   const show = () => { stage.innerHTML = board ? drawBoard(d, M) : drawStage(d, M); };
   const halt = () => { clearInterval(timer); timer = 0; go.textContent = board ? 'Run' : 'Green flag'; reply.hidden = true; };
@@ -431,13 +536,13 @@ USE.blocks = (root, d, done, id) => {
     const o = h('output', {}, now);
     return h('label', { class: 'dial' }, `${n} `, o, h('input', { type: 'range', min: lo, max: hi, value: now, oninput: (e) => { sense[n] = +e.target.value; o.textContent = sense[n]; if (M) M.sensors[n] = sense[n]; } }));
   });
-  const box = h('div', { class: 'blocks', tabindex: '-1', onkeydown: (e) => { const k = Object.keys(KEYNAMES).find((x) => KEYNAMES[x] === e.key); if (k && timer && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); M.press(k); } }, onkeyup: (e) => { const k = Object.keys(KEYNAMES).find((x) => KEYNAMES[x] === e.key); if (k && M) M.release(k); } });
+  const box = h('div', { class: board ? 'blocks mc' : 'blocks', tabindex: '-1', onkeydown: (e) => { const k = Object.keys(KEYNAMES).find((x) => KEYNAMES[x] === e.key); if (k && timer && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); M.press(k); } }, onkeyup: (e) => { const k = Object.keys(KEYNAMES).find((x) => KEYNAMES[x] === e.key); if (k && M) M.release(k); } });
   stage.addEventListener('click', (e) => { const s = e.target.closest('[data-s]'); if (s && timer) M.click(s.dataset.s); });
-  const cats = [...new Set(d.palette.map((op) => DEF[op][0]))];
-  const CAT = { event: 'Events', motion: 'Motion', looks: board ? 'Display' : 'Looks', sound: 'Sound', control: 'Control', sensing: 'Sensing', data: 'Variables', list: 'Lists', mine: 'My blocks', pins: 'Pins', radio: 'Radio' };
-  const pal = h('div', { class: 'palette' }, ...cats.map((c) => h('div', {}, h('b', {}, CAT[c]), ...d.palette.filter((op) => DEF[op][0] === c).map((op) => h('button', { type: 'button', class: `c-${c}`, 'data-op': op, onclick: () => add(op) }, DEF[op][1].replace(/%b/, '...').replace(/ ?%[a-z]/g, ' _').trim() + (op === 'ifelse' ? ' else' : ''))))));
+  const cats = [...new Set(d.palette.map((op) => catOf(op, board)))];
+  const CAT = board ? { basic: 'Basic', input: 'Input', music: 'Music', radio: 'Radio', loops: 'Loops', logic: 'Logic', vars: 'Variables', math: 'Math', arrays: 'Arrays', pins: 'Pins', mine: 'Functions', control: 'Loops' } : { event: 'Events', motion: 'Motion', looks: 'Looks', sound: 'Sound', control: 'Control', sensing: 'Sensing', data: 'Variables', list: 'Lists', mine: 'My Blocks' };
+  const pal = h('div', { class: 'palette' }, ...cats.map((c) => h('div', {}, h('b', {}, CAT[c]), ...d.palette.filter((op) => catOf(op, board) === c).map((op) => h('button', { type: 'button', class: `c-${c}`, 'data-op': op, onclick: () => add(op) }, plainWords(op, board).replace(/%b/, '...').replace(/ ?%[a-z]\d?/g, ' _').trim() + (op === 'ifelse' ? ' else' : ''))))));
   const undo = btn('Start again', () => { if (!undo.sure) { undo.sure = true; undo.textContent = 'Press again to clear your blocks'; return; } undo.sure = false; undo.textContent = 'Start again'; halt(); P = fresh(); slot = held = null; g = 0; save(); goalText(); M = machine(d, {}); show(); paint(); fb.clear(); }, 'quiet');
-  box.append(h('div', { class: 'bk-l' }, stage, reply, h('p', { class: 'row' }, go, ...pads, d.work ? '' : btn('Check my program', check, 'chip')), ...sliders, fb, h('p', { class: 'row' }, ...(d.work ? [] : [btn('Give me a hint', () => { if (g < d.goals.length) fb.hmm(d.goals[g].hint); }, 'quiet'), btn('Load a model answer', () => { if (g < d.goals.length) { halt(); P = { ...fresh(), ...cloneBlocks(d.goals[g].a) }; slot = held = null; save(); paint(); fb.hmm('This is one way to do it. Read it from top to bottom, say what each block does, then change one thing.'); } }, 'quiet')]), undo)), h('div', { class: 'bk-r' }, tabs, tool, code, pal, names_));
+  box.append(h('div', { class: 'bk-l' }, stage, reply, h('p', { class: 'row' }, go, ...pads, d.work ? '' : btn('Check my program', check, 'chip')), ...sliders, fb, h('p', { class: 'row' }, ...(d.work ? [] : [btn('Give me a hint', () => { if (g < d.goals.length) fb.hmm(d.goals[g].hint); }, 'quiet'), btn('Load a model answer', () => { if (g < d.goals.length) { halt(); P = { ...fresh(), ...cloneBlocks(d.goals[g].a) }; slot = held = null; save(); paint(); fb.hmm('This is one way to do it. Read it from top to bottom, say what each block does, then change one thing.'); } }, 'quiet')]), undo)), h('div', { class: 'bk-r' }, tabs, tool, code, pal));
   root.append(d.work ? '' : ask, box);
   root.blocks = { load: (p) => { P = { ...fresh(), ...cloneBlocks(p) }; paint(); }, check, get: () => P, goal: () => g };
   M = machine(d, {});

@@ -21,6 +21,8 @@ const PLOTS = {
     return h('div', {}, k >= 0 ? h('p', { class: 'nowline' }, `It is ${now.toLocaleTimeString('en-SG', { hour: 'numeric', minute: '2-digit' })} where you are. On this night, the van would be near stop ${k + 1}.`) : null,
       h('ol', { class: 'nightmap' }, ...SAGA.plan.map((p, i) => epRow(p, i, i === k ? 'near' : ''))));
   },
+  // A show in four acts, on a dark stage. A scene is lit when its episode is finished.
+  callsheet: () => PLOTS.city(),
   // A city at night in four acts. A district stays dark until its episode is finished.
   city: () => h('div', {}, ...SAGA.acts.map((a, k) => {
     const size = SAGA.plan.length / SAGA.acts.length;
@@ -65,7 +67,7 @@ const sagaPages = {
     const E = SAGA.episodes.filter((e) => store.s.notes['ep-' + e.id]);
     return [band('', h('h1', {}, SAGA.book.title), para(SAGA.book.text),
       E.length ? h('table', { class: 'stack' }, h('thead', {}, h('tr', {}, ...SAGA.book.heads.map((x) => h('th', { scope: 'col' }, x)))), h('tbody', {}, ...E.map((e) => h('tr', {}, ...[...e.book, store.s.notes['ep-' + e.id]].map((c, i) => h('td', { 'data-l': SAGA.book.heads[i] }, c)))))) : para(SAGA.book.empty),
-      h('p', { class: 'row' }, h('a', { class: 'go', href: '#story' }, 'Back to the story')))];
+      h('p', { class: 'row' }, h('a', { class: 'go', href: '#' + (SAGA.home || 'story') }, 'Back to the story')))];
   },
 };
 
@@ -80,7 +82,7 @@ function episodePage(e) {
   const finish = h('section', { class: 'band sg-end' });
   const close = () => {
     if (epDone(e) < e.scenes.length) return finish.replaceChildren(h('div', { class: 'wrap' }, para(`Finish every part to see how this episode ends. ${epDone(e)} of ${e.scenes.length} are done.`)));
-    return finish.replaceChildren(h('div', { class: 'wrap' }, ...(SAGA.shape === 'chain' ? [h('div', { class: 'swap' }, h('span', {}, e.swap[0]), h('i', { 'aria-hidden': 'true' }, '→'), h('span', {}, e.swap[1]))] : []), h('h2', {}, e.end.h), ...e.end.p.map((t) => para(t)), e.out ? h('div', { class: 'sg-out' }, h('h3', {}, e.out.h), ...e.out.p.map((t) => para(t))) : null, next && !epById(next[0]) ? para(`**Next:** ${next[1]}, ${next[2].replace(/^./, (c) => c.toLowerCase())}. This episode is being written.`) : null, h('p', { class: 'row' }, SAGA.after ? SAGA.after(e, next) : h('a', { class: 'go', href: '#topic-' + e.id }, 'Study the topic in Classic'), h('a', { class: 'chip', href: '#' + (SAGA.book.id || 'book') }, SAGA.book.title), h('a', { class: 'chip', href: '#story' }, 'All episodes'))));
+    return finish.replaceChildren(h('div', { class: 'wrap' }, ...(SAGA.shape === 'chain' ? [h('div', { class: 'swap' }, h('span', {}, e.swap[0]), h('i', { 'aria-hidden': 'true' }, '→'), h('span', {}, e.swap[1]))] : []), h('h2', {}, e.end.h), ...e.end.p.map((t) => para(t)), e.out ? h('div', { class: 'sg-out' }, h('h3', {}, e.out.h), ...e.out.p.map((t) => para(t))) : null, next && !epById(next[0]) ? para(`**Next:** ${next[1]}, ${next[2].replace(/^./, (c) => c.toLowerCase())}. This episode is being written.`) : null, h('p', { class: 'row' }, SAGA.after ? SAGA.after(e, next) : h('a', { class: 'go', href: '#topic-' + e.id }, 'Study the topic in Classic'), h('a', { class: 'chip', href: '#' + (SAGA.book.id || 'book') }, SAGA.book.title), h('a', { class: 'chip', href: '#' + (SAGA.home || 'story') }, 'All episodes'))));
   };
   // Some scenes name the idea only after the learner has met it. The name stays hidden until the scene is done.
   const ideas = {};
@@ -97,7 +99,7 @@ function episodePage(e) {
     return h('section', { class: 'band sg-scene' + (s.use === 'heart' ? ' sg-heart' : ''), id: 'sc-' + k, 'data-scene': s.use }, h('div', { class: 'wrap' + (LEVEL.id === 'g0' ? ' g0-body' : '') }, h('h2', {}, s.h), ...s.p.map((t) => para(t)), s.sheet ? h('dl', { class: 'dossier' }, ...s.sheet.flatMap(([a, b]) => [h('dt', {}, a), h('dd', { html: rich(b) })])) : null, s.code ? markedCode(s.code) : null, act, ideas[k]));
   };
   const pic = sagaPic(e.id, e.alt);
-  return [h('header', { class: 'sg-head' + (pic ? ' has-pic' : '') }, h('div', {}, h('p', { class: 'crumb' }, h('a', { href: '#story' }, SAGA.title), ` / ${SAGA.plan[i][1]}`), h('h1', {}, e.title), ...e.lead.map((t) => para(t)), LEVEL.id === 'g0' ? h('p', { class: 'row' }, btn('Start playing', () => document.getElementById('sc-0').scrollIntoView(), 'go')) : null), pic), e.brief && LEVEL.id === 'g0' ? shortBrief(e) : e.brief ? h('section', { class: 'band sg-brief', 'aria-label': 'This episode in brief' }, h('dl', { class: 'wrap' }, ...['Where', 'Who', 'The problem', 'Your job'].flatMap((x, k) => [h('div', { class: k === 3 ? 'job' : '' }, h('dt', {}, x), h('dd', { html: rich(e.brief[k]) }))]))) : null, nav, ...e.scenes.map(scene), finish];
+  return [h('header', { class: 'sg-head' + (pic ? ' has-pic' : '') }, h('div', {}, h('p', { class: 'crumb' }, h('a', { href: '#' + (SAGA.home || 'story') }, SAGA.title), ` / ${SAGA.plan[i][1]}`), h('h1', {}, e.title), ...e.lead.map((t) => para(t)), LEVEL.id === 'g0' ? h('p', { class: 'row' }, btn('Start playing', () => document.getElementById('sc-0').scrollIntoView(), 'go')) : null), pic), e.brief && LEVEL.id === 'g0' ? shortBrief(e) : e.brief ? h('section', { class: 'band sg-brief', 'aria-label': 'This episode in brief' }, h('dl', { class: 'wrap' }, ...['Where', 'Who', 'The problem', 'Your job'].flatMap((x, k) => [h('div', { class: k === 3 ? 'job' : '' }, h('dt', {}, x), h('dd', { html: rich(e.brief[k]) }))]))) : null, nav, ...e.scenes.map(scene), finish];
 }
 
 /* ---------- Write a line for the swap book, the clue book or the case file. d: { label, ask, min, good, sample } ---------- */

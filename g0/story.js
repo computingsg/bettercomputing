@@ -28,14 +28,18 @@ while city_is_on():
 # So somebody has to move.
 # If you can read this, the city is yours.`;
 
-const SAGA = {
-  title: 'Players Online: 2', shape: 'city', pics: ['cover', 'online', 'crowd', 'lights', 'feed', 'jacket', 'boxes', 'keeper', 'pet', 'errand', 'first', 'beach', 'twin', 'lobby', 'cheat', 'five', 'last'],
+// G0 has two stories. js/g0.js points SAGA at the one that is open. The other is STAGE, in g0/stage.js.
+let SAGA = {
+  home: 'story', title: 'Players Online: 2', shape: 'city', pics: ['cover', 'online', 'crowd', 'lights', 'feed', 'jacket', 'boxes', 'keeper', 'pet', 'errand', 'first', 'beach', 'twin', 'lobby', 'cheat', 'five', 'last'],
   cover: 'cover', coverAlt: 'Kaya, glowing as a game character, stands on a boardwalk in a dark village by the sea. Under a lit bus stop, a hooded figure in a wide hat holds up a lamp.',
   lead: ['Kaya is 13. She did not get into any CCA that she asked for. On her form it says **TBC**, which means "to be confirmed", so that is what the four pupils in the spare classroom call themselves.', 'On the old computer there, they find Neon Kampong, a huge open-world game that nobody plays any more. Its makers will switch it off at the end of the school year. Kaya logs in. The city is dark and empty, and in the corner it says: **Players online: 2.**', 'Who is the other one?'],
-  start: 'Log in',
+  start: 'Log in', whole: 'See the whole city',
+  pitch: 'A huge online game is dying. Kaya logs in, and one other player is there, who never answers. Bring the city back to life, and find out who it is.',
+  fans: 'games, mysteries, pop fans, football, pets, and arguing about what is fair.',
   planTitle: 'The city',
   planText: 'Sixteen districts, and almost all of them are dark. Each episode brings one back. You do not need to have written code before.',
   // Doors into the city by interest: [interest, episode, question]. Episodes that need Python say so.
+  likesText: 'Start with whatever you like. If you want the mystery of the second player, begin at Bus Stop 14 and go in order.',
   likes: [
     ['Pop music', 'lights', 'How do 10,000 light sticks make one wave?'], ['Short videos', 'feed', 'How does a feed find out what you like?'],
     ['Football', 'keeper', 'Why does the goalkeeper twitch?'], ['Fashion and drawing', 'jacket', 'How do you design a jacket with 64 squares?'],

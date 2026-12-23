@@ -6,7 +6,7 @@ const PY = (() => {
   const src = `
     let py;
     onmessage = async (e) => {
-      const { code, check, id, files, said, peek } = e.data;
+      const { code, check, id, files, said, peek, grade } = e.data;
       try {
         if (!py) {
           importScripts('${base}pyodide.js');
@@ -24,6 +24,7 @@ const PY = (() => {
       py.globals.set('_check', check || '');
       py.globals.set('_said', said ? JSON.stringify(said) : '');
       py.globals.set('_peek', !!peek);
+      py.globals.set('_grade', !!grade);
       const out = await py.runPythonAsync(RUN);
       postMessage({ id, out });
     };
@@ -71,7 +72,7 @@ with contextlib.redirect_stdout(_buf):
             if f.filename == 'your code':
                 _line = f.lineno
 _text = _buf.getvalue()
-if not _err and (_peek or not _wait) and _check:
+if (_grade or not _err and (_peek or not _wait)) and _check:
     with contextlib.redirect_stdout(io.StringIO()):
         try:
             exec(_check, {**_ns, 'OUT': _text, 'CODE': _code, 'play': _play})
@@ -86,8 +87,9 @@ json.dumps({'text': _text[:4000], 'err': _err, 'line': _line, 'msg': _msg, 'wait
   let n = 0;
   const kill = () => { if (w) w.terminate(); w = null; };
   // said: answers for input(), if the program may ask. The result has `wait` when it needs one more.
+  // grade: run the tests even if the program stopped with an error, because the functions above the error may be right.
   // files: { name: text } for programs that read text files. secs: how long the program may run.
-  const run = (code, check, onready, { files, said, peek, secs = 6, wait = 60 } = {}) => new Promise((ok) => {
+  const run = (code, check, onready, { files, said, peek, grade, secs = 6, wait = 60 } = {}) => new Promise((ok) => {
     if (!w) {
       try {
         w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
@@ -109,7 +111,7 @@ json.dumps({'text': _text[:4000], 'err': _err, 'line': _line, 'msg': _msg, 'wait
       }
       ok(JSON.parse(e.data.out));
     };
-    w.postMessage({ id, code, check, files, said, peek });
+    w.postMessage({ id, code, check, files, said, peek, grade });
   });
   return { run };
 })();

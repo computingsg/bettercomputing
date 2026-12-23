@@ -253,7 +253,7 @@ function route() {
     const t = topicById(id.slice(6));
     const page = classicPages[id] ? id : 'topics';
     main.replaceChildren(...(t ? topicPage(t) : classicPages[page]()));
-    document.title = (t ? t.title + ' | ' : page !== 'topics' ? page[0].toUpperCase() + page.slice(1) + ' | ' : '') + 'Better G3 Computing';
+    document.title = (t ? t.title + ' | ' : page !== 'topics' ? page[0].toUpperCase() + page.slice(1).replace('-', ' ') + ' | ' : '') + 'Better G3 Computing';
   } else {
     const page = pages[id] ? id : 'home';
     main.replaceChildren(...(s ? stationPage(s) : pages[page]()));

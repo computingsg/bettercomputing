@@ -446,7 +446,7 @@ const pages = {
       h('p', { class: 'row' }, btn('Print my book', () => print(), 'chip')))];
   },
   teachers() {
-    return [band('guide', h('h1', {}, 'Teaching G0 Computing'),
+    return [band('guide', h('h1', {}, 'Teaching G0 Computing'), h('p', {}, h('a', { href: '../tasks/#g0-guide' }, 'An independent task for this level, with files and a marking guide')),
       para('G0 is our name for a lower secondary course that leads to G1, G2 and G3 Computing. It is **not** an MOE subject or syllabus. It is designed for Secondary 1 and 2, as 56 one-hour lessons in four turns. All ' + ALL.length + ' are on this site.'),
       para('There are two editions. **Classic** is these lessons, for a class. **Story** offers two stories with the same ideas: "Players Online: 2", inside an invented game, and "Anything But the Stage", behind the curtain of a school show, which is still growing. Each is a set of episodes that a learner can follow alone, at home or in a club. One episode takes about 40 to 60 minutes. Each names the Classic lessons with the same ideas, so you can use an episode to open a unit, or to look at an idea again. A story needs no Python before episode 9, and its programs have gaps to fill. "Players Online: 2" talks about streaks, mystery boxes, impostors and unfair bans, so some learners may want to talk afterwards.'),
       para('Lessons marked **Core** make a shorter course for schools that have only a few hours. There are ' + ALL.filter((x) => x.l.core).length + ' of them.'),

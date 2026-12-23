@@ -3,7 +3,7 @@ const main = document.getElementById('main');
 const band = (cls, ...kids) => h('section', { class: 'band ' + cls }, h('div', { class: 'wrap' }, ...kids));
 if (typeof PRACTICAL === 'undefined') delete classicPages.practical;
 classicPages.syllabus = () => [
-  band('guide', h('h1', {}, `Teaching ${LEVEL.name} Computing`), ...LEVEL.teach.map((t) => para(t)),
+  band('guide', h('h1', {}, `Teaching ${LEVEL.name} Computing`), ...LEVEL.teach.map((t) => para(t)), h('p', {}, h('a', { href: `../tasks/#${LEVEL.id}-guide` }, 'An independent task for this level, with files and a marking guide')),
     h('div', { class: 'cols' }, ...LEVEL.notes.map(([a, l]) => h('div', {}, h('h3', {}, a), h('ul', {}, ...l.map((x) => h('li', { html: rich(x) }))))))),
   ...(LEVEL.runs ? [band('guide', h('h2', {}, LEVEL.runs.title), para(LEVEL.runs.text), block({ table: LEVEL.runs.rows }), para(LEVEL.runs.after))] : []),
   band('guide', h('h2', {}, 'Syllabus match'), para(LEVEL.match), h('table', { class: 'stack' }, h('thead', {}, h('tr', {}, ...['Topic', LEVEL.name + ' Computing', 'The case'].map((x) => h('th', { scope: 'col' }, x)))), h('tbody', {}, ...TOPICS.map((t, i) => h('tr', {}, h('td', { 'data-l': 'Topic' }, h('a', { href: '#topic-' + t.id }, `${i + 1}. ${t.title}`)), h('td', { 'data-l': LEVEL.name + ' Computing' }, t.ref), h('td', { 'data-l': 'The case' }, CASES[t.id].t))))),

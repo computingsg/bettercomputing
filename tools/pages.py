@@ -25,6 +25,7 @@ SHARE = {
     'g1': ('Better G1 Computing', 'Make games, fix a tailor\'s computer and open up the things you use every day. For Secondary 3 and 4.', 'Kaya lays out the scenes of a sea turtle game'),
     'g2': ('Better G2 Computing', 'Program games, lights and small machines that help real people. For Secondary 3 and 4.', 'Kaya wires up a small windmill'),
     'g3': ('Better G3 Computing', 'Python, algorithms, networks and AI, through real cases and ten Singapore places. For Secondary 3 and 4.', 'Kaya plans a program with cards and string'),
+    'tasks': ('Independent tasks', 'One task for each level, done alone, with real files and a marking guide for teachers.', 'Kaya and three friends build a train track at sunrise'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
 }
 
@@ -53,7 +54,7 @@ PYTHON = {
 def guard(key):
     up = '' if key == 'home' else '../'
     rules = dict(POLICY)
-    if key != 'home':
+    if key not in ('home', 'tasks'):
         for k, v in PYTHON.items():
             rules[k] = rules.get(k, '') + v
     policy = '; '.join(f'{k} {v}' for k, v in rules.items())
@@ -66,17 +67,18 @@ def guard(key):
 
 def share(key):
     title, line, alt = SHARE[key]
+    art = 'home' if key == 'tasks' else key  # the tasks have no pictures of their own
     up = '' if key == 'home' else '../'
     url = SITE + ('' if key == 'home' else key + '/')
     tags = [('og:type', 'website'), ('og:site_name', 'Better Computing'), ('og:title', title), ('og:description', line), ('og:url', url),
-            ('og:image', f'{SITE}img/share-{key}.jpg'), ('og:image:type', 'image/jpeg'), ('og:image:width', '1200'), ('og:image:height', '630'), ('og:image:alt', alt)]
+            ('og:image', f'{SITE}img/share-{art}.jpg'), ('og:image:type', 'image/jpeg'), ('og:image:width', '1200'), ('og:image:height', '630'), ('og:image:alt', alt)]
     return '\n'.join([
         '<!-- share: written by tools/pages.py -->',
         *(f'<meta property="{k}" content="{v}">' for k, v in tags),
         '<meta name="twitter:card" content="summary_large_image">',
-        f'<link rel="icon" type="image/png" sizes="32x32" href="{up}img/icon/{key}-32.png">',
-        f'<link rel="icon" type="image/svg+xml" sizes="any" href="{up}img/icon/{key}.svg">',
-        f'<link rel="apple-touch-icon" href="{up}img/icon/{key}-180.png">',
+        f'<link rel="icon" type="image/png" sizes="32x32" href="{up}img/icon/{art}-32.png">',
+        f'<link rel="icon" type="image/svg+xml" sizes="any" href="{up}img/icon/{art}.svg">',
+        f'<link rel="apple-touch-icon" href="{up}img/icon/{art}-180.png">',
         '<!-- /share -->'])
 
 
@@ -149,6 +151,6 @@ if __name__ == '__main__':
     V = sys.argv[1]
     for k in COURSES:
         (ROOT / k / 'index.html').write_text(course(k, V))
-    for k in ('g0', 'g3'):
+    for k in ('g0', 'g3', 'tasks'):
         stamp(ROOT / k / 'index.html', V, k)
     stamp(ROOT / 'index.html', V)

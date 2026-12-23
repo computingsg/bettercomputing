@@ -406,7 +406,7 @@ const ALT = {
 function unitCard(u) {
   const L = ALL.filter((x) => x.u === u);
   const n = L.filter(isDone).length;
-  return h('a', { class: 'card', href: '#' + u.id }, u.nopic ? h('span', { class: 'nopic', 'aria-hidden': 'true' }, u.no.replace('Unit ', '')) : h('img', { src: `../img/c-g0-${u.id}-s.jpg`, alt: '', loading: 'lazy', width: 480, height: 320 }), h('small', {}, `${u.no} · ${u.lessons.length} lessons`), h('b', {}, u.title), h('span', {}, u.q), h('small', {}, n ? `${n} of ${L.length} lessons done` : 'Not started'));
+  return h('a', { class: 'card', href: '#' + u.id }, u.nopic ? h('span', { class: 'nopic', 'aria-hidden': 'true' }, u.heat ? '33 °C' : u.no.replace('Unit ', '')) : h('img', { src: `../img/c-g0-${u.id}-s.jpg`, alt: '', loading: 'lazy', width: 480, height: 320 }), h('small', {}, `${u.no} · ${u.lessons.length} lessons`), h('b', {}, u.title), h('span', {}, u.q), h('small', {}, n ? `${n} of ${L.length} lessons done` : 'Not started'));
 }
 const spiral = () => h('table', { class: 'stack spiral' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Thread'), ...TURNS.map((t, i) => h('th', { scope: 'col' }, `${i + 1}. ${t}`)))),
   h('tbody', {}, ...Object.values(THREADS).map(([n, q, o]) => h('tr', {}, h('th', { scope: 'row' }, n, h('small', {}, q)), ...o.map((t, i) => h('td', { 'data-l': TURNS[i], class: G0.some((u) => (u.turn || 0) === i) ? 'here' : '' }, t))))));
@@ -426,12 +426,12 @@ const pages = {
   book() {
     const L = ALL.filter((x) => (store.s.notes['say-' + x.id] || '').trim());
     const p = store.s.notes.piece;
-    const heat = [['Turn 1, with a flowchart', 'say-heat1-2'], ['Turn 2, with a sensor and a chart', 'say-heat2-2']].filter((x) => (store.s.notes[x[1]] || '').trim());
+    const heat = [['Turn 1, with a flowchart', 'say-heat1-2'], ['Turn 2, with a sensor and a chart', 'say-heat2-2'], ['Turn 3, with a Python program', 'say-heat3-2']].filter((x) => (store.s.notes[x[1]] || '').trim());
     const w = store.s.notes.show;
     const g = store.s.notes.page;
     return [band('', h('h1', {}, 'My book'), para('What you wrote, in your own words. It is kept in this browser only. Print it, or copy it, if you want to keep it safely.'),
       h('h2', {}, 'My questions'), para('Curious people collect questions, even the ones that nobody can answer yet. Add one whenever something makes you wonder how it works.'), box('wall', 'I wonder...', 5),
-      h('h2', { class: 'gap' }, 'Is it too hot to play?'), ...(heat.length ? heat.map(([a, k]) => h('p', {}, h('b', {}, a + ': '), store.s.notes[k])) : [para('Your first answer will appear here after Heat Watch 1. Three more will join it.')]),
+      h('h2', { class: 'gap' }, 'Is it too hot to play?'), ...(heat.length ? heat.map(([a, k]) => h('p', {}, h('b', {}, a + ': '), store.s.notes[k])) : [para('Your first answer will appear here after Heat Watch 1. More will join it in later turns.')]),
       p && p.bits.includes('1') ? h('div', {}, h('h2', { class: 'gap' }, 'My piece for strangers'), h('p', { class: 'bits' }, p.bits.slice(0, 8) + ' ' + p.bits.slice(8)), h('ul', { class: 'pts-list' }, ...[['Code', p.code], ['Speed', p.speed], ['Repeats', p.times]].map(([a, b]) => h('li', {}, h('b', {}, a + ': '), b || 'not written yet')))) : null,
       w && w.f.some((b) => b.includes('1')) ? h('div', {}, h('h2', { class: 'gap' }, 'My card show'), h('p', { class: 'row' }, ...w.f.map(miniFrame)), h('ul', { class: 'pts-list' }, ...[['For', w.who], ['Credit', w.credit], ['A viewer said', w.said], ['I changed', w.change]].map(([a, b]) => h('li', {}, h('b', {}, a + ': '), b || 'not written yet')))) : null,
       g ? h('div', {}, h('h2', { class: 'gap' }, 'My page for parents'), ...[['What we found', g.find], ['What our data cannot tell you', g.limit], ['How it compares with the news', g.compare], ['One small thing to try', g.do]].map(([a, b]) => h('p', {}, h('b', {}, a + ': '), b || 'not written yet'))) : null,
@@ -448,10 +448,10 @@ const pages = {
         h('div', {}, h('h3', {}, 'Habits: curiosity, then persistence'), h('ul', {}, ...['Keep a question wall in the room. Learners can also keep one in My book.', 'Praise a good question as you would praise a good answer.', 'Return to one question from the wall each week.', 'In Turn 2, let learners share their favourite mistake, and what it taught them.'].map((x) => h('li', {}, x)))))),
     band('guide', h('h2', {}, 'Lesson plan'), h('table', { class: 'stack' }, h('thead', {}, h('tr', {}, ...['Lesson', 'Aim', 'You need', 'If learners need a start', 'If learners need more'].map((x) => h('th', { scope: 'col' }, x)))),
       h('tbody', {}, ...ALL.map((x) => h('tr', {}, h('td', { 'data-l': 'Lesson' }, h('span', {}, h('a', { href: '#' + x.id }, `${x.u.no}.${x.i + 1} ${x.l.t}`), x.l.core ? ' (Core)' : '', h('small', {}, outText(x.l.out)))), h('td', { 'data-l': 'Aim' }, x.l.aim), h('td', { 'data-l': 'You need' }, x.l.need), h('td', { 'data-l': 'Start' }, x.l.start), h('td', { 'data-l': 'More' }, x.l.further)))))),
-    band('guide', h('h2', {}, 'How each thread grows'), para('Each row is one thread. Turns 1 and 2, which make up Secondary 1, are on the site now, with the first two units of Turn 3.'), spiral()),
+    band('guide', h('h2', {}, 'How each thread grows'), para('Each row is one thread. Turns 1 and 2 make up Secondary 1, and Turn 3 begins Secondary 2. All three are on the site now.'), spiral()),
     band('guide', h('h2', {}, 'Kept up to date'), para(`Last reviewed: **${LEVEL.reviewed}**. Next review: **${LEVEL.next}**. These are the things we watch:`), h('ul', { class: 'pts-list' }, ...LEVEL.watch.map(([a, b]) => h('li', { html: `<b>${a}.</b> ` + rich(b) }))),
       h('h3', { class: 'gap' }, 'What changed, and why'), h('dl', { class: 'saidlist' }, ...LEVEL.changes.flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])),
-      h('h2', { class: 'gap' }, 'Not done yet'), h('ul', { class: 'pts-list' }, ...['The rest of Secondary 2: Heat Watch 3, and all of Turn 4.', 'A trial with a real class. The lesson times are estimates until then.', 'A check by a Computing teacher, and by a kompang player.', 'Pictures for Units 5 and 6.'].map((x) => h('li', {}, x))))];
+      h('h2', { class: 'gap' }, 'Not done yet'), h('ul', { class: 'pts-list' }, ...['Turn 4, the second half of Secondary 2.', 'A trial with a real class. The lesson times are estimates until then.', 'A check by a Computing teacher, and by a kompang player.', 'Pictures for Unit 5, Unit 6 and Heat Watch 3.'].map((x) => h('li', {}, x))))];
   },
 };
 function unitPage(u) {

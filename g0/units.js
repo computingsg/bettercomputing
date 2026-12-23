@@ -17,7 +17,6 @@ const THREADS = {
 
 // The units still to be built, shown on the map so that learners can see where the ideas are going.
 const AHEAD = [
-  { turn: 2, units: [['Heat Watch 3', 'The same question, now with a Python program']] },
   { turn: 3, units: [['It cannot say my name', 'Whom did the machine learn from?'], ['Made for someone', 'Can we make one thing that one person will really use?'], ['Heat Watch 4', 'The same question, now a rule against a trained model']] },
 ];
 

@@ -6,22 +6,61 @@ Run from anywhere:  python3 tools/zero.py     (it needs Node to read the lessons
 2. Every "one line at a time" walk matches what Python really stores and shows.
 3. The marked answer to every prediction is what Python really shows, and no wrong option is.
 4. Every task: its starter fails, and its solution passes.
+5. Lines to put in order: the answer makes the goal, and no other set of lines does.
 """
 import ast
 import contextlib
 import io
+import itertools
 import json
 import pathlib
 import subprocess
 import sys
+import traceback
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-READ = "const vm=require('vm'),c={window:{}};vm.createContext(c);console.log(vm.runInContext(require('fs').readFileSync(process.argv[1],'utf8')+';JSON.stringify(ZERO)',c))"
+READ = """const vm=require('vm'),fs=require('fs'),c={window:{}};vm.createContext(c);
+const js=process.argv.slice(1).map((f)=>fs.readFileSync(f,'utf8')).join('\\n');console.log(vm.runInContext(js+';JSON.stringify(ZERO)',c))"""
+
+
+class Ask(BaseException):
+    """The program asks a question, and nobody is left to answer it."""
+
+
+def asker(answers):
+    left = list(answers)
+
+    def ask(prompt=''):
+        print(prompt, end='')
+        if not left:
+            raise Ask
+        print(left[0])
+        return left.pop(0)
+    return ask
+
+
+def run(code, said=(), space=None):
+    """What a program shows, and the error that stops it, as the site does it (js/python.js)."""
+    out = io.StringIO()
+    space = {} if space is None else space
+    space['input'] = asker(said)
+    try:
+        with contextlib.redirect_stdout(out):
+            exec(compile(code, 'lesson', 'exec'), space)
+    except Ask:
+        return out.getvalue() + '[still waiting for an answer]', None
+    except Exception as e:  # noqa: BLE001
+        line = getattr(e, 'lineno', 0) or next((f.lineno for f in reversed(traceback.extract_tb(e.__traceback__)) if f.filename == 'lesson'), 0)
+        return out.getvalue(), f'Line {line}. {type(e).__name__}: {e.msg if isinstance(e, SyntaxError) else e}'
+    return out.getvalue(), None
 
 
 def ideas(code):
     """Each idea in a program, with the number of the lesson that teaches it. Anything not listed counts as lesson 99."""
-    tree = ast.parse(code)
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:  # a mistake to find, in a lesson about messages
+        return
     for node in ast.walk(tree):
         if isinstance(node, (ast.Module, ast.Expr, ast.Load, ast.Store, ast.operator, ast.cmpop, ast.boolop, ast.unaryop, ast.arguments, ast.arg, ast.keyword)):
             continue
@@ -47,11 +86,11 @@ def ideas(code):
             yield type(node).__name__, kinds.get(type(node), 99)
 
 
-def trace(code):
+def trace(code, said=()):
     """What is stored, and what has been shown, after each line that runs."""
     seen, out = [], io.StringIO()
-    space = {}
-    shot = lambda: ({k: v for k, v in space.items() if not k.startswith('__')}, out.getvalue())
+    space = {'input': asker(said)}
+    shot = lambda: ({k: v for k, v in space.items() if not k.startswith('__') and k != 'input' and not callable(v)}, out.getvalue())
 
     def spy(frame, event, _):
         if frame.f_code.co_filename != 'lesson':
@@ -72,48 +111,108 @@ def trace(code):
 
 
 def passes(lab, code):
-    out, space = io.StringIO(), {}
+    space = {}
+    out, err = run(code, lab.get('said', []), space)
+    if err:
+        return False, err
+    space.pop('input')
+    if lab.get('ask') and 'still waiting' in out:
+        return False, 'it is still waiting for an answer'
     try:
-        with contextlib.redirect_stdout(out):
-            exec(code, space)
-            exec(lab['check'], {**space, 'OUT': out.getvalue(), 'CODE': code})
-    except Exception as e:  # noqa: BLE001
+        with contextlib.redirect_stdout(io.StringIO()):
+            exec(lab['check'], {**space, 'OUT': out, 'CODE': code, 'play': lambda *a: run(code, [str(x) for x in a])[0]})
+    except AssertionError as e:
         return False, str(e)
+    except Exception as e:  # noqa: BLE001
+        return False, f'the test itself failed: {type(e).__name__}: {e}'
     return True, ''
 
 
+def walk_faults(d, blind):
+    """Compares a walk with what Python does."""
+    out, err = run(d['code'], d.get('said', []))
+    if err and err.split('.')[1].strip().startswith('SyntaxError'):
+        if not blind and [s.get('err') for s in d['steps']] != [err]:
+            yield f'Python says {err!r}'
+        return
+    shown, real = '', trace(d['code'], d.get('said', []))
+    if len(real) != len(d['steps']):
+        yield f'Python runs lines {[r[0] for r in real]}, but the walk has {[s["line"] for s in d["steps"]]}'
+    ran = {r[0] for r in real}
+    for step, (line, names, out) in zip(d['steps'], real):
+        shown += step['out'] + '\n' if 'out' in step else ''
+        if step['line'] != line or step.get('names', {}) != names and ('names' in step or names) or not blind and shown != out:
+            yield f'the step for line {step["line"]} does not match Python: line {line}, {names}, {out!r}'
+        if set(step.get('skip', [])) & ran:
+            yield f'line {step["line"]} says that Python skips a line which it runs'
+
+
+def order_faults(d):
+    lines = d['lines']
+    right = [lines[i] for i in d['answer']]
+    always = [r for r in d['rules'] if r.get('always')]
+
+    def accepted(mine):
+        text, err = run('\n'.join(mine), d.get('said', []))
+        return not err and text.rstrip('\n') == d['goal'] and not any((not r.get('has') or r['has'] in mine) and (not r.get('lacks') or any(x not in mine for x in r['lacks'])) for r in always)
+    if not accepted(right):
+        yield 'the answer does not make the goal: ' + repr(run('\n'.join(right), d.get('said', [])))
+    if 'say' not in d['rules'][-1] or len(d['rules'][-1]) > 1:
+        yield 'the last rule must have no conditions, so that every wrong program gets a reply'
+    for size in range(1, len(lines) + 1):
+        for mine in itertools.permutations(lines, size):
+            if mine and mine[0].startswith(' ') or 'while' in ''.join(mine) and size > len(right):
+                continue
+            if accepted(mine) and (set(mine) != set(right)):
+                yield 'this program is accepted too: ' + ' | '.join(mine)
+                return
+
+
 def main():
-    z = json.loads(subprocess.run(['node', '-e', READ, str(ROOT / 'python/lessons.js')], capture_output=True, text=True, check=True).stdout)
+    files = [ROOT / 'python/lessons.js', *sorted((ROOT / 'python').glob('unit*.js'))]
+    z = json.loads(subprocess.run(['node', '-e', READ, *map(str, files)], capture_output=True, text=True, check=True).stdout)
     faults = []
-    for n, lesson in z['written'].items():
-        programs = {'problem': lesson['problem']['code'], 'walk': lesson['walk']['code'], 'predict': lesson['predict']['code'], 'order': '\n'.join(lesson['order']['lines'])}
-        for part in ('change', 'write'):
-            programs[part + ' starter'], programs[part + ' solution'] = lesson[part]['starter'], lesson[part]['solution']
+
+    def lab_faults(where, lab, n):
+        for part in ('starter', 'solution'):
+            yield from (f'{where} {part}: uses {what}, which lesson {when} teaches' for what, when in ideas(lab[part]) if when > n)
+        if passes(lab, lab['starter'])[0]:
+            yield f'{where}: the starter already passes'
+        good, why = passes(lab, lab['solution'])
+        if not good:
+            yield f'{where}: the solution fails: {why}'
+        if lab.get('lines') and len(lab['lines']) != len([x for x in lab['starter'].splitlines() if x.strip()]):
+            yield f'{where}: `lines` needs one sentence for each line of the starter'
+
+    for n, lesson in sorted(z['written'].items(), key=lambda x: int(x[0])):
+        w, p, o = lesson['walk'], lesson['predict'], lesson['order']
+        programs = {'problem': lesson['problem'].get('code', ''), 'walk': w['code'], 'walk, second run': w.get('then', {}).get('code', ''), 'predict': p['code'], 'order': '\n'.join(o['lines'][i] for i in o['answer'])}
         programs.update({f'question {i + 1}': q['code'] for i, q in enumerate(lesson['check']['qs']) if q.get('code')})
         for name, code in programs.items():
             faults += [f'Lesson {n}, {name}: uses {what}, which lesson {when} teaches' for what, when in ideas(code) if when > int(n)]
-        for part in ('walk', 'predict'):
-            shown, real = '', trace(lesson[part]['code'])
-            if len(real) != len(lesson[part]['steps']):
-                faults.append(f'Lesson {n}, {part}: Python runs {len(real)} lines, but the walk has {len(lesson[part]["steps"])}')
-            for step, (line, names, out) in zip(lesson[part]['steps'], real):
-                shown += step['out'] + '\n' if 'out' in step else ''
-                if (step['line'], step['names']) != (line, names) or part == 'walk' and shown != out:
-                    faults.append(f'Lesson {n}, {part}: the step for line {step["line"]} does not match Python')
-        truth = trace(lesson['predict']['code'])[-1][2].rstrip('\n')
-        for o in lesson['predict']['options']:
-            if bool(o.get('ok')) != (o['out'] == truth):
-                faults.append(f'Lesson {n}, predict: the option {o["out"]!r} is marked wrongly')
+        faults += [f'Lesson {n}, {name}: {f}' for name, d, blind in (('walk', w, False), ('walk, second run', w.get('then'), False), ('predict', p, True)) if d for f in walk_faults(d, blind)]
+        text, err = run(p['code'], p.get('said', []))
+        for q in p['options']:
+            if 'out' in q and bool(q.get('ok')) != (not err and q['out'] == text.rstrip('\n')):
+                faults.append(f'Lesson {n}, predict: the option {q["out"]!r} is marked wrongly. Python shows {text!r} {err or ""}')
+        if [bool(q.get('ok')) for q in p['options']].count(True) != 1:
+            faults.append(f'Lesson {n}, predict: there must be one right option')
+        faults += [f'Lesson {n}, order: {f}' for f in order_faults(o)]
+        for q in lesson['check']['qs']:
+            if len(q['opts']) != 4 or len(set(q['opts'])) != 4 or len(q['wrong']) != 3:
+                faults.append(f'Lesson {n}, "{q["q"]}": needs 4 options and 3 replies')
         for part in ('change', 'write'):
-            lab = lesson[part]
-            if passes(lab, lab['starter'])[0]:
-                faults.append(f'Lesson {n}, {part}: the starter already passes')
-            good, why = passes(lab, lab['solution'])
-            if not good:
-                faults.append(f'Lesson {n}, {part}: the solution fails: {why}')
+            faults += lab_faults(f'Lesson {n}, {part}', lesson[part], int(n))
+        if lesson['problem'].get('code') and 'sign' in lesson['problem']:
+            text, err = run(lesson['problem']['code'], lesson['problem'].get('said', []))
+            if not err and text.rstrip('\n') != lesson['problem']['sign']:
+                faults.append(f'Lesson {n}, problem: the program shows {text!r}')
+    for u, page in z['together'].items():
+        last = sum(len(x['lessons']) for x in z['units'][:int(u)])
+        faults += lab_faults(f'Unit {u}, put it together', page['write'], last)
     if faults:
         sys.exit('\n'.join(['Lesson check failed:', *faults]))
-    print(f'Lesson check passed for {len(z["written"])} of {sum(len(u["lessons"]) for u in z["units"])} lessons.')
+    print(f'Lesson check passed for {len(z["written"])} of {sum(len(u["lessons"]) for u in z["units"])} lessons, and {len(z["together"])} practice pages.')
 
 
 if __name__ == '__main__':

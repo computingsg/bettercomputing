@@ -66,7 +66,7 @@ with contextlib.redirect_stdout(_buf):
     except _Ask:
         _wait = True
     except BaseException as e:
-        _err = type(e).__name__ + ': ' + str(e)
+        _err = type(e).__name__ + ': ' + (e.msg if isinstance(e, SyntaxError) else str(e))
         _line = getattr(e, 'lineno', 0) or 0
         for f in traceback.extract_tb(e.__traceback__):
             if f.filename == 'your code':

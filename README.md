@@ -83,7 +83,7 @@ Multiple-choice options, at every level, must not give the answer away:
 
 ## Python from zero
 
-`python/` is for people who have never written Python. It has 23 lessons with one new idea each. Lesson 3 is a sample, and the front page does not link to the path yet.
+`python/` is for people who have never written Python. It has 23 lessons with one new idea each. Lessons 1 to 13 and the practice pages for units 1 to 3 are written. The front page does not link to the path yet.
 
 - A learner who has done only the earlier lessons must be able to explain every line. `python3 tools/zero.py` checks this for every program, and checks that walks, predictions and tasks match what Python really does. Run it after any change to `python/lessons.js`.
 - Each lesson has the same seven steps: a problem, the new line explained, a prediction, a change, lines to put in order, a short program to write, and three questions.

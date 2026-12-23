@@ -1,11 +1,12 @@
 // Python from zero: the plan of all lessons, and the lessons that are written.
+// Lesson 3 is here, and is the model for the others. They are in unit1.js to unit6.js, one file for each unit.
 // The rule for every lesson: a learner who has done only the earlier lessons can explain every line. tools/zero.py checks this.
 window.LEVEL = { id: 'python', name: 'Python from zero' };
 
 const ZERO = {
   units: [
     {
-      title: 'Show and store', place: 'The sign on an ice cream cart',
+      title: 'Show and store', place: 'The sign on an ice cream cart', scene: 'cart', noun: 'sign',
       lessons: [
         ['Show a message', 'print("Hello")'],
         ['Read an error message', 'SyntaxError, and its line number'],
@@ -14,7 +15,7 @@ const ZERO = {
       ],
     },
     {
-      title: 'Numbers and answers', place: 'The bill at a steamboat dinner',
+      title: 'Numbers and answers', place: 'The bill at a steamboat dinner', scene: 'pot', noun: 'screen',
       lessons: [
         ['Let Python do the sums', 'total = 24 * 5'],
         ['Change a value', 'total = total + 6'],
@@ -23,7 +24,7 @@ const ZERO = {
       ],
     },
     {
-      title: 'Decide', place: 'Age ratings at the cinema',
+      title: 'Decide', place: 'Age ratings at the cinema', scene: 'cinema', noun: 'screen',
       lessons: [
         ['True or False?', 'age >= 16'],
         ['Do it only if it is true', 'if age >= 16:'],
@@ -33,14 +34,14 @@ const ZERO = {
       ],
     },
     {
-      title: 'Name a job', place: 'A morning workout in the park',
+      title: 'Name a job', place: 'A morning workout in the park', scene: 'park', noun: 'board',
       lessons: [
         ['Make your own command', 'def warm_up():'],
         ['Give your command a value', 'def star_jumps(count):'],
       ],
     },
     {
-      title: 'Repeat', place: 'Six laps of the 2.4 km run',
+      title: 'Repeat', place: 'Six laps of the 2.4 km run', scene: 'track', noun: 'board',
       lessons: [
         ['Ask again until it makes sense', 'while answer != "yes":'],
         ['Accept capital letters', 'answer.lower()'],
@@ -49,7 +50,7 @@ const ZERO = {
       ],
     },
     {
-      title: 'Many values', place: 'A week of step counts',
+      title: 'Many values', place: 'A week of step counts', scene: 'watch', noun: 'screen',
       lessons: [
         ['Keep many values together', 'steps = [6200, 8100, 4900]'],
         ['Visit every value', 'for day in steps:'],
@@ -59,6 +60,7 @@ const ZERO = {
     },
   ],
 
+  together: {}, // the practice page at the end of each unit, by unit number
   written: {
     3: {
       title: 'Give a value a name',
@@ -69,6 +71,7 @@ const ZERO = {
         h: 'The durian has run out',
         p: ['Mr Rahim sells ice cream from a cart. A short Python program writes the words on his sign. The flavour of the day is on the sign twice.', 'The durian has just run out, so he will sell yam. With this program, he has to find the word `durian` and change it in two places. On a longer sign, it is easy to miss one.'],
         code: 'print("Flavour of the day:")\nprint("durian")\nprint("Free taste today:")\nprint("durian")',
+        sign: 'Flavour of the day:\ndurian\nFree taste today:\ndurian',
         then: 'In this lesson, you will write the flavour **once**, and use it as often as you like.',
       },
 
@@ -123,16 +126,15 @@ const ZERO = {
         goal: 'We close at:\n6 pm',
         q: 'Tap the lines in the order that Python should run them. One line is not needed.',
         lines: ['print(closing)', 'print("closing")', 'closing = "6 pm"', 'print("We close at:")'],
-        store: 'closing = "6 pm"', use: 'print(closing)', extra: 'print("closing")', first: 'print("We close at:")',
-        fb: {
-          empty: 'Tap a line first.',
-          late: 'Python reads from top to bottom. It reached `print(closing)` before anything was stored under the name `closing`, so it stopped. Which line must come earlier?',
-          none: 'Python stopped at `print(closing)`, because nothing is stored under the name `closing`. Which line stores it?',
-          extra: '`print("closing")` has quotation marks, so it shows the word closing and not the time. Tap that line to take it out.',
-          short: 'The program runs, but part of the sign is missing. Compare the two signs.',
-          swap: 'Both parts are there, but in the wrong order. `print` lines show their words from top to bottom.',
-          good: 'That works. The line that stores the time must come before the line that looks it up.',
-        },
+        answer: [2, 3, 0],
+        rules: [
+          { err: 1, lacks: ['closing = "6 pm"'], say: 'Python stopped at `print(closing)`, because nothing is stored under the name `closing`. Which line stores it?' },
+          { err: 1, say: 'Python reads from top to bottom. It reached `print(closing)` before anything was stored under the name `closing`, so it stopped. Which line must come earlier?' },
+          { has: 'print("closing")', say: '`print("closing")` has quotation marks, so it shows the word closing and not the time. Tap that line to take it out.' },
+          { lacks: ['print(closing)', 'print("We close at:")'], say: 'The program runs, but part of the sign is missing. Compare the two signs.' },
+          { say: 'Both parts are there, but in the wrong order. `print` lines show their words from top to bottom.' },
+        ],
+        good: 'That works. The line that stores the time must come before the line that looks it up.',
       },
 
       write: {

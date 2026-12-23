@@ -37,3 +37,8 @@
 .z-plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:34px 44px}
 .z-plan h2{font-size:24px}.z-plan ol{padding-left:1.8em;margin:8px 0}.z-plan li{padding:7px 0}.z-plan li code{display:table;margin-top:3px}.z-plan a{font-weight:700}
 @media(max-width:700px){.z-two,.z-walk{grid-template-columns:minmax(0,1fr)}.z-walk .z-cart{max-width:270px}.z-said{min-height:0}}
+.z-pot .z-sign{top:44.5%;height:42%}.z-cinema .z-sign{top:44%;height:43%;left:9%;right:9%}.z-park .z-sign,.z-track .z-sign{top:45%;height:40%}.z-watch .z-sign{top:34.5%;height:57%;border-radius:20px}
+.z-prog .passed{opacity:.5}.z-prog .passed .ln{text-decoration:line-through;text-decoration-color:#8fb3ac}
+.z-kind{margin-left:10px;font-size:14.5px;color:var(--mute)}
+.z-typed kbd{font:600 16px/1.3 var(--mono);border:2px solid var(--line);border-radius:7px;padding:2px 9px;background:var(--soft)}
+.z-more{margin-top:26px;margin-bottom:8px}.z-done{margin-left:6px;font-size:14px;font-weight:700;padding:2px 8px;border-radius:7px;background:var(--good)}.z-tog{margin:4px 0 0;font-weight:700}

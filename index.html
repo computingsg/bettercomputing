@@ -1,46 +1,95 @@
 <!DOCTYPE html>
-<html lang="en-SG">
+<html lang="en-SG" data-edition="classic">
 <head>
 <meta charset="utf-8">
-<title>How Ah? Computing</title>
-<meta name="claude:search" content="An illustrated, story-led computing course for secondary students in Singapore. Learners follow Kaya and Otah the otter through ten everyday places, open each one up, play with a working model, write Python, weigh a values question and collect a passport stamp. Includes a teacher guide mapped to Singapore, UK, IB and other syllabuses. A toggle switches to a Classic edition: fifteen syllabus topics with notes, worked examples, interactive models, practice questions, Python tasks and a glossary.">
-<meta name="description" content="Computing for secondary students in Singapore, in two editions: How Ah?, ten hands-on adventures in everyday places, and Classic, a topic-by-topic course with notes, models and practice.">
+<title>Better Computing: courses for Singapore students</title>
+<meta name="description" content="Free, hands-on computing courses for students in Singapore: G0 for lower secondary, G1, G2 and G3 for upper secondary, H2 for A-Level, and IB Computer Science.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07433e">
+<meta name="theme-color" content="#17325c">
+<script>
+// The G3 course used to live at this address. Its old links, such as #topic-data, still work.
+function forward() {
+  const id = location.hash.slice(1);
+  if (id && !['main', 'which', 'staff'].includes(id)) location.replace('g3/' + location.hash);
+}
+forward();
+addEventListener('hashchange', forward);
+</script>
 <link rel="icon" href="img/otah.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:ital,wght@0,400;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=66">
-<link rel="stylesheet" href="css/classic.css?v=66">
-<link rel="stylesheet" href="css/blocks.css?v=66">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,800;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=67">
+<link rel="stylesheet" href="css/classic.css?v=67">
+<link rel="stylesheet" href="css/overview.css?v=67">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="levels" aria-label="Level"><span>Level</span><a href="./g0/">G0</a><a href="./g1/">G1</a><a href="./g2/">G2</a><a href="./#topics" aria-current="true">G3</a><a href="./h2/">H2 (A-Level)</a></nav>
 <header class="top">
-  <a class="brand" href="#home"><img src="img/otah.webp" alt="" width="30" height="50"><b>How Ah?</b></a>
-  <div class="edition" role="group" aria-label="Edition"><button type="button" data-ed="story" aria-pressed="true" title="Learn through ten Singapore places">Story</button><button type="button" data-ed="classic" aria-pressed="false" title="Learn topic by topic, in syllabus order">Classic</button></div>
-  <nav aria-label="Main"></nav>
+  <a class="brand" href="./"><img src="img/otah.webp" alt="" width="30" height="50"><b>Better Computing</b></a>
+  <nav aria-label="Main"><a href="#which">Which course?</a><a href="#staff">Teachers</a></nav>
 </header>
-<main id="main" tabindex="-1"><p class="boot">Opening up the island...</p></main>
+<main id="main" tabindex="-1">
+  <section class="band">
+    <div class="wrap">
+      <h1>Choose your computing course</h1>
+      <p class="lead">Every course starts with something real, such as a bus stop, a car park or a vaccine freezer. You open it up, see how it works, and then build something of your own.</p>
+      <ul class="courses">
+        <li><a href="g0/" style="--c:#0b7a75">
+          <img src="img/home-g0.jpg" alt="Kaya sits on a bench beside a school field with a laptop, next to a warning light she has built" width="880" height="660">
+          <span class="who">Secondary 1 and 2</span><h2>G0 Computing</h2>
+          <p>Drum beats, bus journeys and hot afternoons, and the ideas inside them.</p>
+          <span class="has">56 lessons in 12 units</span></a></li>
+        <li><a href="g1/" style="--c:#a8482a">
+          <img src="img/home-g1.jpg" alt="Kaya lays out the scenes of a sea turtle game in a design studio" width="880" height="660">
+          <span class="who">Secondary 3 and 4</span><h2>G1 Computing</h2>
+          <p>Computers, documents, spreadsheets, media and games that you make yourself.</p>
+          <span class="has">20 topics, and a story in 20 swaps</span></a></li>
+        <li><a href="g2/" style="--c:#3f7434">
+          <img src="img/home-g2.jpg" alt="Kaya wires up a small windmill in a school workshop" width="880" height="660">
+          <span class="who">Secondary 3 and 4</span><h2>G2 Computing</h2>
+          <p>Computer systems, spreadsheets and media, with block programs and microcontrollers.</p>
+          <span class="has">17 topics, and a story in 17 stops</span></a></li>
+        <li><a href="g3/" style="--c:#96601a">
+          <img src="img/home-g3.jpg" alt="Kaya plans a program with cards and string in a library" width="880" height="660">
+          <span class="who">Secondary 3 and 4</span><h2>G3 Computing</h2>
+          <p>Python, algorithms, data, networks and security, and how to use AI with care.</p>
+          <span class="has">17 topics, and a story in 10 places</span></a></li>
+        <li><a href="h2/" style="--c:#35579e">
+          <img src="img/home-h2.jpg" alt="Kaya, now older, draws a network on a glass board in the evening" width="880" height="660">
+          <span class="who">A-Level</span><h2>H2 Computing</h2>
+          <p>Data structures, databases, web applications, security and machine learning.</p>
+          <span class="has">18 topics, and a story in 18 steps</span></a></li>
+        <li><a href="https://computing.sg/ibcs/" style="--c:#7a4a9c">
+          <img src="img/home-ib.jpg" alt="Mira and her small robot friend Bit walk towards a city of computer chips" width="880" height="660">
+          <span class="who">IB Diploma, SL and HL</span><h2>IB Computer Science</h2>
+          <p>Computers, networks, databases and machine learning, with Python and Java.</p>
+          <span class="has">8 modules, in Mira's Code Quest</span></a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="band soft" id="which">
+    <div class="wrap">
+      <h2>Which course is for me?</h2>
+      <dl class="paths">
+        <div><dt>Secondary 1 and 2</dt><dd>Take <a href="g0/">G0</a>. You do not need any experience.</dd></div>
+        <div><dt>Secondary 3 and 4</dt><dd>Take the level you study at school: <a href="g1/">G1</a>, <a href="g2/">G2</a> or <a href="g3/">G3</a>. Each one follows its own syllabus, so you can start with any of them.</dd></div>
+        <div><dt>After secondary school</dt><dd>Take <a href="h2/">H2</a> for A-Level, or <a href="https://computing.sg/ibcs/">IB</a> for the IB Diploma.</dd></div>
+      </dl>
+      <p>All the courses are open to everyone, so look around. Your progress is saved separately for each course, and it stays in this browser.</p>
+    </div>
+  </section>
+  <section class="band" id="staff">
+    <div class="wrap">
+      <h2>For teachers</h2>
+      <p>These pages explain how to teach each course, which syllabus points it covers, and what is still missing.</p>
+      <p class="staff"><a href="g0/#teachers">G0</a><a href="g1/#syllabus">G1</a><a href="g2/#syllabus">G2</a><a href="g3/#syllabus">G3</a><a href="h2/#syllabus">H2</a></p>
+      <p>G1, G2, G3 and H2 each come in two editions, <b>Story</b> and <b>Classic</b>. A switch at the top of the page moves between them.</p>
+    </div>
+  </section>
+</main>
 <footer>
-  <div><b id="foot-name">How Ah?</b><p><span id="foot-line">A computing journey through everyday Singapore.</span> Characters and scenes were made with Canva for this site. Your progress stays in this browser and is never sent anywhere.</p></div>
-  <p id="foot-links"></p>
+  <div><b>Better Computing</b><p>Computing courses for students in Singapore. The pictures were made with Canva, Google Flow and ChatGPT.</p></div>
 </footer>
-<div id="live" class="sr" aria-live="polite"></div>
-<script src="js/core.js?v=66"></script>
-<script src="js/widgets.js?v=66"></script>
-<script src="js/sims-a.js?v=66"></script>
-<script src="js/sims-b.js?v=66"></script>
-<script src="js/python.js?v=66"></script>
-<script src="content/stations.js?v=66"></script>
-<script src="content/guide.js?v=66"></script>
-<script src="content/topics.js?v=66"></script>
-<script src="content/paper.js?v=66"></script>
-<script src="content/practical.js?v=66"></script>
-<script src="js/classic.js?v=66"></script>
-<script src="js/classic-more.js?v=66"></script>
-<script src="js/app.js?v=66"></script>
 </body>
 </html>

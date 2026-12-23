@@ -1,6 +1,8 @@
-# How Ah? and Better Computing
+# Better Computing
 
-One computing course for Singapore secondary school learners, in two editions. A **Story | Classic** switch at the top of every page moves between them, landing on the matching idea in the other edition.
+Computing courses for students in Singapore: G0 (Secondary 1 and 2), G1, G2 and G3 (Secondary 3 and 4) and H2 (A-Level). The front page, `index.html`, shows them all beside the [IB course](https://computing.sg/ibcs/), which has its own repository. Every course has its own folder.
+
+G3 comes in two editions, and a **Story | Classic** switch at the top of every page moves between them:
 
 - **Story: "How Ah?"** A journey through ten everyday places. "How ah?" is Singlish for "how does it work?"
 - **Classic: "Better G3 Computing"** Sixteen G3 topics in syllabus order, plus a guided project and practice papers. Each topic has notes, worked examples, working models, practice questions and structured questions with mark schemes.
@@ -29,10 +31,10 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 
 | Path | What it holds |
 | --- | --- |
-| `content/stations.js` | The ten stops: all text, labs, questions and links |
-| `content/guide.js` | The Tomorrow line, pathway, values, syllabus map and gaps |
-| `content/topics.js` | The Classic topics and project: cases, notes, questions and key terms |
-| `content/paper.js`, `content/practical.js` | The written and practical practice papers |
+| `g3/stations.js` | The ten stops: all text, labs, questions and links |
+| `g3/guide.js` | The Tomorrow line, pathway, values, syllabus map and gaps |
+| `g3/topics.js` | The Classic topics and project: cases, notes, questions and key terms |
+| `g3/paper.js`, `g3/practical.js` | The written and practical practice papers |
 | `js/classic.js` | Classic pages, working models, practice generators and the edition switch |
 | `<level>/paper.js`, `js/exam.js` | A level's own practice papers (G1, G2 and H2), and the page that runs and marks its practical |
 | `js/classic-more.js` | Lookups, Goal Seek, charts, the project and the practice papers |
@@ -48,7 +50,9 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | `js/sims-a.js`, `js/sims-b.js` | The working models |
 | `js/widgets.js` | Shared activities: sort, match, guess, heart check |
 | `js/python.js` | The Python editor and runner |
-| `js/app.js` | Pages, map and navigation |
+| `js/app.js` | G3 pages, map and navigation |
+| `index.html`, `css/overview.css` | The front page. It also sends old G3 links, such as `#topic-data`, to `g3/` |
+| `tools/pages.py` | Writes the G1, G2 and H2 `index.html` files, the level bar, and the version number |
 | `img/` | Illustrations made for this site in Canva, Google Flow and ChatGPT |
 
 ## Keep G0 up to date
@@ -69,18 +73,22 @@ Multiple-choice options, at every level, must not give the answer away:
 
 ## Add a stop
 
-1. Add an object to `STATIONS` in `content/stations.js`, copying the shape of an existing stop.
+1. Add an object to `STATIONS` in `g3/stations.js`, copying the shape of an existing stop.
 2. Add `img/<id>.jpg` (1280 by 853) and `img/<id>-s.jpg` (480 by 320).
 3. Pick a model that exists, or write a new one in `js/sims-b.js`.
 4. Set `at`, its position on the map, and extend the matching line in `js/app.js` if needed.
-5. Raise the `?v=` number in `index.html` so browsers fetch the new files.
+5. Raise the version, as below.
 
 ## Add a Classic topic
 
-1. Add an object to `TOPICS` and a case to `CASES` in `content/topics.js`, copying the shape of an existing topic.
+1. Add an object to `TOPICS` and a case to `CASES` in `g3/topics.js`, copying the shape of an existing topic.
 2. Set `story` to the id of the matching Story stop, so the switch knows where to go.
 3. Add `img/c-<id>.jpg` (1280 by 853) and `img/c-<id>-s.jpg` (480 by 320), then add the id to `PICS`. Until the id is in `PICS`, the topic shows a plain numbered tile.
-4. Raise the `?v=` number in `index.html`.
+4. Raise the version, as below.
+
+## Raise the version
+
+After any change to CSS or JavaScript, run `python3 tools/pages.py <number>` with the next number. It raises `?v=` on every page, so that browsers fetch the new files. Edit the G1, G2 and H2 `index.html` files in that script, because it writes them again each time.
 
 ## Privacy
 
@@ -88,7 +96,7 @@ Progress and reflections stay in the learner's own browser. The site has no acco
 
 ## Levels
 
-The site root is the G3 course. Every other level has its own folder with `index.html`, `level.js` and `topics.js`, and shares the code in `js/` and `css/`. Progress is stored separately for each level, in the learner's own browser. To add a level, copy the `g2` folder, change those two scripts, and add a link to the `<nav class="levels">` bar in every `index.html`. Pictures for a level are named `img/c-<level>-<topic id>.jpg`, with a small `-s.jpg` copy.
+Every level has its own folder, and shares the code in `js/`, `css/` and `img/`. Progress is stored separately for each level, in the learner's own browser. G3 uses the storage key `howah1`, from when it was the only course: keep it, or learners lose their work. To add a level, copy the `g2` folder, change `level.js` and `topics.js`, add the level to `tools/pages.py`, and add a card to the front page. Pictures for a level are named `img/c-<level>-<topic id>.jpg`, with a small `-s.jpg` copy.
 
 ## The stories in G1, G2 and H2
 

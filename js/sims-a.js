@@ -199,7 +199,7 @@ SIMS.lift = (root, done, sid) => {
   const fb = feedback();
   const shaft = h('div', { class: 'shaft' });
   for (let f = 10; f >= 1; f--) shaft.append(h('div', { class: 'floor', 'data-f': f }, h('b', {}, f), h('span', {}), h('i', {})));
-  const car = h('div', { class: 'car', 'aria-hidden': 'true' }, h('img', { src: 'img/otah.webp', alt: '' }));
+  const car = h('div', { class: 'car', 'aria-hidden': 'true' }, h('img', { src: '../img/otah.webp', alt: '' }));
   shaft.append(car);
   const rows = h('tbody');
   const place = (f) => { car.style.bottom = (f - 1) * 10 + '%'; };

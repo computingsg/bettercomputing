@@ -1,4 +1,4 @@
-// G2 Computing: one object per topic. The format is explained at the top of content/topics.js.
+// G2 Computing: one object per topic. The format is explained at the top of g3/topics.js.
 const UNITS = [
   { n: 'Computing fundamentals', t: 'What is inside a computer, and what goes in and out of it.' },
   { n: 'Networking', t: 'How computers share, find each other and reach the cloud.' },

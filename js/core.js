@@ -1,7 +1,7 @@
 // Small helpers shared by every page: DOM builder, saved progress, celebration.
 const KEY = window.LEVEL ? 'howah1-' + LEVEL.id : 'howah1'; // each level keeps its own progress
 const store = (() => {
-  const blank = { done: {}, notes: {}, choices: {}, gems: [], ideas: [], code: {}, top: {}, plan: {}, paper: null, prac: null, edition: 'story' };
+  const blank = { done: {}, notes: {}, choices: {}, gems: [], ideas: [], code: {}, top: {}, plan: {}, paper: null, prac: null, edition: 'classic' };
   let s = blank;
   try {
     s = Object.assign({}, blank, JSON.parse(localStorage.getItem(KEY) || '{}'));
@@ -17,7 +17,7 @@ const store = (() => {
     get s() { return s; },
     save,
     reset() {
-      s = JSON.parse(JSON.stringify({ done: {}, notes: {}, choices: {}, gems: [], ideas: [], code: {}, top: {}, plan: {}, paper: null, prac: null, edition: 'story' }));
+      s = JSON.parse(JSON.stringify({ done: {}, notes: {}, choices: {}, gems: [], ideas: [], code: {}, top: {}, plan: {}, paper: null, prac: null, edition: 'classic' }));
       save();
     },
   };
@@ -105,7 +105,7 @@ function celebrate(id) {
   const d = h('dialog', { class: 'cheer', 'aria-label': 'Stop complete' });
   const close = () => { d.close(); d.remove(); };
   d.append(
-    h('img', { src: 'img/cheer.webp', alt: 'Kaya jumping for joy' }),
+    h('img', { src: '../img/cheer.webp', alt: 'Kaya jumping for joy' }),
     h('div', {},
       stamp(st, true),
       h('h2', {}, 'Stamp earned!'),
@@ -120,7 +120,7 @@ function celebrate(id) {
 
 function stamp(st, on) {
   return h('span', { class: 'stamp' + (on ? ' on' : ''), style: `--c:${st.color}` },
-    h('i', { style: `background-image:url(img/${st.id}-s.jpg)` }),
+    h('i', { style: `background-image:url(../img/${st.id}-s.jpg)` }),
     h('b', {}, st.place),
     h('small', {}, on ? st.value : 'Not yet'));
 }

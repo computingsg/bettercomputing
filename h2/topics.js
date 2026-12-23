@@ -1,4 +1,4 @@
-// H2 Computing: one object per topic. The format is explained at the top of content/topics.js.
+// H2 Computing: one object per topic. The format is explained at the top of g3/topics.js.
 const UNITS = [
   { n: 'Programming', t: 'Breaking problems into parts, and making sure that each part works.' },
   { n: 'Data structures and algorithms', t: 'Ways to arrange data, and what each one costs.' },

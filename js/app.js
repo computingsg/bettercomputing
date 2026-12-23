@@ -14,11 +14,11 @@ function mapView() {
     ${line([P('tiles'), P('hawker'), [735, 265], P('canal'), [925, 420], P('durian')], LINES.data.color)}
     ${line([P('durian'), [1080, 480], [1010, 512]], '#8a63c9', true)}</svg>`;
   const link = (s, i) => h('a', { href: '#' + s.id, class: isOk(s.id) ? 'ok' : '', style: `--c:${s.color};left:${s.at[0] / 12}%;top:${s.at[1] / 5.2}%` },
-    h('i', { style: `background-image:url(img/${s.id}-s.jpg)` }), h('span', {}, `${i + 1}. ${s.place}`));
+    h('i', { style: `background-image:url(../img/${s.id}-s.jpg)` }), h('span', {}, `${i + 1}. ${s.place}`));
   wide.append(...STATIONS.map(link), h('a', { class: 'end', href: '#tomorrow', style: 'left:83.5%;top:97%' }, 'Tomorrow line, being built'));
   const lineOf = { kopitiam: 'think', lift: 'machine', tiles: 'machine', stall: 'machine', hawker: 'data', library: 'think', trains: 'think', message: 'machine', canal: 'data', durian: 'data' };
   const trail = h('ol', { class: 'trail' }, ...STATIONS.map((s, i) => h('li', { style: `--l:${LINES[lineOf[s.id]].color}` },
-    h('a', { href: '#' + s.id, class: isOk(s.id) ? 'ok' : '', style: `--c:${s.color}` }, h('i', { style: `background-image:url(img/${s.id}-s.jpg)` }),
+    h('a', { href: '#' + s.id, class: isOk(s.id) ? 'ok' : '', style: `--c:${s.color}` }, h('i', { style: `background-image:url(../img/${s.id}-s.jpg)` }),
       h('span', {}, h('b', {}, `${i + 1}. ${s.place}`), s.title)))));
   const legend = h('p', { class: 'legend' }, ...Object.values(LINES).map((l) => h('span', {}, h('i', { style: `--c:${l.color}` }), l.name)), h('span', {}, h('i', { style: '--c:#8a63c9' }), 'Tomorrow line'));
   return [wide, trail, legend];
@@ -32,10 +32,10 @@ const pages = {
       h('section', { class: 'hero' },
         h('div', {}, h('h1', {}, 'How ah?'), h('p', {}, 'Everything around you is running on an idea. Kaya cannot rest until she has opened it up and seen how it works.'),
           h('p', { class: 'row' }, h('a', { class: 'go', href: '#' + started.id }, fresh ? 'Start with breakfast' : 'Continue: ' + started.place))),
-        h('img', { src: 'img/hero.jpg', alt: 'Kaya and Otah the otter on a hill, looking at a miniature Singapore lifted open to show trains, pipes and glowing cables underneath', width: 1800, height: 1012 })),
+        h('img', { src: '../img/hero.jpg', alt: 'Kaya and Otah the otter on a hill, looking at a miniature Singapore lifted open to show trains, pipes and glowing cables underneath', width: 1800, height: 1012 })),
       h('section', { class: 'band', id: 'map' }, h('div', { class: 'wrap' }, h('h2', {}, 'Ten places. Ten secrets.'),
         para('Ride in order, or get off wherever you are curious. Where two lines cross, two big ideas meet.'), ...mapView())),
-      band('mango', h('div', { class: 'meet' }, h('img', { src: 'img/kaya.webp', alt: 'Kaya, a girl in a teal jacket and yellow backpack, holding up a magnifying glass' }),
+      band('mango', h('div', { class: 'meet' }, h('img', { src: '../img/kaya.webp', alt: 'Kaya, a girl in a teal jacket and yellow backpack, holding up a magnifying glass' }),
         h('div', {}, h('h2', {}, 'Meet Kaya'),
           para('Kaya is 15. Her real name is on her EZ-Link card, but she has put kaya on everything since she was three, so the name stuck. She takes things apart. Most of them go back together.'),
           para('She wants to understand the world from the bottom up, and then use what she knows to make somebody\'s day easier. Usually her Ah Ma\'s.'),
@@ -49,7 +49,7 @@ const pages = {
           ['Heart check', 'Face a real choice where good people disagree.'],
           ['Take it home', 'Leave the screen. Try it with your family or neighbourhood.'],
         ].map(([a, b]) => h('li', {}, h('b', {}, a), b)))),
-      h('a', { href: '#tomorrow', 'aria-label': 'Go to the Tomorrow line' }, h('img', { class: 'wide-pic', src: 'img/tomorrow.jpg', alt: 'Kaya and three friends fit colourful blocks into an unfinished train track at sunrise, with Otah in a safety helmet', loading: 'lazy' })),
+      h('a', { href: '#tomorrow', 'aria-label': 'Go to the Tomorrow line' }, h('img', { class: 'wide-pic', src: '../img/tomorrow.jpg', alt: 'Kaya and three friends fit colourful blocks into an unfinished train track at sunrise, with Otah in a safety helmet', loading: 'lazy' })),
       band('deep', h('h2', {}, 'The last line is not finished'), para('New technology keeps arriving, so this map keeps growing. The Tomorrow line follows it, and learners help to build it.'), h('a', { class: 'go', href: '#tomorrow' }, 'Ride the Tomorrow line')),
     ];
   },
@@ -63,7 +63,7 @@ const pages = {
     const fb = feedback();
     show();
     return [
-      h('img', { class: 'wide-pic', src: 'img/tomorrow.jpg', alt: 'Kaya and friends building an unfinished train track at sunrise' }),
+      h('img', { class: 'wide-pic', src: '../img/tomorrow.jpg', alt: 'Kaya and friends building an unfinished train track at sunrise' }),
       band('', h('h1', {}, 'The Tomorrow line'), para(`These ideas move fast, so treat this page as a snapshot from ${REVIEWED}. The clever part: each one rests on something you have already opened up.`),
         h('div', { class: 'radar' }, ...RADAR.map((r) => h('article', {}, h('p', { class: 'when' }, r.when), h('h3', {}, r.n), para(r.what), para('**Ask:** ' + r.ask), para('**Try:** ' + r.test),
           h('p', {}, 'The idea underneath: ', h('a', { href: '#' + r.under }, byId(r.under).place)))))),
@@ -128,7 +128,7 @@ const pages = {
         h('h2', { style: 'margin-top:52px' }, 'How it stays current'),
         h('div', { class: 'cols' },
           h('div', {}, h('h3', {}, 'Every term'), para(`Review the Tomorrow line: retire, update or add. Check every linked fact. This page was last reviewed in ${REVIEWED}.`)),
-          h('div', {}, h('h3', {}, 'Every year'), para('Turn the best learner proposal into a new stop. A stop is one block of plain text in `content/stations.js`, a model and a picture.')),
+          h('div', {}, h('h3', {}, 'Every year'), para('Turn the best learner proposal into a new stop. A stop is one block of plain text in `g3/stations.js`, a model and a picture.')),
           h('div', {}, h('h3', {}, 'What stays'), para('Decomposition, abstraction, logic, state, representation, feedback and learning from data. Technologies change on top of these.')))),
     ];
   },
@@ -200,14 +200,14 @@ function stationPage(s) {
   return [
     h('section', { class: 'st-top', id: 'part-look', style: `--c:${s.color}` }, h('div', { class: 'wrap' },
       h('div', {}, h('p', { class: 'tag' }, `Stop ${i + 1}: ${s.place}`), h('h1', {}, s.title), h('p', { html: rich(s.lead), style: 'margin-top:16px' })),
-      h('div', {}, h('figure', { class: 'scene' }, h('img', { src: `img/${s.id}.jpg`, alt: s.alt, width: 1280, height: 853 }), ...pins), tell))),
+      h('div', {}, h('figure', { class: 'scene' }, h('img', { src: `../img/${s.id}.jpg`, alt: s.alt, width: 1280, height: 853 }), ...pins), tell))),
     steps,
     sec('play', h('h2', {}, s.play.title), para(s.play.intro), guess, play),
     sec('hood', h('h2', {}, s.hood.title), para(s.hood.intro), hood,
       h('div', { class: 'ideas' }, ...s.explain.map((t) => para(t))),
       h('details', {}, h('summary', {}, 'Go deeper: ' + s.deeper.title), ...s.deeper.text.map((t) => para(t)))),
     sec('make', h('h2', {}, 'Make it in Python'), lab),
-    sec('heart', h('div', {}, h('h2', {}, 'Heart check: ' + s.value), para(s.heart.story), h('p', {}, h('b', {}, 'What would you do?')), heart), h('img', { src: 'img/think.webp', alt: 'Kaya thinking, hand on chin', loading: 'lazy' })),
+    sec('heart', h('div', {}, h('h2', {}, 'Heart check: ' + s.value), para(s.heart.story), h('p', {}, h('b', {}, 'What would you do?')), heart), h('img', { src: '../img/think.webp', alt: 'Kaya thinking, hand on chin', loading: 'lazy' })),
     sec('home', h('div', { class: 'home2' },
       h('div', {}, h('h2', {}, 'Take it home'), para(s.home.mission), h('p', {}, h('label', { for: 'note', html: '<b>' + rich(s.home.prompt) + '</b>' })), note, h('p', { class: 'row' }, keep), nfb),
       h('div', {}, h('h2', {}, 'Connects to'), h('ul', {}, ...s.links.map(([a, b]) => h('li', { html: `<b>${a}.</b> ` + rich(b) })))))),
@@ -239,13 +239,13 @@ function setEdition(classic, id) {
 }
 document.querySelectorAll('.edition button').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.ed === document.documentElement.dataset.edition) return;
-  const id = location.hash.slice(1) || (store.s.edition === 'classic' ? 'topics' : 'home');
+  const id = location.hash.slice(1) || (store.s.edition === 'story' ? 'home' : 'topics');
   location.hash = otherSide(id);
   say(b.dataset.ed === 'classic' ? 'Classic edition' : 'Story edition');
 }));
 
 function route() {
-  const id = location.hash.slice(1) || (store.s.edition === 'classic' ? 'topics' : 'home');
+  const id = location.hash.slice(1) || (store.s.edition === 'story' ? 'home' : 'topics');
   const classic = isClassic(id);
   setEdition(classic, id);
   const s = byId(id);

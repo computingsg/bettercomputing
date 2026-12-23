@@ -1,4 +1,4 @@
-// The Classic edition: interactives, practice questions and pages. Content is in content/topics.js.
+// The Classic edition: interactives, practice questions and pages. Content is in g3/topics.js.
 const topicById = (id) => TOPICS.find((t) => t.id === id);
 const topState = (id) => {
   const all = store.s.top;
@@ -1079,7 +1079,7 @@ function topicPage(t) {
   return [
     h('header', { class: 'c-head' }, h('div', { class: 'wrap' }, h('p', { class: 'crumb' }, h('a', { href: '#topics' }, 'All topics'), ` / ${UNITS[t.unit].n}`), h('h1', {}, `${n}. ${t.title}`), para(t.intro, 'lead'), h('p', { class: 'small' }, LV.root ? `${LV.name} Computing ${t.ref}.` : `G3 Computing ${t.ref}. IB ${t.ib}.`))),
     h('div', { class: 'c-page wrap' }, toc, h('div', { class: 'c-body' },
-      h('section', { class: 'case' + (PICS.includes(t.id) ? '' : ' plain') }, PICS.includes(t.id) ? h('img', { src: `${LV.root}img/c-${LV.pic || ''}${t.id}.jpg`, alt: c.alt, width: 1280, height: 853 }) : null, h('div', {}, h('h2', {}, c.t), para(c.p), h('p', {}, h('b', {}, c.q)), h('p', { class: 'row' }, btn('Compare your idea', (e) => { think.hidden = !think.hidden; e.currentTarget.setAttribute('aria-expanded', !think.hidden); }, 'chip')), think)),
+      h('section', { class: 'case' + (PICS.includes(t.id) ? '' : ' plain') }, PICS.includes(t.id) ? h('img', { src: `../img/c-${LV.pic || ''}${t.id}.jpg`, alt: c.alt, width: 1280, height: 853 }) : null, h('div', {}, h('h2', {}, c.t), para(c.p), h('p', {}, h('b', {}, c.q)), h('p', { class: 'row' }, btn('Compare your idea', (e) => { think.hidden = !think.hidden; e.currentTarget.setAttribute('aria-expanded', !think.hidden); }, 'chip')), think)),
       h('section', { class: 'goals' }, h('h2', {}, 'Learning outcomes'), h('ul', { class: 'pts-list' }, ...t.outcomes.map((o) => h('li', {}, o)))),
       ...parts.map(([id, no, name, kids]) => h('section', { class: 'c-sec', id: 'c-' + id, tabindex: '-1' }, h('h2', {}, no ? h('span', { class: 'no' }, no) : null, name), ...kids)),
       h('p', { class: 'row noprint' }, st ? h('a', { class: 'chip', href: '#' + st.id }, 'See this idea in the Story edition: ' + st.place) : LV.root && SAGA.episodes.some((e) => e.id === t.id) ? h('a', { class: 'chip', href: '#ep-' + t.id }, 'See this idea in the Story edition') : '', btn('Print this topic', () => window.print(), 'quiet')))),
@@ -1092,9 +1092,9 @@ const classicPages = {
     const cont = TOPICS.find((t) => topicPct(t) > 0 && topicPct(t) < 100) || TOPICS.find((t) => topicPct(t) < 100) || TOPICS[0];
     const fresh = TOPICS.every((t) => topicPct(t) === 0);
     return [
-      h('section', { class: 'c-hero' }, h('img', { src: `${LV.root}img/c-hero-${LV.id || 'g3'}.jpg`, alt: HERO_ALT[LV.id || 'g3'], width: 1600, height: 900 }),
+      h('section', { class: 'c-hero' }, h('img', { src: `../img/c-hero-${LV.id || 'g3'}.jpg`, alt: HERO_ALT[LV.id || 'g3'], width: 1600, height: 900 }),
         h('div', {}, h('h1', {}, 'Computing, topic by topic'), para(LV.lead || 'Clear notes, worked examples, working models and practice questions for upper secondary Computing.'), h('p', { class: 'row' }, h('a', { class: 'go', href: '#topic-' + cont.id }, fresh ? 'Start with topic 1' : `Continue: ${TOPICS.indexOf(cont) + 1}. ${cont.title}`)))),
-      ...UNITS.map((u, k) => band('unit', h('h2', {}, u.n), para(u.t), h('div', { class: 'cards' }, ...TOPICS.filter((t) => t.unit === k).map((t) => h('a', { class: 'card', href: '#topic-' + t.id }, PICS.includes(t.id) ? h('img', { src: `${LV.root}img/c-${LV.pic || ''}${t.id}-s.jpg`, alt: '', loading: 'lazy', width: 480, height: 320 }) : h('i', { class: 'tile', 'aria-hidden': 'true' }, TOPICS.indexOf(t) + 1), h('b', {}, `${TOPICS.indexOf(t) + 1}. ${t.title}`), h('span', {}, CASES[t.id].t), topicPct(t) ? h('small', {}, topicPct(t) === 100 ? 'Complete' : topicPct(t) + '% complete') : null)), ...(k === UNITS.length - 1 ? [h('a', { class: 'card', href: '#paper' }, h('i', { class: 'tile', 'aria-hidden': 'true' }, LV.root ? '30 min' : '2 h'), h('b', {}, LV.root ? 'Short papers' : 'Practice papers'), h('span', {}, LV.root ? 'A new mix of questions each time' : 'A full paper, or a short one in 30 minutes')) ] : [])))),
+      ...UNITS.map((u, k) => band('unit', h('h2', {}, u.n), para(u.t), h('div', { class: 'cards' }, ...TOPICS.filter((t) => t.unit === k).map((t) => h('a', { class: 'card', href: '#topic-' + t.id }, PICS.includes(t.id) ? h('img', { src: `../img/c-${LV.pic || ''}${t.id}-s.jpg`, alt: '', loading: 'lazy', width: 480, height: 320 }) : h('i', { class: 'tile', 'aria-hidden': 'true' }, TOPICS.indexOf(t) + 1), h('b', {}, `${TOPICS.indexOf(t) + 1}. ${t.title}`), h('span', {}, CASES[t.id].t), topicPct(t) ? h('small', {}, topicPct(t) === 100 ? 'Complete' : topicPct(t) + '% complete') : null)), ...(k === UNITS.length - 1 ? [h('a', { class: 'card', href: '#paper' }, h('i', { class: 'tile', 'aria-hidden': 'true' }, LV.root ? '30 min' : '2 h'), h('b', {}, LV.root ? 'Short papers' : 'Practice papers'), h('span', {}, LV.root ? 'A new mix of questions each time' : 'A full paper, or a short one in 30 minutes')) ] : [])))),
     ];
   },
   glossary() {

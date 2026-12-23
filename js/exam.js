@@ -35,7 +35,7 @@ const EXAM = {
       return [(plan = {}, parts = {}) => { const M = rehearse({ ...x.d, ...parts }, parts.scripts ? { ...P, ...parts.scripts } : P, plan); if (M.error) throw new Error(M.error); return M; }, P];
     },
   },
-  // Python. Each test is an expression, as in content/practical.js. d.helpers: Python that the tests need. d.files: text files that the program can read.
+  // Python. Each test is an expression, as in g3/practical.js. d.helpers: Python that the tests need. d.files: text files that the program can read.
   python: {
     begin: (x) => { delete store.s.code['prac-' + x.id]; return {}; },
     ui: (root, x) => codeLab(root, { exam: true, solution: '', task: '', ...x.d }, () => {}, 'prac-' + x.id),

@@ -210,3 +210,6 @@
 @keyframes roll{from{transform:translateY(300px)}to{transform:translateY(calc(-100% + 320px))}}
 @media(prefers-reduced-motion:reduce){.roll{height:auto}.roll>div{animation:none}}
 ol.order{font:600 17px/1.45 Figtree,sans-serif;max-width:720px}
+/* The Why page */
+.why :is(td,th){vertical-align:top;padding:12px 18px 12px 0;text-align:left}.why tbody th{min-width:7em}.why td:nth-child(2){white-space:nowrap}
+@media(max-width:700px){.why td:nth-child(2){white-space:normal}}

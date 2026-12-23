@@ -445,6 +445,7 @@ const pages = {
       h('h2', { class: 'gap' }, 'What I said'), L.length ? h('dl', { class: 'saidlist' }, ...L.flatMap((x) => [h('dt', {}, h('a', { href: '#' + x.id }, `${x.u.no}: ${x.l.t}`), h('small', {}, x.l.say)), h('dd', {}, store.s.notes['say-' + x.id])])) : para('Nothing yet. Each lesson ends with one question for you.'),
       h('p', { class: 'row' }, btn('Print my book', () => print(), 'chip')))];
   },
+  why: () => whyPage(),
   teachers() {
     return [band('guide', h('h1', {}, 'Teaching G0 Computing'), h('p', {}, h('a', { href: '../tasks/#g0-guide' }, 'An independent task for this level, with files and a marking guide')),
       para('G0 is our name for a lower secondary course that leads to G1, G2 and G3 Computing. It is **not** an MOE subject or syllabus. It is designed for Secondary 1 and 2, as 56 one-hour lessons in four turns. All ' + ALL.length + ' are on this site.'),
@@ -493,8 +494,8 @@ function lessonPage(x) {
 }
 
 const NAVS = {
-  classic: [['home', 'Units'], ['book', 'My book'], ['teachers', 'Teachers']],
-  get story() { return [['stories', 'Stories'], ['logbook', SAGA.book.nav || 'Logbook'], ['teachers', 'Teachers']]; },
+  classic: [['home', 'Units'], ['book', 'My book'], ['why', 'Why'], ['teachers', 'Teachers']],
+  get story() { return [['stories', 'Stories'], ['logbook', SAGA.book.nav || 'Logbook'], ['why', 'Why'], ['teachers', 'Teachers']]; },
 };
 // Two stories teach the same ideas in different worlds. The browser remembers which one was open last.
 const TALES = [SAGA, STAGE];
@@ -552,7 +553,7 @@ function route() {
   const x = ALL.find((y) => y.id === id);
   const u = G0.find((y) => y.id === id);
   const page = pages[id] ? id : 'home';
-  if (id !== 'teachers' || !document.documentElement.dataset.edition) dress(tale ? 'story' : 'classic');
+  if (!['teachers', 'why'].includes(id) || !document.querySelector('.top nav a')) dress(tale ? 'story' : 'classic');
   main.replaceChildren(...(e ? episodePage(e) : tale ? (sagaPages[id] || sagaPages.story)() : x ? lessonPage(x) : u ? unitPage(u) : pages[page]()).filter(Boolean));
   document.title = tale ? (e ? e.title + ' | ' : '') + (id === 'stories' ? 'Choose your story | ' + LEVEL.title : SAGA.title) : (x ? x.l.t + ' | ' : u ? u.title + ' | ' : page === 'home' ? '' : NAVS.classic.find((y) => y[0] === page)[1] + ' | ') + LEVEL.title;
   const at = tale && !e ? id : page;

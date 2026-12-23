@@ -70,6 +70,7 @@ G0 follows a spiral of eight threads over four turns. Turns 1 and 2 (Secondary 1
 2. Update `reviewed` and `next` in `g0/level.js`.
 3. Lessons with `live` are refreshed every term. Check the examples, then set `live` to the new month.
 4. To write a planned unit, add it to `G0` and remove it from `AHEAD`.
+5. The Why page (`g0/why.js`) says when other countries start Python. Check each source once a year, and when England's new curriculum is final, and change `checked`. Keep what is required of every student apart from what is optional.
 
 Multiple-choice options, at every level, must not give the answer away:
 

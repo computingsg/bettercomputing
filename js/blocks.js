@@ -469,7 +469,7 @@ USE.blocks = (root, d, done, id) => {
     const S = P[who];
     code.replaceChildren(...(S.length ? S.map((s, i) => h('div', { class: 'stack-b' }, blockUI(s, S, i))) : [h('p', { class: 'small' }, `No blocks yet. Add an event first, such as "${plainWords(board ? 'start' : 'flag', board)}".`)]));
     tool.hidden = !held;
-    if (held) tool.replaceChildren(h('span', {}, HATS.includes(held.list[held.i][0]) ? 'Script selected.' : 'Block selected. Tap a gap to move it there, or'), btn('Copy', () => { if (HATS.includes(held.list[held.i][0])) held.list.push(cloneBlocks(held.list[held.i])); else held.list.splice(held.i + 1, 0, cloneBlocks(held.list[held.i])); held = null; save(); paint(); }, 'chip'), btn('Delete', () => { held.list.splice(held.i, 1); held = slot = null; save(); paint(); }, 'chip'));
+    if (held) tool.replaceChildren(h('span', {}, HATS.includes(held.list[held.i][0]) ? 'Script selected.' : 'Block selected. Tap a gap to move it there, or:'), ...(HATS.includes(held.list[held.i][0]) ? [] : loops.map((op) => btn(`Put inside ${plainWords(op, board).split(/ ?%/)[0]}`, () => add(op), 'chip'))), btn('Copy', () => { if (HATS.includes(held.list[held.i][0])) held.list.push(cloneBlocks(held.list[held.i])); else held.list.splice(held.i + 1, 0, cloneBlocks(held.list[held.i])); held = null; save(); paint(); }, 'chip'), btn('Delete', () => { held.list.splice(held.i, 1); held = slot = null; save(); paint(); }, 'chip'));
   };
   const fresh1 = (op) => {
     const [, , vals, mouths] = DEF[op];
@@ -483,8 +483,25 @@ USE.blocks = (root, d, done, id) => {
     const b = [op, ...v, ...Array.from({ length: mouths || 0 }, () => [])];
     return b;
   };
+  // As in Scratch, a block with a mouth closes round the blocks that come after its place.
+  const loops = d.palette.filter((op) => DEF[op][3] && !HATS.includes(op));
+  const close = (op, L, i) => {
+    const b = fresh1(op);
+    const k = 1 + DEF[op][2].length;
+    b[k] = L.splice(i);
+    L.push(b);
+    slot = { list: b[k], i: b[k].length };
+    if (b[k].length) fb.good(`"${plainWords(op, board).replace(/ ?%[a-z]\d?/g, '').trim()}" now holds ${b[k].length === 1 ? 'the block' : `the ${b[k].length} blocks`} below it. Drag out anything that does not belong inside.`);
+  };
   const add = (op) => {
     fb.clear();
+    if (held && loops.includes(op) && !HATS.includes(held.list[held.i][0])) {
+      close(op, held.list, held.i);
+      held = null;
+      save();
+      paint();
+      return;
+    }
     const [, , vals, mouths] = DEF[op];
     const b = fresh1(op);
     if (HATS.includes(op)) { P[who].push(b); slot = { list: b[b.length - 1], i: 0 }; } else {
@@ -500,6 +517,7 @@ USE.blocks = (root, d, done, id) => {
   /* Drag and drop. As in Scratch and MakeCode, a block brings the blocks below it, and a block dropped on the palette is deleted.
      A mouse drags at once, and so does the dotted grip. A finger must hold a block for a moment first, so that swiping still scrolls the page. */
   let drag = null;
+  const wraps = (op) => !board && loops.includes(op);
   const near = (x, y) => {
     const R = code.getBoundingClientRect();
     const pr = pal.getBoundingClientRect();
@@ -523,6 +541,8 @@ USE.blocks = (root, d, done, id) => {
     if (t === drag.to) return;
     if (drag.to instanceof Element) drag.to.classList.remove('drop');
     drag.to = t;
+    code.querySelectorAll('.wrapme').forEach((x) => x.classList.remove('wrapme'));
+    if (t instanceof Element && wraps(drag.op)) for (let n = t.nextElementSibling; n; n = n.nextElementSibling) n.classList.add('wrapme');
     if (t instanceof Element) t.classList.add('drop');
     pal.classList.toggle('bin', t === 'bin');
     code.classList.toggle('drop', t === 'code');
@@ -548,7 +568,11 @@ USE.blocks = (root, d, done, id) => {
     if (drag.touch && navigator.vibrate) navigator.vibrate(12);
     const roll = () => {
       if (!drag || !drag.on) return;
-      const v = drag.y < 110 ? drag.y - 110 : drag.y > innerHeight - 70 ? drag.y - innerHeight + 70 : 0;
+      // On a phone, the block list is docked at the bottom, so the page scrolls just above it.
+      const S = side.getBoundingClientRect();
+      const low = S.top > innerHeight / 2 ? S.top : innerHeight;
+      if (drag.y < low - 80) drag.free = true; // a block that has just left the list does not scroll the page
+      const v = drag.y < 110 ? drag.y - 110 : drag.free && drag.y > low - 70 && drag.y < low ? drag.y - low + 70 : drag.free && low === innerHeight && drag.y >= low ? 70 : 0;
       if (v) { scrollBy({ top: v / 6, behavior: 'instant' }); aim(); }
       requestAnimationFrame(roll);
     };
@@ -573,10 +597,12 @@ USE.blocks = (root, d, done, id) => {
       fb.clear();
       if (D.to === 'code') { const b = fresh1(D.op); P[who].push(b); slot = { list: b[b.length - 1], i: 0 }; say('Block added'); } else if (D.to === 'bin') { D.L.splice(D.i, D.hat ? 1 : Infinity); slot = null; say('Deleted'); } else {
         const { L, i } = D.to.at;
+        if (wraps(D.op)) close(D.op, L, i); else {
         const seg = D.op ? [fresh1(D.op)] : D.L.splice(D.i);
         L.splice(i, 0, ...seg);
         const m = DEF[seg[0][0]];
         slot = D.op && m[3] ? { list: seg[0][1 + m[2].length], i: 0 } : { list: L, i: i + seg.length };
+        }
         say(D.op ? 'Block added' : 'Moved');
       }
       held = null;
@@ -659,10 +685,16 @@ USE.blocks = (root, d, done, id) => {
   stage.addEventListener('click', (e) => { const s = e.target.closest('[data-s]'); if (s && timer) M.click(s.dataset.s); });
   const cats = [...new Set(d.palette.map((op) => catOf(op, board)))];
   const CAT = board ? { basic: 'Basic', input: 'Input', music: 'Music', radio: 'Radio', loops: 'Loops', logic: 'Logic', vars: 'Variables', math: 'Math', arrays: 'Arrays', pins: 'Pins', mine: 'Functions', control: 'Loops' } : { event: 'Events', motion: 'Motion', looks: 'Looks', sound: 'Sound', control: 'Control', sensing: 'Sensing', data: 'Variables', list: 'Lists', mine: 'My Blocks' };
-  const pal = h('div', { class: 'palette' }, ...cats.map((c) => h('div', {}, h('b', {}, CAT[c]), ...d.palette.filter((op) => catOf(op, board) === c).map((op) => h('button', { type: 'button', class: `c-${c}`, 'data-op': op, onclick: () => add(op) }, plainWords(op, board).replace(/%b/, '...').replace(/ ?%[a-z]\d?/g, ' _').trim() + (op === 'ifelse' ? ' else' : ''))))));
-  pal.prepend(h('p', { class: 'small' }, 'Drag a block into place, or press it to add it. On a touch screen, hold a block for a moment, then drag it. To delete a block, drag it back here.'));
+  const pal = h('div', { class: 'palette', role: 'group', 'aria-label': 'Blocks' }, ...cats.map((c) => h('div', { 'data-c': c }, h('b', {}, CAT[c]), ...d.palette.filter((op) => catOf(op, board) === c).map((op) => h('button', { type: 'button', class: `c-${c}${loops.includes(op) ? ' mouth' : ''}`, 'data-op': op, onclick: () => add(op) }, plainWords(op, board).replace(/%b/, '...').replace(/ ?%[a-z]\d?/g, ' _').trim() + (op === 'ifelse' ? ' else' : ''))))));
+  // The category buttons are for phones, where the list shows one category at a time.
+  const tabsOf = h('div', { class: 'pal-cats', role: 'group', 'aria-label': 'Kinds of block' }, ...cats.map((c) => h('button', { type: 'button', class: `c-${c}`, 'data-c': c, onclick: () => showCat(c) }, CAT[c])));
+  const showCat = (c) => [...pal.children, ...tabsOf.children].forEach((x) => { x.classList.toggle('on', x.dataset.c === c); if (x.matches('button')) x.setAttribute('aria-pressed', String(x.dataset.c === c)); });
+  showCat(loops.length ? catOf(loops[0], board) : cats[0]);
+  const side = h('div', { class: 'bk-side' }, tool, h('b', { class: 'pal-t' }, 'Blocks'), tabsOf, pal);
+  const eg = loops.includes('repeat') ? 'repeat' : loops[0];
+  const how = h('p', { class: 'small bk-how', html: rich('**Drag** a block from the list into your program, or press it to add it. On a touch screen, hold it for a moment first. Drag a block back to the list to delete it.' + (loops.length ? ` To put blocks inside **${plainWords(eg, board).split(/ ?%/)[0]}**, ${board ? 'press the dots on the first one, then press "Put inside"' : 'drop it just above them. It closes round everything below'}.` : '')) });
   const undo = btn('Start again', () => { if (!undo.sure) { undo.sure = true; undo.textContent = 'Press again to clear your blocks'; return; } undo.sure = false; undo.textContent = 'Start again'; halt(); P = fresh(); slot = held = null; g = 0; save(); goalText(); M = machine(d, {}); show(); paint(); fb.clear(); }, 'quiet');
-  box.append(h('div', { class: 'bk-l' }, stage, reply, h('p', { class: 'row' }, go, ...pads, d.work ? '' : btn('Check my program', check, 'chip')), ...sliders, fb, h('p', { class: 'row' }, ...(d.work ? [] : [btn('Give me a hint', () => { if (g < d.goals.length) fb.hmm(d.goals[g].hint); }, 'quiet'), btn('Load a model answer', () => { if (g < d.goals.length) { halt(); P = { ...fresh(), ...cloneBlocks(d.goals[g].a) }; slot = held = null; save(); paint(); fb.hmm('This is one way to do it. Read it from top to bottom, say what each block does, then change one thing.'); } }, 'quiet')]), undo)), h('div', { class: 'bk-r' }, tabs, tool, code, pal));
+  box.append(h('div', { class: 'bk-l' }, stage, reply, h('p', { class: 'row' }, go, ...pads, d.work ? '' : btn('Check my program', check, 'chip')), ...sliders, fb, h('p', { class: 'row' }, ...(d.work ? [] : [btn('Give me a hint', () => { if (g < d.goals.length) fb.hmm(d.goals[g].hint); }, 'quiet'), btn('Load a model answer', () => { if (g < d.goals.length) { halt(); P = { ...fresh(), ...cloneBlocks(d.goals[g].a) }; slot = held = null; save(); paint(); fb.hmm('This is one way to do it. Read it from top to bottom, say what each block does, then change one thing.'); } }, 'quiet')]), undo)), h('div', { class: 'bk-r' }, how, tabs, side, code));
   box.addEventListener('pointerdown', grab);
   box.addEventListener('touchmove', (e) => { if (drag && drag.on) e.preventDefault(); }, { passive: false });
   box.addEventListener('contextmenu', (e) => { if (drag) e.preventDefault(); });

@@ -1,4 +1,5 @@
-// The Explore pages of G0: missions at home, and ideas to look at again. The glossary is in js/g0-words.js.
+// The Explore pages of G0: missions at home, ideas to look at again and "What's new?", and saving the work to a file.
+// The glossary is in js/g0-words.js, and the studio in js/g0-studio.js.
 
 /* ---------- Missions at home ---------- */
 const missionKey = (m) => 'mission-' + m.id;
@@ -122,9 +123,90 @@ document.getElementById('main').addEventListener('click', (ev) => {
   }, 0);
 }, true);
 
+/* ---------- What's new?: one item each Friday ---------- */
+function newsItem(n) {
+  const thought = h('p', { class: 'fb hmm', role: 'status', hidden: true });
+  const key = 'new-' + n.id;
+  const row = h('div', { class: 'choices' }, ...n.choose.o.map(([t, say], i) => {
+    const b = btn(t, () => {
+      [...row.children].forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+      store.s.choices[key] = i;
+      store.save();
+      show(i);
+    }, 'choice');
+    b.setAttribute('aria-pressed', String(store.s.choices[key] === i));
+    return b;
+  }));
+  const show = (i) => { thought.hidden = false; thought.innerHTML = rich(n.choose.o[i][1]); };
+  if (n.choose.o[store.s.choices[key]]) show(store.s.choices[key]);
+  return h('div', { class: 'g0-body news act' }, ...n.p.map((t) => para(t)), h('h3', {}, 'How does it work?'), para(n.how), h('p', { class: 'small' }, 'In the glossary: ', ...n.words.flatMap((w, i) => [i ? ', ' : '', h('a', { href: '#words/' + w }, wordById(w).w)])),
+    h('h3', {}, 'What would you decide?'), para(n.choose.q), para('There is no single right answer. Choose one, and see what it could mean.', 'small'), row, thought,
+    h('label', { class: 'saybox', for: 'n-' + key }, h('b', {}, n.ask), h('textarea', { id: 'n-' + key, rows: 3, maxlength: 1000, oninput: (e) => { store.s.notes[key] = e.target.value; store.save(); } }, store.s.notes[key] || '')), para(`Saved in your ${BOOK}.`, 'small'),
+    h('p', { class: 'small' }, `Checked on ${n.checked}. Read more: `, ...n.src.flatMap(([t, u], i) => [i ? ', ' : '', h('a', { href: u, target: '_blank', rel: 'noopener' }, t)])));
+}
+const newsPage = () => [band('', h('h1', {}, 'What\'s new?'), para('Every Friday, there is something new from the world of computing, and a question to talk about.', 'lead'), h('p', { class: 'small' }, NEWS[0].day), h('h2', {}, NEWS[0].t), newsItem(NEWS[0])),
+  NEWS.length > 1 ? band('', h('h2', {}, 'Earlier Fridays'), ...NEWS.slice(1).map((n) => { const box = h('details', { class: 'mission', id: 'new-' + n.id, ontoggle: () => { if (box.open && box.children.length === 1) box.append(newsItem(n)); } }, h('summary', {}, n.t, h('span', { class: 'small' }, ' ' + n.day))); return box; })) : null].filter(Boolean);
+function ownNews() {
+  const L = NEWS.filter((n) => (store.s.notes['new-' + n.id] || '').trim());
+  return L.length ? band('ownbook', h('h2', {}, 'What I think about the news'), h('dl', { class: 'saidlist' }, ...L.flatMap((n) => [h('dt', {}, n.t, h('small', {}, n.ask)), h('dd', {}, store.s.notes['new-' + n.id])]))) : null;
+}
+
+/* ---------- Save the work to a file, and open it on another computer ---------- */
+const SAVED = ['done', 'notes', 'choices', 'gems', 'ideas', 'code', 'again', 'studio'];
+const APP = 'better-computing-g0';
+const sumOf = (t) => { let x = 5381; for (let i = 0; i < t.length; i++) x = ((x * 33) ^ t.charCodeAt(i)) >>> 0; return x; };
+const dayName = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); };
+function giveFile(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = h('a', { href: url, download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+function saveWork() {
+  const s = JSON.stringify(Object.fromEntries(SAVED.filter((k) => store.s[k]).map((k) => [k, store.s[k]])));
+  giveFile(new Blob([JSON.stringify({ app: APP, v: 1, sum: sumOf(s), work: s })], { type: 'application/json' }), `brain-log-${dayName()}.json`);
+}
+// Returns the work in a file, or null if the file is not ours, or was changed or cut short.
+function readWork(text) {
+  try {
+    const f = JSON.parse(text);
+    if (f.app !== APP || f.v !== 1 || typeof f.work !== 'string' || sumOf(f.work) !== f.sum) return null;
+    const w = JSON.parse(f.work, (k, v) => (k === '__proto__' ? undefined : v));
+    return SAVED.every((k) => !(k in w) || (w[k] && typeof w[k] === 'object')) ? w : null;
+  } catch (e) { return null; }
+}
+const hasWork = () => ['done', 'notes', 'code', 'choices'].some((k) => Object.keys(store.s[k] || {}).length);
+function workBox() {
+  const note = h('p', { role: 'status', class: 'small' });
+  const ask = h('div', {});
+  const put = (w) => { store.reset(); SAVED.forEach((k) => { if (w[k]) store.s[k] = w[k]; }); store.save(); route(); say('Your saved work is open'); };
+  const inp = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => {
+    const f = inp.files[0];
+    inp.value = '';
+    ask.replaceChildren();
+    if (!f) return;
+    const w = f.size < 5e6 ? readWork(await f.text()) : null;
+    if (!w) { note.textContent = 'This file cannot be opened. Choose the file that you saved here. Its name begins with "brain-log".'; return; }
+    note.textContent = '';
+    if (!hasWork()) return put(w);
+    ask.replaceChildren(para('**There is already some work in this browser.** If you open the file, it replaces that work. Save it to a file first if you want to keep it.'), h('p', { class: 'row' }, btn('Open the file and replace the work', () => put(w), 'go'), btn('Cancel', () => ask.replaceChildren(), 'chip')));
+  } });
+  const clear = btn('Remove all my work', () => {
+    if (!clear.sure) { clear.sure = true; clear.textContent = 'This cannot be undone. Press again to remove'; return; }
+    store.reset();
+    route();
+  }, 'quiet');
+  return h('div', { class: 'noprint workbox' }, para('To go on with another computer, save your work to a file, and open the file there. On a shared computer, save a file first, and then remove your work.', 'small'),
+    h('p', { class: 'row' }, btn('Save my work to a file', saveWork, 'chip'), btn('Open a saved file', () => inp.click(), 'chip'), clear), inp, note, ask);
+}
+
 /* ---------- Explore: the way into all of these ---------- */
 const EXPLORE = [
+  ['new', 'What\'s new?', () => `This week: ${NEWS[0].t}.`],
   ['again', 'Look at this again', () => { const n = againDue().length; return n ? `${n} ${n === 1 ? 'idea is' : 'ideas are'} ready for you today.` : 'Ideas that caught you out come back here a few days later, with a new question.'; }],
+  ['studio', 'Free-play studio', () => 'Make a light show, a jacket patch or a beat. There is no right answer.'],
   ['missions', 'Missions at home', () => 'Try a computing idea with your family, away from the screen.'],
   ['words', 'Glossary', () => `Find out what ${WORDS.length} computing words mean, and play with them.`],
 ];

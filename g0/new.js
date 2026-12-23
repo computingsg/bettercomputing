@@ -1,0 +1,11 @@
+// "What's new?": one item each Friday, the newest first. The page is in js/g0-extra.js. Keep the older items.
+// { id: the Friday, day, checked, t: title, p: what happened, how: how it works, words: glossary ids, choose: { q, o: [[choice, thought]] }, ask, src: [[name, address]] }
+// The choices have no right answer. Each thought gives a good point and a problem. Open every source before you use it.
+const NEWS = [
+  { id: '2026-12-25', day: 'Friday, 25 December 2026', checked: '24 December 2026', t: 'Robots are coming to work in Punggol',
+    p: ['From early 2027, more than 50 robots will work in **Punggol Digital District**, in the north-east of Singapore. It has offices, a mall and a university campus. The plan is to find out how well robots work among real people.', 'Some robots will clean, some will patrol, and some will help visitors to find their way. One patrol robot, called Wallace, takes the lift by itself.', 'The robots may not go faster than 6 km/h, which is a fast walk. Each one has an emergency stop, and a trained person is ready to take over from far away.'],
+    how: 'A robot has **sensors** that measure what is around it. A program uses this **input** to decide what to do. Then motors move the robot. The three parts work as one **system**.', words: ['sensor', 'input', 'system'],
+    choose: { q: 'The lift is almost full, and a cleaning robot wants to get in. What should it do?', o: [['Wait for the next lift', 'People go first, so nobody is squeezed. But at a busy time the robot may wait for very long, and the floor stays dirty.'], ['Get in if there is enough space', 'The robot can do its job. But how much space is enough? And what about somebody who is afraid of it, or who uses a wheelchair?'], ['Ask the people in the lift', 'This is polite. But some people may not hear it or understand it, and the robot has to understand their answer.']] },
+    ask: 'Where could a robot help in your school? Which job there should stay with a person, and why?',
+    src: [['Malay Mail, 11 December 2026', 'https://www.malaymail.com/news/singapore/2026/12/11/singapore-to-roll-out-over-50-robots-in-punggol-robot-precinct-from-2027/246828'], ['The Independent Singapore, 13 December 2026', 'https://theindependent.sg/singapore-s-first-robot-precinct-takes-trials-beyond-the-business-park-to-six-punggol-hdb-blocks']] },
+];

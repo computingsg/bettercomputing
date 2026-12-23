@@ -7,6 +7,7 @@ window.LEVEL = {
   reviewed: 'December 2026', next: 'January 2027',
   // Add a line at the top each time the course changes because something changed in the world.
   changes: [
+    ['December 2026', 'Explore: missions at home, ideas to look at again, a free-play studio and "What\'s new?", which has a new item every Friday. The Brain Log can be saved to a file and opened on another computer.'],
     ['December 2026', 'A glossary with 68 computing words to try out. The meanings of resolution, prototype and iteration now fit the ones used at G1 to H2.'],
     ['December 2026', 'The three books in which students kept their answers are now one, the Brain Log, with a section for Classic and for each story. Saved answers are still there.'],
     ['December 2026', 'All Python tasks made shorter after feedback, so that nobody has to guess. Every line of a program is explained beside it. Functions that return a value, and lists inside lists, are no longer part of G0.'],

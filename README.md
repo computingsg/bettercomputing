@@ -142,6 +142,18 @@ One page, `#book`, collects what a student writes in Classic and in both stories
 - `toy` names a small thing to play with. Lessons and episodes in `at` list the word at their end.
 - A meaning can be simpler than at G1 to H2, but it must stay true there. If a word has two meanings, `also` gives the second one. Look at `terms` in the topics of the other levels before you add or change a word. In `terms`, a third part is a note that says why another level explains the word in a different way.
 
+## Explore in G0
+
+`#more` lists five pages that belong to both editions: `EXPLORE` in `js/g0-extra.js`.
+
+- **What's new?** (`#new`): `g0/new.js`, one item each Friday, the newest first. Keep the older items. Open every source first, and say when it was checked. Choose news that a 13-year-old can connect with, explain it in plain words, link two or three glossary words, and give three choices with no single right answer. Do not use sad or frightening news, or advertise a product.
+- **Look at this again** (`#again`): a wrong answer to a question saves its idea in `store.s.again`. It comes back after 1, 3 and 7 days, each time with another question. Lessons use their two `recall` questions, and words use their cases and meanings.
+- **Free-play studio** (`#studio`): `js/g0-studio.js`. A work is a short text, so a link can hold it. The link never holds words that a learner typed. The light show changes at most 3 times a second, because fast flashing can make people ill.
+- **Missions at home** (`#missions`): `g0/missions.js`. Each names the units and episodes that show it at their end. A mission must not need a phone, an account or money, and must not repeat one from How Ah?.
+- **Glossary** (`#words`): see above.
+
+The Brain Log can save the work to a file and open it again (`saveWork` and `readWork`). If you add something to `store.s`, add its name to `SAVED`.
+
 ## Python in G0
 
 Learners are 13 to 14, and many have never typed a program. They must never have to guess what a line does.

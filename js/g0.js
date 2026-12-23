@@ -447,11 +447,13 @@ const pages = {
         h('p', { class: 'row' }, h('a', { class: 'quiet', href: '#' + t.home }, 'Open this story')));
     };
     return [band('ownbook', h('h1', {}, BOOK), para('This is where you explain ideas in your own words, so that you can look back and see how your thinking has changed.', 'lead'),
-      para('Your words stay in this browser only. To keep them, or to show them to your teacher, print this page or save it as a PDF.', 'small'),
-      h('p', { class: 'row' }, btn(`Print your ${BOOK}`, () => print(), 'chip')),
+      para('Your words stay in this browser only. To show them to your teacher, print this page or save it as a PDF.', 'small'),
+      h('p', { class: 'row' }, btn(`Print your ${BOOK}`, () => print(), 'chip')), workBox(),
       h('h2', { class: 'gap' }, 'My questions'), para('Curious people collect questions, even the ones that nobody can answer yet. Add one whenever something makes you wonder how it works.'), box('wall', 'I wonder...', 5)),
     ownWords(),
     ownMissions(),
+    ownNews(),
+    ownStudio(),
     band('ownbook', h('h2', {}, 'Classic lessons'),
       h('h3', {}, 'Is it too hot to play?'), ...(heat.length ? heat.map(([a, k]) => h('p', {}, h('b', {}, a + ': '), store.s.notes[k])) : [para('Your first answer will appear here after Heat Watch 1. More will join it in later turns.')]),
       p && p.bits.includes('1') ? h('div', {}, h('h3', { class: 'gap' }, 'My piece for strangers'), h('p', { class: 'bits' }, p.bits.slice(0, 8) + ' ' + p.bits.slice(8)), h('ul', { class: 'pts-list' }, ...[['Code', p.code], ['Speed', p.speed], ['Repeats', p.times]].map(([a, b]) => h('li', {}, h('b', {}, a + ': '), b || 'not written yet')))) : null,
@@ -459,12 +461,14 @@ const pages = {
       ...[['heatpage', 'My page for the principal'], ['handover', 'My letter to next year'], ['ailog', 'My log: what we asked AI, and what we kept']].map(([k, t]) => [k, t, store.s.notes[k]]).filter((x) => x[2]).map(([k, t, n]) => h('div', {}, h('h3', { class: 'gap' }, t), ...ALL.flatMap((x) => labsOf(x.l)).find((x) => x.d && x.d.key === k).d.fields.map(([f, a]) => h('p', {}, h('b', {}, a + (/\?$/.test(a) ? ' ' : ': ')), n[f] || 'not written yet')))),
       g ? h('div', {}, h('h3', { class: 'gap' }, 'My page for parents'), ...[['What we found', g.find], ['What our data cannot tell you', g.limit], ['How it compares with the news', g.compare], ['One small thing to try', g.do]].map(([a, b]) => h('p', {}, h('b', {}, a + ': '), b || 'not written yet'))) : null,
       h('h3', { class: 'gap' }, 'What I said in the lessons'), L.length ? h('dl', { class: 'saidlist' }, ...L.flatMap((x) => [h('dt', {}, h('a', { href: '#' + x.id }, `${x.u.no}: ${x.l.t}`), h('small', {}, x.l.say)), h('dd', {}, store.s.notes['say-' + x.id])])) : para('Nothing yet. Each lesson ends with one question for you.')),
-    ...TALES.map(tale)];
+    ...TALES.map(tale)].filter(Boolean);
   },
   words: () => wordsPage(),
   more: () => morePage(),
   missions: () => missionsPage(),
   again: () => againPage(),
+  new: () => newsPage(),
+  studio: () => studioPage(),
   why: () => whyPage(),
   teachers() {
     return [band('guide', h('h1', {}, 'Teaching G0 Computing'), h('p', {}, h('a', { href: '../tasks/#g0-guide' }, 'An independent task for this level, with files and a marking guide')),
@@ -474,7 +478,7 @@ const pages = {
       h('div', { class: 'cols' },
         h('div', {}, h('h3', {}, 'The shape of a lesson'), h('ul', {}, ...['**Remember**, 5 minutes: two questions from earlier lessons. Each has its own context, and a reply to every wrong answer.', '**Predict**, 5 minutes: learners choose, write a reason and lock it in. Pair up people who chose differently. Do not give the answer yet.', '**Investigate and change**, 20 minutes: on screen, in pairs.', '**Explain**, 10 minutes: go back to the prediction, then read the idea together.', '**Make**, 15 minutes: usually away from the screen.', '**Say it**, 5 minutes: one question, in the learner\'s own words, with a list of what a strong answer includes.'].map((x) => h('li', { html: rich(x) })))),
         h('div', {}, h('h3', {}, 'Care'), h('ul', {}, ...['Use invented names and invented travel records only. Never ask a learner to show their own.', 'Learners never need an account with an AI tool. In Turns 1 and 2, they meet the idea of a learning machine by being one, and then by teaching one. In Unit 5, they check a printed AI-style answer. In Units 7 and 8, only the teacher uses a real tool. If you show a real tool, use it yourself, on your own screen.', 'Learners do not need phones. One shared laptop or tablet for each pair is enough.', 'Unit 1 uses kompang vocabulary. If you can, invite a kompang player to hear the lesson and correct us.', 'In Unit 4, use the invented answers, or run a survey that nobody has to join. Watch for a learner who seems worried about sleep, and follow up quietly.', 'In Unit 7, never test a voice tool on the names of your own pupils. Use the invented list, or let the class invent one.', 'In Unit 8, a parent or teacher should know whom each team interviews, and be near when they meet.', 'Unit 6 is about a private message that was shared. Somebody in the room may have lived through this. Do not ask for real examples, and tell learners whom they can talk to.', 'Badang is enslaved at the start of Unit 5. Say plainly that this was wrong, and that real people in this region were enslaved too.', 'In Heat Watch, your school\'s own heat advice always comes first.'].map((x) => h('li', {}, x)))),
-        h('div', {}, h('h3', {}, 'Habits: curiosity, then persistence'), h('ul', {}, ...['Keep a question wall in the room. Learners can also keep one in their ' + BOOK + '.', 'Praise a good question as you would praise a good answer.', 'Return to one question from the wall each week.', 'In Turn 2, let learners share their favourite mistake, and what it taught them.'].map((x) => h('li', {}, x)))))),
+        h('div', {}, h('h3', {}, 'Habits: curiosity, then persistence'), h('ul', {}, ...['Keep a question wall in the room. Learners can also keep one in their ' + BOOK + '.', 'Praise a good question as you would praise a good answer.', 'Return to one question from the wall each week.', 'Start a Friday lesson with the item in "What\'s new?". It has a question with no single right answer.', 'Missions at home use everyday things, and need no phone or account. Offer them, and do not mark them.', 'In Turn 2, let learners share their favourite mistake, and what it taught them.'].map((x) => h('li', {}, x)))))),
     band('guide', h('h2', {}, 'Lesson plan'), h('table', { class: 'stack' }, h('thead', {}, h('tr', {}, ...['Lesson', 'Aim', 'You need', 'If learners need a start', 'If learners need more'].map((x) => h('th', { scope: 'col' }, x)))),
       h('tbody', {}, ...ALL.map((x) => h('tr', {}, h('td', { 'data-l': 'Lesson' }, h('span', {}, h('a', { href: '#' + x.id }, `${x.u.no}.${x.i + 1} ${x.l.t}`), x.l.core ? ' (Core)' : '', h('small', {}, outText(x.l.out)))), h('td', { 'data-l': 'Aim' }, x.l.aim), h('td', { 'data-l': 'You need' }, x.l.need), h('td', { 'data-l': 'Start', html: rich(x.l.start) }), h('td', { 'data-l': 'More', html: rich(x.l.further) })))))),
     band('guide', h('h2', {}, 'How each thread grows'), para('Each row is one thread. Turns 1 and 2 make up Secondary 1. Turns 3 and 4 make up Secondary 2.'), spiral()),

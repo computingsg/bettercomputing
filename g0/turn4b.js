@@ -1,7 +1,7 @@
 // Turn 4, Judge: Unit 8 and Heat Watch 4. Adds to G0 in units.js and to DEEP in deep.js.
 G0.push(
 {
-  id: 'made', no: 'Unit 8', turn: 3, title: 'Made for someone', q: 'Can we make one thing that one person will really use?', nopic: 1,
+  id: 'made', no: 'Unit 8', turn: 3, title: 'Made for someone', q: 'Can we make one thing that one person will really use?',
   about: ['Haziq is in Primary 6. On Saturday, he will visit the open house at Kaya\'s school with his grandmother. They have 40 minutes before their bus leaves. The school is large, he knows nobody there, and his grandmother walks slowly.', 'Kaya, Danish, Priya and Hafiz want to make something for him. They will not make "an app for everybody". They will make one small thing for one person, and hand it over. You can follow their project, and run your own beside it for somebody whom you know.'],
   note: 'Haziq and the team are invented. If you interview a real person, ask first, use only what they are happy to share, and show them the result.',
   works: 'Design and Technology, and English',
@@ -105,7 +105,7 @@ G0.push(
   ],
 },
 {
-  id: 'heat4', no: 'Heat Watch 4', turn: 3, title: 'Is it too hot to play?', q: 'Your last answer: a rule, a trained model, and a person who decides.', heat: 4, nopic: 1,
+  id: 'heat4', no: 'Heat Watch 4', turn: 3, title: 'Is it too hot to play?', q: 'Your last answer: a rule, a trained model, and a person who decides.', heat: 4,
   about: ['For two years, this question has come back. You have drawn a flowchart, mistrusted a sensor, and written a program that rings a bell. Now a company offers the school something new: a model that has learned from earlier days. At 10 am, it says how likely it is that the heat stress will be **high** at 11 am.', 'Mr Rahim already has a simple rule for this. Is the model better? And who decides in the end?'],
   note: 'All the readings, the rule and the model are invented for these lessons. For real activities, follow your school\'s own advice and the public heat stress level. If someone feels unwell in the heat, stop and tell an adult at once.',
   works: 'Science and Humanities',

@@ -402,6 +402,12 @@ const ALT = {
   cards: 'Kaya directs a stand full of pupils, whose red and white cards form a smile',
   sleep: 'A classmate drops a folded slip into a box that Kaya is holding, while another pupil yawns',
   heat2: 'Kaya puts a micro:bit in the shade of a corridor while a friend holds another in the sun',
+  badang: 'Kaya sits at a desk with a laptop and imagines Badang lifting a huge boulder beside a river while villagers cheer',
+  shot: 'In the canteen, Kaya sits beside a sad boy whose phone lies face down, while other pupils look at their phones',
+  heat3: 'Kaya sits with a laptop beside a glowing orange lamp and a bell while a teacher leads a class off a sunny field',
+  name: 'In the library, a puzzled boy speaks to a machine with a microphone while Kaya watches with a notebook',
+  made: 'At a school open house, Kaya hands a sheet of paper to a younger boy who has come with his grandmother',
+  heat4: 'Kaya shows a sheet of paper to the principal in her office, with the PE teacher beside her',
 };
 function unitCard(u) {
   const L = ALL.filter((x) => x.u === u);
@@ -452,7 +458,7 @@ const pages = {
     band('guide', h('h2', {}, 'How each thread grows'), para('Each row is one thread. Turns 1 and 2 make up Secondary 1. Turns 3 and 4 make up Secondary 2.'), spiral()),
     band('guide', h('h2', {}, 'Kept up to date'), para(`Last reviewed: **${LEVEL.reviewed}**. Next review: **${LEVEL.next}**. These are the things we watch:`), h('ul', { class: 'pts-list' }, ...LEVEL.watch.map(([a, b]) => h('li', { html: `<b>${a}.</b> ` + rich(b) }))),
       h('h3', { class: 'gap' }, 'What changed, and why'), h('dl', { class: 'saidlist' }, ...LEVEL.changes.flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])),
-      h('h2', { class: 'gap' }, 'Not done yet'), h('ul', { class: 'pts-list' }, ...['A trial with a real class. The lesson times are estimates until then.', 'A check by a Computing teacher, and by a kompang player.', 'Pictures for Units 5 to 8, Heat Watch 3 and Heat Watch 4.'].map((x) => h('li', {}, x))))];
+      h('h2', { class: 'gap' }, 'Not done yet'), h('ul', { class: 'pts-list' }, ...['A trial with a real class. The lesson times are estimates until then.', 'A check by a Computing teacher, and by a kompang player.',].map((x) => h('li', {}, x))))];
   },
 };
 function unitPage(u) {

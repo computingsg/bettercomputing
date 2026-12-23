@@ -1,7 +1,7 @@
 // Turn 3, Build: Heat Watch 3. Adds to G0 in units.js and to DEEP in deep.js.
 G0.push(
 {
-  id: 'heat3', no: 'Heat Watch 3', turn: 2, title: 'Is it too hot to play?', q: 'Your third answer: a Python program, and a warning that really reaches the field.', heat: 3, nopic: 1,
+  id: 'heat3', no: 'Heat Watch 3', turn: 2, title: 'Is it too hot to play?', q: 'Your third answer: a Python program, and a warning that really reaches the field.', heat: 3,
   about: ['In Heat Watch 1, you wrote a rule as a flowchart. In Heat Watch 2, you measured, and found out why a sensor can be wrong. Now Kaya is in Secondary 2, and she can write Python. Her PE teacher, Mr Rahim, has two places for the lesson: the field, and a covered court.', 'Her program will read numbers from both places, compare them and give advice. Then comes a harder problem. The class is on the field, and [phones stay in lockers or bags during school hours](https://www.moe.gov.sg/news/press-releases/20251130-moe-to-introduce-enhanced-measures-to-promote-healthier-screen-use-in-students). How does the advice get there?'],
   note: 'The readings and the program are made for the lesson. For real activities, follow your school\'s own advice and the public heat stress level. If someone feels unwell in the heat, stop and tell an adult at once.',
   works: 'Science and Physical Education',

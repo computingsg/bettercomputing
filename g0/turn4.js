@@ -1,7 +1,7 @@
 // Turn 4, Judge: Unit 7. Adds to G0 in units.js and to DEEP in deep.js.
 G0.push(
 {
-  id: 'name', no: 'Unit 7', turn: 3, title: 'It cannot say my name', q: 'Whom did the machine learn from?', nopic: 1,
+  id: 'name', no: 'Unit 7', turn: 3, title: 'It cannot say my name', q: 'Whom did the machine learn from?',
   about: ['The school library has a new machine. You say your name, and it finds your loan card. It works at once for Emma. For Zhi Hao, it writes "G how". Aisyah tries four times, and then goes to the counter.', 'Nobody planned this. The machine has no opinion about anyone. So where does the difference come from? In this unit, you will train a small model yourself, test it on people whom it has never met, and decide what it should be allowed to do.'],
   note: 'The library machine, its mistakes and all the sound measurements are invented for these lessons. Do not test a real tool on the names of your classmates. Nobody should have to be the example.',
   works: 'English, Mother Tongue and Humanities',

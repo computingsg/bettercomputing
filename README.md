@@ -49,7 +49,7 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | `js/widgets.js` | Shared activities: sort, match, guess, heart check |
 | `js/python.js` | The Python editor and runner |
 | `js/app.js` | Pages, map and navigation |
-| `img/` | Illustrations made for this site in Canva and Google Flow |
+| `img/` | Illustrations made for this site in Canva, Google Flow and ChatGPT |
 
 ## Keep G0 up to date
 

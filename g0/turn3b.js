@@ -1,7 +1,7 @@
 // Turn 3, Build: Unit 6. Adds to G0 in units.js and to DEEP in deep.js.
 G0.push(
 {
-  id: 'shot', no: 'Unit 6', turn: 2, title: 'The screenshot that travelled', q: 'Who can read a message between your screen and your friend\'s?', nopic: 1,
+  id: 'shot', no: 'Unit 6', turn: 2, title: 'The screenshot that travelled', q: 'Who can read a message between your screen and your friend\'s?',
   about: ['Faris is in Secondary 2. He tells four friends in a private chat, "I didn\'t get into the choir. I cried in the toilet. Please don\'t tell anyone." By recess the next day, the whole level is talking about it.', 'How did the message get out? Kaya thinks that somebody broke into the app. Danish thinks that it was the school Wi-Fi. In this unit, you will follow a message all the way from one screen to another. You will hide it, break it, cut it into pieces and lock it, and find the place where no lock can help.'],
   note: 'Faris, his friends and their messages are invented. If something like this has happened to you, you can tell an adult you trust. It is not your fault that somebody shared it.',
   works: 'Character and Citizenship Education, and Mathematics',

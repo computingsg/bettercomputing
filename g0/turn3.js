@@ -1,7 +1,7 @@
 // Turn 3, Build: the first half of Secondary 2. Adds to G0 in units.js and to DEEP in deep.js.
 G0.push(
 {
-  id: 'badang', no: 'Unit 5', turn: 2, title: 'What would Badang do?', q: 'Who decides how a story ends?', nopic: 1,
+  id: 'badang', no: 'Unit 5', turn: 2, title: 'What would Badang do?', q: 'Who decides how a story ends?',
   about: ['Badang is the strongman of an old legend, first written down in the **Malay Annals**. At the start of the story, he is enslaved, and works on another man\'s land. He catches a spirit that has been stealing his fish. To be set free, the spirit makes him strong. In the end, he throws a huge stone from the king\'s hill to the mouth of the Singapore River.', 'People have retold this story for hundreds of years, and each of them changed something. Now it is your turn. In six lessons, you will build a story game in **Python**, in which the player makes the choices.'],
   note: 'The legend is told here in our own words, from [Badang the Magnificent](https://www.roots.gov.sg/en/stories-landing/stories/badang-the-magnificent/story) and [A Fragment of History](https://www.roots.gov.sg/en/stories-landing/stories/a-fragment-of-history/story) on Roots, and [an article in BiblioAsia](https://biblioasia.nlb.gov.sg/vol-21/issue-1/apr-jun-2025/origins-badang-strongman-singapore-stone/). The choices in the games are invented.',
   works: 'Literature, History and Mother Tongue',

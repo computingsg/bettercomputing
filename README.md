@@ -75,6 +75,7 @@ Multiple-choice options, at every level, must not give the answer away:
 - Each wrong option is a mistake that a learner could really make, and its reply answers that mistake. Leave out anything that common sense rules out.
 - A topic quiz question in `topics.js` is `[question, [right, wrong, wrong, wrong], why, [reply, reply, reply]]`, with one reply for each wrong option, in the same order.
 - Every code editor shows its code. After any change to styles for `textarea`, run `node tools/editors.js`, which opens every page and finds editors that cover their own text.
+- One open question at a time (G0 stories). Say plainly everything that is not the puzzle. The brief names one problem, and the job says "First ... Then ...". Answer each question in the episode that asks it: no mystery or hint runs on to the next episode, because students may open any episode on its own.
 - The right option is the longest about as often as chance. `node tools/mcq.js` counts this, and `node tools/mcq.js g0 list` lists the questions to look at.
 - Vary the place of the right option wherever options are shown in written order. Quick checks, papers, `shift` choices and the How Ah? predictions are shuffled by the page. In `kit`, every second row is shown in reverse, and each row starts on the choice shown first, so make sure that this starting set fails. Don't keep "because" for right options, or "always" and "never" for wrong ones.
 

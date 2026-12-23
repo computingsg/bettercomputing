@@ -684,8 +684,12 @@ function calc(src, get) {
     const o = tok[i];
     if (!['<', '>', '<=', '>=', '=', '<>'].includes(o)) return a;
     i++;
+    // As in Excel: an empty cell equals 0 beside a number, capital letters do not matter, and any number comes before any text.
     const b = cat();
-    return { '<': a < b, '>': a > b, '<=': a <= b, '>=': a >= b, '=': same(a, b), '<>': !same(a, b) }[o];
+    const rank = (x) => (typeof x === 'number' ? 0 : typeof x === 'string' ? 1 : 2);
+    let [p, q] = [a === '' && typeof b === 'number' ? 0 : a, b === '' && typeof a === 'number' ? 0 : b].map((x) => (typeof x === 'string' ? x.toLowerCase() : x));
+    if (rank(p) !== rank(q)) [p, q] = [rank(p), rank(q)];
+    return { '<': p < q, '>': p > q, '<=': p <= q, '>=': p >= q, '=': p === q, '<>': p !== q }[o];
   };
   const v = cmp();
   if (i < tok.length) throw new Error('There is something extra at the end');

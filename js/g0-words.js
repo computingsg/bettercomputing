@@ -65,8 +65,8 @@ const TOYS = {
       c.setAttribute('aria-label', `A smiling face made of ${n} by ${n} pixels`);
       out.innerHTML = rich(`${n} by ${n} pixels. That is **${(n * n).toLocaleString('en')}** pixels in the picture.`);
     };
-    el.append(slide('pix', 'Change the number of pixels', 2, 7, 3, draw), c, out);
-    draw(3);
+    el.append(slide('pix', 'Change the number of pixels', 2, 7, 4, draw), c, out);
+    draw(4);
   },
   rgb(el) {
     const V = [255, 192, 46];

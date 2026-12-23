@@ -225,3 +225,4 @@ ol.order{font:600 17px/1.45 Figtree,sans-serif;max-width:720px}
 .flash .choice:disabled{opacity:1}
 @media print{.wstrip{display:none}}
 @media(max-width:600px){.top nav a[href="#teachers"]{display:none}}
+@media(max-width:350px){.top nav a[href="#why"]{display:none}}

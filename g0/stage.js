@@ -1,7 +1,7 @@
 // The second story of G0: "Anything But the Stage". js/saga.js turns it into pages, and js/g0-stage.js holds its activities.
 // It teaches the same ideas as g0/story.js: 16 episodes in four acts, and each carries two of the eight threads. The people and the school are invented.
 const STAGE = {
-  home: 'stage', title: 'Anything But the Stage', shape: 'callsheet', pics: ['stage', 'hum', 'eights', 'cuelight', 'album', 'loud', 'moon', 'puffs', 'follow'],
+  home: 'stage', title: 'Anything But the Stage', shape: 'callsheet', pics: ['stage', 'hum', 'eights', 'cuelight', 'album', 'loud', 'moon', 'puffs', 'follow', 'standby', 'dark', 'perth', 'sign'],
   cover: 'stage', coverAlt: 'Kaya stands in the dark at the side of a stage, with a headset round her neck and a clipboard in her arms. Behind the curtain beside her, the stage glows gold.',
   pitch: 'A school hall has been shut for two years. It opens again in six weeks, with nine acts and no plan. Kaya is terrified of the stage, so they put her in charge of everything behind it.',
   fans: 'dance, music, food, light and colour, building things, and people.',
@@ -13,6 +13,7 @@ const STAGE = {
     ['Sound', 'hum', 'Where does the hum come from?'], ['Dance', 'eights', 'Why do twelve people hear twelve different things?'],
     ['Secret signals', 'cuelight', 'How do you say "go" without a word?'], ['Photos', 'album', 'How does an album know your face, and why does it fail?'],
     ['Being outside at night', 'loud', 'How loud is loud, and who decides?'], ['Colour and light', 'moon', 'Can you paint a night with three numbers?'], ['Cooking and eating', 'puffs', 'Can you feed 300 people in 15 minutes?'], ['Being noticed', 'follow', 'Why does the light follow somebody else?'],
+    ['Being in charge', 'standby', 'Can a program say "go"?'], ['Building things', 'dark', 'How do you swap a room for the sea in 40 seconds?'], ['Family far away', 'perth', 'How does a wave get to Perth?'], ['Solving crimes', 'sign', 'Who wrote on the sign?'],
   ],
   planTitle: 'The show',
   planText: 'Sixteen episodes, from the first broken speaker to the last bow. The spotlight opens on each one that you finish.',

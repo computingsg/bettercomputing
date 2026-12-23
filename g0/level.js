@@ -4,6 +4,7 @@ window.LEVEL = {
   reviewed: 'December 2026', next: 'January 2027',
   // Add a line at the top each time the course changes because something changed in the world.
   changes: [
+    ['December 2026', 'Second half of Secondary 1 published: Unit 3, Unit 4 and Heat Watch 2. The sleep unit uses the figures that MOE gave Parliament in September 2026.'],
     ['December 2026', 'First half-year published: Unit 1, Unit 2 and Heat Watch 1. Planned with England\'s draft computing curriculum of 30 November 2026 in view. That draft is open for comment until 7 February 2027, and it may still change.'],
   ],
   watch: [
@@ -11,7 +12,7 @@ window.LEVEL = {
     ['Singapore', 'MOE announcements on digital literacy and Code for Fun, and the [SEC computing syllabuses](https://www.seab.gov.sg/secondary-education-certificate-sec/syllabus-for-school-candidates/).'],
     ['AI literacy', 'The framework from the European Commission and the OECD, and PISA 2029.'],
     ['Elsewhere', 'Curriculum changes in the United States, China, South Korea, Hong Kong, Estonia and the IB.'],
-    ['This term', 'New kinds of scams, for the lesson "Keep your keys".'],
+    ['This term', 'New kinds of scams, for the lesson "Keep your keys", and new claims about sleep, for the lesson "One page for parents".'],
   ],
 };
 // The story engine expects a story. G0 has one blended edition, so this is empty.

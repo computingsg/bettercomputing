@@ -37,7 +37,7 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | `<level>/paper.js`, `js/exam.js` | A level's own practice papers (G2 so far), and the page that runs and marks its practical |
 | `js/classic-more.js` | Lookups, Goal Seek, charts, the project and the practice papers |
 | `g1/`, `g2/`, `h2/` | The G1, G2 and H2 (A-Level) courses: `topics.js` holds the content, `level.js` the settings and Teachers page text |
-| `g0/`, `js/g0.js`, `css/g0.css` | The G0 course (Secondary 1 and 2): `units.js` holds the lessons and the eight threads, `level.js` the review date, the watch list and the change log |
+| `g0/`, `js/g0.js`, `css/g0.css` | The G0 course (Secondary 1 and 2): `units.js` and `turn2.js` hold the lessons and the eight threads, `js/g0-more.js` holds the interactives for Turn 2, `level.js` the review date, the watch list and the change log |
 | `js/sub.js` | Page router and Teachers page for the level courses |
 | `js/blocks.js` | Block programming, with a sprite stage and a simulated microcontroller |
 | `js/media.js` | Interactives for spreadsheets, vector, raster, video, documents and forms |
@@ -53,7 +53,7 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 
 ## Keep G0 up to date
 
-G0 follows a spiral of eight threads over four turns. The first turn is built. The Teachers page shows when the course was last reviewed, what is being watched, and what changed.
+G0 follows a spiral of eight threads over four turns. Turns 1 and 2 (Secondary 1) are built. The Teachers page shows when the course was last reviewed, what is being watched, and what changed.
 
 1. When something changes in the world, change the lesson in `g0/units.js`, and add a line at the top of `changes` in `g0/level.js` that says what changed and why.
 2. Update `reviewed` and `next` in `g0/level.js`.

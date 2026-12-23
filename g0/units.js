@@ -2,6 +2,8 @@
 const TOPICS = []; const CASES = {}; const UNITS = []; const PICS = []; // the shared Classic code expects these
 
 const TURNS = ['Notice', 'Tinker', 'Build', 'Judge'];
+// What each turn is, for the home page.
+const OPENING = ['The first half of Secondary 1. Each lesson is about one hour, with things to try on screen and things to do away from it.', 'The second half of Secondary 1. The same threads come back. Now you change things, and explain what happens.'];
 const THREADS = {
   A: ['Algorithms', 'How exactly?', ['Follow and write exact steps, and predict what a sequence with repetition will do.', 'Change an algorithm, and use a trace table to explain the effect.', 'Break a problem into parts, and write an algorithm with choices and loops for each part.', 'Compare two methods for one job: are they correct, how much work do they take, and whom do they serve?']],
   P: ['Programming', 'How do I tell the machine?', ['Predict, run and read block programs that use sequence and loops.', 'Change block programs that use variables, inputs and if-else, and fix their bugs.', 'Write Python with input, variables, choices, loops and a function with a parameter. Test normal, boundary and wrong input.', 'Combine functions and a list in a program of your own. Test, explain or reject code that AI suggests.']],
@@ -15,7 +17,6 @@ const THREADS = {
 
 // The units still to be built, shown on the map so that learners can see where the ideas are going.
 const AHEAD = [
-  { turn: 1, units: [['A picture made of people', 'How many people does it take to draw a smile?'], ['Are we sleeping enough?', 'Can a class prove something about itself without embarrassing anyone?'], ['Heat Watch 2', 'The same question, now with a sensor and a chart']] },
   { turn: 2, units: [['What would Badang do?', 'Who decides how a story ends?'], ['The screenshot that travelled', 'Who can read a message between your screen and your friend\'s?'], ['Heat Watch 3', 'The same question, now with a Python program']] },
   { turn: 3, units: [['It cannot say my name', 'Whom did the machine learn from?'], ['Made for someone', 'Can we make one thing that one person will really use?'], ['Heat Watch 4', 'The same question, now a rule against a trained model']] },
 ];

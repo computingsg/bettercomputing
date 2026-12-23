@@ -193,3 +193,7 @@ table.plain{width:auto;margin:10px 0 18px}.plain th,.plain td{text-align:center;
 .pick label:hover,.pick label:has(:checked){background:var(--soft)}
 .pick input{width:22px;height:22px;margin:1px 0;accent-color:var(--coral)}
 .fields{padding-left:1.4em}.fields>li{margin-bottom:18px}.fields label{display:block;margin-bottom:6px}.fields select,.fields input{max-width:100%}
+.match th{font-weight:500;text-align:left;width:52%}
+.match select{width:100%;max-width:340px;min-height:44px}
+.flowpic{overflow-x:auto;margin:14px 0}
+.flowpic svg{width:100%;height:auto;display:block}

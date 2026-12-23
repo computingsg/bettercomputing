@@ -1,5 +1,5 @@
 // The G1 practice papers. Written questions: t is the topic to revise, q the question, o four options with the correct one first, s one line per mark.
-LEVEL.paper = { mins: 75, time: '1 hour 15 minutes', about: '20 multiple-choice questions, then short questions.' };
+LEVEL.paper = { mins: 75, time: '1 hour 15 minutes', v: 2, about: '20 multiple-choice questions, then short questions. Some ask you to match or trace.' };
 const PAPER = [
   { sec: 'Section A: multiple choice', t: 'inside', q: 'Which part of a computer carries out the instructions of a program?', o: ['CPU', 'Monitor', 'Hard disk', 'Speaker'], why: 'The CPU (central processing unit) carries out instructions.' },
   { t: 'inside', q: 'Which is the largest amount of storage?', o: ['2 TB', '900 GB', '5000 MB', '80 000 KB'], why: '1 TB is about 1000 GB, so 2 TB is the largest.' },
@@ -23,27 +23,25 @@ const PAPER = [
   { t: 'game', q: 'A sprite is at x: 50, y: 0. Which block moves it to x: 20, y: 0?', o: ['change x by −30', 'change y by −30', 'change x by 30', 'set y to 20'], why: '50 − 30 = 20, and y stays the same.' },
 
   { sec: 'Section B: short questions', t: 'devices', q: 'Hui Min opens a florist shop. She needs to type in orders, show photos of flowers to customers, and print address labels.\nName a suitable device for each job.', s: ['Typing orders: a keyboard (or a touchscreen).', 'Showing photos: a monitor, tablet or projector.', 'Labels: a printer.'] },
-  { t: 'inside', q: 'Her laptop has 8 GB of main memory and 512 GB of storage. State what each one is used for.', s: ['Main memory holds the programs and data that are in use now.', 'Storage keeps programs and files when the power is off.'] },
-  { t: 'connect', q: 'The laptop uses Wi-Fi. Give **one** advantage and **one** disadvantage of Wi-Fi compared with a cable.', s: ['Advantage: she can move the laptop, or there are fewer cables.', 'Disadvantage: the signal can be slower or weaker, or easier for others to intercept.'] },
+  { t: 'inside', q: 'Hui Min wants to understand the laptop that she bought. Match each part to its job.', m: [['CPU', 'Carries out instructions'], ['Main memory', 'Holds the programs that are in use now'], ['Solid-state drive', 'Keeps files when the power is off'], ['Webcam', 'Sends pictures into the laptop']], x: ['Prints a paper copy'] },
+  { t: 'connect', q: 'Her shop needs a network. Choose the correct device for each job.', m: [['Lets the laptop join a network', 'Network interface card'], ['Changes signals between the shop and the internet provider', 'Modem'], ['Sends data between different networks', 'Router']], x: ['Projector', 'Barcode scanner'] },
   { t: 'online', q: 'Hui Min keeps her orders in the cloud. Give **one** benefit and **one** problem.', s: ['Benefit: she can open the orders on any device, or the files are still safe if the laptop breaks.', 'Problem: she needs an internet connection, or must trust another company with the data.'] },
+  { t: 'care', q: 'An optician stores the eye test results of its customers. Does each measure help to stop a stranger on the internet from opening the files?', m: [['A firewall', 'Yes'], ['A second copy of the files (a backup)', 'No'], ['Up-to-date anti-malware software', 'Yes']] },
   { t: 'care', q: 'A student receives this message: "Your free spectacles are ready! Pay $2 for delivery in the next 10 minutes: free-frames.example"\nGive **two** signs that this could be a scam, and **one** safe thing to do.', s: ['It hurries the reader with a short time limit.', 'Another sign, such as an unknown link, an offer that is too good, or a payment for something free.', 'Do not open the link. Check with the shop in another way, or ask a trusted adult.'] },
   { t: 'newtech', q: 'An optician uses an app that shows spectacles on a live picture of the customer\'s face. Name this technology, and give **one** benefit for the customer.', s: ['Mixed reality (or augmented reality).', 'The customer can try many frames quickly, or can try them from home.'] },
   { t: 'layout', q: 'A resident writes a two-page newsletter for a block of flats. A photo covers part of the text. Explain how to correct this.', s: ['Change how the text wraps around the photo.', 'Choose a setting such as Square, so that the words go around it.'] },
-  { t: 'pages', q: 'Each line of the newsletter goes across the whole wide page, and readers lose their place. Name a layout feature that would help, and explain why.', s: ['Columns.', 'Each line is shorter, so the reader finds the start of the next line easily.'] },
-  { t: 'text', q: 'The newsletter lists the names and phone numbers of volunteers. Explain why a tab stop is better than spaces for lining up the numbers.', s: ['Every number starts at the same position.', 'The numbers stay in line when a name is changed.'] },
   { t: 'sums', q: 'A stall at a night market sells grilled corn. Column A has the day, column B the number sold and column C the money taken. Cell F1 holds the cost of making one corn. The data is in rows 2 to 8.\nWrite a formula for D2 that gives the profit: the money taken minus the cost of the corn sold. It must be copied down to row 8.', s: ['Multiplies B2 by F1, and subtracts the result from C2.', 'Fixes the cost with $, as in `=C2-B2*$F$1`.'] },
   { t: 'functions', q: 'Write formulas for the **total** money taken in the week and for the **highest** number of corn sold in one day.', s: ['`=SUM(C2:C8)`', '`=MAX(B2:B8)`'] },
   { t: 'functions', q: 'Cell E2 should show "Busy" if more than 100 corn were sold, and "Quiet" if not. Write the formula.', s: ['Uses IF with the condition B2>100.', '`=IF(B2>100,"Busy","Quiet")`'] },
-  { t: 'charts', q: 'The stall owner draws a column chart of the number sold each day. Name **two** things that the chart needs so that other people can understand it.', s: ['A title that says what it shows.', 'Labels on the axes.'] },
   { t: 'slides', q: 'A rowing team makes a 60-second video to welcome new members. Name **two** things that its storyboard should show for each scene.', s: ['One detail, such as a sketch of the picture.', 'A second detail, such as the words, the sound, or how long the scene lasts.'] },
-  { t: 'slides', q: 'The video plays at 25 frames per second for 60 seconds. Work out the number of frames.', s: ['25 × 60', '1500 frames'] },
-  { t: 'raster', q: 'Explain why a photo of the team becomes blurred when it is stretched to fill a large poster.', s: ['A photo is a raster graphic, which has a fixed number of pixels.', 'The pixels become larger, so each one can be seen.'] },
-  { t: 'steps', q: 'State the value of `total` after each pass of the loop.', blocks: ['flag', [['set', 'total', 1], ['repeat', 3, [['calc', 'total', 'total', '*', 2]]]]], s: ['After the first pass, total is 2.', 'After the second pass, total is 4.', 'After the third pass, total is 8.'] },
+  { t: 'layout', q: 'The resident edits a drawing for the newsletter. Match each job to the tool that does it.', m: [['Join several shapes so that they move together', 'Group'], ['Show the drawing as if in a mirror', 'Flip'], ['Cut off an empty edge of a picture', 'Crop']], x: ['Rotate', 'Resize'] },
+  { t: 'steps', q: 'This flowchart is for a kitchen timer. The user types the number 5.\nName the variable, and list the three outputs in order.', flow: { alt: 'Flowchart. Start. Input minutes. Print minutes. Set minutes to minutes minus 2. Is minutes greater than 0? If yes, go back to print minutes. If no, stop.', n: { a: [0, 0, 'end', 'start'], b: [0, 1, 'io', 'input minutes'], c: [0, 2, 'io', 'print minutes'], d: [0, 3, 'box', 'minutes = minutes − 2'], e: [0, 4, 'ask', 'minutes > 0?'], f: [0, 5, 'end', 'stop'] }, e: [['a', 'b'], ['b', 'c'], ['c', 'd'], ['d', 'e'], ['e', 'c', 'yes', 'left'], ['e', 'f', 'no']] }, s: ['The variable is minutes.', 'The first output is 5.', 'The second output is 3.', 'The third output is 1, and then the program stops.'] },
   { t: 'choices', q: 'A barber shop has 6 chairs for waiting. A sign should say "Please come in" if fewer than 6 people are waiting, and "Please come back later" if not.\nDescribe the blocks that are needed. Use the variable `waiting`.', s: ['Uses an if-else block.', 'Uses the condition waiting < 6.', 'Puts "Please come in" in the first part and "Please come back later" in the else part.'] },
 ];
 
 // The practical paper: js/exam.js marks each part when the learner finishes.
 const PRACTICAL = {
+  v: 2,
   mins: 120,
   about: 'Three tasks: media, documents with spreadsheets, and block programming.',
   extra: 'The tests mark what your work does. They cannot judge good design, so ask a teacher or a classmate about that. In a real practical paper you would use real software, such as Word, Excel and Scratch, and it may look different. This paper was written for this site and is not from an exam board.',
@@ -104,29 +102,29 @@ const PRACTICAL = {
       ] } },
     ] },
     { title: 'Task 3: Programming', intro: 'Press a block to add it at the yellow line. Press a gap to choose another place. Press the dotted grip to select a block, then move, copy or delete it.', parts: [
-      { id: 'stems', use: 'blocks', title: 'The price of flowers', intro: 'A florist sells sunflowers for $3 each. An order of more than 10 sunflowers gets $5 off. Program the helper that tells customers the price.', d: { backdrop: 'room', sprites: { flower: { x: 0, y: 0, r: 26, size: 200, fixed: true } }, vars: { price: 0 }, watch: ['price'], palette: ['flag', 'ask', 'say', 'sayfor', 'wait', 'repeat', 'if', 'ifelse', 'set', 'change', 'calc'], presets: { ask: ['How many sunflowers?'], if: [['>', 'answer', 1]], ifelse: [['>', 'answer', 1]], change: ['price', 1], set: ['price', 0], calc: ['price', 'answer', '+', 1] }, start: { flower: [['flag', []]] } }, todo: ['When the flag is clicked, **ask** how many sunflowers the customer wants.', 'Work out `price`: the answer times 3.', 'If the answer is **more than 10**, take 5 away from `price`.', 'Say `Please pay [price] dollars`. The square brackets show the value of the variable.'], marks: [
-        ['Asks a question', 1, (T) => T({ secs: 2 }).asking !== null],
-        ['Works out 3 dollars for each sunflower', 3, (T) => T({ secs: 9, answers: ['4'] }).vars.price === 12 && T({ secs: 9, answers: ['7'] }).vars.price === 21],
-        ['Takes 5 dollars off large orders', 2, (T) => T({ secs: 9, answers: ['20'] }).vars.price === 55],
-        ['Takes nothing off an order of exactly 10', 2, (T) => T({ secs: 9, answers: ['10'] }).vars.price === 30 && T({ secs: 9, answers: ['11'] }).vars.price === 28],
-        ['Says the correct price', 2, (T) => ['4', '20'].every((a, i) => T({ secs: 9, answers: [a] }).said.some((x) => new RegExp('\\b' + [12, 55][i] + '\\b').test(x)))],
-      ], answer: { flower: [['flag', [['ask', 'How many sunflowers?'], ['calc', 'price', 'answer', '*', 3], ['if', ['>', 'answer', 10], [['change', 'price', -5]]], ['say', 'Please pay [price] dollars']]]] } },
-      { id: 'garden', use: 'blocks', title: 'The butterfly game', intro: 'The player moves a butterfly with the arrow keys. It visits flowers to drink. Choose a sprite at the top of the script area, and build its blocks.', d: { backdrop: 'sky', sprites: { butterfly: { x: -160, y: 0, r: 22, fixed: true }, flower: { x: 100, y: 0, r: 24, fixed: true } }, vars: { score: 0, across: 0, height: 0 }, watch: ['score'], pads: ['up', 'down', 'left', 'right'], edit: 'butterfly', palette: ['flag', 'key', 'goto', 'addx', 'addy', 'say', 'sound', 'wait', 'repeat', 'forever', 'if', 'ifelse', 'set', 'change', 'random'], presets: { key: ['down'], addx: [10], addy: [10], goto: [0, 0], random: ['across', 0, 10], if: [['touch', 'edge']], change: ['score', 1], set: ['score', 1] }, start: { butterfly: [['flag', [['goto', -160, 0]]], ['key', 'up', [['addy', 20]]]], flower: [['flag', []]] } }, todo: ['**Butterfly:** the up key works already. Add scripts for the **down**, **left** and **right** keys, with 20 steps for each press.', '**Flower:** when the flag is clicked, set `score` to 0.', '**Flower:** check for the whole game. If the flower touches the butterfly, change `score` by 1.', '**Flower:** after each touch, move to a **random** place: set `across` to a random number from −200 to 200, set `height` to a random number from −120 to 120, and go to x: `across`, y: `height`.', '**Flower:** when `score` reaches 5, say "Thank you".'], marks: [
-        ['The down, left and right keys move the butterfly', 3, (T) => { const at = (k) => { const s = T({ secs: 1.5, keys: [[0.5, 0.6, k]] }, { scripts: { flower: [] } }).sprites.butterfly; return [s.x + 160, s.y]; }; const [d, l, r] = ['down', 'left', 'right'].map(at); return d[0] === 0 && d[1] < 0 && l[0] < 0 && l[1] === 0 && r[0] > 0 && r[1] === 0; }],
-        ['`score` starts at 0 in every game', 2, (T, P) => T({ secs: 1 }, { vars: { score: 3, across: 0, height: 0 } }).vars.score === 0 && JSON.stringify(P).includes('["set","score",0]')],
-        ['Each visit scores exactly 1', 3, (T) => visits(T, 1).score === 1 && visits(T, 3).score === 3],
-        ['The flower moves after each visit', 2, (T) => visits(T, 3).places.size === 4],
-        ['The new place is random, and is not always in one line', 3, (T) => { const V = [3, 8, 21].map((seed) => [...visits(T, 3, seed).places].slice(1)); const all = V.flat().map((s) => s.split(',').map(Number)); return new Set(V.map(String)).size === 3 && new Set(all.map((p) => p[0])).size > 4 && new Set(all.map((p) => p[1])).size > 4; }],
-        ['The flower says thank you at 5, and not before', 2, (T) => visits(T, 5).said.some((x) => /thank/i.test(x)) && !visits(T, 4).said.some((x) => /thank/i.test(x))],
-      ], answer: { butterfly: [['flag', [['goto', -160, 0]]], ['key', 'up', [['addy', 20]]], ['key', 'down', [['addy', -20]]], ['key', 'left', [['addx', -20]]], ['key', 'right', [['addx', 20]]]], flower: [['flag', [['set', 'score', 0], ['forever', [['if', ['touch', 'butterfly'], [['change', 'score', 1], ['random', 'across', -200, 200], ['random', 'height', -120, 120], ['goto', 'across', 'height'], ['if', ['=', 'score', 5], [['say', 'Thank you']]]]]]]]]] } },
+      { id: 'garden', use: 'blocks', title: 'The butterfly game', intro: 'The player moves a butterfly with the arrow keys. It visits flowers to drink, and must keep away from a rain cloud. Choose a sprite at the top of the script area, and build its blocks. A broadcast lets one sprite tell the others that the game is won or lost.', d: { backdrop: 'sky', backdrops: ['sky', 'win', 'lose'], messages: ['won', 'lost'], sprites: { butterfly: { x: -160, y: 0, r: 22, fixed: true }, flower: { x: 100, y: 0, r: 24, fixed: true }, cloud: { x: 0, y: 120, r: 28, fixed: true } }, vars: { score: 0, wet: 0, across: 0, height: 0 }, watch: ['score', 'wet'], pads: ['up', 'down', 'left', 'right'], edit: 'butterfly', palette: ['flag', 'key', 'msg', 'goto', 'glide', 'addx', 'addy', 'say', 'sayfor', 'size', 'show', 'hide', 'backdrop', 'sound', 'send', 'wait', 'repeat', 'forever', 'if', 'ifelse', 'set', 'change', 'random'], presets: { key: ['down'], addx: [10], addy: [10], goto: [0, 0], size: [100], random: ['across', 0, 10], if: [['touch', 'edge']], change: ['score', 1], set: ['score', 1], msg: ['won'], send: ['won'], sayfor: ['Hello!', 1], glide: [2, 0, 0] }, start: { butterfly: [['flag', []], ['key', 'up', [['addy', 20]]]], flower: [['flag', []]], cloud: [['flag', [['forever', [['glide', 3, 60, -120], ['glide', 3, 0, 120]]]]]] } }, todo: ['**When the game starts:** switch to the backdrop `sky`, and set `score` and `wet` to 0. Show all three sprites. The butterfly has a size of 80, goes to x: −160, y: 0, and says "Find the flowers" for 2 seconds.', '**Butterfly:** the up key works already. Add scripts for the **down**, **left** and **right** keys, with 20 steps for each press.', '**Flower:** for the whole game, check if it touches the butterfly. If it does, change `score` by 1 and move to a **random** place: across from −200 to 200, and height from −120 to 120.', '**Cloud:** it moves already. If the butterfly touches the cloud, change `wet` by 1, return the butterfly to x: −160, y: 0, and make it say "Wet wings!" for 1 second.', '**When `wet` is 3:** switch to the backdrop `lose`, and hide all three sprites.', '**When `score` is 5:** switch to the backdrop `win`, and hide the butterfly.'], marks: [
+        ['Starts with the backdrop `sky`', 1, (T, P) => T({ secs: 1 }, { backdrop: 'lose' }).backdrop === 'sky' && JSON.stringify(P).includes('"backdrop"')],
+        ['`score` and `wet` start at 0', 2, (T, P) => { const M = T({ secs: 1 }, { vars: { score: 2, wet: 1, across: 0, height: 0 } }); return M.vars.score === 0 && M.vars.wet === 0 && JSON.stringify(P).includes('["set","score",0]'); }],
+        ['All three sprites are shown at the start', 1, (T, P) => { const G = {}; for (const [n, x, y] of [['butterfly', -160, 0], ['flower', 100, 0], ['cloud', 0, 120]]) G[n] = { x, y, r: 22, show: false }; return Object.values(T({ secs: 1 }, { sprites: G }).sprites).every((s) => s.show) && JSON.stringify(P).includes('["show"]'); }],
+        ['The butterfly starts with the correct size and place', 2, (T) => { const s = T({ secs: 1 }, { sprites: { butterfly: { x: 0, y: -150, r: 22 }, flower: { x: 200, y: 100, r: 24 }, cloud: { x: 0, y: 120, r: 28 } } }).sprites.butterfly; return s.size === 80 && s.x === -160 && s.y === 0; }],
+        ['The butterfly gives its first message', 1, (T) => { const M = T({ secs: 3 }); return /flowers/i.test(M.said[0] || '') && !M.sprites.butterfly.text; }],
+        ['The down, left and right keys move the butterfly', 3, (T) => { const at = (k) => { const s = T({ secs: 3.5, keys: [[2.6, 2.7, k]] }, { sprites: { butterfly: { x: -160, y: 0, r: 22 }, flower: { x: 200, y: 150, r: 24 }, cloud: { x: 0, y: 120, r: 28 } } }).sprites.butterfly; return [s.x + 160, s.y]; }; const [d, l, r] = ['down', 'left', 'right'].map(at); return d[0] === 0 && d[1] < 0 && l[0] < 0 && l[1] === 0 && r[0] > 0 && r[1] === 0; }],
+        ['Each visit to the flower scores exactly 1', 3, (T) => visits(T, 1).score === 1 && visits(T, 3).score === 3],
+        ['The flower moves to a random place after each visit', 3, (T) => { const V = [3, 20, 40].map((seed) => [...visits(T, 3, seed).places]); const all = V.flatMap((v) => v.slice(1)).map((s) => s.split(',').map(Number)); return V.every((v) => v.length === 4) && new Set(V.map(String)).size === 3 && new Set(all.map((p) => p[0])).size > 4 && new Set(all.map((p) => p[1])).size > 4; }],
+        ['Each touch of the cloud adds exactly 1 to `wet`', 2, (T) => showers(T, 1).M.vars.wet === 1 && showers(T, 2).M.vars.wet === 2],
+        ['The butterfly returns to the start and says "Wet wings!"', 2, (T) => { const r = showers(T, 1); return r.back && r.M.said.some((x) => /wet/i.test(x)); }],
+        ['The game is lost at 3, and not before', 3, (T) => { const [a, b] = [showers(T, 2).M, showers(T, 3).M]; return a.backdrop === 'sky' && a.sprites.butterfly.show && b.backdrop === 'lose' && Object.values(b.sprites).every((s) => !s.show); }],
+        ['The game is won at 5, and not before', 2, (T) => { const [a, b] = [visits(T, 4).M, visits(T, 5).M]; return a.backdrop === 'sky' && a.sprites.butterfly.show && b.backdrop === 'win' && !b.sprites.butterfly.show; }],
+      ], answer: { butterfly: [['flag', [['backdrop', 'sky'], ['set', 'score', 0], ['set', 'wet', 0], ['show'], ['size', 80], ['goto', -160, 0], ['sayfor', 'Find the flowers', 2], ['forever', [['if', ['touch', 'cloud'], [['change', 'wet', 1], ['goto', -160, 0], ['sayfor', 'Wet wings!', 1], ['if', ['=', 'wet', 3], [['backdrop', 'lose'], ['send', 'lost']]]]]]]]], ['key', 'up', [['addy', 20]]], ['key', 'down', [['addy', -20]]], ['key', 'left', [['addx', -20]]], ['key', 'right', [['addx', 20]]], ['msg', 'lost', [['hide']]], ['msg', 'won', [['hide']]]], flower: [['flag', [['show'], ['forever', [['if', ['touch', 'butterfly'], [['change', 'score', 1], ['random', 'across', -200, 200], ['random', 'height', -120, 120], ['goto', 'across', 'height'], ['if', ['=', 'score', 5], [['backdrop', 'win'], ['send', 'won']]]]]]]]], ['msg', 'lost', [['hide']]]], cloud: [['flag', [['show'], ['forever', [['glide', 3, 60, -120], ['glide', 3, 0, 120]]]]], ['msg', 'lost', [['hide']]]] } },
     ] },
   ],
 };
 function isBack(o) { return o.kind === 'rectangle' && o.fill === '#2f8f5b' && o.w >= 250 && o.h >= 200; }
 function isBody(o) { return o.kind === 'rectangle' && o.fill === '#14233b' && o.w <= 40 && o.h >= 40; }
 function wings(L) { return L.filter((o) => o.kind === 'circle' && o.fill === '#1f5fae' && o.h > o.w); }
-// Puts the butterfly on the flower n times, once every 2 seconds, and in a far corner in between.
+// Puts the butterfly on the flower n times, once every 2 seconds, and in a far corner in between. The cloud is kept out of the way.
 // A random place can be so near that the two still touch, which scores again. Such a run is not a fair test, so another one is tried.
+const DRY = { x: -400, y: 400, r: 1 };
 function visits(T, n, first = 5) {
   let r;
   for (let seed = first; seed < first + 12; seed++) {
@@ -134,20 +132,35 @@ function visits(T, n, first = 5) {
     let done = 0;
     let since = -1;
     let fair = true;
-    const M = T({ secs: n * 2 + 2, seed, each: (m, t) => {
+    const M = T({ secs: n * 2 + 5, seed, each: (m, t) => {
       const b = m.sprites.butterfly;
       const f = m.sprites.flower;
+      m.sprites.cloud.x = -400;
+      m.sprites.cloud.y = 400;
       const place = Math.round(f.x) + ',' + Math.round(f.y);
-      if (t >= 0.9) places.add(place);
-      if (done < n && t >= 1 + done * 2) { b.x = f.x; b.y = f.y; done++; since = place; } else if (since !== -1 && place !== since) {
+      if (t >= 2.9) places.add(place);
+      if (done < n && t >= 3 + done * 2) { b.x = f.x; b.y = f.y; done++; since = place; } else if (since !== -1 && place !== since) {
         if (m.touching('butterfly', 'flower')) fair = false;
         b.x = f.x > 0 ? -210 : 210;
         b.y = f.y > 0 ? -150 : 150;
         since = -1;
       }
-    } });
-    r = { score: M.vars.score, places, said: M.said };
+    } }, { sprites: { butterfly: { x: -160, y: 0, r: 22 }, flower: { x: 100, y: 0, r: 24 }, cloud: { ...DRY } } });
+    r = { M, score: M.vars.score, places };
     if (fair) break;
   }
   return r;
+}
+// Puts the butterfly under the cloud n times, once every 3 seconds. The flower is kept out of the way.
+function showers(T, n) {
+  let done = 0;
+  let back = true;
+  const M = T({ secs: n * 3 + 5, each: (m, t) => {
+    const { butterfly: b, cloud: c, flower: f } = m.sprites;
+    f.x = 400;
+    f.y = 400;
+    const k = (t - 3) % 3;
+    if (done < n && t >= 3 + done * 3) { b.x = c.x; b.y = c.y; done++; } else if (done && Math.abs(k - 0.5) < 0.02 && (b.x !== -160 || b.y !== 0)) back = false;
+  } });
+  return { M, back: back && done === n };
 }

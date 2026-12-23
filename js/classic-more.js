@@ -177,7 +177,27 @@ USE.plan = (root, d, done) => {
 
 /* ---------- Timed practice paper ---------- */
 // A question with o has four options, the correct one first. It is worth one mark and is marked for the learner.
-const paperItems = (k) => k.map(([t, i]) => (t === 'full' ? { ...PAPER[i], s: PAPER[i].o ? [`${PAPER[i].o[0]}. ${PAPER[i].why}`] : PAPER[i].s } : { ...topicById(t).exam[i], t }));
+// A question with m has rows of [prompt, answer], and may have x with extra options. Each row is worth one mark and is marked for the learner.
+// A question may show code, a table, blocks, or a flowchart: { n: { id: [column, row, kind, text] }, e: [[from, to, label, route]] }.
+const rowsOf = (t) => { try { return t ? JSON.parse(t) : []; } catch (e) { return []; } };
+const matchOpts = (x) => [...new Set([...x.m.map((r) => r[1]), ...(x.x || [])])].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+const flowKinds = { end: (w) => `<rect x="${-w / 2}" y="-20" width="${w}" height="40" rx="20"/>`, box: (w) => `<rect x="${-w / 2}" y="-22" width="${w}" height="44"/>`, io: (w) => `<path d="M${-w / 2 + 14}-22H${w / 2}L${w / 2 - 14} 22H${-w / 2}z"/>`, ask: (w) => `<path d="M0-34 ${w / 2} 0 0 34 ${-w / 2} 0z"/>` };
+function flowView(f) {
+  const [W, H, B] = [190, 88, 164];
+  const at = Object.fromEntries(Object.entries(f.n).map(([k, [c, r, kind, t]]) => [k, { x: 130 + c * W, y: 34 + r * H, hh: kind === 'ask' ? 34 : kind === 'end' ? 20 : 22, kind, t }]));
+  const w = 60 + W * (1 + Math.max(...Object.values(f.n).map((v) => v[0]))) + (f.e.some((e) => e[3] === 'right') ? 30 : 0);
+  const tall = 68 + H * Math.max(...Object.values(f.n).map((v) => v[1]));
+  const lines = f.e.map(([a, b, label, way]) => {
+    const [p, q] = [at[a], at[b]];
+    let d;
+    let l = [p.x + 8, p.y + p.hh + 16];
+    if (way === 'left') { d = `M${p.x - B / 2} ${p.y}H26V${q.y}H${q.x - B / 2}`; l = [32, p.y - 10]; } else if (way === 'right') d = `M${p.x + B / 2} ${p.y}H${w - 18}V${q.y}H${q.x + B / 2}`; else if (p.y === q.y) { d = `M${p.x + B / 2} ${p.y}H${q.x - B / 2}`; l = [p.x + B / 2 - 6, p.y - 10]; } else d = `M${p.x} ${p.y + p.hh}V${q.y - q.hh}`;
+    return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#fa)"/>${label ? `<text x="${l[0]}" y="${l[1]}" font-size="15" fill="currentColor">${label}</text>` : ''}`;
+  }).join('');
+  const box = Object.values(at).map((n) => { const T = n.t.split('\n'); return `<g transform="translate(${n.x} ${n.y})"><g fill="var(--soft)" stroke="currentColor" stroke-width="2">${flowKinds[n.kind](B)}</g>${T.map((t, i) => `<text y="${5 + (i - (T.length - 1) / 2) * 17}" text-anchor="middle" font-size="15" fill="currentColor">${t.replace(/</g, '&lt;')}</text>`).join('')}</g>`; }).join('');
+  return h('div', { class: 'flowpic', html: `<svg viewBox="0 0 ${w} ${tall}" style="max-width:${w}px" role="img" aria-label="${f.alt}"><defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs>${lines}${box}</svg>` });
+}
+const paperItems = (k) => k.map(([t, i]) => (t === 'full' ? { ...PAPER[i], s: PAPER[i].o ? [`${PAPER[i].o[0]}. ${PAPER[i].why}`] : PAPER[i].m ? PAPER[i].m.map((r) => r.join(': ')) : PAPER[i].s } : { ...topicById(t).exam[i], t }));
 const hasPaper = typeof PAPER !== 'undefined';
 const paperMins = (LV.paper && LV.paper.mins) || 120;
 // The options move, but stay in the same places when the page is opened again.
@@ -196,12 +216,13 @@ const paperMarks = (its) => its.reduce((n, x) => n + x.s.length, 0);
 let paperClock;
 classicPages.paper = () => {
   clearInterval(paperClock);
+  if (store.s.paper && store.s.paper.keys[0][0] === 'full' && store.s.paper.v !== (LV.paper || {}).v) store.s.paper = null; // the questions have changed since
   const P = store.s.paper;
   if (P) return P.end ? paperResult(P) : paperSit(P);
   const all = hasPaper ? PAPER.map((_, i) => ['full', i]) : [];
   const full = paperMarks(paperItems(all));
   const begin = (keys, mins) => () => {
-    store.s.paper = { keys, mins: timed.checked ? mins : 0, start: Date.now(), ans: {}, got: {}, end: 0 };
+    store.s.paper = { v: (LV.paper || {}).v, keys, mins: timed.checked ? mins : 0, start: Date.now(), ans: {}, got: {}, end: 0 };
     store.save();
     route();
   };
@@ -223,7 +244,7 @@ classicPages.paper = () => {
     para('These papers were written for this site. They are not from an exam board, and a real paper may look different.', 'small'))];
 };
 function paperQuestion(x, i, ...rest) {
-  return h('li', {}, h('p', { html: rich(x.q).replace(/\n/g, '<br>') + ` <span class="pts">[${x.s.length}]</span>` }), x.code ? h('pre', { class: 'answer', html: codeLines(x.code, true) }) : '', x.blocks ? blockView(x.blocks) : '', x.table ? block({ table: x.table, plain: 1 }) : '', ...rest);
+  return h('li', {}, h('p', { html: rich(x.q).replace(/\n/g, '<br>') + ` <span class="pts">[${x.s.length}]</span>` }), x.code ? h('pre', { class: 'answer', html: codeLines(x.code, true) }) : '', x.blocks ? blockView(x.blocks) : '', x.flow ? flowView(x.flow) : '', x.table ? block({ table: x.table, plain: 1 }) : '', ...rest);
 }
 function paperTimer(P) {
   const clock = h('b', { role: 'timer' });
@@ -242,7 +263,7 @@ function paperSit(P) {
   const finish = btn('Finish and mark', () => {
     const blank = its.filter((_, i) => !(P.ans[i] || '').trim()).length;
     if (blank && !finish.sure) { finish.sure = true; finish.textContent = `${blank} not answered. Press again to finish`; return; }
-    its.forEach((x, i) => { if (x.o) P.got[i] = P.ans[i] === x.o[0] ? [0] : []; });
+    its.forEach((x, i) => { if (x.o) P.got[i] = P.ans[i] === x.o[0] ? [0] : []; if (x.m) { const v = rowsOf(P.ans[i]); P.got[i] = x.m.flatMap((r, k) => (v[k] === r[1] ? [k] : [])); } });
     P.end = Date.now();
     store.save();
     route();
@@ -251,6 +272,10 @@ function paperSit(P) {
   return [band('', h('h1', {}, P.keys[0][0] === 'full' ? 'Full paper' : 'Short paper'), h('p', { class: 'timer' }, clock, ` ${paperMarks(its)} marks`), over,
     ...paperList(its, (x, i) => {
       if (x.o) return paperQuestion(x, i, h('fieldset', { class: 'pick' }, h('legend', { class: 'sr' }, `Options for question ${i + 1}`), ...paperOpts(x, i).map((o) => h('label', {}, h('input', { type: 'radio', name: 'pq' + i, checked: P.ans[i] === o, onchange: () => { P.ans[i] = o; store.save(); } }), h('span', { html: rich(o) })))));
+      if (x.m) {
+        const v = rowsOf(P.ans[i]);
+        return paperQuestion(x, i, h('table', { class: 'plain match' }, h('tbody', {}, ...x.m.map(([t], k) => h('tr', {}, h('th', { scope: 'row', id: `pm${i}-${k}`, html: rich(t) }), h('td', {}, h('select', { 'aria-labelledby': `pm${i}-${k}`, onchange: (e) => { v[k] = e.target.value; P.ans[i] = v.some(Boolean) ? JSON.stringify(x.m.map((_, j) => v[j] || '')) : ''; store.save(); } }, h('option', { value: '' }, 'Choose'), ...matchOpts(x).map((o) => h('option', { value: o, selected: v[k] === o }, o)))))))));
+      }
       const ta = h('textarea', { rows: Math.min(9, x.s.length + 2), spellcheck: 'false', 'aria-label': `Your answer to question ${i + 1}`, oninput: () => { P.ans[i] = ta.value; store.save(); } });
       ta.value = P.ans[i] || '';
       return paperQuestion(x, i, ta);
@@ -276,8 +301,8 @@ function paperResult(P) {
     route();
   }, 'chip');
   show();
-  return [band('', h('h1', {}, 'Mark your paper'), para((its.some((x) => x.o) ? 'The multiple-choice questions are marked for you. For the rest, tick' : 'Tick') + ' each point your answer makes. Be as strict as an examiner would be.'),
-    ...paperList(its, (x, i) => paperQuestion(x, i, x.o && P.ans[i] ? h('p', { class: 'mine', html: rich(P.ans[i]) }) : h('p', { class: 'mine' }, (P.ans[i] || '').trim() || 'No answer'),
+  return [band('', h('h1', {}, 'Mark your paper'), para((its.some((x) => x.o || x.m) ? 'Questions with options are marked for you. For the rest, tick' : 'Tick') + ' each point your answer makes. Be as strict as an examiner would be.'),
+    ...paperList(its, (x, i) => x.m ? paperQuestion(x, i, h('table', { class: 'plain match' }, h('tbody', {}, ...x.m.map(([t, a], k) => { const v = rowsOf(P.ans[i])[k]; return h('tr', {}, h('th', { scope: 'row', html: rich(t) }), h('td', { class: v === a ? '' : 'low' }, v === a ? `${a} (correct)` : `${v || 'No answer'}. The answer is: ${a}`)); })))) : paperQuestion(x, i, x.o && P.ans[i] ? h('p', { class: 'mine', html: rich(P.ans[i]) }) : h('p', { class: 'mine' }, (P.ans[i] || '').trim() || 'No answer'),
       x.o ? h('p', { class: 'fb ' + (P.ans[i] === x.o[0] ? 'good' : 'hmm'), html: rich(P.ans[i] === x.o[0] ? `**Correct.** ${x.why}` : `**The answer is ${x.o[0]}.** ${x.why}`) }) :
       h('div', { class: 'scheme' }, ...x.s.map((t, k) => h('label', {}, h('input', { type: 'checkbox', checked: (P.got[i] || []).includes(k), onchange: (e) => {
         const g = new Set(P.got[i] || []);

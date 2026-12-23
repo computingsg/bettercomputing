@@ -9,5 +9,5 @@ window.LEVEL = {
     ['For learners who read slowly', ['Read the case aloud, and discuss the question before anyone opens the notes.', 'Let pairs share one device: one reads, the other presses, and then they swap.']],
   ],
   match: 'Numbers follow the MOE G1 Computing syllabus, first examined as K127 in 2027. The match and the mark schemes are ours, for planning. They have not been endorsed by any exam board, so please check them before a class relies on them.',
-  gaps: ['Practice in the examined software itself: Word, Excel, PowerPoint and Scratch. The interactives here teach the ideas, not every menu.', 'Recording and trimming sound, and putting a video together.', 'More than one version of each practice paper. A teacher should check the papers and their mark schemes.'],
+  gaps: ['Practice in the examined software itself: Word, Excel, PowerPoint and Scratch. The interactives here teach the ideas, not every menu.', 'Building a slide show from a storyboard, with transitions, timings, trimmed sound and video. The practical paper in the exam asks for this, so practise it in PowerPoint.', 'Drawing charts, sorting rows and linking text boxes in the practical paper. The specimen practical asks for these in Excel and Word.', 'More than one version of each practice paper. A teacher should check the papers and their mark schemes.'],
 };

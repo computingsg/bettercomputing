@@ -78,6 +78,7 @@ function examMark(x, work) {
 
 classicPages.practical = () => {
   clearInterval(paperClock);
+  if (store.s.prac && store.s.prac.v !== PRACTICAL.v) store.s.prac = null; // the tasks have changed since
   const P = store.s.prac;
   const all = examParts();
   const total = examTotal(all) + styleMarks();
@@ -86,7 +87,7 @@ classicPages.practical = () => {
     return [band('', h('h1', {}, 'Practical paper'), para(`${PRACTICAL.about} ${total} marks in ${PRACTICAL.mins} minutes.`), para('You can try your work as often as you like, but nobody tells you whether it is right until you finish. Then it is marked for you.'),
       h('ul', { class: 'pts-list' }, ...PRACTICAL.tasks.map((t) => h('li', {}, `${t.title}: ${examTotal(t.parts)} marks`)), PRACTICAL.style ? h('li', {}, `Coding style: ${styleMarks()} marks, which you give yourself at the end`) : ''),
       para(PRACTICAL.extra, 'small'), h('p', { class: 'row' }, timed, h('label', { for: 'timed' }, 'Use a timer')), h('p', { class: 'row' }, btn('Start the practical', () => {
-        store.s.prac = { mins: timed.checked ? PRACTICAL.mins : 0, start: Date.now(), end: 0, work: Object.fromEntries(all.map((x) => [x.id, EXAM[x.use].begin(x)])), res: null };
+        store.s.prac = { v: PRACTICAL.v, mins: timed.checked ? PRACTICAL.mins : 0, start: Date.now(), end: 0, work: Object.fromEntries(all.map((x) => [x.id, EXAM[x.use].begin(x)])), res: null };
         store.save();
         route();
       }, 'go'), h('a', { class: 'chip', href: '#paper' }, 'Written papers')))];

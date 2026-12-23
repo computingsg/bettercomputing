@@ -208,6 +208,8 @@ const DROPS = {
   court: '<path d="M-240-180h480v360h-480z" fill="#f4e3c3"/><path d="M-240 120h480v60h-480z" fill="#c98f58"/><path d="M-240 120h480" stroke="#8a5a2b" stroke-width="4"/>',
   sea: '<path d="M-240-180h480v360h-480z" fill="#8fd3df"/><path d="M-240 120q60-20 120 0t120 0 120 0 120 0v60h-480z" fill="#f0dca6"/>',
   rain: '<path d="M-240-180h480v360h-480z" fill="#c9d6e2"/><path d="M-240 140h480v40h-480z" fill="#8d9aa8"/>',
+  win: '<path d="M-240-180h480v360h-480z" fill="#d6efff"/><text y="14" text-anchor="middle" font-size="46" font-weight="700" fill="#14233b">You win</text>',
+  lose: '<path d="M-240-180h480v360h-480z" fill="#e4dbf5"/><text y="14" text-anchor="middle" font-size="46" font-weight="700" fill="#14233b">You lose</text>',
   room: '<path d="M-240-180h480v360h-480z" fill="#fff3df"/><path d="M-240 110h480v70h-480z" fill="#d9b98a"/>',
   maze: '<path d="M-240-180h480v360h-480z" fill="#dfe8dc"/>',
   stagehall: '<path d="M-240-180h480v360h-480z" fill="#7d2331"/><path d="M-240 110h480v70h-480z" fill="#b7783a"/>',

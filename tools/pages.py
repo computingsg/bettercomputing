@@ -25,7 +25,7 @@ SHARE = {
     'g1': ('Better G1 Computing', 'Make games, fix a tailor\'s computer and open up the things you use every day. For Secondary 3 and 4.', 'Kaya lays out the scenes of a sea turtle game'),
     'g2': ('Better G2 Computing', 'Program games, lights and small machines that help real people. For Secondary 3 and 4.', 'Kaya wires up a small windmill'),
     'g3': ('Better G3 Computing', 'Python, algorithms, networks and AI, through real cases and ten Singapore places. For Secondary 3 and 4.', 'Kaya plans a program with cards and string'),
-    'tasks': ('Independent tasks', 'One task for each level, done alone, with real files and a marking guide for teachers.', 'Kaya and three friends build a train track at sunrise'),
+    'tasks': ('Independent tasks', 'One task for each level, done alone, with real files and a marking guide for teachers.', 'Kaya works alone at a library table in the late afternoon'),
     'python': ('Python from zero', 'Learn Python from the very beginning, one small idea at a time.', 'Kaya and three friends build a train track at sunrise'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
 }
@@ -72,7 +72,7 @@ def share(key):
     up = '' if key == 'home' else '../'
     url = SITE + ('' if key == 'home' else key + '/')
     tags = [('og:type', 'website'), ('og:site_name', 'Better Computing'), ('og:title', title), ('og:description', line), ('og:url', url),
-            ('og:image', f'{SITE}img/share-{art}.jpg'), ('og:image:type', 'image/jpeg'), ('og:image:width', '1200'), ('og:image:height', '630'), ('og:image:alt', alt)]
+            ('og:image', f'{SITE}img/share-{key}.jpg'), ('og:image:type', 'image/jpeg'), ('og:image:width', '1200'), ('og:image:height', '630'), ('og:image:alt', alt)]
     return '\n'.join([
         '<!-- share: written by tools/pages.py -->',
         *(f'<meta property="{k}" content="{v}">' for k, v in tags),

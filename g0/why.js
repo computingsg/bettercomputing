@@ -72,7 +72,7 @@ const whyPage = () => [
       ['h2-design', '../h2/#topic-design', 'A charity', 'has three addresses for one volunteer, and only one is right.'],
     ].map(([pic, to, who, what]) => h('li', {}, h('a', { href: to }, h('img', { src: `../img/c-${pic}.jpg`, alt: '', loading: 'lazy', width: 1280, height: 853 }), h('b', {}, who), h('span', {}, what))))),
     h('h3', {}, 'It belongs to general education'),
-    para('MOE wants [all students](https://www.moe.gov.sg/news/parliamentary-replies/20260910-offering-computing-in-secondary-schools-and-providing-institutional-support-and-dedicated-curriculum-and-pedagogical-resources) to have basic digital and AI literacy. Computing itself is a subject that you can choose from Secondary 3. G0 is our own course, not an MOE syllabus, and it fits between the two.'),
+    para('[MOE aims to equip all students with foundational digital and AI literacy, and has no plans to introduce Computing as a standalone subject before upper secondary level.](https://www.moe.gov.sg/news/parliamentary-replies/20260910-offering-computing-in-secondary-schools-and-providing-institutional-support-and-dedicated-curriculum-and-pedagogical-resources) G0 Computing bridges this gap. It is our own course, not an MOE syllabus.'),
     h('ol', { class: 'w-steps' }, ...[
       ['For every student', 'Digital and AI literacy', 'Through school subjects, and programmes such as Code for Fun'],
       ['For anyone who is curious', 'G0 Computing', 'In lower secondary, two years to try things before you choose', 1],

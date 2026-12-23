@@ -143,7 +143,9 @@ USE.probe = (root, d, done) => {
 
 /* ---------- Choose a set of parts or rules, then see what happens. d: { rows: [{ n, o: [[name, cost], ..] }], events: [[time, test(choice), good, bad]], good, budget?, run?, again? } ---------- */
 USE.kit = (root, d, done, id) => {
-  const pickd = d.rows.map(() => 0);
+  // Every second row is shown in reverse, so that the working choice has no usual place. Each row starts on the choice shown first.
+  const pickd = d.rows.map((r, i) => (i % 2 ? r.o.length - 1 : 0));
+  const inRow = (r, i) => (i % 2 ? r.o.map((o, k) => [o, k]).reverse() : r.o.map((o, k) => [o, k]));
   const fb = feedback();
   const cost = h('p', { class: 'mark', role: 'status', hidden: !d.budget });
   const out = h('ol', { class: 'nightlog', role: 'status' });
@@ -151,7 +153,7 @@ USE.kit = (root, d, done, id) => {
   // The budget is in dollars, unless d.unit names something else, such as "seconds".
   const much = (n) => (d.unit ? `${n} ${d.unit}` : `$${n}`);
   const say = () => { if (d.budget) cost.textContent = `${d.unit ? 'Total' : 'Cost'}: ${d.unit ? total() : much(total())} of ${much(d.budget)}`; };
-  const form = h('div', { class: 'kit' }, ...d.rows.map((r, i) => h('label', { for: `k-${id}-${i}` }, h('b', {}, r.n), h('select', { id: `k-${id}-${i}`, onchange: (e) => { pickd[i] = +e.target.value; say(); fb.clear(); } }, ...r.o.map((o, k) => h('option', { value: k }, d.budget ? `${o[0]}, ${much(o[1])}` : o))))));
+  const form = h('div', { class: 'kit' }, ...d.rows.map((r, i) => h('label', { for: `k-${id}-${i}` }, h('b', {}, r.n), h('select', { id: `k-${id}-${i}`, onchange: (e) => { pickd[i] = +e.target.value; say(); fb.clear(); } }, ...inRow(r, i).map(([o, k]) => h('option', { value: k }, d.budget ? `${o[0]}, ${much(o[1])}` : o))))));
   const go = () => {
     out.replaceChildren();
     if (d.budget && total() > d.budget) return fb.hmm(`That is ${much(total() - d.budget)} over. ${d.over || 'Which part is better than the job needs?'}`);
@@ -179,7 +181,7 @@ USE.shift = (root, d, done) => {
     bar.replaceChildren(h('b', {}, `${d.meter}: ${m} out of 10`), h('div', { 'aria-hidden': 'true' }, h('i', { style: `width:${m * 10}%` })));
     const e = d.events[i];
     if (e) {
-      now.replaceChildren(h('p', { class: 'ask', html: rich(`**${e.at}.** ${e.t}`) }), h('div', { class: 'turns' }, ...e.o.map((o) => btn(o[0], () => choose(e, o), 'chip'))));
+      now.replaceChildren(h('p', { class: 'ask', html: rich(`**${e.at}.** ${e.t}`) }), h('div', { class: 'turns' }, ...shuffle(e.o).map((o) => btn(o[0], () => choose(e, o), 'chip'))));
       return;
     }
     now.replaceChildren(btn('Play it again', () => { i = 0; m = d.start; log.replaceChildren(); fb.clear(); draw(); }, 'quiet'));

@@ -46,13 +46,14 @@ const EXAM = {
     ui: (root, x, work, save) => USE.web(root, { ...x.d, goals: [], work, save }, () => {}, 'exam'),
     facts: (x, work) => { const t = work.src || x.d.start; return [new DOMParser().parseFromString(t, 'text/html'), t.toLowerCase().replace(/\s+/g, ' ')]; },
   },
+  // The options are turned by a different amount in each field, so that the answer has no usual place.
   // Choices and short answers. d.fields: [{ q, opts or unit, a, why }]. Each field carries its own marks.
   fields: {
     begin: () => ({ v: {} }),
     ui: (root, x, work, save) => root.append(h('ol', { class: 'fields' }, ...x.d.fields.map((f, i) => {
       const id = `xf-${x.id}-${i}`;
       const set = (e) => { work.v[i] = e.target.value; save(); };
-      const box = f.opts ? h('select', { id, onchange: set }, h('option', { value: '' }, 'Choose'), ...f.opts.map((o) => h('option', { value: o, selected: work.v[i] === o }, o))) : h('input', { id, type: 'text', autocomplete: 'off', autocapitalize: 'off', value: work.v[i] || '', oninput: set });
+      const box = f.opts ? h('select', { id, onchange: set }, h('option', { value: '' }, 'Choose'), ...f.opts.map((_, k) => f.opts[(k + i * 3 + 2) % f.opts.length]).map((o) => h('option', { value: o, selected: work.v[i] === o }, o))) : h('input', { id, type: 'text', autocomplete: 'off', autocapitalize: 'off', value: work.v[i] || '', oninput: set });
       return h('li', {}, h('label', { for: id, html: rich(f.q) + ` <span class="pts">[${f.m}]</span>` }), h('span', { class: 'row' }, box, f.unit || ''));
     }))),
     facts: (x, work) => [work.v],

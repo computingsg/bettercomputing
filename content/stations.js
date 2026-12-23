@@ -18,7 +18,7 @@ const STATIONS = [
     [37, 77, 'Two layers', 'Condensed milk sinks because it is denser. Uncle adds it first, so stirring lifts it through the drink. **Order matters.**'],
     [55, 78, 'Peng', '"Peng" means iced. It changes one thing and leaves the rest alone. Programmers love words like that: they call them **parameters**.'],
   ],
-  guess: { q: 'Uncle\'s ordering language has about 10 key words. How many different drinks can they describe?', options: ['About 10', 'About 30', 'More than 100'], a: 2, why: 'Words combine, so the choices multiply. Build a few orders and see.' },
+  guess: { q: 'Uncle\'s ordering language has about 10 key words. How many different drinks can they describe?', options: ['About 10', 'About 30', 'Over 100'], a: 2, why: 'Words combine, so the choices multiply. Build a few orders and see.' },
   play: { sim: 'kopi', title: 'Speak uncle\'s language', intro: 'Hokkien, Malay and English share one short sentence here. "O" is Hokkien for black, "kosong" is Malay for empty. Take three orders.' },
   explain: [
     '**Break it up.** Uncle never memorised 132 recipes. He knows a few small choices: base, milk, sugar, strength, ice. Splitting a big problem into small ones is **decomposition**.',
@@ -102,7 +102,7 @@ const STATIONS = [
     [94, 38, 'Falling apart', 'Colours become numbers, and numbers become 1s and 0s. Nothing else can live inside a chip.'],
     [70, 84, 'A blank tile', 'Tiles like these were often made in Europe and Japan and loved here by Peranakan families. Patterns travel, just as data does.'],
   ],
-  guess: { q: 'A tile picture is 16 by 16 pixels, using 4 colours. How many bits does the fewest-bits version need?', options: ['512 bits, no way around it', 'It depends on the pattern'], a: 1, why: 'A pattern with symmetry can be stored in much less. Paint and see.' },
+  guess: { q: 'A tile picture is 16 by 16 pixels, using 4 colours. How many bits does the fewest-bits version need?', options: ['512 bits, for every pattern', 'It depends on the pattern'], a: 1, why: 'A pattern with symmetry can be stored in much less. Paint and see.' },
   play: { sim: 'tile', title: 'Design a tile', intro: 'Paint one corner. The computer builds the rest using symmetry, and shows you the exact bits it stores.' },
   explain: [
     '**Bits.** One bit is one yes or no. Two bits give 4 patterns, enough for 4 glazes. Eight bits give 256.',
@@ -144,7 +144,7 @@ const STATIONS = [
     [63, 18, 'The storeroom: storage', 'Your photos and apps rest here even when the power is off. Huge, and much slower to reach than the counter.'],
     [82, 38, 'The runner: the bus', 'The **bus** carries data between chef, counter and storeroom. If the counter is too small, the runner never stops running. That is often why an old phone feels slow.'],
   ],
-  guess: { q: 'What does a phone\'s chef understand?', options: ['Whole apps, such as "play my song"', 'Only tiny orders, such as "add these two"'], a: 1, why: 'Every app is broken into tiny orders. Cook a few yourself.' },
+  guess: { q: 'What does a phone\'s chef understand?', options: ['Whole instructions, such as "play my song"', 'Only tiny orders, such as "add these two"'], a: 1, why: 'Every app is broken into tiny orders. Cook a few yourself.' },
   play: { sim: 'cpu', title: 'Be the chef', intro: 'Eight trays hold orders and prices. Press Step to fetch an order, decode it and execute it. Run the whole thing once, then you will get a challenge.' },
   explain: [
     '**Orders and food share the same trays.** Programs and data live in the same memory. That idea, from the 1940s, still runs nearly every computer.',
@@ -279,7 +279,7 @@ const STATIONS = [
     [12, 35, 'Driverless trains', 'Software keeps safe gaps between trains. It must be right every second, so it is tested far more than an ordinary app.'],
     [27, 17, 'The bus above', 'Another network with other rules. A journey planner joins several graphs into one.'],
   ],
-  guess: { q: 'What makes a route "the best"?', options: ['The shortest distance', 'It depends on who is travelling'], a: 1, why: 'A computer can only find the best once you say what to count.' },
+  guess: { q: 'What makes a route "the best"?', options: ['It is the one with the shortest distance', 'It depends on who is travelling'], a: 1, why: 'A computer can only find the best once you say what to count.' },
   play: { sim: 'route', title: 'Plan three journeys', intro: 'Tap stations one by one to draw a route. The numbers are minutes between stations.' },
   explain: [
     '**Models.** A model keeps what matters for one purpose. The train map is useless for walking and perfect for changing trains.',
@@ -372,7 +372,7 @@ const STATIONS = [
     [59, 82, 'The hidden tank', 'Detention tanks hold rainwater for a while and let it out later. A **buffer**, like the one that keeps a video playing when the network hiccups.'],
     [66, 29, 'Kaya\'s board', 'A pocket-sized microcontroller can read a sensor and switch a light. You can build a small canal in a baking tray.'],
   ],
-  guess: { q: 'You set the gate to open at 40% and close at 40%. What happens?', options: ['Perfect control', 'The gate goes mad'], a: 1, why: 'Watch what one number does to a poor motor.' },
+  guess: { q: 'You set the gate to open at 40% and close at 40%. What happens?', options: ['It holds the water at exactly 40%', 'It opens and closes non-stop'], a: 1, why: 'Watch what one number does to a poor motor.' },
   play: { sim: 'canal', title: 'Guard the canal', intro: 'You choose when the gate opens and when it closes. Keep the streets dry **and** move the gate 4 times or fewer.' },
   explain: [
     '**Sense, decide, act, repeat.** This loop runs air conditioners, lifts, drones and your own body when you shiver.',
@@ -421,7 +421,7 @@ const STATIONS = [
     [31, 67, 'The odd one out', 'One in the ripe basket is clearly green. The machine did not feel unsure. It never does unless we build that in.'],
     [58, 41, 'The scales', 'The machine only knows what it can measure. Such measurements are called **features**. It has no nose and no ears.'],
   ],
-  guess: { q: 'How does the machine decide that a durian is ripe?', options: ['It follows a rule a programmer wrote', 'It finds the most similar durians it has seen'], a: 1, why: 'Similar in what way? That is where the trouble starts.' },
+  guess: { q: 'How does the machine decide that a durian is ripe?', options: ['It follows rules about colour and smell in its code', 'It finds the most similar durians it has seen'], a: 1, why: 'Similar in what way? That is where the trouble starts.' },
   play: { sim: 'durian', title: 'Train the durian machine', intro: 'Each mark is a durian that Auntie Mei has labelled. The machine asks the nearest neighbours to vote.' },
   explain: [
     '**Rules or examples.** Ordinary programs follow rules that people write. Machine learning finds a pattern in examples. Both make mistakes, of different kinds.',

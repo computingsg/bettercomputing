@@ -93,7 +93,7 @@ W.match = (root, d, done, sid) => {
 W.guess = (root, d) => {
   const out = h('p', { class: 'guess-out', role: 'status' });
   const row = h('div', { class: 'row' });
-  d.options.forEach((o, i) => {
+  shuffle(d.options.map((o, i) => [o, i])).forEach(([o, i]) => {
     const b = btn(o, () => {
       row.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
       out.textContent = i === d.a ? 'Good instinct. ' + d.why : 'Many people think so. ' + d.why;

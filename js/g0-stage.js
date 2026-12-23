@@ -52,9 +52,9 @@ USE.humline = (root, d, done) => {
   const blame = (k) => {
     const g = now();
     pick = k;
-    if (k === g.bad && !(heard[k] === true && (k === 0 || heard[k - 1] === false))) return t.fb.hmm('You may be right, but can you prove it? You need two listens: clean just **before** this part, and a hum just **after** it.'.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'));
+    if (k === g.bad && !(heard[k] === true && (k === 0 || heard[k - 1] === false))) return t.fb.hmm('How do you know? Listen in two places: just **before** this part, where it should be clean, and just **after** it, where it should hum.'.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'));
     if (k === g.bad && g.max && n > g.max) return t.fb.hmm(`That is the part, but you listened ${n} times. Start again, and try it with ${g.max}. Where should the first listen be?`);
-    if (k !== g.bad) return t.fb.hmm(heard[k] === false ? 'After this part, the sound is still clean. So this one does not add the hum.' : heard[k - 1] ? 'The hum is already there **before** this part. It only passes it on.'.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') : 'What do the headphones say? Listen just before this part, and just after it.');
+    if (k !== g.bad) return t.fb.hmm(heard[k] === false ? 'After this part, the sound is still clean. So this one does not add the hum.' : heard[k - 1] ? 'The hum is already there **before** this part. It only passes it on.'.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') : 'What did you hear just before this part, and just after it?');
     if (t.check()) { heard = {}; n = 0; draw(); }
     return null;
   };
@@ -111,15 +111,15 @@ USE.dance12 = (root, d, done, id) => {
     info.replaceChildren(meterRow([['Different directions', ways], ['Different distances', far], ['Different moments', S[2] ? 1 : 12]]));
   };
   const t = tasks(root, [
-    { q: 'Leave the words as they are: "Step to the right, a bit, when you are ready." Press the button, and watch.', ok: () => ran === '000', hint: 'Set all three back to the first choice, and press the button.', why: 'Everybody did what Inez said. "Right" depends on where you are looking, "a bit" on how you feel, and "ready" on who you are.' },
-    { q: 'Now all twelve should move in the **same direction**. Change **only one** of the three.', ok: () => ran === '100', hint: 'Your right is not my right, if I stand facing you. Which words mean the same for everybody in the room?', why: 'The windows are in the same place for everybody. Now one bit is exact, and the other two are still a muddle.' },
-    { q: 'Make the sentence so exact that all twelve move **as one**.', ok: () => ran === '111', hint: 'Look at the numbers under the picture. Every one of them should be 1.', why: 'One direction, one distance, one moment. A stranger could dance this now, or a robot.' },
+    { q: 'Keep the words that Inez used: "Step to the right, a bit, when you are ready." Press the button, and watch.', ok: () => ran === '000', hint: 'Set all three back to the first choice, and press the button.', why: 'Everybody followed the instruction, but they understood it differently. "Right", "a bit" and "when you are ready" can mean different things to different people.' },
+    { q: 'Now all twelve should move in the **same direction**. Change **only one** of the three.', ok: () => ran === '100', hint: 'Two people who face each other have their right hands on different sides. Which words mean the same for everybody in the room?', why: 'The windows are in the same place for everybody. But the dancers still move by different distances, and at different times.' },
+    { q: 'Now make all three parts exact, so that all twelve move **together**.', ok: () => ran === '111', hint: 'Look at the numbers under the picture. Every one of them should be 1.', why: 'Now everybody knows the direction, the distance and the time, so they all do the same.' },
   ], done, d.end);
   const go = () => {
     cancelAnimationFrame(raf);
     say_();
     ran = S.join('');
-    const end = () => { if (!t.check(true) && t.n() < 3) t.fb.hmm(t.n() === 1 && ran !== '000' ? 'Look at "Different directions". It should be 1, and you may change only one of the three.' : t.n() === 2 ? 'Not yet as one. Which number below the picture is larger than 1?' : 'This task needs the words as Inez said them.'); };
+    const end = () => { if (!t.check(true) && t.n() < 3) t.fb.hmm(t.n() === 1 && ran !== '000' ? 'Look at "Different directions". It should be 1, and you may change only one of the three.' : t.n() === 2 ? 'They do not move together yet. Which number below the picture is larger than 1?' : 'This task needs the words as Inez said them.'); };
     if (still()) { draw(3); return end(); }
     const t0 = performance.now();
     const step = (now) => { if (!c.isConnected) return; const s = (now - t0) / 700; draw(s); if (s < 2.5) raf = requestAnimationFrame(step); else end(); };
@@ -131,7 +131,7 @@ USE.dance12 = (root, d, done, id) => {
 };
 
 /* ---------- Signal lamps, seen by two people, and then with a broken lamp. ---------- */
-const CUES = ['Nothing yet', 'Stand by', 'Go'];
+const CUES = ['Nothing yet', 'Get ready', 'Go'];
 USE.cuecode = (root, d, done) => {
   let his = false;
   let seen = false;
@@ -146,9 +146,9 @@ USE.cuecode = (root, d, done) => {
   const acts = h('p', { class: 'row' });
   const out = h('div', { role: 'status' });
   const t = tasks(root, [
-    { q: 'Here is the old box, once for each message. Look at it with **Jun Kai\'s eyes**. Then say which two messages look the same to him.', ok: () => seen && same === 2, hint: 'Press "See it as Jun Kai does", and compare the three boxes.', why: '"Stand by" and "go" are both a dull yellow for him. One tells him to wait, and the other to walk on to a stage.' },
-    { q: 'Mr Tay puts in **two white lamps**. Tap the lamps to choose a pattern for each message, so that no two messages look the same.', ok: () => tested && !clash(), hint: 'You have four patterns: both off, only the left, only the right, and both on.', why: 'Now the message is in the **pattern**, and nobody needs to see a colour.' },
-    { q: 'Lamps break. If one of the two goes dark, somebody might read "go" when Kaya means something else. Choose the patterns so that a broken lamp can **never** turn another message into "go".', ok: () => tested && !clash() && !danger(), hint: 'A broken lamp can only switch something **off**. Which pattern can never appear by accident, because it needs both lamps?', why: 'A broken lamp may now make somebody wait too long. It cannot send anybody on to the stage too early. Engineers call this **fail-safe**.' },
+    { q: 'This is the old box, with one colour for each message. Look at it as **Jun Kai** sees it. Which two messages look the same to him?', ok: () => seen && same === 2, hint: 'Press "See it as Jun Kai does", and compare the three boxes.', why: '"Get ready" and "go" both look dull yellow to him. So he cannot tell if he should wait or walk on.' },
+    { q: 'Mr Tay puts in **two white lamps**. Tap the lamps to choose a pattern for each message, so that no two messages look the same.', ok: () => tested && !clash(), hint: 'You have four patterns: both off, only the left, only the right, and both on.', why: 'Now each message has its own **pattern**, so nobody has to see the colours.' },
+    { q: 'A lamp can break during the show. Then somebody might read "go" when Kaya means something else. Choose the patterns so that one broken lamp can **never** turn another message into "go".', ok: () => tested && !clash() && !danger(), hint: 'A broken lamp is always **off**. Which pattern can you see only when both lamps work?', why: 'If a lamp breaks now, somebody may wait too long, but nobody walks on too early. Engineers call this **fail-safe**: when something breaks, people are still safe.' },
   ], done, d.end);
   const lamp = (cls, on, m, k) => (m === undefined ? h('i', { class: 'siglamp ' + cls }) : h('button', { type: 'button', class: 'siglamp white' + (on ? ' on' : ''), 'aria-pressed': String(!!on), 'aria-label': `${CUES[m]}: ${k ? 'right' : 'left'} lamp`, disabled: t.n() > 2, onclick: () => { code[m][k] = on ? 0 : 1; tested = false; t.fb.clear(); out.replaceChildren(); draw(); box.children[m].querySelectorAll('button')[k].focus({ preventScroll: true }); } }));
   const word = (x) => (x[0] && x[1] ? 'both on' : x[0] ? 'only left' : x[1] ? 'only right' : 'both off');
@@ -168,7 +168,7 @@ USE.cuecode = (root, d, done) => {
   const draw = () => {
     const old = t.n() === 0;
     box.replaceChildren(...CUES.map((n, m) => h('div', {}, h('div', { class: 'cuecase' }, ...(old ? [lamp(m === 1 ? (his ? 'h1' : 'red') : ''), lamp(m === 2 ? (his ? 'h2' : 'green') : '')].slice(m === 1 ? 0 : m === 2 ? 1 : 0, m === 1 ? 1 : m === 2 ? 2 : 1) : [0, 1].map((k) => lamp('white', code[m][k], m, k)))), h('b', {}, n))));
-    acts.replaceChildren(...(old ? [btn(his ? 'See it as Kaya does' : 'See it as Jun Kai does', () => { his = !his; seen = true; draw(); }, 'chip'), ...[['Nothing yet and stand by', 0], ['Nothing yet and go', 1], ['Stand by and go', 2]].map(([x, k]) => btn(x, () => { same = k; if (!seen) return t.fb.hmm('Look at the boxes with his eyes first.'); t.check(); draw(); return null; }, 'quiet'))] : [btn(t.n() === 2 ? 'Break the lamps, and test' : 'Test the box', test, 'go')]), t.hint);
+    acts.replaceChildren(...(old ? [btn(his ? 'See it as Kaya does' : 'See it as Jun Kai does', () => { his = !his; seen = true; draw(); }, 'chip'), ...[['Nothing yet and get ready', 0], ['Nothing yet and go', 1], ['Get ready and go', 2]].map(([x, k]) => btn(x, () => { same = k; if (!seen) return t.fb.hmm('First, look at the boxes as Jun Kai sees them.'); t.check(); draw(); return null; }, 'quiet'))] : [btn(t.n() === 2 ? 'Break the lamps, and test' : 'Test the box', test, 'go')]), t.hint);
   };
   draw();
   root.append(t.ask, box, acts, out, t.fb);
@@ -201,9 +201,9 @@ USE.facepiles = (root, d, done, id) => {
   const asker = h('input', { type: 'checkbox', id: `fp-${id}-ask`, onchange: (e) => { ask = e.target.checked; t.fb.clear(); draw(); } });
   const askRow = h('p', { hidden: true }, h('label', { for: asker.id }, asker, ' Ask a person: "Are these the same person?"'));
   const t = tasks(root, [
-    { q: 'All **three** photos of Inez should be in one pile, also the one in make-up. Move the slider until they are.', ok: () => whole(), hint: 'Let the album be more generous: photos may be further apart and still count as the same person.', why: 'Inez is together at last. And who else is in her pile? Her sister.' },
-    { q: 'Now no pile may **mix** two people.', ok: () => !mixed(), hint: 'Be stricter: only photos that are very close may share a pile.', why: 'Nobody is mixed up now. But Inez has become three different people.' },
-    { q: 'Is there a setting where every person has exactly **one** pile, and nobody is mixed in? Try it. If you find none, get help from a person.', ok: () => piles().length === 3 && !mixed(), hint: 'No place on the slider does both. Tick the box, so that the album may ask. Then stay strict, so that it never mixes people by itself.', why: 'The photo in make-up is closer to Iris than to Inez. No setting can repair that. A person who knows them can do it in two seconds.' },
+    { q: 'All **three** photos of Inez should be in one pile, including the one with stage make-up. Move the slider until they are.', ok: () => whole(), hint: 'Move the slider to the right. Then photos that are further apart still count as the same person.', why: 'All the photos of Inez are together now. But her sister Iris is in the same pile.' },
+    { q: 'Now no pile may **mix** two people.', ok: () => !mixed(), hint: 'Move the slider to the left. Then only very similar photos go into the same pile.', why: 'No pile mixes two people now. But the photos of Inez are in three different piles.' },
+    { q: 'Can you find a setting where every person has exactly **one** pile, and nobody is mixed in? If there is none, let the album ask a person.', ok: () => piles().length === 3 && !mixed(), hint: 'Tick the box, so that the album may ask. Then move the slider to the left, so that it does not mix people by itself.', why: 'The photo with make-up looks more like Iris than like Inez to the program. No setting can solve this, but somebody who knows them can.' },
   ], done, d.end);
   const draw = () => {
     show.textContent = near;

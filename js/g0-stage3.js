@@ -26,9 +26,9 @@ USE.moves = (root, d, done, id) => {
   let r = null;
   const fig = h('div', { class: 'fig', role: 'status' });
   const t = tasks(root, [
-    { q: 'At the first rehearsal, **one** team did everything, one job after another. Try it.', ok: () => r && r.teams === 1, hint: 'Leave every job with team 1, and press "Lights out".', why: '95 seconds. In the dark, that feels like a week. Somebody in the audience will begin to clap, or to cough.' },
-    { q: 'Now use **two** teams, and get it down to **55 seconds** or less.', ok: () => r && r.teams === 2 && r.total <= 55, hint: 'Share out the seconds as evenly as you can. The cloth goes where the sofa stood, and the boat goes where the wall stood, so each of them has to wait.', why: 'Two teams work at the same time. That is not quite half of 95, because the jobs cannot be cut into pieces.' },
-    { q: 'You may use up to **four** teams. How fast can it be? Find the shortest time, with **no more teams than you need**.', ok: () => r && r.total === 40 && r.teams === 3, hint: 'Try it with three teams first. Then ask whether a fourth one would help. Which job is waiting for which?', why: '40 seconds, with three teams. A fourth team would not help at all: the cloth must wait for the sofa, and the boat for the wall. Each of these pairs needs 40 seconds, however many people stand around.' },
+    { q: 'At the first rehearsal, **one** team did all five jobs, one after another. Test this plan.', ok: () => r && r.teams === 1, hint: 'Leave every job with team 1, and press "Lights out".', why: 'It takes 95 seconds. That is too long, because the audience gets restless after about 40.' },
+    { q: 'Now use **two** teams, and get it down to **55 seconds** or less.', ok: () => r && r.teams === 2 && r.total <= 55, hint: 'Give each team about the same number of seconds. The cloth has to wait for the sofa, and the boat has to wait for the wall.', why: 'Two teams can work at the same time. They need more than half of the 95 seconds, because the jobs have different lengths.' },
+    { q: 'You may use up to **four** teams. Find the shortest time, with **no more teams than you need**.', ok: () => r && r.total === 40 && r.teams === 3, hint: 'Try three teams first. Then test if a fourth team makes it faster. Which job has to wait for which?', why: 'It takes 40 seconds with three teams. A fourth team does not make it faster, because the cloth still has to wait for the sofa, and the boat for the wall.' },
   ], done, d.end);
   const COL = ['#1f7a72', '#c2572b', '#5b4bb3', '#8a6a12'];
   const draw = () => {
@@ -40,7 +40,7 @@ USE.moves = (root, d, done, id) => {
     r = darkPlan(T);
     draw();
     say_.textContent = `${r.total} seconds of darkness, with ${r.teams} ${r.teams === 1 ? 'team' : 'teams'}.`;
-    if (t.n() === 2 && r.total === 40 && r.teams === 4) return t.fb.hmm('40 seconds. Would it be slower with only three teams?');
+    if (t.n() === 2 && r.total === 40 && r.teams === 4) return t.fb.hmm('It takes 40 seconds. Would it take longer with only three teams?');
     return t.check();
   };
   draw();
@@ -60,18 +60,18 @@ USE.stream = (root, d, done, id) => {
   const out = h('output', {}, '0 s');
   const slide = h('input', { type: 'range', min: 0, max: 6, value: 0, id: `st-${id}`, oninput: (e) => { wait = +e.target.value; out.textContent = `${wait} s`; ran = null; t.fb.clear(); draw(); } });
   const t = tasks(root, [
-    { q: 'Show every piece **at once**, without waiting, in **sharp** quality. That is how it was this morning.', ok: () => ran && !low && wait === 0, hint: 'Set the wait to 0, leave the picture sharp, and press "Watch".', why: '8 of 12 pieces came too late. The screen had nothing to show, so it kept the old picture. It looks frozen.' },
-    { q: 'Nurul only wants to **watch**. Keep the picture sharp, and find the **shortest wait** at which nothing is missing.', ok: () => ran && !low && lost() === 0 && wait === 5, hint: 'The slowest piece is 5 seconds late. The screen must collect at least that much before it begins.', why: 'The screen collects 5 seconds in advance, and shows them while the next ones are on the way. Nurul sees everything 5 seconds later, and never notices.' },
-    { q: 'Now she wants to **talk** to Zul. With 5 seconds between question and answer, that is no fun. Get the wait down to **1 second**, with nothing missing.', ok: () => ran && low && lost() === 0 && wait === 1, hint: 'The pieces must become smaller, so that they travel faster. What could you give up?', why: 'A less sharp picture needs less data, and gets there sooner. Video calls do this all the time: rather a blurred face than one that stands still.' },
+    { q: 'Show every packet **at once**, without waiting, in **sharp** quality. This is how Zul set it up.', ok: () => ran && !low && wait === 0, hint: 'Set the wait to 0, leave the picture sharp, and press "Watch".', why: '8 of the 12 packets came too late. The screen had nothing new to show, so the picture froze.' },
+    { q: 'Nurul only wants to **watch** the show. Keep the picture sharp, and find the **shortest wait** at which no packet comes too late.', ok: () => ran && !low && lost() === 0 && wait === 5, hint: 'The slowest packet is 5 seconds late. How long must the screen wait before it starts?', why: 'The screen waits 5 seconds before it starts. After that, there is always a packet ready to show. Nurul sees everything 5 seconds later, and that is fine for a show.' },
+    { q: 'Now she wants to **talk** to Zul. If each answer takes 5 seconds, that is difficult. Get the wait down to **1 second**, with no packet too late.', ok: () => ran && low && lost() === 0 && wait === 1, hint: 'Smaller packets travel faster. Which setting would make them smaller?', why: 'A less sharp picture needs less data, so the packets arrive sooner. Many video calls do this when the connection is slow.' },
   ], done, d.end);
   const draw = () => {
-    row.setAttribute('aria-label', ran ? `${12 - lost()} of 12 pieces arrive in time` : 'Twelve pieces, not sent yet');
+    row.setAttribute('aria-label', ran ? `${12 - lost()} of 12 packets arrive in time` : 'Twelve packets, not sent yet');
     row.replaceChildren(...late().map((x, i) => h('div', { class: ran ? (x > wait ? 'no' : 'yes') : '' }, h('small', {}, String(i + 1)), h('i', { class: low ? 'low' : '' }), h('b', {}, ran ? (x > wait ? 'too late' : 'shown') : ''), h('small', {}, ran ? `+${x} s` : ''))));
     if (!ran) read.replaceChildren();
   };
-  const go = () => { ran = true; draw(); read.replaceChildren(meterRow([['Pieces shown', `${12 - lost()} of 12`], ['Behind the real hall', `${wait} s`], ['Picture', low ? 'less sharp' : 'sharp']])); t.check(); };
+  const go = () => { ran = true; draw(); read.replaceChildren(meterRow([['Packets shown', `${12 - lost()} of 12`], ['Behind the real hall', `${wait} s`], ['Picture', low ? 'less sharp' : 'sharp']])); t.check(); };
   draw();
-  root.append(t.ask, h('div', { class: 'kit' }, h('label', { for: `st-${id}` }, h('b', {}, 'Collect pieces first, for '), out, slide), pickBox(`sq-${id}`, 'Picture', ['Sharp: large pieces', 'Less sharp: small pieces'], 0, (v) => { low = v; ran = null; t.fb.clear(); draw(); })), h('p', { class: 'row' }, btn('Watch', go, 'go'), t.hint), row, read, t.fb);
+  root.append(t.ask, h('div', { class: 'kit' }, h('label', { for: `st-${id}` }, h('b', {}, 'Wait before the video starts: '), out, slide), pickBox(`sq-${id}`, 'Picture', ['Sharp: large packets', 'Less sharp: small packets'], 0, (v) => { low = v; ran = null; t.fb.clear(); draw(); })), h('p', { class: 'row' }, btn('Watch', go, 'go'), t.hint), row, read, t.fb);
 };
 
 /* ---------- The old sign over the door: it knows only the codes 32 to 90. ---------- */

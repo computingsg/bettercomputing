@@ -22,9 +22,9 @@ USE.soundwalk = (root, d, done, id) => {
   };
   const has = (f) => log.some((r) => f(r.s));
   const t = tasks(root, [
-    { q: 'Mdm Goh writes: "Your band is too loud **in my flat, at nine in the evening**." Take one reading that fits what she says.', ok: () => has((s) => s[0] === 2 && s[1] === 1 && !s[2] && !s[3]), hint: 'Where does she live, when does it bother her, and what is going on in the hall? Leave the hall windows open, as they always are.', why: '92, in her flat. The 231 on the stage is a much bigger number, but nobody sleeps on the stage. **Measure where the question is.**' },
-    { q: 'Is it the band, or the road? One reading cannot tell. Change **only one** thing, and measure again.', ok: () => has((s) => s[0] === 2 && s[1] === 1 && s[2]), hint: 'Stay in her flat, at 9 pm. What must be different, so that you hear what is there without the band?', why: '34 without the band, and 92 with it. Mdm Goh is right. At 5 pm the road alone would have been 84, and nobody would have noticed much.' },
-    { q: 'The band wants to go on playing at 9 pm. Find a way to bring her flat **below 50**.', ok: () => has((s) => s[0] === 2 && s[1] === 1 && !s[2] && s[3]), hint: 'The band plays, and it is 9 pm. What can the hall itself do?', why: '43. The band plays, and Mdm Goh hears little more than the road. But a hall with its windows shut gets hot.' },
+    { q: 'Mdm Goh writes: "Your band is too loud **in my flat, at nine in the evening**." Take one reading that checks what she says.', ok: () => has((s) => s[0] === 2 && s[1] === 1 && !s[2] && !s[3]), hint: 'Choose the place and the time from her letter, with the band playing. Leave the hall windows open, as they usually are.', why: 'The reading in her flat is 92. It is 231 on the stage, but that does not tell you what she hears. **Measure in the place that you want to know about.**' },
+    { q: 'Is it the band that is loud, or the road? Change **only one** thing, and measure again.', ok: () => has((s) => s[0] === 2 && s[1] === 1 && s[2]), hint: 'Stay in her flat, at 9 pm, with the windows as they are. Turn off the thing that you want to test.', why: 'It is 34 without the band, and 92 with it. So the band makes the difference, and Mdm Goh is right. At 5 pm, the road alone would give 84.' },
+    { q: 'The band wants to go on playing at 9 pm. Find a way to bring her flat **below 50**.', ok: () => has((s) => s[0] === 2 && s[1] === 1 && !s[2] && s[3]), hint: 'The band still plays, and it is still 9 pm. What can you change in the hall?', why: 'The reading is now 43, so she hears much less of the band. But with the windows closed, the hall gets hot.' },
   ], done, d.end);
   const box = (k, label, L) => pickBox(`sw-${id}-${k}`, label, L, S[k], (v) => { S[k] = v; t.fb.clear(); draw(); });
   const go = () => {
@@ -46,13 +46,13 @@ USE.tidy = (root, d, done) => {
   const avg = h('p', { class: 'mark', role: 'status' });
   const is = (...L) => out.size === L.length && L.every((i) => out.has(i));
   const t = tasks(root, [
-    { q: 'Leave out every reading that **does not measure the sound** in the flat. Keep all the others.', ok: () => is(3, 6), hint: 'Read the notes. A flat battery measures nothing, and a fall measures the floor. A loud drum is a sound, even if it is much louder than the rest.', why: '0 and 255 were never sounds in the flat. The 131 stays: it looks strange, but it really was that loud. **Strange is not the same as wrong.**' },
-    { q: 'How loud is it there **without** the band? Keep only the readings that can tell you.', ok: () => is(1, 2, 3, 4, 5, 6, 7, 8, 9, 10), hint: 'The band played from 8:05 to 8:50. Which readings lie outside that time?', why: 'Two readings, and their average is 39.5. With the band, it is 96. Two readings are not many. Tomorrow, somebody should start the meter earlier.' },
+    { q: 'Leave out every reading that **does not measure the sound** in the flat. Keep the others.', ok: () => is(3, 6), hint: 'Read the notes. With a flat battery, or when it falls, the meter does not measure the sound in the flat. A loud drum is a real sound.', why: 'The 0 and the 255 were not sounds in the flat, so you can leave them out. The 131 was a real sound, so it stays. **A reading is not wrong only because it looks strange.**' },
+    { q: 'How loud is it in the flat **without** the band? Keep only the readings that can tell you.', ok: () => is(1, 2, 3, 4, 5, 6, 7, 8, 9, 10), hint: 'The band played from 8:05 to 8:50. Which readings lie outside that time?', why: 'Two readings are left, and their average is 39.5. With the band, the average is 96. Two readings are not many, so it would be better to start measuring earlier next time.' },
   ], done, d.end);
   const draw = () => {
     chart.replaceChildren(...EVENING.map(([c, v], i) => h('button', { type: 'button', 'aria-pressed': String(!out.has(i)), 'aria-label': `${c}: ${v}, ${out.has(i) ? 'left out' : 'kept'}`, onclick: () => { out[out.has(i) ? 'delete' : 'add'](i); t.fb.clear(); draw(); chart.children[i].focus({ preventScroll: true }); } }, h('b', {}, String(v)), h('i', { style: `height:${Math.max(2, v / 255 * 130)}px` }), h('small', {}, c))));
     const L = EVENING.filter((_, i) => !out.has(i)).map((x) => x[1]);
-    avg.textContent = L.length ? `Kept: ${L.length} of 12. Average: ${+(L.reduce((a, b) => a + b, 0) / L.length).toFixed(1)}.` : 'You have left out everything.';
+    avg.textContent = L.length ? `Kept: ${L.length} of 12. Average: ${+(L.reduce((a, b) => a + b, 0) / L.length).toFixed(1)}.` : 'You have left out all the readings. Put some back.';
   };
   draw();
   root.append(t.ask, chart, avg, h('p', { class: 'row' }, btn('Check my readings', () => t.check(), 'go'), t.hint, btn('Keep all of them again', () => { out.clear(); t.fb.clear(); draw(); }, 'quiet')), t.fb);
@@ -85,9 +85,9 @@ USE.moonlight = (root, d, done, id) => {
   };
   const isMoon = () => v[2] >= 120 && v[2] > v[1] + 15 && v[1] >= v[0] && v[0] <= 110;
   const t = tasks(root, [
-    { q: 'All three lamps are on full. Inez says that it looks like a car park. Turn it into **moonlight**: dark enough for a night, and cool rather than warm.', ok: () => { if (!isMoon()) return false; moon = v.slice(); return true; }, hint: 'Moonlight on a stage is mostly blue, with some green, and very little red. Keep blue above 120, and red below 110.', why: 'Real moonlight is not blue at all. On a stage, blue and dim has meant "night" for so long that everybody believes it.' },
-    { q: 'A cloud passes. Make it **half as bright**, without changing the colour.', ok: () => v.every((x, k) => Math.abs(x - moon[k] / 2) <= 8), hint: () => '', why: 'Half of each number. If you take the same amount from all three, the small ones reach 0 first, and the colour changes.' },
-    { q: 'Morning. The sun comes up behind the boat. Make the light **yellow or orange**. There is no yellow lamp.', ok: () => v[0] >= 200 && v[1] >= 90 && v[1] <= v[0] && v[2] <= 90, hint: 'Yellow is red light and green light together. For orange, use less green. Blue stays low.', why: 'Red light plus green light gives yellow. Paint does not work like this, but light does, and so does the screen in front of you.' },
+    { q: 'All three lamps are on full, so the stage is bright white. Change it to **moonlight**: darker, and more blue than red.', ok: () => { if (!isMoon()) return false; moon = v.slice(); return true; }, hint: 'Moonlight on a stage is mostly blue, with some green, and very little red. Keep blue above 120, and red below 110.', why: 'Real moonlight is not blue. But many shows and films use dim blue light for night scenes, so people understand it.' },
+    { q: 'A cloud passes. Make it **half as bright**, without changing the colour.', ok: () => v.every((x, k) => Math.abs(x - moon[k] / 2) <= 8), hint: () => '', why: 'Each number is half of what it was. If you take the same amount away from all three, the colour changes.' },
+    { q: 'Now the sun comes up behind the boat. Make the light **yellow or orange**. There is no yellow lamp.', ok: () => v[0] >= 200 && v[1] >= 90 && v[1] <= v[0] && v[2] <= 90, hint: 'Yellow is red light and green light together. For orange, use less green. Blue stays low.', why: 'Red light and green light together look yellow. Screens mix light in this way too. Paint mixes differently.' },
   ], done, d.end);
   const check = () => { if (t.n() === 1 && !v.every((x, k) => Math.abs(x - moon[k] / 2) <= 8)) return t.fb.hmm(`Your moon was ${moon.join(', ')}. Halve each of the three numbers. About right is good enough.`); return t.check(); };
   const bars = ['Red', 'Green', 'Blue'].map((n, k) => h('label', { for: `mn-${id}-${k}` }, h('b', {}, n + ' '), outs[k], h('input', { type: 'range', min: 0, max: 255, value: v[k], id: `mn-${id}-${k}`, oninput: (e) => { v[k] = +e.target.value; t.fb.clear(); draw(); } })));
@@ -135,9 +135,9 @@ USE.interval = (root, d, done, id) => {
   const out = h('div', { role: 'status' });
   const fig = h('div', { class: 'fig' });
   const t = tasks(root, [
-    { q: 'Jun Kai\'s first plan: **one** counter, and **one** tray ready when the bell rings. Ring the bell.', ok: () => r && S[0] === 1 && S[1] === 1, hint: 'Leave both at 1, and press "Ring the bell".', why: 'Half of the people go back hungry. There were puffs enough at first, and only one pair of hands. The **counter** held everything up.' },
-    { q: 'Now try **three** counters, and change nothing else.', ok: () => r && S[0] === 3 && S[1] === 1, hint: 'Three counters, one tray ready.', why: 'Three times the hands, and only 30 people more! Now they stand there with nothing to sell. The **oven** holds everything up. The narrow place has moved.' },
-    { q: 'Serve **all 300** in 15 minutes, with as few counters and as few trays as you can.', ok: () => r && r.served === 300 && S[0] === 2 && S[1] === 3, hint: () => '', why: 'Two counters and three trays. It takes both. If you widen only one of two narrow places, you wait at the other.' },
+    { q: 'Jun Kai\'s first plan has **one** counter, and **one** tray that is ready when the bell rings. Test it.', ok: () => r && S[0] === 1 && S[1] === 1, hint: 'Leave both at 1, and press "Ring the bell".', why: 'Half of the people get nothing. At first there were enough puffs, but one **counter** could not serve everybody in time.' },
+    { q: 'Now try **three** counters, and do not change anything else.', ok: () => r && S[0] === 3 && S[1] === 1, hint: 'Three counters, one tray ready.', why: 'There are three times as many counters, but only 30 more people get a puff. Now the counters have to wait for the **oven**.' },
+    { q: 'Serve **all 300** in 15 minutes, with as few counters and as few trays as you can.', ok: () => r && r.served === 300 && S[0] === 2 && S[1] === 3, hint: () => '', why: 'Two counters and three trays are enough. If you change only one of them, the other one still slows everything down.' },
   ], done, d.end);
   const draw = () => {
     fig.innerHTML = `<svg viewBox="0 0 640 220" role="img" aria-label="People served, minute by minute. After 15 minutes: ${r ? r.served : 0} of 300."><path d="M50 20H620" stroke="var(--line)" stroke-dasharray="6 6"/><text x="56" y="16" font-size="15">300 people</text><path d="M50 190H620" stroke="var(--line)" stroke-width="2"/>${r ? r.line.map((v, i) => `<rect x="${56 + i * 37.6}" y="${190 - v / 300 * 170}" width="28" height="${v / 300 * 170}" rx="3" fill="${v === 300 ? '#2f8f5b' : '#c2572b'}"/>`).join('') : ''}<text x="56" y="212" font-size="15">Minute 1</text><text x="612" y="212" font-size="15" text-anchor="end">Minute 15</text></svg>`;
@@ -146,7 +146,7 @@ USE.interval = (root, d, done, id) => {
     r = serve(...S);
     draw();
     out.replaceChildren(meterRow([['Served', `${r.served} of 300`], ['Minutes in which a counter had to wait for puffs', r.idle], ['Puffs left over', r.left]]));
-    if (t.n() === 2 && !(S[0] === 2 && S[1] === 3)) return t.fb.hmm(r.served === 300 ? 'Everybody has a puff. Could you do it with less?' : r.idle ? 'The counters are waiting for puffs. What would help there?' : 'There are puffs, but not enough hands. What would help there?');
+    if (t.n() === 2 && !(S[0] === 2 && S[1] === 3)) return t.fb.hmm(r.served === 300 ? 'Everybody gets a puff. Could you do it with fewer counters or trays?' : r.idle ? 'The counters are waiting for puffs. What would help?' : 'There are enough puffs, but the counters are too slow. What would help?');
     return t.check();
   };
   const box = (k, label, L, from) => pickBox(`iv-${id}-${k}`, label, L, S[k] - from, (v) => { S[k] = v + from; r = null; t.fb.clear(); draw(); out.replaceChildren(); });
@@ -174,8 +174,8 @@ USE.follow = (root, d, done, id) => {
   const L = () => [...on].sort((a, b) => a - b);
   const good = () => (res ? res.filter((n) => n === 'Inez').length : 0);
   const t = tasks(root, [
-    { q: 'Teach the spotlight with the four photos from the **first rehearsal**. Then test it on five moments of the dance.', ok: () => res && L().join() === '0,1,2,3', hint: 'Do not change the photos yet. Press "Teach it, and dance".', why: 'It should follow Inez, and it follows a **red jacket in the middle**. In all four photos she wore the jacket and stood in the middle. Nobody told the light that this did not matter.' },
-    { q: 'Choose **four** photos that teach it better, so that it follows Inez in all **5** moments.', ok: () => res && on.size === 4 && good() === 5, hint: 'What should stay the same in all the photos? Only what really belongs to Inez. Everything else should change from photo to photo.', why: 'The jacket and the place are now different in every photo, so they no longer count for much. What is left are her bun and her height. The program did not change. The examples did.' },
+    { q: 'Teach the spotlight with the four photos from the **first rehearsal**. Then test it on five moments of the dance.', ok: () => res && L().join() === '0,1,2,3', hint: 'Do not change the photos yet. Press "Teach it, and dance".', why: 'It should follow Inez, but it follows a dancer with a **red jacket in the middle**. In all four photos, Inez wore a red jacket and stood in the middle. The program learned that too.' },
+    { q: 'Choose **four** photos that teach it better, so that it follows Inez in all **5** moments.', ok: () => res && on.size === 4 && good() === 5, hint: 'Choose photos in which Inez wears different clothes and stands in different places. Then only her own features stay the same.', why: 'In these photos, the jacket and the place are different each time. So the program uses what stays the same: her bun and her height. You changed the examples, and not the program.' },
   ], done, d.end);
   const draw = () => {
     const S = L();

@@ -5,12 +5,12 @@
 const ACTS6 = [['Twelve dancers', 88, ['Inez', 'Dewi'], false], ['The band', 79, ['Ravi'], true], ['The boat', 61, ['Inez', 'Ravi'], true], ['Comedy', 52, ['Dewi'], false], ['Zul\'s song', 47, ['Zul'], false], ['Little lions, aged 7', 35, ['Eight children'], false]];
 const actTrouble = (o) => {
   const L = [];
-  if (o.indexOf(5) > 2) L.push([o.indexOf(5), 'The little ones should be on their way home by eight. They must be among the first three.']);
+  if (o.indexOf(5) > 2) L.push([o.indexOf(5), 'The little lions are 7 years old and must go home by eight, so they have to be one of the first three acts.']);
   for (let i = 1; i < o.length; i++) {
     const [a, b] = [ACTS6[o[i - 1]], ACTS6[o[i]]];
     const both = a[2].filter((x) => b[2].includes(x));
     if (both.length) L.push([i, `${both.join(' and ')} would have to be in two acts in a row, and must change clothes.`]);
-    if (a[3] && b[3]) L.push([i, 'Two big sets in a row: the crew cannot build that fast.']);
+    if (a[3] && b[3]) L.push([i, 'There are two big sets in a row. The crew does not have enough time to build the second one.']);
   }
   return L;
 };
@@ -23,9 +23,9 @@ USE.runorder = (root, d, done) => {
   const best = h('p', { class: 'small', role: 'status' });
   const byVotes = () => o.join() === '0,1,2,3,4,5';
   const t = tasks(root, [
-    { q: 'Method 1: **the vote decides.** Put the act with the most votes first, and look at what happens.', ok: () => byVotes(), hint: 'Press "Sort by votes".', why: 'One quick rule, and it looks fair. But Ravi has two acts in a row, the crew must build two big sets at once, and the seven-year-olds come on last, at a quarter to nine.' },
-    { q: 'Method 2: **look at the troubles.** Move the acts until there are **none** left.', ok: () => !actTrouble(o).length, hint: 'Begin with the little lions, near the top. Then keep the band and the boat apart, and put Zul or the comedy between acts that share a person.', why: 'This takes longer, and it works for the people who are on the stage. There is more than one good order.' },
-    { q: 'Method 3: **let the computer try every order**, and count the good ones.', ok: () => tried > 0, hint: 'Press "Try every order".', why: 'It tried 720 orders in no time, and **90** have no trouble. It never gets tired, and forgets none. With all nine acts there are 362,880 orders, and that still works. But with 20 acts, a computer that checks a million orders every second would need more than 70,000 years.' },
+    { q: 'Method 1: **use the vote.** Put the act with the most votes first, and look at what happens.', ok: () => byVotes(), hint: 'Press "Sort by votes".', why: 'This is quick, but it causes trouble. Ravi has two acts in a row, the crew has to build two big sets, and the seven-year-olds are on last.' },
+    { q: 'Method 2: **solve the problems.** Move the acts until there are **none** left.', ok: () => !actTrouble(o).length, hint: 'Begin with the little lions, near the top. Then keep the band and the boat apart, and put Zul or the comedy between acts that share a person.', why: 'This takes longer, but the order works for the performers and the crew. There is more than one good order.' },
+    { q: 'Method 3: **let the computer try every order**, and count the good ones.', ok: () => tried > 0, hint: 'Press "Try every order".', why: 'The computer tried all 720 orders, and **90** of them have no problems. This works for a few acts. But with 20 acts, a computer that checks a million orders every second would need more than 70,000 years.' },
   ], done, d.end);
   const draw = () => {
     const L = actTrouble(o);
@@ -42,7 +42,7 @@ USE.runorder = (root, d, done) => {
     const good = A.filter((x) => !actTrouble(x).length);
     tried = A.length;
     best.textContent = `${A.length} orders tried. ${good.length} of them have no trouble.`;
-    if (t.n() === 2) t.check(); else t.fb.hmm('That is Method 3. Do the task above first.');
+    if (t.n() === 2) t.check(); else t.fb.hmm('This is for Method 3. Do the task above first.');
   }, 'chip');
   draw();
   root.append(t.ask, h('p', { class: 'row' }, btn('Sort by votes', () => { o = [0, 1, 2, 3, 4, 5]; draw(); if (t.n() === 0) t.check(); else t.fb.clear(); }, 'chip'), every), say_, best, list, h('p', { class: 'row' }, btn('Check this order', () => t.check(), 'go'), t.hint), t.fb);
@@ -67,9 +67,9 @@ USE.edgecam = (root, d, done, id) => {
   const fig = h('div', { class: 'fig' });
   const bars = h('div', { class: 'cambars', role: 'status' });
   const t = tasks(root, [
-    { q: 'The makers taught it with pictures of **dancers**, and of an **empty stage**. Train it as they did, and test it on 40 new pictures.', ok: () => r && !crew && !tape, hint: 'Leave both boxes empty, and press "Train and test".', why: '30 out of 40, which is 75%. That sounds all right. But look at the groups: the crew scores **0 out of 10**. These are the very people who walk along the edge in the dark.' },
-    { q: 'Now add pictures of the **crew**, and train it again.', ok: () => r && crew && !tape, hint: 'Tick the first box only.', why: 'Better: 8 of 10. But two of the crew are still invisible, and now it sounds the alarm twice when only the curtain moves. In these numbers, a dark person and a dark curtain look almost the same.' },
-    { q: 'You cannot make the camera better. What else can you change? Get **all four** groups to 10 out of 10.', ok: () => r && r.every((x) => x[1] === 10), hint: 'Look at the second box. It does not change the program at all.', why: 'A strip of tape for two dollars does what more data could not do. Sometimes you should not change the model, but the **world** in front of it. And 10 out of 10 in a test is still no promise for the evening.' },
+    { q: 'The company taught the camera with pictures of **dancers** and of an **empty stage**. Train it in the same way, and test it on 40 new pictures.', ok: () => r && !crew && !tape, hint: 'Leave both boxes empty, and press "Train and test".', why: 'It gets 30 out of 40, which is 75%. But look at the groups: it gets **0 out of 10** for the crew.' },
+    { q: 'Now add pictures of the **crew**, and train it again.', ok: () => r && crew && !tape, hint: 'Tick the first box only.', why: 'Now it gets 8 out of 10 for the crew. But it also makes two mistakes with the curtain. In these two numbers, a person in black and a dark curtain are almost the same.' },
+    { q: 'More pictures are not enough. What else can you change? Get **all four** groups to 10 out of 10.', ok: () => r && r.every((x) => x[1] === 10), hint: 'Look at the second box. It does not change the camera. It changes what the crew wears.', why: 'The tape makes the crew stand out, so the camera can tell them from the curtain. But this was only a test with 40 pictures. The camera can still make mistakes in the show.' },
   ], done, d.end);
   const draw = () => {
     const X = (v) => 60 + v * 54;

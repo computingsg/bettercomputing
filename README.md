@@ -63,6 +63,7 @@ G0 follows a spiral of eight threads over four turns. Turns 1 and 2 (Secondary 1
 Multiple-choice options, at every level, must not give the answer away:
 
 - Each wrong option is a mistake that a learner could really make, and its reply answers that mistake. Leave out anything that common sense rules out.
+- A topic quiz question in `topics.js` is `[question, [right, wrong, wrong, wrong], why, [reply, reply, reply]]`, with one reply for each wrong option, in the same order.
 - The right option is the longest about as often as chance. `node tools/mcq.js` counts this, and `node tools/mcq.js g0 list` lists the questions to look at.
 - Vary the place of the right option wherever options are shown in written order. Quick checks, papers, `shift` choices and the How Ah? predictions are shuffled by the page. In `kit`, every second row is shown in reverse, and each row starts on the choice shown first, so make sure that this starting set fails. Don't keep "because" for right options, or "always" and "never" for wrong ones.
 

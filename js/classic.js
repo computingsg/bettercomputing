@@ -245,7 +245,7 @@ function quickCheck(root, items, id) {
     let left = items.length;
     let right = 0;
     const end = h('div', { role: 'status' });
-    root.replaceChildren(h('ol', { class: 'mcq' }, ...items.map(([q, opts, why]) => {
+    root.replaceChildren(h('ol', { class: 'mcq' }, ...items.map(([q, opts, why, replies = []]) => {
       const fb = feedback();
       let done = false;
       const box = h('div', { class: 'opts' }, ...shuffle(opts).map((o) => btn(o, (e) => {
@@ -260,7 +260,7 @@ function quickCheck(root, items, id) {
           else if (b === e.currentTarget) b.classList.add('wrong');
         });
         if (ok) fb.good('**Correct.** ' + why);
-        else fb.hmm(`**The answer is ${opts[0]}.** ${why}`);
+        else fb.hmm(`${replies[opts.indexOf(o) - 1] || ''} **The answer is ${opts[0]}.** ${why}`.trim());
         if (!left) {
           const s = topState(id);
           s.quick = Math.max(s.quick, right);

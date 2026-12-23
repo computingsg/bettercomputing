@@ -106,7 +106,7 @@ const STATIONS = [
   play: { sim: 'tile', title: 'Design a tile', intro: 'Paint one corner. The computer builds the rest using symmetry, and shows you the exact bits it stores.' },
   explain: [
     '**Bits.** One bit is one yes or no. Two bits give 4 patterns, enough for 4 glazes. Eight bits give 256.',
-    '**Resolution and colour depth.** Size of an image in bits is width times height times bits per pixel. A 12 megapixel photo at 24 bits per pixel would be about 36 megabytes before compression.',
+    '**Resolution and colour depth.** Here, resolution means the number of pixels, width by height. In printing, it means dots per inch. Size of an image in bits is width times height times bits per pixel. A 12 megapixel photo at 24 bits per pixel would be about 36 megabytes before compression.',
     '**Compression.** Find a pattern, store the rule. If you can rebuild every pixel exactly, it is **lossless**. Photos often use **lossy** compression, which drops details your eye barely notices.',
   ],
   hood: { sim: 'bulbs', title: 'Eight tiles, 256 numbers', intro: 'Flip tiles between 0 and 1. Each one is worth double its neighbour.' },

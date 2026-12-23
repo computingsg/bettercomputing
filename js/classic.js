@@ -1184,7 +1184,7 @@ function topicPage(t) {
     ...(t.drill ? [['drill', '', 'Practice', [para('These questions use new numbers every time, so you can practise as often as you like.'), h('div', { class: 'lab-box' })]]] : []),
     ...(t.lab ? [['lab', '', 'Python task', [h('div', { class: 'act' })]]] : []),
     ['exam', '', 'Structured questions', [para('Write your answer, then mark it yourself. The number in brackets shows the marks. Your answers and ticks are saved in this browser.'), h('div', {})]],
-    ['terms', '', 'Key terms', [h('dl', { class: 'terms' }, ...t.terms.flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)]))]],
+    ['terms', '', 'Key terms', [h('dl', { class: 'terms' }, ...t.terms.flatMap(([a, b, note]) => [h('dt', {}, a), h('dd', {}, b, termNote(note))]))]],
   ];
   const put = (id) => parts.find((p) => p[0] === id)[3].at(-1);
   quickCheck(put('quick'), t.quick, t.id);
@@ -1243,6 +1243,8 @@ const wipe = () => btn('Remove all my work', (e) => {
   route();
 }, 'quiet');
 
+// A key term can have a third part: why another level explains the word in a different way.
+const termNote = (t) => (t ? h('small', { class: 'termnote' }, t) : null);
 const classicPages = {
   topics() {
     const cont = TOPICS.find((t) => topicPct(t) > 0 && topicPct(t) < 100) || TOPICS.find((t) => topicPct(t) < 100) || TOPICS[0];
@@ -1254,12 +1256,12 @@ const classicPages = {
     ];
   },
   glossary() {
-    const all = TOPICS.flatMap((t) => t.terms.map(([a, b]) => [a, b, t])).sort((x, y) => x[0].localeCompare(y[0]));
+    const all = TOPICS.flatMap((t) => t.terms.map(([a, b, note]) => [a, b, t, note])).sort((x, y) => x[0].localeCompare(y[0]));
     const list = h('dl', { class: 'terms' });
     const none = h('p', { hidden: true, role: 'status' }, 'No terms match. Try fewer letters.');
     const show = (f) => {
       const hit = all.filter(([a, b]) => (a + ' ' + b).toLowerCase().includes(f.toLowerCase()));
-      list.replaceChildren(...hit.flatMap(([a, b, t]) => [h('dt', {}, a), h('dd', {}, b + ' ', h('a', { href: '#topic-' + t.id }, t.title))]));
+      list.replaceChildren(...hit.flatMap(([a, b, t, note]) => [h('dt', {}, a), h('dd', {}, b + ' ', h('a', { href: '#topic-' + t.id }, t.title), termNote(note))]));
       none.hidden = !!hit.length;
     };
     const inp = h('input', { type: 'text', id: 'find', autocomplete: 'off', oninput: () => show(inp.value.trim()) });

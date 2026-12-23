@@ -669,7 +669,7 @@ const TOPICS = [
     { q: 'A photo is 1500 pixels wide. It is printed 5 inches wide. Work out its resolution in dpi.', s: ['1500 ÷ 5', '300 dpi'] },
     { q: 'Explain why you should edit a copy of a photo and not the original.', s: ['Editing can remove detail that cannot be brought back.', 'With the original, you can start again.'] },
   ],
-  terms: [['Raster graphic', 'A picture made of pixels.'], ['Pixel', 'One tiny coloured square in a picture.'], ['Resolution', 'How many dots or pixels fit in one inch.'], ['Contrast', 'The difference between the light parts and the dark parts.']],
+  terms: [['Raster graphic', 'A picture made of pixels.'], ['Pixel', 'One tiny coloured square in a picture.'], ['Resolution', 'How many dots or pixels fit in one inch.', 'At other times, people give the resolution of a picture as its number of pixels, such as 1,920 by 1,080. That tells you how much detail the picture has. Dots or pixels per inch tell you how sharp it looks at one size.'], ['Contrast', 'The difference between the light parts and the dark parts.']],
 },
 {
   id: 'steps', unit: 6, title: 'First programs', ref: '7.1',

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Better Computing: courses for Singapore students</title>
-<meta name="description" content="Free, hands-on computing courses for students in Singapore: G0 for lower secondary, G1, G2 and G3 for upper secondary, H2 for A-Level, and IB Computer Science.">
+<meta name="description" content="Start your future here. Free, hands-on computing courses for students in Singapore: G0 for lower secondary, G1, G2 and G3 for upper secondary, H2 for A-Level, and IB Computer Science.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17325c">
 <script>
 // The G3 course used to live at this address. Its old links, such as #topic-data, still work.
 function forward() {
   const id = location.hash.slice(1);
-  if (id && !['main', 'which', 'staff'].includes(id)) location.replace('g3/' + location.hash);
+  if (id && !['main', 'try', 'habits', 'courses', 'which', 'numbers', 'staff'].includes(id)) location.replace('g3/' + location.hash);
 }
 forward();
 addEventListener('hashchange', forward);
@@ -19,49 +19,96 @@ addEventListener('hashchange', forward);
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,800;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=67">
-<link rel="stylesheet" href="css/classic.css?v=67">
-<link rel="stylesheet" href="css/overview.css?v=67">
+<link rel="stylesheet" href="css/style.css?v=68">
+<link rel="stylesheet" href="css/classic.css?v=68">
+<link rel="stylesheet" href="css/blocks.css?v=68">
+<link rel="stylesheet" href="css/overview.css?v=68">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<nav class="levels" aria-label="Courses"><a href="./" aria-current="true" title="All courses">All</a><a href="g0/">G0</a><a href="g1/">G1</a><a href="g2/">G2</a><a href="g3/">G3</a><a href="h2/">H2 (A-Level)</a><a href="https://computing.sg/ibcs/">IB</a></nav>
 <header class="top">
   <a class="brand" href="./"><img src="img/otah.webp" alt="" width="30" height="50"><b>Better Computing</b></a>
-  <nav aria-label="Main"><a href="#which">Which course?</a><a href="#staff">Teachers</a></nav>
+  <nav aria-label="Main"><a href="#try">Try it</a><a href="#courses">Courses</a><a href="#staff">Teachers</a></nav>
 </header>
 <main id="main" tabindex="-1">
-  <section class="band">
+  <section class="open">
+    <div>
+      <h1>Why need SkillsFuture when you can <span class="begin">start your future here</span>?</h1>
+      <p>SkillsFuture Credit begins at 25. Computing can begin at 13. Open up the things around you, find out how they work, and build something that helps somebody.</p>
+      <p class="row"><a class="go" href="#try">Teach a computer something now</a><a class="alt" href="#courses">Choose a course</a></p>
+    </div>
+    <div class="view"><img src="img/tomorrow.jpg" alt="Kaya and three friends fit colourful blocks into an unfinished train track at sunrise, with Otah the otter in a safety helmet" width="1800" height="1012"><i class="sun" aria-hidden="true"></i></div>
+  </section>
+  <section class="band" id="try">
     <div class="wrap">
-      <h1>Choose your computing course</h1>
-      <p class="lead">Every course starts with something real, such as a bus stop, a car park or a vaccine freezer. You open it up, see how it works, and then build something of your own.</p>
+      <h2>Teach a computer your secret sign</h2>
+      <p class="lead">Most AI learns from examples. This page has seen none yet, so you will be its first teacher. Then you will fool it, find out why, and fix it.</p>
+      <div class="teach" id="teach"><noscript>Please turn on JavaScript to try this.</noscript></div>
+    </div>
+  </section>
+  <section class="under">
+    <div class="lifted"><img src="img/hero.jpg" alt="Kaya and Otah on a hill, looking at a miniature Singapore lifted open to show trains, pipes and glowing cables underneath" width="1800" height="1012" loading="lazy"><svg viewBox="0 0 1800 1012" aria-hidden="true"><path pathLength="100" d="M315 775 Q312 700 420 692 T642 742" style="--l:#ffd75e;--t:5s;--w:-0s"/><path pathLength="100" d="M60 912 L300 826 L430 796" style="--l:#ffd75e;--t:4.5s;--w:-1.2s"/><path pathLength="100" d="M200 976 L400 882 L445 846" style="--l:#ffd75e;--t:5.5s;--w:-2.6s"/><path pathLength="100" d="M725 690 V968" style="--l:#ffd75e;--t:3.6s;--w:-0.4s"/><path pathLength="100" d="M765 690 V968" style="--l:#ffd75e;--t:4.4s;--w:-1.9s"/><path pathLength="100" d="M685 968 V690" style="--l:#7ff0ff;--t:5s;--w:-0.9s"/><path pathLength="100" d="M975 352 V598" style="--l:#ffd75e;--t:4s;--w:-1.5s"/><path pathLength="100" d="M945 598 V352" style="--l:#7ff0ff;--t:5.2s;--w:-0.2s"/><path pathLength="100" d="M810 768 H1048 Q1066 766 1066 730 L1130 640 L1300 604" style="--l:#ffd75e;--t:5.4s;--w:-0.7s"/><path pathLength="100" d="M272 668 V782 Q272 800 205 801" style="--l:#7ff0ff;--t:4.6s;--w:-2.1s"/><path pathLength="100" d="M440 850 L520 850 L660 868" style="--l:#7ff0ff;--t:4s;--w:-3s"/><path pathLength="100" d="M820 824 L940 836 L1062 850" style="--l:#ff9be8;--t:4.4s;--w:-1.1s"/><path pathLength="100" d="M1100 700 L1180 660 L1296 640" style="--l:#7ff0ff;--t:3.8s;--w:-2.4s"/><path pathLength="100" d="M1110 790 L1210 780 L1300 742" style="--l:#ff9be8;--t:5s;--w:-0.3s"/></svg></div>
+    <div class="say"><h2>Your city runs on ideas like that one</h2><p>Trains, lifts, water, the port: people worked out how to run them, one good idea at a time. The next ideas could be yours.</p></div>
+  </section>
+  <section class="band soft" id="habits">
+    <div class="wrap">
+      <h2>AI can write code. You still have to think.</h2>
+      <p class="lead">Somebody must choose the problem, check the answer and care about the people it touches. You practise that here, on cases like these.</p>
+      <ul class="moments">
+        <li><a href="g0/#name">
+          <span class="pic"><img src="img/c-g0-name-s.jpg" alt="Kaya and a classmate at a library machine with a microphone" width="480" height="320" loading="lazy"></span>
+          <div><h3>Notice who is left out</h3><p>A library machine finds Emma's loan card at once. For Zhi Hao, it writes "G how". Find out whom it learned from.</p><span>Try it in G0</span></div></a></li>
+        <li><a href="g1/#ep-inside">
+          <span class="pic"><img src="img/s-g1-inside-s.jpg" alt="Kaya opens up a computer in a tailor's shop in Geylang Serai" width="480" height="320" loading="lazy"></span>
+          <div><h3>Test before you blame</h3><p>A tailor's embroidery patterns vanish every night, two weeks before Hari Raya. Track down the faulty part.</p><span>Try it in G1</span></div></a></li>
+        <li><a href="g2/#topic-micro">
+          <span class="pic"><img src="img/c-g2-micro-s.jpg" alt="Kaya fixes a small circuit board to a bicycle by the sea at dusk" width="480" height="320" loading="lazy"></span>
+          <div><h3>Build for one real person</h3><p>Your uncle cycles home in the dark and forgets his light. Program one that switches itself on.</p><span>Try it in G2</span></div></a></li>
+        <li><a href="g3/#topic-genai">
+          <span class="pic"><img src="img/c-genai-s.jpg" alt="Kaya and two classmates compare a chatbot with an old photograph album" width="480" height="320" loading="lazy"></span>
+          <div><h3>Doubt a beautiful answer</h3><p>A chatbot fills the school history page in ten seconds, with a moving quotation. Did anyone ever say it?</p><span>Try it in G3</span></div></a></li>
+        <li><a href="h2/#topic-internet">
+          <span class="pic"><img src="img/c-h2-internet-s.jpg" alt="Kaya on a video call beside the sea, where an anchor has caught a cable" width="480" height="320" loading="lazy"></span>
+          <div><h3>Look underneath</h3><p>An anchor cuts a cable on the seabed, and your video call to London carries on. Work out how.</p><span>Try it in H2</span></div></a></li>
+        <li><a href="https://computing.sg/ibcs/lesson.html?q=A4.4#A4.4.1">
+          <span class="pic"><img src="img/home-ib-think.jpg" alt="Mira reads a glowing book while her robot friend Bit holds a lantern" width="480" height="320" loading="lazy"></span>
+          <div><h3>Decide what is fair</h3><p>A hiring AI rejected more women than men, and nobody told it to. Decide who should answer for that.</p><span>Try it in IB</span></div></a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="band" id="courses">
+    <div class="wrap">
+      <h2>Choose your course</h2>
+      <p class="lead">There are six, and each one is free. You need a browser and some curiosity.</p>
       <ul class="courses">
         <li><a href="g0/" style="--c:#0b7a75">
-          <img src="img/home-g0.jpg" alt="Kaya sits on a bench beside a school field with a laptop, next to a warning light she has built" width="880" height="660">
+          <span class="pic"><img src="img/home-g0.jpg" alt="Kaya sits on a bench beside a school field with a laptop, next to a warning light she has built" width="880" height="660" loading="lazy"></span>
           <span class="who">Secondary 1 and 2</span><h2>G0 Computing</h2>
           <p>Drum beats, bus journeys and hot afternoons, and the ideas inside them.</p>
           <span class="has">56 lessons in 12 units</span></a></li>
         <li><a href="g1/" style="--c:#a8482a">
-          <img src="img/home-g1.jpg" alt="Kaya lays out the scenes of a sea turtle game in a design studio" width="880" height="660">
+          <span class="pic"><img src="img/home-g1.jpg" alt="Kaya lays out the scenes of a sea turtle game in a design studio" width="880" height="660" loading="lazy"></span>
           <span class="who">Secondary 3 and 4</span><h2>G1 Computing</h2>
           <p>Computers, documents, spreadsheets, media and games that you make yourself.</p>
           <span class="has">20 topics, and a story in 20 swaps</span></a></li>
         <li><a href="g2/" style="--c:#3f7434">
-          <img src="img/home-g2.jpg" alt="Kaya wires up a small windmill in a school workshop" width="880" height="660">
+          <span class="pic"><img src="img/home-g2.jpg" alt="Kaya wires up a small windmill in a school workshop" width="880" height="660" loading="lazy"></span>
           <span class="who">Secondary 3 and 4</span><h2>G2 Computing</h2>
           <p>Computer systems, spreadsheets and media, with block programs and microcontrollers.</p>
           <span class="has">17 topics, and a story in 17 stops</span></a></li>
         <li><a href="g3/" style="--c:#96601a">
-          <img src="img/home-g3.jpg" alt="Kaya plans a program with cards and string in a library" width="880" height="660">
+          <span class="pic"><img src="img/home-g3.jpg" alt="Kaya plans a program with cards and string in a library" width="880" height="660" loading="lazy"></span>
           <span class="who">Secondary 3 and 4</span><h2>G3 Computing</h2>
           <p>Python, algorithms, data, networks and security, and how to use AI with care.</p>
           <span class="has">17 topics, and a story in 10 places</span></a></li>
         <li><a href="h2/" style="--c:#35579e">
-          <img src="img/home-h2.jpg" alt="Kaya, now older, draws a network on a glass board in the evening" width="880" height="660">
+          <span class="pic"><img src="img/home-h2.jpg" alt="Kaya, now older, draws a network on a glass board in the evening" width="880" height="660" loading="lazy"></span>
           <span class="who">A-Level</span><h2>H2 Computing</h2>
           <p>Data structures, databases, web applications, security and machine learning.</p>
           <span class="has">18 topics, and a story in 18 steps</span></a></li>
         <li><a href="https://computing.sg/ibcs/" style="--c:#7a4a9c">
-          <img src="img/home-ib.jpg" alt="Mira and her small robot friend Bit walk towards a city of computer chips" width="880" height="660">
+          <span class="pic"><img src="img/home-ib.jpg" alt="Mira and her small robot friend Bit walk towards a city of computer chips" width="880" height="660" loading="lazy"></span>
           <span class="who">IB Diploma, SL and HL</span><h2>IB Computer Science</h2>
           <p>Computers, networks, databases and machine learning, with Python and Java.</p>
           <span class="has">8 modules, in Mira's Code Quest</span></a></li>
@@ -79,7 +126,18 @@ addEventListener('hashchange', forward);
       <p>All the courses are open to everyone, so look around. Your progress is saved separately for each course, and it stays in this browser.</p>
     </div>
   </section>
-  <section class="band" id="staff">
+  <section class="band" id="numbers">
+    <div class="wrap">
+      <h2>Why now, and why everyone</h2>
+      <ul class="facts">
+        <li><div class="dots100" data-n="86" aria-hidden="true"></div><b>86%</b><p>of working people in Singapore now use AI tools. Knowing how they work helps you to use them well. <a href="https://www.imda.gov.sg/assets/1b26d928-5c96-405c-bb0a-d3e2964974dd.pdf">IMDA, 2026</a></p></li>
+        <li><div class="dots100" data-n="58" aria-hidden="true"></div><b>58%</b><p>of tech jobs in Singapore are outside the information and communications industry. You can take computing into the work you already dream about. <a href="https://www.imda.gov.sg/assets/1b26d928-5c96-405c-bb0a-d3e2964974dd.pdf">IMDA, 2026</a></p></li>
+        <li><div class="dots100" data-n="39" aria-hidden="true"></div><b>39%</b><p>of workers' core skills will change by 2030, employers around the world expect. The skill they want most is analytical thinking. <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/">World Economic Forum, 2025</a></p></li>
+      </ul>
+      <p class="lead">Nobody can tell you which jobs will exist when you are 25. You can already get good at working things out, making things and learning something new. When <a href="https://www.ssg.gov.sg/newsroom/skillsfuture-credit/">SkillsFuture Credit</a> arrives, you will know how to use it.</p>
+    </div>
+  </section>
+  <section class="band soft" id="staff">
     <div class="wrap">
       <h2>For teachers</h2>
       <p>These pages explain how to teach each course, which syllabus points it covers, and what is still missing.</p>
@@ -91,5 +149,7 @@ addEventListener('hashchange', forward);
 <footer>
   <div><b>Better Computing</b><p>Computing courses for students in Singapore. The pictures were made with Canva, Google Flow and ChatGPT.</p></div>
 </footer>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="js/overview.js?v=68"></script>
 </body>
 </html>

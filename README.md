@@ -51,7 +51,7 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | `js/widgets.js` | Shared activities: sort, match, guess, heart check |
 | `js/python.js` | The Python editor and runner |
 | `js/app.js` | G3 pages, map and navigation |
-| `index.html`, `css/overview.css` | The front page. It also sends old G3 links, such as `#topic-data`, to `g3/` |
+| `index.html`, `css/overview.css`, `js/overview.js` | The front page, with its "teach a computer" activity and its animation (off when a device asks for reduced motion). Its figures link to their sources: check them once a year. It also sends old G3 links, such as `#topic-data`, to `g3/` |
 | `tools/pages.py` | Writes the G1, G2 and H2 `index.html` files, the level bar, and the version number |
 | `img/` | Illustrations made for this site in Canva, Google Flow and ChatGPT |
 

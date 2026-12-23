@@ -24,11 +24,11 @@ function dress(ed) {
 document.querySelectorAll('.edition button').forEach((b) => b.addEventListener('click', () => {
   const now = document.documentElement.dataset.edition;
   if (b.dataset.ed === now) return;
-  const id = (location.hash.slice(1) || 'topics').replace(/^(topic|ep)-/, '');
+  const id = (location.hash.slice(1) || 'topics').replace(/^(topic|ep)-/, '').replace(/\/\d+$/, '');
   location.hash = b.dataset.ed === 'story' ? (epById(id) ? 'ep-' + id : 'story') : topicById(id) ? 'topic-' + id : 'topics';
 }));
 function route() {
-  const id = location.hash.slice(1) || 'topics';
+  const [id, scene] = (location.hash.slice(1) || 'topics').split('/');
   const e = id.startsWith('ep-') ? epById(id.slice(3)) : null;
   const t = id.startsWith('topic-') ? topicById(id.slice(6)) : null;
   const tale = e || id.startsWith('ep-') || sagaPages[id];
@@ -38,7 +38,8 @@ function route() {
   document.title = tale ? (e ? e.title + ' | ' : '') + SAGA.title : (t ? t.title + ' | ' : page !== 'topics' ? page[0].toUpperCase() + page.slice(1) + ' | ' : '') + LEVEL.title;
   document.querySelectorAll('.top nav a').forEach((a) => (a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   window.scrollTo({ top: 0, behavior: 'instant' });
-  if (route.ran) main.focus({ preventScroll: true });
+  if (e && scene) toScene(scene - 1);
+  else if (route.ran) main.focus({ preventScroll: true });
   route.ran = true;
 }
 addEventListener('hashchange', route);

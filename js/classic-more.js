@@ -13,7 +13,7 @@ function sheetUI(cells, o, entered) {
       const k = c + n;
       let v;
       try { v = get(k); } catch (e) { v = 'Error'; }
-      if (typeof v === 'number') v = Math.round(v * 100) / 100;
+      if (typeof v === 'number') v = Number.isFinite(v) ? Math.round(v * 100) / 100 : 'Error';
       return h('td', { class: (k === sel ? 'sel ' : '') + (o.head(c, n) ? 'hd' : '') }, h('button', { type: 'button', 'aria-label': `${k}: ${v === '' ? 'empty' : v}`, onclick: () => choose(k) }, String(v)));
     })))));
     tag.textContent = sel;
@@ -200,8 +200,17 @@ function flowView(f) {
 const paperItems = (k) => k.map(([t, i]) => (t === 'full' ? { ...PAPER[i], s: PAPER[i].o ? [`${PAPER[i].o[0]}. ${PAPER[i].why}`] : PAPER[i].m ? PAPER[i].m.map((r) => r.join(': ')) : PAPER[i].s } : { ...topicById(t).exam[i], t }));
 const hasPaper = typeof PAPER !== 'undefined';
 const paperMins = (LV.paper && LV.paper.mins) || 120;
-// The options move, but stay in the same places when the page is opened again.
-const paperOpts = (x, i) => x.o.map((_, k) => x.o[(k * (i % 2 ? 1 : 3) + i * 5 + 2) % 4]);
+// The options are shuffled for each sitting, and stay in the same places when the page is opened again.
+// Answers are saved as text, not as positions, so a new order never changes a mark.
+const newSeed = () => 1 + Math.floor(Math.random() * 2 ** 31);
+function mixed(list, seed, name) {
+  let a = seed >>> 0;
+  for (const c of String(name)) a = Math.imul(a ^ c.charCodeAt(0), 2654435761) >>> 0;
+  const next = () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32; };
+  const b = list.slice();
+  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  return b;
+}
 // Numbered questions under their section headings.
 const paperList = (its, item) => {
   const out = [];
@@ -222,7 +231,7 @@ classicPages.paper = () => {
   const all = hasPaper ? PAPER.map((_, i) => ['full', i]) : [];
   const full = paperMarks(paperItems(all));
   const begin = (keys, mins) => () => {
-    store.s.paper = { v: (LV.paper || {}).v, keys, mins: timed.checked ? mins : 0, start: Date.now(), ans: {}, got: {}, end: 0 };
+    store.s.paper = { v: (LV.paper || {}).v, keys, mins: timed.checked ? mins : 0, start: Date.now(), seed: newSeed(), ans: {}, got: {}, end: 0 };
     store.save();
     route();
   };
@@ -258,6 +267,7 @@ function paperTimer(P) {
   return [clock, over, () => { clearInterval(paperClock); paperClock = P.mins ? setInterval(tick, 1000) : 0; setTimeout(tick); }];
 }
 function paperSit(P) {
+  if (!P.seed) { P.seed = newSeed(); store.save(); } // a sitting that began before the options were shuffled
   const its = paperItems(P.keys);
   const [clock, over, start] = paperTimer(P);
   const finish = btn('Finish and mark', () => {
@@ -271,7 +281,7 @@ function paperSit(P) {
   start();
   return [band('', h('h1', {}, P.keys[0][0] === 'full' ? 'Full paper' : 'Short paper'), h('p', { class: 'timer' }, clock, ` ${paperMarks(its)} marks`), over,
     ...paperList(its, (x, i) => {
-      if (x.o) return paperQuestion(x, i, h('fieldset', { class: 'pick' }, h('legend', { class: 'sr' }, `Options for question ${i + 1}`), ...paperOpts(x, i).map((o) => h('label', {}, h('input', { type: 'radio', name: 'pq' + i, checked: P.ans[i] === o, onchange: () => { P.ans[i] = o; store.save(); } }), h('span', { html: rich(o) })))));
+      if (x.o) return paperQuestion(x, i, h('fieldset', { class: 'pick' }, h('legend', { class: 'sr' }, `Options for question ${i + 1}`), ...mixed(x.o, P.seed, i).map((o) => h('label', {}, h('input', { type: 'radio', name: 'pq' + i, checked: P.ans[i] === o, onchange: () => { P.ans[i] = o; store.save(); } }), h('span', { html: rich(o) })))));
       if (x.m) {
         const v = rowsOf(P.ans[i]);
         return paperQuestion(x, i, h('table', { class: 'plain match' }, h('tbody', {}, ...x.m.map(([t], k) => h('tr', {}, h('th', { scope: 'row', id: `pm${i}-${k}`, html: rich(t) }), h('td', {}, h('select', { 'aria-labelledby': `pm${i}-${k}`, onchange: (e) => { v[k] = e.target.value; P.ans[i] = v.some(Boolean) ? JSON.stringify(x.m.map((_, j) => v[j] || '')) : ''; store.save(); } }, h('option', { value: '' }, 'Choose'), ...matchOpts(x).map((o) => h('option', { value: o, selected: v[k] === o }, o)))))))));

@@ -116,7 +116,18 @@ Every level has its own folder, and shares the code in `js/`, `css/` and `img/`.
 - `likes` in `SAGA` lists the ways in by interest on the first page. A `lab` can have `show(stage, text)`, which draws what the learner's program printed; set that text only through `h()`.
 - Invent every game, band and brand. Real ones belong to other people, and they date quickly.
 - Pictures are `img/s-g0-<episode id>.jpg`, with a small `-s.jpg` copy for the map.
-- The program `LAMPU` appears in episode 1 as a puzzle, and in episode 16 it is read line by line. If you change it, check the line numbers in the `readcode` scene.
+- `lampu` is shown as a plan in everyday words in episode 16 (`words` in `USE.readcode`). If you change it, check the line numbers in the questions.
+
+## Python in G0
+
+Learners are 13 to 14, and many have never typed a program. They must never have to guess what a line does.
+
+- Every task has `lines`: one plain sentence for each line of the starter that is not blank. The page shows them above the task. Any level may use this field.
+- A starter has at most 14 lines, and one or two gaps. Most have 3 to 8 lines.
+- Classic brings ideas in this order: `print`, variables, `input`, `if` and `else`, `elif`, a function with one parameter, `while` to ask again, `.lower()`, `for` over text and lists, and then start at 0, loop, add. Only the shift code uses `index`, a place in brackets and `%`.
+- Story episodes can be opened in any order, so their tasks assume no Python at all.
+- Not in G0: `return`, functions that call functions, lists inside lists, unpacking, `append`, `range(len(...))`, `//` and tuples. They belong to Python from zero and to G3.
+- Check with `node tools/g0code.js`.
 
 ## The second story in G0
 

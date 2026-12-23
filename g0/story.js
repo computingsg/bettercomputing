@@ -1,32 +1,6 @@
 // The Story edition of G0: "Players Online: 2". js/saga.js turns it into pages, and js/g0-story.js holds its activities.
 // Episodes 9 to 16 are in g0/story2.js. Sixteen episodes in four acts. Each carries two of the eight threads (`threads`), so every thread returns in every act.
 // `lessons` lists the Classic lessons that teach the same ideas. The world, the pop group and every brand are invented.
-const LAMPU = `# lampu.py, by Sze. Written on our last night.
-
-def should_jump(quiet_minutes):
-    return quiet_minutes >= 9
-
-def greet(name, met):
-    if name in met:
-        return "stand still"
-    met.append(name)
-    return "lift the lamp"
-
-met = []
-quiet_minutes = 0
-
-while city_is_on():
-    wait_one_minute()
-    quiet_minutes = quiet_minutes + 1
-    if should_jump(quiet_minutes):
-        jump()
-        quiet_minutes = 0
-    for name in players_online():
-        do(greet(name, met))
-
-# After ten minutes with nobody moving, the city switches itself off.
-# So somebody has to move.
-# If you can read this, the city is yours.`;
 
 // G0 has two stories. js/g0.js points SAGA at the one that is open. The other is STAGE, in g0/stage.js.
 let SAGA = {

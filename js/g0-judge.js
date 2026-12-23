@@ -142,6 +142,35 @@ USE.twogroups = (root, d, done) => {
   root.append(tab, questions(d.goals, () => { step2.hidden = false; }, 'Now see if you can help the second group.'), step2);
 };
 
+/* ---------- A rule with two limits, moved by hand. The same 18 sounds as in SND. d: { end } ---------- */
+USE.limits = (root, d, done, id) => {
+  const v = { height: 3, length: 20 };
+  const rule = ([, len, hi]) => (hi >= v.height ? 'click' : len >= v.length ? 'clap' : 'tap');
+  const right = (l) => SND.filter((s) => (!l || s[0] === l) && rule(s) === s[0]).length;
+  const lost = () => SND.filter((s) => s[0] !== 'click' && rule(s) === 'click').length;
+  const t = tasks(root, [
+    { q: 'Move the limit for the **height**, so that all six clicks are found, and no clap or tap is called a click.', ok: () => right('click') === 6 && !lost(), hint: 'Look at the chart. The highest clap has a height of 6, and the lowest click has 6.8. Put the line between them.', why: 'The clicks are now all above the line, and everything else is below it.' },
+    { q: 'Now move the limit for the **length**, so that at least **16 of 18** sounds are right.', ok: () => right() >= 16, hint: 'Look only at the points below the first line. Claps are long, and taps are short. Put the second line between them.', why: 'At least 16 of the 18 sounds are right now. Two numbers are enough to sort most of them.' },
+  ], done, d.end);
+  const fig = h('div', { class: 'fig sndfig' });
+  const words = h('ol', { class: 'inwords' });
+  const say = h('p', { class: 'mark', role: 'status' });
+  const X = (n) => 46 + n * 7.6;
+  const Y = (n) => 262 - n * 25;
+  const colour = { clap: '#11756f', tap: '#c2571a', click: '#5b4bb5' };
+  const draw = () => {
+    fig.innerHTML = `<svg viewBox="0 0 640 300" role="img" aria-label="18 sounds by length and height. The limit for the height is ${v.height}, and the limit for the length is ${v.length}."><rect width="640" height="300" fill="#fff"/><path d="M46 12V262H630" fill="none" stroke="#12324a" stroke-width="2"/><path d="M46 ${Y(v.height)}H630M${X(v.length)} ${Y(v.height)}V262" stroke="#12324a" stroke-width="3" stroke-dasharray="8 6"/>${SND.map((s) => { const x = X(s[1]); const y = Y(s[2]); const ok = rule(s) === s[0]; return `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="700" style="fill:${colour[s[0]]}">${s[0]}</text>${ok ? '' : `<rect x="${x - 21}" y="${y - 12}" width="42" height="23" rx="6" fill="none" stroke="#c4262e" stroke-width="3"/>`}`; }).join('')}<g font-size="15"><text x="630" y="286" text-anchor="end" style="fill:#12324a">longer</text><text x="6" y="26" style="fill:#12324a">high</text></g></svg>`;
+    words.replaceChildren(...[`If the height is ${v.height} or more, it is a click.`, `If not, and the length is ${v.length} or more, it is a clap.`, 'If not, it is a tap.'].map((x) => h('li', {}, x)));
+    say.textContent = `${right()} of 18 are right. A red box marks a mistake.`;
+  };
+  const slide = (k, label, max, step) => {
+    const o = h('output', {}, String(v[k]));
+    return h('label', { for: `lim-${k}-${id}` }, h('b', {}, label), h('input', { type: 'range', id: `lim-${k}-${id}`, min: 1, max, step, value: v[k], oninput: (e) => { v[k] = +e.target.value; o.textContent = e.target.value; t.fb.clear(); draw(); } }), o);
+  };
+  draw();
+  root.append(t.ask, fig, h('div', { class: 'mix' }, slide('height', 'Height', 10, 0.5), slide('length', 'Length', 75, 1)), h('p', {}, h('b', {}, 'Your rule now says:')), words, say, h('p', { class: 'row' }, btn('Check my rule', () => t.check(), 'go'), t.hint), t.fb);
+};
+
 /* ---------- A fixed rule against a trained model, on the same days.
    d: { days: [[reading at 10, chance from the model in %, was it high at 11?]], rule, goals } ---------- */
 USE.versus = (root, d, done, id) => {

@@ -208,14 +208,15 @@ function codeLab(root, lab, done, sid) {
     }
     if (r.loop) {
       out.textContent = `Stopped after ${lab.secs || 6} seconds.`;
-      fb.hmm('Your code was still going, so ' + (sid.startsWith('t-') ? 'it was stopped' : 'Otah pulled the plug') + '. Is there a loop that never ends? Check what changes on each pass.');
+      fb.hmm('Your code was still going, so ' + (/^(t|ep)-/.test(sid) ? 'it was stopped' : 'Otah pulled the plug') + '. Is there a loop that never ends? Check what changes on each pass.');
       return;
     }
     out.textContent = r.text || (r.err ? '' : '(nothing printed)');
     if (lab.show) lab.show(stage, r.err ? '' : r.text || '');
     if (r.err) {
       out.textContent += (r.text ? '\n' : '') + (r.line ? 'Line ' + r.line + '. ' : '') + r.err;
-      fb.hmm((help[r.err.split(':')[0]] || 'Read the message: it names the line and the problem.') + ' Errors are clues, and every programmer meets them daily.');
+      const kind = r.err.split(':')[0];
+      fb.hmm(((lab.help && lab.help[kind]) || help[kind] || 'Read the message: it names the line and the problem.') + ' Errors are clues, and every programmer meets them daily.');
       return;
     }
     if (r.wait) {
@@ -251,8 +252,11 @@ function codeLab(root, lab, done, sid) {
     peek.setAttribute('aria-expanded', String(!again.hidden));
     peek.textContent = again.hidden ? 'Show the job again' : 'Hide the job';
   } }, 'Show the job again');
-  root.append(h('div', { class: 'labwrap' }, h('div', { class: lab.exam ? '' : 'labgrid' },
-    lab.exam ? '' : h('div', { class: 'labinfo' }, para(lab.story), ...job()),
+  // lab.lines: one plain sentence for each line of the starter that is not blank, for learners who are new to Python.
+  const meaning = lab.lines ? h('div', { class: 'lablines' }, para(lab.story), h('p', {}, h('b', {}, 'First, read the program. What each line means:')),
+    h('ol', {}, ...lab.starter.split('\n').filter((l) => l.trim()).map((l, i) => h('li', {}, h('pre', { class: 'answer', html: codeLines(l, true) }), h('p', { html: rich(lab.lines[i]) }))))) : '';
+  root.append(h('div', { class: 'labwrap' }, meaning, h('div', { class: lab.exam ? '' : 'labgrid' },
+    lab.exam ? '' : h('div', { class: 'labinfo' }, lab.lines ? '' : para(lab.story), ...job()),
     h('div', { class: 'labwork' }, h('div', { class: 'lab' }, ...(lab.exam ? [] : [peek, again]), h('div', { class: 'ed' }, under, ta), out), lab.ask ? asked : '', stage,
       h('p', { class: 'row' }, run, hint, see, btn('Put the starter back', () => { put(lab.starter); keep(); }, 'quiet'))),
     h('div', { class: 'labnotes' }, hintText, answer, fb))));

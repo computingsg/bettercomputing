@@ -210,3 +210,4 @@
 @keyframes roll{from{transform:translateY(300px)}to{transform:translateY(calc(-100% + 320px))}}
 @media(prefers-reduced-motion:reduce){.roll{height:auto}.roll>div{animation:none}}
 ol.order{font:600 17px/1.45 Figtree,sans-serif;max-width:720px}
+.inwords{max-width:62ch;margin:12px 0;padding-left:2em;line-height:1.5}.inwords li{padding:5px 10px;border-radius:8px}.inwords .in1{margin-left:1.6em}.inwords .here{background:#ffe7a3;color:#12324a;font-weight:600}.inwords li::marker{color:var(--ink)}

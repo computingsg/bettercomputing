@@ -390,7 +390,7 @@ USE.flagged = (root, d, done, id) => {
   root.append(t.ask, pic, h('div', { class: 'mix' }, h('label', { for: `fl-${id}` }, h('b', {}, 'Ban from'), h('input', { type: 'range', min: 0, max: 100, value: line, id: `fl-${id}`, oninput: (e) => { line = +e.target.value; t.fb.clear(); draw(); } }), o)), out, h('p', { class: 'row' }, btn('Check the line', () => t.check(), 'go'), btn('Show old phones', () => { shown = !shown; draw(); }, 'chip'), t.hint), t.fb);
 };
 
-/* ---------- Read a program, line by line. d: { code, steps: [{ n: [line numbers], q, o: [[right, reply], ..] }], end } ---------- */
+/* ---------- Read a program, line by line. d: { code or words: [[line, how far in]], steps: [{ n: [line numbers], q, o: [[right, reply], ..] }], end } ---------- */
 const markedCode = (code, on = []) => h('pre', { class: 'answer readme' }, ...code.split('\n').map((l, i) => h('span', { class: 'ln' + (on.includes(i + 1) ? ' here' : ''), html: paintPython(l).replace(/\n$/, '') || ' ' })));
 USE.readcode = (root, d, done) => {
   let i = 0;
@@ -399,7 +399,7 @@ USE.readcode = (root, d, done) => {
   const fb = feedback();
   const draw = () => {
     const s = d.steps[i];
-    pic.replaceChildren(markedCode(d.code, s ? s.n : []));
+    pic.replaceChildren(d.words ? h('ol', { class: 'inwords' }, ...d.words.map(([t, deep], i) => h('li', { class: (deep ? 'in' + deep : '') + (s && s.n.includes(i + 1) ? ' here' : '') }, t))) : markedCode(d.code, s ? s.n : []));
     if (!s) { slot.replaceChildren(para(d.end)); return done(); }
     const next = btn(i === d.steps.length - 1 ? 'Finish' : 'Next', () => { i++; fb.clear(); draw(); }, 'go');
     next.hidden = true;
@@ -469,7 +469,7 @@ const showOrders = (el, text) => {
   el.replaceChildren(h('p', { class: 'small' }, 'Your quest in the city:'), h('ol', { class: 'road' }, ...L.map(([, what, who], i) => h('li', { style: `--i:${i}` }, h('span', { class: 'carry' }, what), h('i', { 'aria-hidden': 'true' }), h('span', { class: 'giveto' }, who)))));
 };
 const showCups = (el, text) => {
-  const L = [...text.matchAll(/^(\d+) (.+)$/gm)].slice(0, 8);
+  const L = [...text.matchAll(/(\d+)\s*\n(.+)$/gm)].slice(0, 8);
   el.hidden = !L.length;
   el.replaceChildren(h('p', { class: 'small' }, 'Auntie Rokiah at her window:'), h('ul', { class: 'cups' }, ...L.map(([, m, say]) => h('li', { class: /hot/i.test(say) ? 'hot' : /warm/i.test(say) ? 'warm' : 'cold' }, h('b', {}, `${m} min`), h('span', {}, say)))));
 };

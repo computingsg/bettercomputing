@@ -98,7 +98,7 @@ function episodePage(e) {
   const scene = (s, k) => {
     const act = h('div', { class: 'act' });
     if (s.use === 'heart') W.heart(act, s.d, mark(k), 'ep-' + e.id);
-    else if (s.use === 'lab') codeLab(act, s.d, mark(k), 'ep-' + e.id);
+    else if (s.use === 'lab') codeLab(act, s.d, mark(k), 'ep-' + e.id + (LEVEL.id === 'g0' ? '-' + s.d.id : ''));
     else USE[s.use](act, s.d, mark(k), `ep-${e.id}-${k}`);
     if (s.idea) { ideas[k] = h('aside', { class: 'sg-idea' }, h('h3', {}, s.idea[0]), ...s.idea[1].map((t) => para(t))); named(k); }
     return h('section', { class: 'band sg-scene' + (s.use === 'heart' ? ' sg-heart' : ''), id: 'sc-' + k, 'data-scene': s.use }, h('div', { class: 'wrap' + (LEVEL.id === 'g0' ? ' g0-body' : '') }, h('h2', { tabindex: '-1' }, s.h), ...s.p.map((t) => para(t)), s.sheet ? h('dl', { class: 'dossier' }, ...s.sheet.flatMap(([a, b]) => [h('dt', {}, a), h('dd', { html: rich(b) })])) : null, s.code ? markedCode(s.code) : null, act, ideas[k]));

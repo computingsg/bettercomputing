@@ -76,7 +76,8 @@ USE.stream = (root, d, done, id) => {
 
 /* ---------- The old sign over the door: it knows only the codes 32 to 90. ---------- */
 const showSign = (el, text) => {
-  const L = text.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 4);
+  // The program shows one letter on each line. The sign puts them next to each other.
+  const L = [text.split('\n').map((x) => x.trim()).join('')].filter(Boolean);
   el.hidden = !L.length;
   el.replaceChildren(h('p', { class: 'small' }, 'On the sign over the door:'), h('div', { class: 'oldsign' }, ...L.map((l) => h('div', {}, ...[...l.slice(0, 40)].map((c) => { const n = c.codePointAt(0); return n >= 32 && n <= 90 ? h('span', {}, c) : h('span', { class: 'dead', title: 'The sign does not know this character' }, '▒'); })))));
 };

@@ -4,6 +4,7 @@ window.LEVEL = {
   reviewed: 'December 2026', next: 'January 2027',
   // Add a line at the top each time the course changes because something changed in the world.
   changes: [
+    ['December 2026', 'The course is complete: Unit 7, Unit 8 and Heat Watch 4 published. Unit 7 ends with a hearing about AI agents, and uses the framework that Singapore published in January 2026. The later Python tasks in Secondary 2 were made easier, with smaller steps.'],
     ['December 2026', 'Heat Watch 3 published, which completes the first half of Secondary 2. It uses the public heat stress limits (31 and 33 °C WBGT), and MOE\'s rule that phones stay away during school hours.'],
     ['December 2026', 'Unit 6, "The screenshot that travelled", published. Its last lesson uses the call pattern that the police warned about in May 2026, and the scam figures for the first half of 2026.'],
     ['December 2026', 'Secondary 2 begins: Unit 5, "What would Badang do?". Learners move from blocks to Python, build a story game, and check an AI-style answer against library and museum sources.'],

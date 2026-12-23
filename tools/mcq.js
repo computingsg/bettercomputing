@@ -7,7 +7,7 @@ const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
 const root = path.join(__dirname, '..');
-const LEVELS = { g0: ['g0/level.js', 'g0/units.js', 'g0/turn2.js', 'g0/deep.js', 'g0/turn3.js', 'g0/turn3b.js', 'g0/turn3c.js'], ...Object.fromEntries(['g1', 'g2', 'h2'].map((l) => [l, ['level', 'topics', 'story', 'paper'].map((f) => `${l}/${f}.js`)])), g3: ['topics', 'stations', 'paper', 'practical'].map((f) => `content/${f}.js`) };
+const LEVELS = { g0: ['g0/level.js', 'g0/units.js', 'g0/turn2.js', 'g0/deep.js', 'g0/turn3.js', 'g0/turn3b.js', 'g0/turn3c.js', 'g0/turn4.js', 'g0/turn4b.js'], ...Object.fromEntries(['g1', 'g2', 'h2'].map((l) => [l, ['level', 'topics', 'story', 'paper'].map((f) => `${l}/${f}.js`)])), g3: ['topics', 'stations', 'paper', 'practical'].map((f) => `content/${f}.js`) };
 const len = (s) => String(s).replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim().length;
 // In a run of live decisions, the third value is the change to the meter, so the right choice has the largest.
 const best = (o) => (typeof o[0][2] === 'number' ? o.reduce((b, p, i) => (p[2] > o[b][2] ? i : b), 0) : 0);

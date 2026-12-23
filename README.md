@@ -130,6 +130,10 @@ Every level has its own folder, and shares the code in `js/`, `css/` and `img/`.
 - Pictures are `img/s-g0-<episode id>.jpg`, with a small `-s.jpg` copy for the map.
 - `lampu` is shown as a plan in everyday words in episode 16 (`words` in `USE.readcode`). If you change it, check the line numbers in the questions.
 
+## The Brain Log in G0
+
+One page, `#book`, collects what a student writes in Classic and in both stories. Its name is `BOOK` in `g0/level.js`: in a sentence, write `' + BOOK + '`. The old address `#logbook` leads to the same page. Answers are in `store.s.notes`, so never rename the ids of lessons, episodes or `page` keys.
+
 ## Python in G0
 
 Learners are 13 to 14, and many have never typed a program. They must never have to guess what a line does.

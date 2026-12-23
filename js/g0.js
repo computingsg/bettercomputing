@@ -207,7 +207,7 @@ USE.compose = (root, d, done, id) => {
       if (n < 3) return fb.hmm('Your piece needs at least three strikes.');
       const miss = [['code', 'what 1 and 0 mean'], ['speed', 'how fast to play'], ['times', 'how many times to play it, and how to end']].filter(([k]) => v[k].trim().length < 3).map((x) => x[1]);
       if (miss.length) return fb.hmm(`A stranger would still have to guess ${miss.join(', and ')}.`);
-      fb.good('Nothing important is missing. Now the real test: give it to someone, and watch without helping. It is saved in My book.');
+      fb.good('Nothing important is missing. Now the real test: give it to someone, and watch without helping. It is saved in your ' + BOOK + '.');
       done();
     }, 'chip')), fb);
   keep();
@@ -422,7 +422,7 @@ const pages = {
     const next = ALL.find((x) => !isDone(x));
     const any = ALL.some(isDone);
     return [
-      h('section', { class: 'g0-hero' }, h('div', {}, h('p', { class: 'kick' }, 'Secondary 1 and 2'), h('h1', {}, 'Computing is all around us.'), para('You can find it in a drum beat, at a bus stop and even on a hot afternoon. You do not need any experience to begin.'), h('p', { class: 'row' }, h('a', { class: 'go', href: '#' + (next ? next.id : 'book') }, !next ? 'All lessons complete. Open My book' : any ? `Continue: ${next.l.t}` : 'Start with unit 1'))), h('img', { src: '../img/g0-kaya.webp', alt: 'Kaya, a Secondary 1 student with a yellow backpack, looking up and wondering', width: 485, height: 900 })),
+      h('section', { class: 'g0-hero' }, h('div', {}, h('p', { class: 'kick' }, 'Secondary 1 and 2'), h('h1', {}, 'Computing is all around us.'), para('You can find it in a drum beat, at a bus stop and even on a hot afternoon. You do not need any experience to begin.'), h('p', { class: 'row' }, h('a', { class: 'go', href: '#' + (next ? next.id : 'book') }, !next ? 'All lessons complete. Open your ' + BOOK : any ? `Continue: ${next.l.t}` : 'Start with unit 1'))), h('img', { src: '../img/g0-kaya.webp', alt: 'Kaya, a Secondary 1 student with a yellow backpack, looking up and wondering', width: 485, height: 900 })),
       ...TURNS.map((t, k) => [t, k, G0.filter((u) => (u.turn || 0) === k)]).filter((x) => x[2].length).map(([t, k, U]) => band('unit', h('h2', {}, `Turn ${k + 1}: ${t}`), para(OPENING[k]), h('div', { class: 'cards' }, ...U.map(unitCard)))),
       band('unit', h('h2', {}, 'The same ideas come back, and ask for more'), para('There are eight threads. You meet each of them four times in two years: first you **notice**, then you **tinker**, then you **build**, and then you **judge**. One question, "Is it too hot to play?", ends every turn, so you can see how far you have come.'),
         !AHEAD.length ? '' : h('div', { class: 'ahead' }, ...AHEAD.map((a) => h('div', {}, h('h3', {}, `Turn ${a.turn + 1}: ${TURNS[a.turn]}`), h('ul', {}, ...a.units.map(([t, q]) => h('li', {}, h('b', {}, t), h('span', {}, q)))), h('small', {}, 'Planned, not yet written')))),
@@ -435,15 +435,27 @@ const pages = {
     const heat = [['Turn 1, with a flowchart', 'say-heat1-2'], ['Turn 2, with a sensor and a chart', 'say-heat2-2'], ['Turn 3, with a Python program', 'say-heat3-2'], ['Turn 4, with a recommendation', 'say-heat4-2']].filter((x) => (store.s.notes[x[1]] || '').trim());
     const w = store.s.notes.show;
     const g = store.s.notes.page;
-    return [band('', h('h1', {}, 'My book'), para('What you wrote, in your own words. It is kept in this browser only. Print it, or copy it, if you want to keep it safely.'),
-      h('h2', {}, 'My questions'), para('Curious people collect questions, even the ones that nobody can answer yet. Add one whenever something makes you wonder how it works.'), box('wall', 'I wonder...', 5),
-      h('h2', { class: 'gap' }, 'Is it too hot to play?'), ...(heat.length ? heat.map(([a, k]) => h('p', {}, h('b', {}, a + ': '), store.s.notes[k])) : [para('Your first answer will appear here after Heat Watch 1. More will join it in later turns.')]),
-      p && p.bits.includes('1') ? h('div', {}, h('h2', { class: 'gap' }, 'My piece for strangers'), h('p', { class: 'bits' }, p.bits.slice(0, 8) + ' ' + p.bits.slice(8)), h('ul', { class: 'pts-list' }, ...[['Code', p.code], ['Speed', p.speed], ['Repeats', p.times]].map(([a, b]) => h('li', {}, h('b', {}, a + ': '), b || 'not written yet')))) : null,
-      w && w.f.some((b) => b.includes('1')) ? h('div', {}, h('h2', { class: 'gap' }, 'My card show'), h('p', { class: 'row' }, ...w.f.map(miniFrame)), h('ul', { class: 'pts-list' }, ...[['For', w.who], ['Credit', w.credit], ['A viewer said', w.said], ['I changed', w.change]].map(([a, b]) => h('li', {}, h('b', {}, a + ': '), b || 'not written yet')))) : null,
-      ...[['heatpage', 'My page for the principal'], ['handover', 'My letter to next year'], ['ailog', 'My log: what we asked AI, and what we kept']].map(([k, t]) => [k, t, store.s.notes[k]]).filter((x) => x[2]).map(([k, t, n]) => h('div', {}, h('h2', { class: 'gap' }, t), ...ALL.flatMap((x) => labsOf(x.l)).find((x) => x.d && x.d.key === k).d.fields.map(([f, a]) => h('p', {}, h('b', {}, a + (/\?$/.test(a) ? ' ' : ': ')), n[f] || 'not written yet')))),
-      g ? h('div', {}, h('h2', { class: 'gap' }, 'My page for parents'), ...[['What we found', g.find], ['What our data cannot tell you', g.limit], ['How it compares with the news', g.compare], ['One small thing to try', g.do]].map(([a, b]) => h('p', {}, h('b', {}, a + ': '), b || 'not written yet'))) : null,
-      h('h2', { class: 'gap' }, 'What I said'), L.length ? h('dl', { class: 'saidlist' }, ...L.flatMap((x) => [h('dt', {}, h('a', { href: '#' + x.id }, `${x.u.no}: ${x.l.t}`), h('small', {}, x.l.say)), h('dd', {}, store.s.notes['say-' + x.id])])) : para('Nothing yet. Each lesson ends with one question for you.'),
-      h('p', { class: 'row' }, btn('Print my book', () => print(), 'chip')))];
+    // A story's section: one row for each episode with an answer, and then the longer pages.
+    const tale = (t) => {
+      const E = t.episodes.filter((e) => store.s.notes['ep-' + e.id]);
+      const P = t.episodes.flatMap((e) => e.scenes).filter((s) => s.use === 'page' && store.s.notes[s.d.key]);
+      return band('ownbook', h('h2', {}, t.title),
+        E.length ? h('table', { class: 'stack' }, h('thead', {}, h('tr', {}, ...t.book.heads.map((x) => h('th', { scope: 'col' }, x)))), h('tbody', {}, ...E.map((e) => h('tr', {}, ...[h('a', { href: '#ep-' + e.id }, e.book[0]), e.book[1], e.book[2], store.s.notes['ep-' + e.id]].map((c, i) => h('td', { 'data-l': t.book.heads[i] }, c)))))) : para('Nothing here yet. Each episode asks you to write a sentence or two, and your words will appear here.'),
+        ...P.map((s) => h('div', {}, h('h3', { class: 'gap' }, s.h), ...s.d.fields.map(([f, a]) => h('p', {}, h('b', {}, a + (/[?.]$/.test(a) ? ' ' : ': ')), store.s.notes[s.d.key][f] || 'not written yet')))),
+        h('p', { class: 'row' }, h('a', { class: 'quiet', href: '#' + t.home }, 'Open this story')));
+    };
+    return [band('ownbook', h('h1', {}, BOOK), para('This is where you explain ideas in your own words, so that you can look back and see how your thinking has changed.', 'lead'),
+      para('Your words stay in this browser only. To keep them, or to show them to your teacher, print this page or save it as a PDF.', 'small'),
+      h('p', { class: 'row' }, btn(`Print your ${BOOK}`, () => print(), 'chip')),
+      h('h2', { class: 'gap' }, 'My questions'), para('Curious people collect questions, even the ones that nobody can answer yet. Add one whenever something makes you wonder how it works.'), box('wall', 'I wonder...', 5)),
+    band('ownbook', h('h2', {}, 'Classic lessons'),
+      h('h3', {}, 'Is it too hot to play?'), ...(heat.length ? heat.map(([a, k]) => h('p', {}, h('b', {}, a + ': '), store.s.notes[k])) : [para('Your first answer will appear here after Heat Watch 1. More will join it in later turns.')]),
+      p && p.bits.includes('1') ? h('div', {}, h('h3', { class: 'gap' }, 'My piece for strangers'), h('p', { class: 'bits' }, p.bits.slice(0, 8) + ' ' + p.bits.slice(8)), h('ul', { class: 'pts-list' }, ...[['Code', p.code], ['Speed', p.speed], ['Repeats', p.times]].map(([a, b]) => h('li', {}, h('b', {}, a + ': '), b || 'not written yet')))) : null,
+      w && w.f.some((b) => b.includes('1')) ? h('div', {}, h('h3', { class: 'gap' }, 'My card show'), h('p', { class: 'row' }, ...w.f.map(miniFrame)), h('ul', { class: 'pts-list' }, ...[['For', w.who], ['Credit', w.credit], ['A viewer said', w.said], ['I changed', w.change]].map(([a, b]) => h('li', {}, h('b', {}, a + ': '), b || 'not written yet')))) : null,
+      ...[['heatpage', 'My page for the principal'], ['handover', 'My letter to next year'], ['ailog', 'My log: what we asked AI, and what we kept']].map(([k, t]) => [k, t, store.s.notes[k]]).filter((x) => x[2]).map(([k, t, n]) => h('div', {}, h('h3', { class: 'gap' }, t), ...ALL.flatMap((x) => labsOf(x.l)).find((x) => x.d && x.d.key === k).d.fields.map(([f, a]) => h('p', {}, h('b', {}, a + (/\?$/.test(a) ? ' ' : ': ')), n[f] || 'not written yet')))),
+      g ? h('div', {}, h('h3', { class: 'gap' }, 'My page for parents'), ...[['What we found', g.find], ['What our data cannot tell you', g.limit], ['How it compares with the news', g.compare], ['One small thing to try', g.do]].map(([a, b]) => h('p', {}, h('b', {}, a + ': '), b || 'not written yet'))) : null,
+      h('h3', { class: 'gap' }, 'What I said in the lessons'), L.length ? h('dl', { class: 'saidlist' }, ...L.flatMap((x) => [h('dt', {}, h('a', { href: '#' + x.id }, `${x.u.no}: ${x.l.t}`), h('small', {}, x.l.say)), h('dd', {}, store.s.notes['say-' + x.id])])) : para('Nothing yet. Each lesson ends with one question for you.')),
+    ...TALES.map(tale)];
   },
   why: () => whyPage(),
   teachers() {
@@ -454,7 +466,7 @@ const pages = {
       h('div', { class: 'cols' },
         h('div', {}, h('h3', {}, 'The shape of a lesson'), h('ul', {}, ...['**Remember**, 5 minutes: two questions from earlier lessons. Each has its own context, and a reply to every wrong answer.', '**Predict**, 5 minutes: learners choose, write a reason and lock it in. Pair up people who chose differently. Do not give the answer yet.', '**Investigate and change**, 20 minutes: on screen, in pairs.', '**Explain**, 10 minutes: go back to the prediction, then read the idea together.', '**Make**, 15 minutes: usually away from the screen.', '**Say it**, 5 minutes: one question, in the learner\'s own words, with a list of what a strong answer includes.'].map((x) => h('li', { html: rich(x) })))),
         h('div', {}, h('h3', {}, 'Care'), h('ul', {}, ...['Use invented names and invented travel records only. Never ask a learner to show their own.', 'Learners never need an account with an AI tool. In Turns 1 and 2, they meet the idea of a learning machine by being one, and then by teaching one. In Unit 5, they check a printed AI-style answer. In Units 7 and 8, only the teacher uses a real tool. If you show a real tool, use it yourself, on your own screen.', 'Learners do not need phones. One shared laptop or tablet for each pair is enough.', 'Unit 1 uses kompang vocabulary. If you can, invite a kompang player to hear the lesson and correct us.', 'In Unit 4, use the invented answers, or run a survey that nobody has to join. Watch for a learner who seems worried about sleep, and follow up quietly.', 'In Unit 7, never test a voice tool on the names of your own pupils. Use the invented list, or let the class invent one.', 'In Unit 8, a parent or teacher should know whom each team interviews, and be near when they meet.', 'Unit 6 is about a private message that was shared. Somebody in the room may have lived through this. Do not ask for real examples, and tell learners whom they can talk to.', 'Badang is enslaved at the start of Unit 5. Say plainly that this was wrong, and that real people in this region were enslaved too.', 'In Heat Watch, your school\'s own heat advice always comes first.'].map((x) => h('li', {}, x)))),
-        h('div', {}, h('h3', {}, 'Habits: curiosity, then persistence'), h('ul', {}, ...['Keep a question wall in the room. Learners can also keep one in My book.', 'Praise a good question as you would praise a good answer.', 'Return to one question from the wall each week.', 'In Turn 2, let learners share their favourite mistake, and what it taught them.'].map((x) => h('li', {}, x)))))),
+        h('div', {}, h('h3', {}, 'Habits: curiosity, then persistence'), h('ul', {}, ...['Keep a question wall in the room. Learners can also keep one in their ' + BOOK + '.', 'Praise a good question as you would praise a good answer.', 'Return to one question from the wall each week.', 'In Turn 2, let learners share their favourite mistake, and what it taught them.'].map((x) => h('li', {}, x)))))),
     band('guide', h('h2', {}, 'Lesson plan'), h('table', { class: 'stack' }, h('thead', {}, h('tr', {}, ...['Lesson', 'Aim', 'You need', 'If learners need a start', 'If learners need more'].map((x) => h('th', { scope: 'col' }, x)))),
       h('tbody', {}, ...ALL.map((x) => h('tr', {}, h('td', { 'data-l': 'Lesson' }, h('span', {}, h('a', { href: '#' + x.id }, `${x.u.no}.${x.i + 1} ${x.l.t}`), x.l.core ? ' (Core)' : '', h('small', {}, outText(x.l.out)))), h('td', { 'data-l': 'Aim' }, x.l.aim), h('td', { 'data-l': 'You need' }, x.l.need), h('td', { 'data-l': 'Start', html: rich(x.l.start) }), h('td', { 'data-l': 'More', html: rich(x.l.further) })))))),
     band('guide', h('h2', {}, 'How each thread grows'), para('Each row is one thread. Turns 1 and 2 make up Secondary 1. Turns 3 and 4 make up Secondary 2.'), spiral()),
@@ -489,13 +501,13 @@ function lessonPage(x) {
     sec('try', '3', 'Investigate and change', 20, ...l.p.map(learnBlock), lab(x, 0, l), ...moreOf(l).flatMap((m, k) => [h('h3', { class: 'gap' }, m.title), para(m.p), lab(x, k + 1, m)])),
     sec('learn', '4', 'Explain', 10, P.back, h('h3', { class: 'gap' }, 'The idea'), ...D.learn.map(learnBlock), l.live ? para(`The examples in this lesson were last checked in ${l.live}. They are replaced every term.`, 'small') : null),
     sec('make', '5', 'Make', 15, para(`**You need:** ${l.need}.`), h('ol', { class: 'pts-list' }, ...l.make.map((t) => h('li', { html: rich(t) }))), h('details', { class: 'ways' }, h('summary', {}, 'An easier start, or a harder end'), para('**Easier:** ' + l.start), para('**Harder:** ' + l.further))),
-    sec('say', '6', 'Say it', 5, box('say-' + x.id, l.say), h('div', { class: 'strong' }, h('b', {}, 'A strong answer includes'), h('ul', {}, ...D.strong.map((t) => h('li', { html: rich(t) })))), para('This is saved in My book. It stays in this browser.', 'small')),
-    h('p', { class: 'row next-l' }, next ? h('a', { class: 'go', href: '#' + next.id }, `Next: ${next.l.t}`) : h('a', { class: 'go', href: '#book' }, 'This is the last lesson. Open My book'), h('a', { class: 'quiet', href: '#' + u.id }, 'Back to the unit')))];
+    sec('say', '6', 'Say it', 5, box('say-' + x.id, l.say), h('div', { class: 'strong' }, h('b', {}, 'A strong answer includes'), h('ul', {}, ...D.strong.map((t) => h('li', { html: rich(t) })))), para('This is saved in your ' + BOOK + '. It stays in this browser.', 'small')),
+    h('p', { class: 'row next-l' }, next ? h('a', { class: 'go', href: '#' + next.id }, `Next: ${next.l.t}`) : h('a', { class: 'go', href: '#book' }, 'This is the last lesson. Open your ' + BOOK), h('a', { class: 'quiet', href: '#' + u.id }, 'Back to the unit')))];
 }
 
 const NAVS = {
-  classic: [['home', 'Units'], ['book', 'My book'], ['why', 'Why'], ['teachers', 'Teachers']],
-  get story() { return [['stories', 'Stories'], ['logbook', SAGA.book.nav || 'Logbook'], ['why', 'Why'], ['teachers', 'Teachers']]; },
+  classic: [['home', 'Units'], ['book', BOOK], ['why', 'Why'], ['teachers', 'Teachers']],
+  story: [['stories', 'Stories'], ['book', BOOK], ['why', 'Why'], ['teachers', 'Teachers']],
 };
 // Two stories teach the same ideas in different worlds. The browser remembers which one was open last.
 const TALES = [SAGA, STAGE];
@@ -514,9 +526,6 @@ function dress(ed) {
   for (const at of ['.top nav', '#foot-links']) document.querySelector(at).replaceChildren(...NAVS[ed].map(([a, b]) => h('a', { href: '#' + a }, b)));
   document.querySelectorAll('.edition button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ed === ed));
 }
-// The story's logbook is not My book, so it has an address of its own.
-sagaPages.logbook = sagaPages.book;
-for (const t of TALES) t.book.id = 'logbook';
 // The first page of the Story edition: choose a story.
 sagaPages.stories = () => [band('tales', h('h1', {}, 'Choose your story'), para('Both stories teach the same ideas, so pick the one that you would rather be in. You can change at any time, and each keeps its own progress.'),
   h('ul', { class: 'talelist' }, ...TALES.map((t) => {
@@ -546,14 +555,16 @@ document.querySelectorAll('.edition button').forEach((b) => b.addEventListener('
 }));
 function route() {
   hush();
+  // The stories once had a book of their own, at this address.
+  if (location.hash === '#logbook') history.replaceState(null, '', '#book');
   const [id, scene] = (location.hash.slice(1) || 'home').split('/');
   openTale(taleOf(id) || lastTale());
   const e = id.startsWith('ep-') ? epById(id.slice(3)) : null;
-  const tale = e || id.startsWith('ep-') || taleOf(id) || id === 'logbook' || id === 'stories';
+  const tale = e || id.startsWith('ep-') || taleOf(id) || id === 'stories';
   const x = ALL.find((y) => y.id === id);
   const u = G0.find((y) => y.id === id);
   const page = pages[id] ? id : 'home';
-  if (!['teachers', 'why'].includes(id) || !document.querySelector('.top nav a')) dress(tale ? 'story' : 'classic');
+  if (!['teachers', 'why', 'book'].includes(id) || !document.querySelector('.top nav a')) dress(tale ? 'story' : 'classic');
   main.replaceChildren(...(e ? episodePage(e) : tale ? (sagaPages[id] || sagaPages.story)() : x ? lessonPage(x) : u ? unitPage(u) : pages[page]()).filter(Boolean));
   document.title = tale ? (e ? e.title + ' | ' : '') + (id === 'stories' ? 'Choose your story | ' + LEVEL.title : SAGA.title) : (x ? x.l.t + ' | ' : u ? u.title + ' | ' : page === 'home' ? '' : NAVS.classic.find((y) => y[0] === page)[1] + ' | ') + LEVEL.title;
   const at = tale && !e ? id : page;

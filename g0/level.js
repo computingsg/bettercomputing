@@ -1,9 +1,13 @@
 // Settings for the G0 course (Secondary 1 and 2), read by js/core.js, js/classic.js and js/g0.js.
+// The book in which a student's own words are kept, for Classic and both stories. This is the only place that holds its name.
+const BOOK = 'Brain Log';
+
 window.LEVEL = {
   id: 'g0', name: 'G0', title: 'G0 Computing (The Missing Years)', root: '../', pic: 'g0-',
   reviewed: 'December 2026', next: 'January 2027',
   // Add a line at the top each time the course changes because something changed in the world.
   changes: [
+    ['December 2026', 'The three books in which students kept their answers are now one, the Brain Log, with a section for Classic and for each story. Saved answers are still there.'],
     ['December 2026', 'All Python tasks made shorter after feedback, so that nobody has to guess. Every line of a program is explained beside it. Functions that return a value, and lists inside lists, are no longer part of G0.'],
     ['December 2026', 'A second story published: "Anything But the Stage", behind the curtain of a school show, for learners whom a game world does not reach. All four acts are ready: 16 episodes.'],
     ['December 2026', 'The Story edition published: "Players Online: 2", 16 episodes set in an invented online game. It covers all eight threads in each of its four acts. Refresh Mystery Alley and the Mirror Hall when Singapore\'s new rules on blind boxes and social media are announced.'],

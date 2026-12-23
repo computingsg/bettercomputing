@@ -192,7 +192,7 @@ USE.spot = (root, d, done) => {
   root.append(fig, h('p', { class: 'row' }, ...Object.entries(T).map(([k, [n]]) => btn(n, () => press(k), 'chip'))), fb);
 };
 
-/* ---------- Three frames of a card show, saved in My book ---------- */
+/* ---------- Three frames of a card show, saved in the student's book ---------- */
 const miniFrame = (bits) => h('span', { class: 'mini8', 'aria-hidden': 'true' }, ...[...bits].map((b) => h('i', { class: b === '1' ? 'on' : '' })));
 USE.show3 = (root, d, done) => {
   const v = Object.assign({ f: ['', '', ''].map(() => '0'.repeat(64)), who: '', credit: '', said: '', change: '' }, store.s.notes.show);
@@ -215,7 +215,7 @@ USE.show3 = (root, d, done) => {
       if (new Set(v.f).size < 3) return fb.hmm('Two frames are the same. Something should change every time.');
       const miss = [['who', 'who it is for'], ['credit', 'who helped'], ['said', 'what a viewer said'], ['change', 'what you changed']].filter(([x]) => v[x].trim().length < 3).map((x) => x[1]);
       if (miss.length) return fb.hmm(`You still need to write ${miss.join(', ')}.`);
-      fb.good('It has an audience, a credit, and a second version. It is saved in My book.');
+      fb.good('It has an audience, a credit, and a second version. It is saved in your ' + BOOK + '.');
       done();
     }, 'chip')), fb);
 };
@@ -255,7 +255,7 @@ USE.loggers = (root, d, done) => {
   root.append(fig, h('details', { class: 'ways' }, h('summary', {}, 'Show the readings as a table'), h('div', { class: 'scroll' }, h('table', { class: 'plain' }, h('thead', {}, h('tr', {}, ...['Time', ...d.lines.map((l) => l[0])].map((x) => h('th', { scope: 'col' }, x)))), h('tbody', {}, ...d.t.map((x, i) => h('tr', {}, h('td', {}, x), ...d.lines.map((l) => h('td', {}, String(l[1][i]))))))))), questions(d.goals, done));
 };
 
-/* ---------- Write a short page, saved in My book. d: { key, fields: [[key, label, example, fewest words]], good } ---------- */
+/* ---------- Write a short page, saved in the student's book. d: { key, fields: [[key, label, example, fewest words]], good } ---------- */
 USE.page = (root, d, done, id) => {
   const v = store.s.notes[d.key] || {};
   const fb = feedback();

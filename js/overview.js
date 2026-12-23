@@ -291,3 +291,9 @@ const watch = new IntersectionObserver((list) => list.forEach((e) => {
   if (e.isIntersecting) e.target.classList.add('met');
 }), { threshold: 0.15 });
 document.querySelectorAll('.lifted,.dots100,.view').forEach((e) => watch.observe(e));
+
+// Otah, on the browser tab, falls asleep when you leave the page, and wakes when you come back.
+document.addEventListener('visibilitychange', () => {
+  const icon = document.querySelector('link[rel=icon][type="image/svg+xml"]');
+  if (icon) icon.href = icon.href.replace(/(-nap)?\.svg$/, document.hidden ? '-nap.svg' : '.svg');
+});

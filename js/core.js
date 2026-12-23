@@ -124,3 +124,9 @@ function stamp(st, on) {
     h('b', {}, st.place),
     h('small', {}, on ? st.value : 'Not yet'));
 }
+
+// Otah, on the browser tab, falls asleep when you leave the page, and wakes when you come back.
+document.addEventListener('visibilitychange', () => {
+  const icon = document.querySelector('link[rel=icon][type="image/svg+xml"]');
+  if (icon) icon.href = icon.href.replace(/(-nap)?\.svg$/, document.hidden ? '-nap.svg' : '.svg');
+});

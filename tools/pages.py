@@ -3,7 +3,7 @@
 Run from anywhere:  python3 tools/pages.py 68
 
 G1, G2 and H2 are written in full from the template below. The other pages keep their own HTML, and get the new
-version number and the level bar.
+version number, the level bar, and the tags for link previews and icons.
 """
 import pathlib
 import re
@@ -17,6 +17,33 @@ COURSES = {
     'h2': ('H2', 'Data structures, databases, networks, security and machine learning for A-Level Computing.', ['blocks', 'media', 'sql', 'higher']),
 }
 
+SITE = 'https://computing.sg/bettercomputing/'
+# What WhatsApp, Telegram and other apps show when somebody shares a link. The pictures are img/share-<key>.jpg.
+SHARE = {
+    'home': ('Start your future here', 'Teach a computer your secret sign, fool it, then fix it. Six free computing courses for students in Singapore.', 'Kaya and three friends build a train track at sunrise'),
+    'g0': ('G0 Computing (The Missing Years)', 'Drum beats, bus journeys and hot afternoons, and the ideas inside them. For Secondary 1 and 2.', 'Kaya beside a school field, wondering about something'),
+    'g1': ('Better G1 Computing', 'Make games, fix a tailor\'s computer and open up the things you use every day. For Secondary 3 and 4.', 'Kaya lays out the scenes of a sea turtle game'),
+    'g2': ('Better G2 Computing', 'Program games, lights and small machines that help real people. For Secondary 3 and 4.', 'Kaya wires up a small windmill'),
+    'g3': ('Better G3 Computing', 'Python, algorithms, networks and AI, through real cases and ten Singapore places. For Secondary 3 and 4.', 'Kaya plans a program with cards and string'),
+    'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
+}
+
+
+def share(key):
+    title, line, alt = SHARE[key]
+    up = '' if key == 'home' else '../'
+    url = SITE + ('' if key == 'home' else key + '/')
+    tags = [('og:type', 'website'), ('og:site_name', 'Better Computing'), ('og:title', title), ('og:description', line), ('og:url', url),
+            ('og:image', f'{SITE}img/share-{key}.jpg'), ('og:image:type', 'image/jpeg'), ('og:image:width', '1200'), ('og:image:height', '630'), ('og:image:alt', alt)]
+    return '\n'.join([
+        '<!-- share: written by tools/pages.py -->',
+        *(f'<meta property="{k}" content="{v}">' for k, v in tags),
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<link rel="icon" type="image/png" sizes="32x32" href="{up}img/icon/{key}-32.png">',
+        f'<link rel="icon" type="image/svg+xml" sizes="any" href="{up}img/icon/{key}.svg">',
+        f'<link rel="apple-touch-icon" href="{up}img/icon/{key}-180.png">',
+        '<!-- /share -->'])
+
 
 def bar(here):
     links = ''.join(f'<a href="../{k}/"' + (' aria-current="true"' if k == here else '') + f'>{n}</a>' for k, n in LEVELS)
@@ -25,6 +52,7 @@ def bar(here):
 
 def stamp(path, version, here=None):
     s = re.sub(r'\?v=\d+', '?v=' + version, path.read_text())
+    s = re.sub(r'<!-- share.*?/share -->', lambda _: share(here or 'home'), s, flags=re.S)
     if here:
         s = re.sub(r'<nav class="levels".*?</nav>', bar(here), s, flags=re.S)
     path.write_text(s)
@@ -41,7 +69,7 @@ def course(key, version):
 <meta name="description" content="Better {name} Computing for students in Singapore. {line}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17325c">
-<link rel="icon" href="../img/otah.webp">
+{share(key)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:ital,wght@0,400;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">

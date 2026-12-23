@@ -52,7 +52,8 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | `js/python.js` | The Python editor and runner |
 | `js/app.js` | G3 pages, map and navigation |
 | `index.html`, `css/overview.css`, `js/overview.js` | The front page, with its "teach a computer" activity and its animation (off when a device asks for reduced motion). Its figures link to their sources: check them once a year. It also sends old G3 links, such as `#topic-data`, to `g3/` |
-| `tools/pages.py` | Writes the G1, G2 and H2 `index.html` files, the level bar, and the version number |
+| `tools/pages.py` | Writes the G1, G2 and H2 `index.html` files, the level bar, the version number, and the words that WhatsApp and Telegram show for a link |
+| `img/share-<level>.jpg`, `img/icon/` | Link preview pictures (1200 by 630, under 300 KB, with the subject inside the middle square), and the Otah icons. `-nap` is Otah asleep, shown while the tab is hidden |
 | `img/` | Illustrations made for this site in Canva, Google Flow and ChatGPT |
 
 ## Keep G0 up to date

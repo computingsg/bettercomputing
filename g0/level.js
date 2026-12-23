@@ -1,7 +1,7 @@
 // Settings for the G0 course (Secondary 1 and 2), read by js/core.js, js/classic.js and js/g0.js.
 window.LEVEL = {
   id: 'g0', name: 'G0', title: 'Better Computing G0', root: '../', pic: 'g0-',
-  reviewed: 'December 2026', next: 'March 2027',
+  reviewed: 'December 2026', next: 'January 2027',
   // Add a line at the top each time the course changes because something changed in the world.
   changes: [
     ['December 2026', 'First half-year published: Unit 1, Unit 2 and Heat Watch 1. Planned with England\'s draft computing curriculum of 30 November 2026 in view. That draft is open for comment until 7 February 2027, and it may still change.'],

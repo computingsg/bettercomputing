@@ -60,7 +60,18 @@ Then open http://localhost:8000. Python labs run on the copy of [Pyodide](https:
 | `tools/secure.py` | Checks the security rules in [SECURITY.md](SECURITY.md). Run it before you push |
 | `tools/pages.py` | Writes the G1, G2 and H2 `index.html` files, the level bar, the security policy, the version number, and the words that WhatsApp and Telegram show for a link |
 | `img/share-<level>.jpg`, `img/icon/` | Link preview pictures (1200 by 630, under 300 KB, with the subject inside the middle square), and the Otah icons. `-nap` is Otah asleep, shown while the tab is hidden |
+| `pd.html`, `js/pd-list.js`, `js/pd.js`, `css/pd.css` | The professional development page for teachers. Every entry is in `js/pd-list.js`, and the notes at the top of that file explain how to write one |
 | `img/` | Illustrations made for this site in Canva, Google Flow and ChatGPT |
+
+## Keep the professional development page up to date
+
+Events leave the page by themselves when they are over. Once a month:
+
+1. Open the links in `js/pd-list.js`, and correct prices, dates and anything that has closed.
+2. Look for new dates for the entries with `last`. When one is announced, add `start`, `end` and `place`.
+3. Set `SEEN` to the day you finished. After 120 days without a check, the page tells teachers that its dates may be old.
+
+Say what a page says, and no more: use `cost: 'ask'` when it does not give a price. Never change an `id`, because saved plans use it.
 
 ## Keep G0 up to date
 

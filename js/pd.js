@@ -129,8 +129,9 @@ const TESTS = {
 const found = (p) => LIVE.filter((x) => Object.keys(TESTS).every((k) => !p[k] || TESTS[k](x, p[k])));
 const allowed = (k, v) => (k === 'q' ? v.slice(0, 60) : k === 'kind' ? (KINDS[v] ? v : '') : (FIELDS.find((f) => f[0] === k) || [])[3]?.[v] ? v : '');
 const address = () => { const s = new URLSearchParams(Object.entries(pick).filter(([, v]) => v)).toString(); return '#find' + (s ? '?' + s : ''); };
+const UNSEEN = { list: 'Not checked in full. We took this from the organiser\'s list, and have not opened its own page.', blocked: 'Not checked. The website did not let us open it, so look before you rely on this.' };
 const facts = (x) => [HOW[x.how], COST[x.cost], TIME[x.time], dated(x) && span(x)].filter(Boolean);
-const card = (x) => h('li', { class: x.w === 'sg' ? 'sg' : '' }, x.pick && h('span', { class: 'pd-pick' }, 'Our pick'), h('h4', {}, out(x)), h('p', { class: 'pd-by' }, x.by), para(x.t), x.note && para(x.note, 'small'),
+const card = (x) => h('li', { class: x.w === 'sg' ? 'sg' : '' }, x.pick && h('span', { class: 'pd-pick' }, 'Our pick'), h('h4', {}, out(x)), h('p', { class: 'pd-by' }, x.by), para(x.t), x.note && para(x.note, 'small'), x.unseen && para(UNSEEN[x.unseen], 'small'),
   h('p', { class: 'pd-facts' }, ...facts(x).map((f) => h('span', { class: f === 'Free' ? 'free' : '' }, f))), addBtn(x));
 const LABEL = (k) => (k === 'q' ? `"${pick.q}"` : k === 'kind' ? KINDS[pick.kind] : FIELDS.find((f) => f[0] === k)[3][pick[k]]);
 
@@ -223,7 +224,7 @@ function drawAsk() {
 
 put('finder', h('div', { class: 'pd-search' }, h('label', { for: 'pd-q' }, 'Search'), search), h('div', { class: 'pd-fields' }, ...selects), kindRow, results);
 const age = daysTo(SEEN) * -1;
-put('fresh', `We last checked this list on ${day(SEEN)}. An event leaves the page by itself when it is over. ` + (age > 120 ? 'That was some time ago, so check prices and dates with the organiser first.' : 'Prices and dates can change, so check with the organiser before you book.'));
+put('fresh', `We last checked this list on ${day(SEEN)}. ${PD.some((x) => x.unseen) ? 'Where we have not opened a page ourselves, the entry says so. ' : ''}An event leaves the page by itself when it is over. ` + (age > 120 ? 'That was some time ago, so check prices and dates with the organiser first.' : 'Prices and dates can change, so check with the organiser before you book.'));
 if (age > 120) document.querySelector('#dates h2').after(h('p', { class: 'pd-old' }, `We last checked these dates on ${day(SEEN)}. Please check them with the organiser.`));
 readAddress();
 drawOrders();

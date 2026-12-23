@@ -10,7 +10,7 @@ const epRow = (p, i, cls) => {
   return h('li', { class: (n === e.scenes.length ? 'ok ' : '') + (cls || '') }, h('a', { href: '#ep-' + e.id }, ...kids, h('em', {}, n === e.scenes.length ? 'Finished' : n ? `${n} of ${e.scenes.length} parts` : 'Open')));
 };
 
-// Three ways to draw a whole story: a chain of swaps, a night, and a descent.
+// Four ways to draw a whole story: a chain of swaps, a night, a descent, and a city that lights up.
 const PLOTS = {
   chain: () => h('ol', { class: 'chainmap' }, ...SAGA.plan.map((p, i) => epRow(p, i))),
   night() {
@@ -21,6 +21,18 @@ const PLOTS = {
     return h('div', {}, k >= 0 ? h('p', { class: 'nowline' }, `It is ${now.toLocaleTimeString('en-SG', { hour: 'numeric', minute: '2-digit' })} where you are. On this night, the van would be near stop ${k + 1}.`) : null,
       h('ol', { class: 'nightmap' }, ...SAGA.plan.map((p, i) => epRow(p, i, i === k ? 'near' : ''))));
   },
+  // A city at night in four acts. A district stays dark until its episode is finished.
+  city: () => h('div', {}, ...SAGA.acts.map((a, k) => {
+    const size = SAGA.plan.length / SAGA.acts.length;
+    const part = SAGA.plan.slice(k * size, (k + 1) * size);
+    return h('section', { class: 'act-row' }, h('h3', {}, a), para(SAGA.actText[k]), h('ol', { class: 'citymap' }, ...part.map((p) => {
+      const li = epRow(p);
+      const art = h('span', { class: 'tile' });
+      if (SAGA.pics.includes(p[0])) art.style.backgroundImage = `url(../img/s-${LEVEL.pic}${p[0]}-s.jpg)`;
+      li.firstChild.prepend(art);
+      return li;
+    })));
+  })),
   descent() {
     const n = SAGA.plan.length;
     const w = 1000 / (2 * n);
@@ -40,9 +52,9 @@ function sagaPic(id, alt, cls) {
 const sagaPages = {
   story() {
     const e = SAGA.episodes.find((x) => epDone(x) < x.scenes.length) || SAGA.episodes[0];
-    const pic = sagaPic(SAGA.episodes[0].id, SAGA.episodes[0].alt, 'sg-cover');
+    const pic = sagaPic(SAGA.cover || SAGA.episodes[0].id, SAGA.coverAlt || SAGA.episodes[0].alt, 'sg-cover');
     return [
-      h('section', { class: 'sg-hero' + (pic ? ' has-pic' : '') }, h('div', {}, h('h1', {}, SAGA.title), ...SAGA.lead.map((t) => para(t)), h('p', { class: 'row' }, h('a', { class: 'go', href: '#ep-' + e.id }, epDone(e) ? 'Continue' : SAGA.start))), pic || h('div', { class: 'sg-mark', html: SAGA.mark, 'aria-hidden': 'true' })),
+      h('section', { class: 'sg-hero' + (pic ? ' has-pic' : '') }, h('div', {}, h('h1', {}, SAGA.title), ...SAGA.lead.map((t) => para(t)), h('p', { class: 'row' }, h('a', { class: 'go', href: '#ep-' + e.id }, SAGA.episodes.some(epDone) ? 'Continue' : SAGA.start))), pic || h('div', { class: 'sg-mark', html: SAGA.mark, 'aria-hidden': 'true' })),
       band('sg-plan', h('h2', {}, SAGA.planTitle), para(SAGA.planText), PLOTS[SAGA.shape]()),
       band('sg-how', h('h2', {}, SAGA.howTitle), h('ol', { class: 'sg-steps' }, ...SAGA.how.map(([a, b]) => h('li', {}, h('b', {}, a), h('span', { html: rich(b) }))))),
       SAGA.note ? band('', para(SAGA.note, 'small')) : null,
@@ -64,9 +76,12 @@ function episodePage(e) {
   const finish = h('section', { class: 'band sg-end' });
   const close = () => {
     if (epDone(e) < e.scenes.length) return finish.replaceChildren(h('div', { class: 'wrap' }, para(`Finish every part to see how this episode ends. ${epDone(e)} of ${e.scenes.length} are done.`)));
-    return finish.replaceChildren(h('div', { class: 'wrap' }, ...(SAGA.shape === 'chain' ? [h('div', { class: 'swap' }, h('span', {}, e.swap[0]), h('i', { 'aria-hidden': 'true' }, '→'), h('span', {}, e.swap[1]))] : []), h('h2', {}, e.end.h), ...e.end.p.map((t) => para(t)), next && !epById(next[0]) ? para(`**Next:** ${next[1]}, ${next[2].replace(/^./, (c) => c.toLowerCase())}. This episode is being written.`) : null, h('p', { class: 'row' }, h('a', { class: 'go', href: '#topic-' + e.id }, 'Study the topic in Classic'), h('a', { class: 'chip', href: '#book' }, SAGA.book.title), h('a', { class: 'chip', href: '#story' }, 'All episodes'))));
+    return finish.replaceChildren(h('div', { class: 'wrap' }, ...(SAGA.shape === 'chain' ? [h('div', { class: 'swap' }, h('span', {}, e.swap[0]), h('i', { 'aria-hidden': 'true' }, '→'), h('span', {}, e.swap[1]))] : []), h('h2', {}, e.end.h), ...e.end.p.map((t) => para(t)), e.out ? h('div', { class: 'sg-out' }, h('h3', {}, e.out.h), ...e.out.p.map((t) => para(t))) : null, next && !epById(next[0]) ? para(`**Next:** ${next[1]}, ${next[2].replace(/^./, (c) => c.toLowerCase())}. This episode is being written.`) : null, h('p', { class: 'row' }, SAGA.after ? SAGA.after(e, next) : h('a', { class: 'go', href: '#topic-' + e.id }, 'Study the topic in Classic'), h('a', { class: 'chip', href: '#' + (SAGA.book.id || 'book') }, SAGA.book.title), h('a', { class: 'chip', href: '#story' }, 'All episodes'))));
   };
-  const mark = (k) => () => { store.s.done[`ep-${e.id}:${k}`] = 1; store.save(); draw(); close(); };
+  // Some scenes name the idea only after the learner has met it. The name stays hidden until the scene is done.
+  const ideas = {};
+  const named = (k) => { if (ideas[k]) ideas[k].hidden = !store.s.done[`ep-${e.id}:${k}`]; };
+  const mark = (k) => () => { store.s.done[`ep-${e.id}:${k}`] = 1; store.save(); draw(); close(); named(k); };
   draw();
   close();
   const scene = (s, k) => {
@@ -74,7 +89,8 @@ function episodePage(e) {
     if (s.use === 'heart') W.heart(act, s.d, mark(k), 'ep-' + e.id);
     else if (s.use === 'lab') codeLab(act, s.d, mark(k), 'ep-' + e.id);
     else USE[s.use](act, s.d, mark(k), `ep-${e.id}-${k}`);
-    return h('section', { class: 'band sg-scene' + (s.use === 'heart' ? ' sg-heart' : ''), id: 'sc-' + k, 'data-scene': s.use }, h('div', { class: 'wrap' }, h('h2', {}, s.h), ...s.p.map((t) => para(t)), s.sheet ? h('dl', { class: 'dossier' }, ...s.sheet.flatMap(([a, b]) => [h('dt', {}, a), h('dd', { html: rich(b) })])) : null, act));
+    if (s.idea) { ideas[k] = h('aside', { class: 'sg-idea' }, h('h3', {}, s.idea[0]), ...s.idea[1].map((t) => para(t))); named(k); }
+    return h('section', { class: 'band sg-scene' + (s.use === 'heart' ? ' sg-heart' : ''), id: 'sc-' + k, 'data-scene': s.use }, h('div', { class: 'wrap' + (LEVEL.id === 'g0' ? ' g0-body' : '') }, h('h2', {}, s.h), ...s.p.map((t) => para(t)), s.sheet ? h('dl', { class: 'dossier' }, ...s.sheet.flatMap(([a, b]) => [h('dt', {}, a), h('dd', { html: rich(b) })])) : null, s.code ? markedCode(s.code) : null, act, ideas[k]));
   };
   const pic = sagaPic(e.id, e.alt);
   return [h('header', { class: 'sg-head' + (pic ? ' has-pic' : '') }, h('div', {}, h('p', { class: 'crumb' }, h('a', { href: '#story' }, SAGA.title), ` / ${SAGA.plan[i][1]}`), h('h1', {}, e.title), ...e.lead.map((t) => para(t))), pic), e.brief ? h('section', { class: 'band sg-brief', 'aria-label': 'This episode in brief' }, h('dl', { class: 'wrap' }, ...['Where', 'Who', 'The problem', 'Your job'].flatMap((x, k) => [h('div', { class: k === 3 ? 'job' : '' }, h('dt', {}, x), h('dd', { html: rich(e.brief[k]) }))]))) : null, nav, ...e.scenes.map(scene), finish];

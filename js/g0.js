@@ -448,6 +448,7 @@ const pages = {
   teachers() {
     return [band('guide', h('h1', {}, 'Teaching G0 Computing'),
       para('G0 is our name for a lower secondary course that leads to G1, G2 and G3 Computing. It is **not** an MOE subject or syllabus. It is designed for Secondary 1 and 2, as 56 one-hour lessons in four turns. All ' + ALL.length + ' are on this site.'),
+      para('There are two editions. **Classic** is these lessons, for a class. **Story** is "Players Online: 2", 16 episodes that a learner can follow alone, at home or in a club. One episode takes about 40 to 60 minutes. Each names the Classic lessons with the same ideas, so you can use an episode to open a unit, or to look at an idea again. The story needs no Python before episode 9, and its programs have gaps to fill. It talks about streaks, mystery boxes, impostors and unfair bans, so some learners may want to talk afterwards.'),
       para('Lessons marked **Core** make a shorter course for schools that have only a few hours. There are ' + ALL.filter((x) => x.l.core).length + ' of them.'),
       h('div', { class: 'cols' },
         h('div', {}, h('h3', {}, 'The shape of a lesson'), h('ul', {}, ...['**Remember**, 5 minutes: two questions from earlier lessons. Each has its own context, and a reply to every wrong answer.', '**Predict**, 5 minutes: learners choose, write a reason and lock it in. Pair up people who chose differently. Do not give the answer yet.', '**Investigate and change**, 20 minutes: on screen, in pairs.', '**Explain**, 10 minutes: go back to the prediction, then read the idea together.', '**Make**, 15 minutes: usually away from the screen.', '**Say it**, 5 minutes: one question, in the learner\'s own words, with a list of what a strong answer includes.'].map((x) => h('li', { html: rich(x) })))),
@@ -491,18 +492,44 @@ function lessonPage(x) {
     h('p', { class: 'row next-l' }, next ? h('a', { class: 'go', href: '#' + next.id }, `Next: ${next.l.t}`) : h('a', { class: 'go', href: '#book' }, 'All lessons complete. Open My book'), h('a', { class: 'quiet', href: '#' + u.id }, 'Back to the unit')))];
 }
 
-const NAV = [['home', 'Units'], ['book', 'My book'], ['teachers', 'Teachers']];
-for (const at of ['.top nav', '#foot-links']) document.querySelector(at).replaceChildren(...NAV.map(([a, b]) => h('a', { href: '#' + a }, b)));
+const NAVS = {
+  classic: [['home', 'Units'], ['book', 'My book'], ['teachers', 'Teachers']],
+  story: [['story', 'The story'], ['logbook', 'Logbook'], ['teachers', 'Teachers']],
+};
 document.documentElement.dataset.level = LEVEL.id;
+function dress(ed) {
+  document.documentElement.dataset.edition = ed;
+  document.querySelector('.brand b').textContent = ed === 'story' ? SAGA.title : LEVEL.title;
+  document.querySelector('.brand').setAttribute('href', ed === 'story' ? '#story' : '#home');
+  for (const at of ['.top nav', '#foot-links']) document.querySelector(at).replaceChildren(...NAVS[ed].map(([a, b]) => h('a', { href: '#' + a }, b)));
+  document.querySelectorAll('.edition button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ed === ed));
+}
+// The story's logbook is not My book, so it has an address of its own.
+sagaPages.logbook = sagaPages.book;
+SAGA.book.id = 'logbook';
+// At the end of an episode: on to the next one, and the Classic lessons that teach the same ideas.
+SAGA.after = (e, next) => h('span', { class: 'sg-next' }, next ? h('a', { class: 'go', href: '#ep-' + next[0] }, `Next: ${next[1]}`) : h('a', { class: 'go', href: '#story' }, 'See the whole city'),
+  h('span', {}, 'The same ideas in Classic: ', ...e.lessons.flatMap((id, i) => [i ? ', ' : '', h('a', { href: '#' + id }, ALL.find((x) => x.id === id).l.t)])));
+// A switch lands on an episode or a lesson about the same idea, where there is one.
+document.querySelectorAll('.edition button').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.ed === document.documentElement.dataset.edition) return;
+  const id = location.hash.slice(1);
+  const e = b.dataset.ed === 'story' ? SAGA.episodes.find((x) => x.lessons.includes(id)) : epById(id.replace(/^ep-/, ''));
+  location.hash = b.dataset.ed === 'story' ? (e ? 'ep-' + e.id : 'story') : e ? e.lessons[0] : 'home';
+}));
 function route() {
   hush();
   const id = location.hash.slice(1) || 'home';
+  const e = id.startsWith('ep-') ? epById(id.slice(3)) : null;
+  const tale = e || id.startsWith('ep-') || id === 'story' || id === 'logbook';
   const x = ALL.find((y) => y.id === id);
   const u = G0.find((y) => y.id === id);
   const page = pages[id] ? id : 'home';
-  main.replaceChildren(...(x ? lessonPage(x) : u ? unitPage(u) : pages[page]()).filter(Boolean));
-  document.title = (x ? x.l.t + ' | ' : u ? u.title + ' | ' : page === 'home' ? '' : NAV.find((y) => y[0] === page)[1] + ' | ') + LEVEL.title;
-  document.querySelectorAll('.top nav a').forEach((a) => (a.getAttribute('href') === '#' + page && !x && !u ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  if (id !== 'teachers' || !document.documentElement.dataset.edition) dress(tale ? 'story' : 'classic');
+  main.replaceChildren(...(e ? episodePage(e) : tale ? (sagaPages[id] || sagaPages.story)() : x ? lessonPage(x) : u ? unitPage(u) : pages[page]()).filter(Boolean));
+  document.title = tale ? (e ? e.title + ' | ' : '') + SAGA.title : (x ? x.l.t + ' | ' : u ? u.title + ' | ' : page === 'home' ? '' : NAVS.classic.find((y) => y[0] === page)[1] + ' | ') + LEVEL.title;
+  const at = tale && !e ? id : page;
+  document.querySelectorAll('.top nav a').forEach((a) => (a.getAttribute('href') === '#' + at && !x && !u && !e ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (route.ran) main.focus({ preventScroll: true });
   route.ran = true;

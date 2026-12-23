@@ -4,6 +4,7 @@ window.LEVEL = {
   reviewed: 'December 2026', next: 'January 2027',
   // Add a line at the top each time the course changes because something changed in the world.
   changes: [
+    ['December 2026', 'The Story edition published: "Players Online: 2", 16 episodes set in an invented online game. It covers all eight threads in each of its four acts. Refresh Mystery Alley and the Mirror Hall when Singapore\'s new rules on blind boxes and social media are announced.'],
     ['December 2026', 'The course is complete: Unit 7, Unit 8 and Heat Watch 4 published. Unit 7 ends with a hearing about AI agents, and uses the framework that Singapore published in January 2026. The later Python tasks in Secondary 2 were made easier, with smaller steps.'],
     ['December 2026', 'Heat Watch 3 published, which completes the first half of Secondary 2. It uses the public heat stress limits (31 and 33 °C WBGT), and MOE\'s rule that phones stay away during school hours.'],
     ['December 2026', 'Unit 6, "The screenshot that travelled", published. Its last lesson uses the call pattern that the police warned about in May 2026, and the scam figures for the first half of 2026.'],
@@ -22,5 +23,3 @@ window.LEVEL = {
     ['This term', 'New kinds of scams, for the lesson "Keep your keys", and new claims about sleep, for the lesson "One page for parents".'],
   ],
 };
-// The story engine expects a story. G0 has one blended edition, so this is empty.
-window.SAGA = { episodes: [], plan: [], pics: [], book: { title: '' } };

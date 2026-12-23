@@ -101,6 +101,17 @@ Progress and reflections stay in the learner's own browser. The site has no acco
 
 Every level has its own folder, and shares the code in `js/`, `css/` and `img/`. Progress is stored separately for each level, in the learner's own browser. G3 uses the storage key `howah1`, from when it was the only course: keep it, or learners lose their work. To add a level, copy the `g2` folder, change `level.js` and `topics.js`, add the level to `tools/pages.py`, and add a card to the front page. Pictures for a level are named `img/c-<level>-<topic id>.jpg`, with a small `-s.jpg` copy.
 
+## The story in G0
+
+"Players Online: 2" is the Story edition of G0: 16 episodes in four acts, set in Neon Kampong, an invented online game. The 56 lessons are the Classic edition.
+
+- `g0/story.js` holds `SAGA` and episodes 1 to 8. `g0/story2.js` adds episodes 9 to 16. `js/g0-story.js` holds the activities made for them. `js/g0.js` switches between the editions.
+- Each episode names two of the eight threads in `threads`, so each act meets all eight, and the Classic lessons with the same ideas in `lessons`. The switch and the end of the episode use that list.
+- A scene can have an `idea`, a title and paragraphs. It stays hidden until the scene is done, so learners meet the idea before its name.
+- Invent every game, band and brand. Real ones belong to other people, and they date quickly.
+- Pictures are `img/s-g0-<episode id>.jpg`, with a small `-s.jpg` copy for the map.
+- The program `LAMPU` appears in episode 1 as a puzzle, and in episode 16 it is read line by line. If you change it, check the line numbers in the `readcode` scene.
+
 ## The stories in G1, G2 and H2
 
 Each level subsite has its own story beside its Classic edition: "One Rubber Band" (G1), "Who Else Is Awake?" (G2) and "It Did Not Ring" (H2). All 55 episodes are written.

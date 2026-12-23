@@ -110,3 +110,48 @@
 .daytab td,.daytab th{padding:5px 8px;white-space:nowrap}.daytab .off{background:#ffc02e;color:#14233b;font-weight:800}
 @media (max-width:600px){.sndfig text{font-size:19px}}
 @media(max-width:350px){.brand{font-size:16.5px!important}}
+
+/* The Story edition, "Players Online: 2": a neon city that lights up. The map is always night. */
+[data-edition=story][data-level=g0]{--deep:#1c1246;--coral:#b01e6b;--soft:light-dark(#f3effc,#1e1748);--line:light-dark(#cfc4ec,#4a3f86);--bg:light-dark(#ffffff,#130e30);--ink:light-dark(#1f1640,#f1edff);--mute:light-dark(#5b5080,#c2b8ea);--mango:#ffcf5c}
+[data-edition=story][data-level=g0] .sg-steps b{color:light-dark(#b01e6b,#ff9cc6)}
+.sg-scene .g0-body{max-width:1240px;margin-inline:auto;padding-block:0}
+[data-level=g0] .sg-hero h1{font-size:clamp(40px,5.6vw,76px)}
+[data-level=g0] .sg-plan{background:#130e30;color:#f1edff;--mute:#c2b8ea;--line:#4a3f86}
+.act-row{margin-top:34px}.act-row h3{font:700 clamp(22px,2.4vw,28px)/1.2 var(--disp);color:#ffcf5c;margin-bottom:6px}
+.citymap{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px}
+.citymap :is(a,div){display:block;text-decoration:none;color:inherit}
+.citymap :is(small,b,em){display:block;font-style:normal}.citymap li a>span:not(.tile){display:block;font-size:16px;color:var(--mute)}
+.citymap small{font-size:15px;color:#8fe9dc;font-weight:600;margin-top:10px}.citymap b{font:700 20px/1.25 var(--disp);margin:2px 0}.citymap em{font-size:15px;font-weight:600;margin-top:4px}
+.tile{display:block;aspect-ratio:3/2;border-radius:14px;background:#241a58 center/cover;filter:grayscale(1) brightness(.5);transition:filter .5s;border:3px solid #4a3f86}
+.citymap a:is(:hover,:focus-visible) .tile{filter:grayscale(.5) brightness(.8)}.citymap a:hover b{text-decoration:underline}
+.citymap .ok .tile{filter:none;border-color:#ffcf5c;box-shadow:0 0 26px #ffcf5c66}.citymap .ok em{color:#ffcf5c}
+.sg-idea{border-top:3px solid var(--coral);margin-top:26px;padding-top:16px;max-width:820px}.sg-idea h3{margin-bottom:8px;color:light-dark(#b01e6b,#ff9cc6)}
+.sg-out{border-top:2px solid #ffffff55;margin-top:22px;padding-top:18px}.sg-out h3{color:#ffcf5c;margin-bottom:8px}.sg-out a{color:#ffcf5c}
+.sg-next{display:grid;gap:14px;width:100%;justify-items:start}.sg-next>span a{color:#ffcf5c}
+.sg-scene:nth-of-type(even) :is(textarea,select){background:var(--bg)}
+
+.chainrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.linkpart{border:0;border-radius:12px;background:#0d6b62;color:#fff;padding:14px 10px;min-height:76px;text-align:center}.linkpart :is(b,span){display:block}.linkpart span{font-size:15px;margin-top:4px}.linkpart[aria-pressed=true]{background:#4b4668;outline:3px dashed #ff9cc6;outline-offset:-3px}
+.gamescreen{background:#0c1030;color:#bff5ea;border:6px solid #2d2757;border-radius:14px;padding:26px 20px;font:600 17px/1.5 var(--mono);min-height:110px;max-width:760px}.gamescreen.sick{color:#ffc2d6}
+.gauges{display:flex;flex-wrap:wrap;gap:12px 34px;margin:14px 0}.gauges dt{font-size:15px;color:var(--mute)}.gauges dd{margin:0;font:700 24px/1.2 var(--disp)}
+.ticks{display:grid;gap:4px;margin:14px 0}.ticks.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.ticks label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}.ticks input{width:22px;height:22px;flex:none;accent-color:var(--coral)}
+.sg-scene .stage.pxl canvas{max-width:760px;height:auto;image-rendering:auto}.sg-scene .stage:is(.pxl,.fig){padding:10px;max-width:800px}.sg-scene .fig svg{display:block;width:100%;height:auto}
+.feedwrap,.jacket,.readwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px clamp(20px,4vw,56px);align-items:start;margin:14px 0}
+.clip{border-radius:22px;color:#fff;padding:26px 18px 20px;max-width:300px;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}.clip svg{flex:1;min-height:0;width:100%}.clip b{font:700 21px/1.2 var(--disp)}
+.fbar{display:grid;grid-template-columns:minmax(92px,150px) minmax(0,1fr) auto;align-items:center;gap:10px;margin:7px 0}.fbar i{display:block;height:20px;min-width:2px;border-radius:5px;background:light-dark(#0d8076,#4be3d0);transition:width .25s}.feedbook .fbar i,.boxbars .fbar i{max-width:100%}.fbar small{font-size:15px;color:var(--ink)}
+.patch{display:grid;grid-template-columns:repeat(8,1fr);width:132px;aspect-ratio:1;border:3px solid var(--ink);border-radius:8px;overflow:hidden}.patch i{display:block}
+.patch.big{width:min(100%,384px);gap:1px;background:var(--line);touch-action:manipulation}.patch.big button{border:0;padding:0;min-height:0;aspect-ratio:1;border-radius:0}
+.paints{display:flex;gap:10px;flex-wrap:wrap}.paints button{width:58px;height:58px;border-radius:50%;border:3px solid var(--line);padding:0}.paints [aria-pressed=true]{outline:4px solid var(--mango);outline-offset:3px}.paints span{background:#fff;color:#14233b;border-radius:6px;padding:0 7px;font-weight:700}
+.mix{margin:14px 0;max-width:560px}.mix label{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:12px;align-items:center;min-height:44px}.mix input{width:100%;accent-color:var(--coral)}.mix output{font:600 17px var(--mono)}
+.lampbtn{width:min(100%,360px);min-height:150px;border-radius:24px;border:4px solid #4a3f86;background:#2a2060;color:#fff;font:700 24px/1.3 var(--disp);touch-action:manipulation}.lampbtn.set{background:#171040}.lampbtn.on{background:#ffcf5c;color:#2a1b05;border-color:#fff}
+.readwrap{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.readme{font-size:15px;margin:0 0 16px}.readme .ln{display:block;padding:0 6px;border-radius:4px;min-height:24px}.readme .here{background:#5a4a12;box-shadow:inset 4px 0 #ffcf5c}
+.sg-scene>.wrap>.readme{max-width:760px}
+.opening{min-height:120px}.counter{display:block;font:700 clamp(30px,6vw,64px)/1.15 var(--disp);color:light-dark(#b01e6b,#ffcf5c);margin:16px 0}.crew{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:16px}
+
+/* The header also holds the Story and Classic switch, so the long title takes a line of its own on small screens. */
+@media(max-width:960px){[data-level=g0] .brand{width:100%}[data-level=g0] .edition{margin-left:0;order:2}[data-level=g0] .top nav{order:3;width:auto;flex:1;justify-content:flex-end}}
+@media(max-width:430px){[data-level=g0] .edition button{padding:4px 8px;font-size:14.5px}[data-level=g0] .top nav a{padding:12px 5px}}
+@media(max-width:350px){[data-level=g0] .edition button{padding:4px 7px;font-size:14px}[data-level=g0] .top nav a{padding:12px 3.5px;font-size:14px}}
+.g0-body .chip code{background:#e4edf9;color:#17325c}:is(.sg-hero,.sg-head,.sg-end) code{background:#ffffff26;color:inherit}.readme .here{background:#33296b}
+[data-level=g0] .sg-hero.has-pic{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}[data-level=g0] .sg-cover{object-position:88% 50%}
+@media(max-width:760px){[data-level=g0] .sg-hero.has-pic{grid-template-columns:minmax(0,1fr)}}

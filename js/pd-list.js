@@ -93,9 +93,9 @@ const PD = [
   { id: 'microbit-pd', n: 'Courses for educators', by: 'Micro:bit Educational Foundation', u: 'https://microbit.org/teach/professional-development', k: 'course', w: 'world', how: 'online', cost: 'free', lv: ['sec1', 'sec3'], tp: ['make', 'code', 'ai'], pick: 1,
     t: 'Fifteen short courses on sensors, radio, Python and AI literacy. They were written for primary teachers, and the skills carry over to G1 and G2.' },
   { id: 'cser-ai', n: 'Teaching AI in the Secondary Classroom', by: 'Adelaide University (CSER)', u: 'https://catalog.adelaide.edu.au/browse/ecms/cser-stem/courses/ai-secondary-v90', k: 'course', w: 'world', how: 'online', cost: 'free', time: 2, lv: ['sec1', 'sec3'], tp: ['ai', 'teach'],
-    t: 'About seven hours, at your own pace, with a certificate. It was paid for with Australian educators in mind, so check that you can enrol from Singapore.' },
-  { id: 'cser-cyber', n: 'Cyber Security and Awareness, Secondary Years', by: 'Adelaide University (CSER)', u: 'https://catalog.adelaide.edu.au/browse/ecms/cser-stem/courses/cyber-security-secondary-v9', k: 'course', w: 'world', how: 'online', cost: 'ask', lv: ['sec1', 'sec3'], tp: ['cyber'],
-    t: 'Cybersecurity for secondary classes, from the same team.' },
+    t: 'About seven hours, at your own pace, with a certificate. It was made for teachers in Australia, so check that you can enrol from Singapore.' },
+  { id: 'cser-cyber', n: 'Cyber Security and Awareness, Secondary Years', by: 'Adelaide University (CSER)', u: 'https://catalog.adelaide.edu.au/browse/ecms/cser-stem/courses/cyber-security-secondary-v9', k: 'course', w: 'world', how: 'online', cost: 'free', time: 2, lv: ['sec1', 'sec3'], tp: ['cyber'],
+    t: 'About five hours on cybersecurity for students in lower and middle secondary. It was made for teachers in Australia, so check that you can enrol from Singapore.' },
   { id: 'google-ai', n: 'Google AI Educator Series', by: 'Google for Education', u: 'https://edu.google.com/learning-center/google-ai-educator-series', k: 'course', w: 'world', how: 'online', cost: 'free', time: 1, lv: ALL, tp: ['ai'],
     t: 'Sessions of 10 to 15 minutes on using Gemini in school work, with a badge for each. It teaches one company\'s tool, so compare it with others.' },
   { id: 'claude-ai', n: 'AI Fluency for Educators', by: 'Anthropic, on Coursera', u: 'https://www.coursera.org/learn/ai-fluency-for-educators', k: 'course', w: 'world', how: 'online', cost: 'free', time: 2, lv: ALL, tp: ['ai', 'teach'],
@@ -123,7 +123,7 @@ const PD = [
 
   // Around the world: resources
   { id: 'tcc', n: 'The Computing Curriculum', by: 'Raspberry Pi Foundation', u: 'https://www.raspberrypi.org/curriculum/', k: 'resource', w: 'world', how: 'online', cost: 'free', lv: ['sec1', 'sec3'], tp: ['teach', 'code', 'systems'], pick: 1,
-    t: 'Complete lessons for ages 5 to 16, with slides, worksheets and assessments that you can change. A good place to start when you have to plan a unit this weekend.' },
+    t: 'Complete lessons for ages 5 to 16, with slides, worksheets and assessments. There are versions for England, Kenya and India. A good place to start when you have to plan a unit this weekend.' },
   { id: 'bigbook', n: 'The Big Book of Computing Pedagogy', by: 'Hello World', u: 'https://www.raspberrypi.org/hello-world/issues/the-big-book-of-computing-pedagogy', k: 'resource', w: 'world', how: 'online', cost: 'free', lv: ALL, tp: ['teach'], pick: 1,
     t: 'Twelve principles for teaching computing, each with articles by teachers. Pick one principle for your department to try each term.' },
   { id: 'quick', n: 'Pedagogy Quick Reads', by: 'Raspberry Pi Foundation', u: 'https://www.raspberrypi.org/teach/pedagogy/quick-reads', k: 'resource', w: 'world', how: 'online', cost: 'free', time: 1, lv: ALL, tp: ['teach', 'study'], pick: 1,

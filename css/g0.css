@@ -214,3 +214,14 @@ ol.order{font:600 17px/1.45 Figtree,sans-serif;max-width:720px}
 /* The Why page */
 .why :is(td,th){vertical-align:top;padding:12px 18px 12px 0;text-align:left}.why tbody th{min-width:7em}.why td:nth-child(2){white-space:nowrap}
 @media(max-width:700px){.why td:nth-child(2){white-space:normal}}
+/* The glossary */
+.wlist,.wcases{list-style:none;padding:0;margin:16px 0}.wlist{display:grid;gap:14px}
+.wcard{border:2px solid var(--line);border-radius:16px;padding:16px 20px;scroll-margin-top:130px}.wcard h3{margin:0 0 4px}.wcard p{margin:6px 0}.wcard h4{margin:18px 0 4px;font-size:18px}
+.wcases li{border-top:1px solid var(--line);padding:10px 0}.wcases .chip[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+.wtoy canvas{width:min(100%,256px);height:auto;border-radius:10px;display:block;margin:10px 0}.wcol{height:90px;max-width:256px;border-radius:12px;border:2px solid var(--line)}
+.slide{display:grid;gap:4px;max-width:420px;margin:10px 0}.slide input{width:100%}
+.bits .chip{min-width:44px;justify-content:center;padding:10px 0}
+.wstrip{margin:26px 0}.wstrip details{border:2px solid currentColor;border-radius:12px;padding:0 16px;margin:8px 0;max-width:760px}.wstrip summary{padding:11px 0;font-weight:700;cursor:pointer}.sg-next .wstrip{width:100%;margin-top:0}.wstrip a{color:inherit}
+.flash .choice:disabled{opacity:1}
+@media print{.wstrip{display:none}}
+@media(max-width:600px){.top nav a[href="#teachers"]{display:none}}

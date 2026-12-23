@@ -134,6 +134,14 @@ Every level has its own folder, and shares the code in `js/`, `css/` and `img/`.
 
 One page, `#book`, collects what a student writes in Classic and in both stories. Its name is `BOOK` in `g0/level.js`: in a sentence, write `' + BOOK + '`. The old address `#logbook` leads to the same page. Answers are in `store.s.notes`, so never rename the ids of lessons, episodes or `page` keys.
 
+## The G0 glossary
+
+`#words` is the glossary, and `#words/bit` opens one word. `g0/words.js` holds the words and `js/g0-words.js` the page.
+
+- Each word has a meaning, an example and three or four cases to judge. A case needs a reason, right or wrong. Mix the number of right cases, so that learners cannot guess from the pattern.
+- `toy` names a small thing to play with. Lessons and episodes in `at` list the word at their end.
+- A meaning can be simpler than at G1 to H2, but it must stay true there. If a word has two meanings, `also` gives the second one. Look at `terms` in the topics of the other levels before you add or change a word.
+
 ## Python in G0
 
 Learners are 13 to 14, and many have never typed a program. They must never have to guess what a line does.

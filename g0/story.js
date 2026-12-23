@@ -264,7 +264,7 @@ SAGA.episodes.push({
         ['Mr Tan reads Chinese well, but not much English', (p) => p[1] === 2, 'He looks at the two drawings, and waves.', 'He does not know what to do, and leaves.'],
         ['Hui Min is colour-blind, and it is dark', (p) => p[2] === 0, 'She can read every word.', 'She cannot see the letters.']],
         good: 'Short words, a drawing and clear colours work for all three. You found this out by testing the sign with people.' },
-      idea: ['New word: iteration', ['**Iteration** means that you make something, test it, improve it, and test it again. The first version is almost never the best one.']] },
+      idea: ['New word: iteration', ['**Iteration** means that you make something, test it, improve it, and test it again. In programming, the word can also mean repeating steps with a loop. The first version is almost never the best one.']] },
     { n: 'Decide', h: 'Who should have prevented this?', use: 'heart', p: ['Before Kaya changed the examples, Kerupuk scared 61 players in ponchos. One of them never came back to the game. Who is responsible?'],
       d: { options: [
         { t: 'The owner, who chose the examples', good: 'The owner could have used better examples.', cost: 'The owner was a child, and nobody had explained how it works.', ask: 'How could the owner have known?' },

@@ -44,7 +44,7 @@ STAGE.episodes.push({
         { t: '"I did not like it so much."', b: 1, why: 'She does not know why yet. She could ask: "Which part did you not like?"' },
         { t: '"The moon was dark, and the boat was bright."', b: 0, why: 'Yes. The moon should be brighter than the boat.' },
         { t: '"Something was strange with the end."', b: 1, why: 'It could be the light, the words or the boat. She should ask which one.' }] },
-      idea: ['New word: iteration', ['To improve something, show it to people, listen, change one thing, and show it again. Each round is called an **iteration**.']] },
+      idea: ['New word: iteration', ['To improve something, show it to people, listen, change one thing, and show it again. Each round is called an **iteration**. In programming, the word can also mean repeating steps with a loop.']] },
     { n: 'Decide', h: 'Is the flashing light safe?', use: 'heart', p: ['After the goodbye, there is a storm. Anjali has programmed the lamps to flash ten times a second. Mr Tay, the caretaker, warns her that fast flashing can cause a **seizure** in some people. This is a medical emergency.'],
       d: { options: [
         { t: 'Keep the flashing, and put a warning on the door', good: 'Anjali can keep the storm as it is.', cost: 'Some people will have to miss the show. Others may not know that they are at risk.', ask: 'Is a warning enough?' },

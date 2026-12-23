@@ -448,6 +448,7 @@ const pages = {
       para('Your words stay in this browser only. To keep them, or to show them to your teacher, print this page or save it as a PDF.', 'small'),
       h('p', { class: 'row' }, btn(`Print your ${BOOK}`, () => print(), 'chip')),
       h('h2', { class: 'gap' }, 'My questions'), para('Curious people collect questions, even the ones that nobody can answer yet. Add one whenever something makes you wonder how it works.'), box('wall', 'I wonder...', 5)),
+    ownWords(),
     band('ownbook', h('h2', {}, 'Classic lessons'),
       h('h3', {}, 'Is it too hot to play?'), ...(heat.length ? heat.map(([a, k]) => h('p', {}, h('b', {}, a + ': '), store.s.notes[k])) : [para('Your first answer will appear here after Heat Watch 1. More will join it in later turns.')]),
       p && p.bits.includes('1') ? h('div', {}, h('h3', { class: 'gap' }, 'My piece for strangers'), h('p', { class: 'bits' }, p.bits.slice(0, 8) + ' ' + p.bits.slice(8)), h('ul', { class: 'pts-list' }, ...[['Code', p.code], ['Speed', p.speed], ['Repeats', p.times]].map(([a, b]) => h('li', {}, h('b', {}, a + ': '), b || 'not written yet')))) : null,
@@ -457,6 +458,7 @@ const pages = {
       h('h3', { class: 'gap' }, 'What I said in the lessons'), L.length ? h('dl', { class: 'saidlist' }, ...L.flatMap((x) => [h('dt', {}, h('a', { href: '#' + x.id }, `${x.u.no}: ${x.l.t}`), h('small', {}, x.l.say)), h('dd', {}, store.s.notes['say-' + x.id])])) : para('Nothing yet. Each lesson ends with one question for you.')),
     ...TALES.map(tale)];
   },
+  words: () => wordsPage(),
   why: () => whyPage(),
   teachers() {
     return [band('guide', h('h1', {}, 'Teaching G0 Computing'), h('p', {}, h('a', { href: '../tasks/#g0-guide' }, 'An independent task for this level, with files and a marking guide')),
@@ -502,12 +504,13 @@ function lessonPage(x) {
     sec('learn', '4', 'Explain', 10, P.back, h('h3', { class: 'gap' }, 'The idea'), ...D.learn.map(learnBlock), l.live ? para(`The examples in this lesson were last checked in ${l.live}. They are replaced every term.`, 'small') : null),
     sec('make', '5', 'Make', 15, para(`**You need:** ${l.need}.`), h('ol', { class: 'pts-list' }, ...l.make.map((t) => h('li', { html: rich(t) }))), h('details', { class: 'ways' }, h('summary', {}, 'An easier start, or a harder end'), para('**Easier:** ' + l.start), para('**Harder:** ' + l.further))),
     sec('say', '6', 'Say it', 5, box('say-' + x.id, l.say), h('div', { class: 'strong' }, h('b', {}, 'A strong answer includes'), h('ul', {}, ...D.strong.map((t) => h('li', { html: rich(t) })))), para('This is saved in your ' + BOOK + '. It stays in this browser.', 'small')),
+    wordStrip(x.id),
     h('p', { class: 'row next-l' }, next ? h('a', { class: 'go', href: '#' + next.id }, `Next: ${next.l.t}`) : h('a', { class: 'go', href: '#book' }, 'This is the last lesson. Open your ' + BOOK), h('a', { class: 'quiet', href: '#' + u.id }, 'Back to the unit')))];
 }
 
 const NAVS = {
-  classic: [['home', 'Units'], ['book', BOOK], ['why', 'Why'], ['teachers', 'Teachers']],
-  story: [['stories', 'Stories'], ['book', BOOK], ['why', 'Why'], ['teachers', 'Teachers']],
+  classic: [['home', 'Units'], ['book', BOOK], ['words', 'Glossary'], ['why', 'Why'], ['teachers', 'Teachers']],
+  story: [['stories', 'Stories'], ['book', BOOK], ['words', 'Glossary'], ['why', 'Why'], ['teachers', 'Teachers']],
 };
 // Two stories teach the same ideas in different worlds. The browser remembers which one was open last.
 const TALES = [SAGA, STAGE];
@@ -533,7 +536,7 @@ sagaPages.stories = () => [band('tales', h('h1', {}, 'Choose your story'), para(
     return h('li', { class: 'tale-' + t.home }, h('a', { href: '#' + t.home }, h('img', { src: `../img/s-${LEVEL.pic}${t.cover}.jpg`, alt: '', width: 1280, height: 853 }), h('div', {}, h('h2', {}, t.title), para(t.pitch), para(`**You may like it if you like:** ${t.fans}`), h('p', { class: 'small' }, t.episodes.length < t.plan.length ? `The first ${t.episodes.length} of ${t.plan.length} episodes are ready.` : `${t.plan.length} episodes.`, n ? ` You have finished ${n}.` : ''), h('span', { class: 'go' }, n || t.episodes.some(epDone) ? 'Go on' : 'Start'))));
   })))];
 // At the end of an episode: on to the next one, and the Classic lessons that teach the same ideas.
-TALES[0].after = TALES[1].after = (e, next) => h('span', { class: 'sg-next' }, next && epById(next[0]) ? h('a', { class: 'go', href: '#ep-' + next[0] }, `Next: ${next[2]}`) : h('a', { class: 'go', href: '#' + SAGA.home }, SAGA.whole),
+TALES[0].after = TALES[1].after = (e, next) => h('span', { class: 'sg-next' }, wordStrip('ep-' + e.id), next && epById(next[0]) ? h('a', { class: 'go', href: '#ep-' + next[0] }, `Next: ${next[2]}`) : h('a', { class: 'go', href: '#' + SAGA.home }, SAGA.whole),
   h('span', {}, 'The same ideas in Classic: ', ...e.lessons.flatMap((id, i) => [i ? ', ' : '', h('a', { href: '#' + id }, ALL.find((x) => x.id === id).l.t)])));
 // A switch lands on an episode or a lesson about the same idea, where there is one.
 let cameFrom = null;
@@ -564,13 +567,14 @@ function route() {
   const x = ALL.find((y) => y.id === id);
   const u = G0.find((y) => y.id === id);
   const page = pages[id] ? id : 'home';
-  if (!['teachers', 'why', 'book'].includes(id) || !document.querySelector('.top nav a')) dress(tale ? 'story' : 'classic');
+  if (!['teachers', 'why', 'book', 'words'].includes(id) || !document.querySelector('.top nav a')) dress(tale ? 'story' : 'classic');
   main.replaceChildren(...(e ? episodePage(e) : tale ? (sagaPages[id] || sagaPages.story)() : x ? lessonPage(x) : u ? unitPage(u) : pages[page]()).filter(Boolean));
   document.title = tale ? (e ? e.title + ' | ' : '') + (id === 'stories' ? 'Choose your story | ' + LEVEL.title : SAGA.title) : (x ? x.l.t + ' | ' : u ? u.title + ' | ' : page === 'home' ? '' : NAVS.classic.find((y) => y[0] === page)[1] + ' | ') + LEVEL.title;
   const at = tale && !e ? id : page;
   document.querySelectorAll('.top nav a').forEach((a) => (a.getAttribute('href') === '#' + at && !x && !u && !e ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (e && scene) toScene(scene - 1);
+  else if (id === 'words' && scene) toWord(scene);
   else if (route.ran) main.focus({ preventScroll: true });
   route.ran = true;
 }

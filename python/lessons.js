@@ -53,8 +53,8 @@ const ZERO = {
       title: 'Many values', place: 'A week of step counts', scene: 'watch', noun: 'screen',
       lessons: [
         ['Keep many values together', 'steps = [6200, 8100, 4900]'],
-        ['Visit every value', 'for day in steps:'],
-        ['Count and add up', 'total = total + day'],
+        ['Visit every value', 'for count in steps:'],
+        ['Count and add up', 'total = total + count'],
         ['Send an answer back', 'return total'],
       ],
     },
@@ -86,6 +86,7 @@ const ZERO = {
         ],
         key: ['With quotation marks, Python shows the words themselves.', 'Without quotation marks, Python looks up the name and shows the value stored there.'],
         word: ['variable', 'A name with a value stored under it is called a **variable**. Here, `flavour` is a variable.'],
+        scratch: 'This is like **set flavour to durian**, a block for a variable.',
       },
 
       predict: {
@@ -124,7 +125,6 @@ const ZERO = {
         h: 'Put the lines in order',
         p: 'Mr Rahim also wants a sign that tells people when he closes. It should look like this:',
         goal: 'We close at:\n6 pm',
-        q: 'Tap the lines in the order that Python should run them. One line is not needed.',
         lines: ['print(closing)', 'print("closing")', 'closing = "6 pm"', 'print("We close at:")'],
         answer: [2, 3, 0],
         rules: [

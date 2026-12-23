@@ -229,7 +229,7 @@ assert "JO28" in play("Jo", "2028"), "A two-letter name should still work. For J
   terms: [['Variable', 'A name that refers to a value which can change as the program runs.'], ['Literal', 'A value written directly in the code.'], ['Data type', 'The kind of value, such as int, float, str or bool.'], ['Index', 'The position of an item, starting from 0 in Python.'], ['Slice', 'Part of a string or list, taken from one index up to, but not including, another.'], ['Concatenation', 'Joining strings or lists end to end.']],
 },
 {
-  id: 'control', unit: 1, title: 'Selection and loops', ref: '2.3', ib: 'B2', story: 'lift', zero: ['Lessons 9 to 13', 9],
+  id: 'control', unit: 1, title: 'Selection and loops', ref: '2.3', ib: 'B2', story: 'lift', zero: ['Lessons 9 to 13 and 16 to 19', 9],
   intro: 'Useful programs make decisions and repeat work. This topic shows how to write both in Python.',
   outcomes: ['Write conditions with comparison and Boolean operators.', 'Use if, elif and else correctly.', 'Choose between a for loop and a while loop.'],
   body: [
@@ -295,7 +295,7 @@ assert cost("-5", "-1", "65") == 1.8, "After -5, -1 and then 65, it should show 
   terms: [['Condition', 'An expression that is either True or False.'], ['For loop', 'A loop that repeats once for each item in a sequence.'], ['While loop', 'A loop that repeats as long as its condition is True.'], ['Boolean operator', 'A word that joins or reverses conditions: and, or, not.']],
 },
 {
-  id: 'functions', unit: 1, title: 'Functions', ref: '2.3', ib: 'B2', story: 'kopitiam',
+  id: 'functions', unit: 1, title: 'Functions', ref: '2.3', ib: 'B2', story: 'kopitiam', zero: ['Lessons 14, 15 and 23', 14],
   intro: 'A function is a named block of code. You write the steps once, and then use them with a new value whenever you need them.',
   outcomes: ['Define functions with parameters and return values.', 'Call a function and use the value that it returns.', 'Follow the order in which Python runs a program with functions.', 'Explain the difference between local and global variables.'],
   body: [
@@ -336,7 +336,7 @@ assert cost("-5", "-1", "65") == 1.8, "After -5, -1 and then 65, it should show 
   terms: [['Function', 'A named block of code that can be called when needed.'], ['Call', 'A line that runs a function, such as area(5, 2.4).'], ['Parameter', 'A name in a function definition that receives a value when the function is called.'], ['Argument', 'The value given to a parameter when a function is called.'], ['Return value', 'The value that a function sends back to the line that called it.'], ['Local variable', 'A variable that exists only inside the function that creates it.'], ['Global variable', 'A variable created outside all functions, which the whole program can read.']],
 },
 {
-  id: 'collections', unit: 1, title: 'Lists, dictionaries and files', ref: '2.3', ib: 'B2', story: 'trains',
+  id: 'collections', unit: 1, title: 'Lists, dictionaries and files', ref: '2.3', ib: 'B2', story: 'trains', zero: ['Lessons 20 to 22', 20],
   intro: 'Real programs handle many values at once and must remember them after the program ends. Lists and dictionaries organise values. Files keep them.',
   outcomes: ['Create, index, slice and loop through lists.', 'Insert, look up, change and delete dictionary entries.', 'Choose a list or a dictionary for a problem.', 'Read from and write to text files.'],
   body: [

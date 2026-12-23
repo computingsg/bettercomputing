@@ -144,6 +144,7 @@ assert "True" in c, "For someone aged 50, it should say True. Check the directio
       },
       key: ['An `if` line has a test, and it ends with a colon `:`', 'Lines that start with four spaces belong to the `if`. They run only when the test is `True`.', 'After that, Python goes on with the rest of the program.'],
       word: ['condition', 'The test after `if` is called a **condition**.'],
+      scratch: 'This is like the **if then** block. The lines with four spaces are the blocks inside it.',
     },
     predict: {
       p: 'This person is exactly 16. Answer the test on line 2 first, and then decide which lines will run.',
@@ -263,6 +264,7 @@ assert high.index("free popcorn") < high.index("enjoy the film"), "Both messages
         ],
       },
       key: ['`else:` means "otherwise". Its lines run when the test is `False`.', '`else` has no test of its own. It has a colon, and it lines up with the `if`.', 'Python runs one part or the other, and never both.'],
+      scratch: 'This is like the **if then else** block. The lines below `else:` are the blocks in its second gap.',
     },
     predict: {
       p: 'Three of these lines use `print`. Two of them depend on the test, and one does not.',
@@ -500,6 +502,7 @@ for n, want in ((1, "small"), (2, "medium"), (3, "medium"), (4, "large"), (9, "l
         ],
       },
       key: ['With `and`, both tests must be `True`.', 'With `or`, it is enough if one of them is `True`. For example: `day == "Saturday" or day == "Sunday"`.', 'Each side needs a whole test. Python cannot read `age >= 13 and <= 15`.'],
+      scratch: 'Scratch has **and** and **or** blocks too. They work in the same way.',
     },
     predict: {
       p: 'This program uses `or`. Answer each of the two tests first, and then join the answers.',

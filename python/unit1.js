@@ -20,6 +20,7 @@ Object.assign(ZERO.written, {
       ],
       key: ['Python runs the lines from top to bottom, one at a time.', '`print` shows the words between the quotation marks, exactly as they are typed.'],
       word: ['program', 'A **program** is a list of instructions for a computer. This one has two instructions.'],
+      scratch: 'This is like the **say** block. The words go between the quotation marks.',
     },
     predict: {
       p: 'Read both lines first. Think about where each word will appear, and whether the quotation marks will appear too.',

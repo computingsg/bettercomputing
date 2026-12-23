@@ -43,7 +43,7 @@ Then open http://localhost:8000. Python labs run on the copy of [Pyodide](https:
 | `js/classic-more.js` | Lookups, Goal Seek, charts, the project and the practice papers |
 | `g1/`, `g2/`, `h2/` | The G1, G2 and H2 (A-Level) courses: `topics.js` holds the content, `level.js` the settings and Teachers page text |
 | `g0/`, `js/g0.js`, `css/g0.css` | The G0 course (Secondary 1 and 2): `units.js` and `turn2.js` hold the lessons and the eight threads, `deep.js` holds the opening scene, prediction, explanation and recall questions of each lesson (put the right answer first in a recall question), `js/g0-more.js` holds the interactives for Turn 2, `level.js` the review date, the watch list and the change log |
-| `python/`, `js/zero.js`, `css/zero.css` | Python from zero, a beginner path. `lessons.js` holds the plan and the lessons that are written. `tools/zero.py` checks them |
+| `python/`, `js/zero.js`, `css/zero.css` | Python from zero, a beginner path. `lessons.js` holds the plan and lesson 3, and `unit1.js` to `unit6.js` hold the others. `tools/zero.py` checks them |
 | `js/sub.js` | Page router and Teachers page for the level courses |
 | `js/blocks.js` | Block programming, with a sprite stage and a simulated micro:bit. The words, shapes and categories follow the real editors: `DEF` for Scratch 3 (package `scratch-blocks`), `MCDEF` for MakeCode (package `pxt-microbit`). Scratch blocks use that editor's high contrast colours. Text such as `Score: [score]` is drawn as a join block. Check both packages before you add a block. Blocks can be dragged (mouse, touch or grip), pressed, or moved with the keyboard: keep all three. The list of blocks must stay in view beside a long program (on a phone, it is docked at the bottom). A Scratch block with a mouth closes round the blocks below the place where it is dropped |
 | `js/media.js` | Interactives for spreadsheets, vector, raster, video, documents and forms |
@@ -83,9 +83,9 @@ Multiple-choice options, at every level, must not give the answer away:
 
 ## Python from zero
 
-`python/` is for people who have never written Python. It has 23 lessons with one new idea each. Lessons 1 to 13 and the practice pages for units 1 to 3 are written. The front page does not link to the path yet.
+`python/` is for people who have never written Python. It has 23 lessons with one new idea each. Each of its six units ends with a practice page. The front page, G0 Unit 5 and the G3 Python topics link to it.
 
-- A learner who has done only the earlier lessons must be able to explain every line. `python3 tools/zero.py` checks this for every program, and checks that walks, predictions and tasks match what Python really does. Run it after any change to `python/lessons.js`.
+- A learner who has done only the earlier lessons must be able to explain every line. `python3 tools/zero.py` checks this for every program, and checks that walks, predictions and tasks match what Python really does. Run it after any change in `python/`. If a lesson uses a new kind of Python, add it to `ideas()` there, with the number of the lesson that teaches it.
 - Each lesson has the same seven steps: a problem, the new line explained, a prediction, a change, lines to put in order, a short program to write, and three questions.
 - Explain the new line before you ask about it. Every question has a way to say "I am not sure", which leads to an explanation.
 

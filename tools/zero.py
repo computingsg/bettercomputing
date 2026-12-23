@@ -44,6 +44,15 @@ def run(code, said=(), space=None):
     out = io.StringIO()
     space = {} if space is None else space
     space['input'] = asker(said)
+    left = [3000]
+
+    def spy(*_):  # a loop that never ends must not stop this check
+        left[0] -= 1
+        if left[0] < 0:
+            raise RecursionError('this program does not stop')
+        return spy
+    if 'while' in code:
+        sys.settrace(spy)
     try:
         with contextlib.redirect_stdout(out):
             exec(compile(code, 'lesson', 'exec'), space)
@@ -52,6 +61,8 @@ def run(code, said=(), space=None):
     except Exception as e:  # noqa: BLE001
         line = getattr(e, 'lineno', 0) or next((f.lineno for f in reversed(traceback.extract_tb(e.__traceback__)) if f.filename == 'lesson'), 0)
         return out.getvalue(), f'Line {line}. {type(e).__name__}: {e.msg if isinstance(e, SyntaxError) else e}'
+    finally:
+        sys.settrace(None)
     return out.getvalue(), None
 
 
@@ -79,10 +90,12 @@ def ideas(code):
             yield 'if', 10
             if node.orelse:
                 yield ('elif', 12) if isinstance(node.orelse[0], ast.If) else ('else', 11)
+        elif isinstance(node, ast.For):
+            yield 'for', 18 if isinstance(node.iter, ast.Call) else 21
         elif isinstance(node, ast.FunctionDef):
             yield 'def', 15 if node.args.args else 14
         else:
-            kinds = {ast.BinOp: 5, ast.Compare: 9, ast.BoolOp: 13, ast.While: 16, ast.Attribute: 17, ast.For: 18, ast.List: 20, ast.Subscript: 20, ast.Return: 23}
+            kinds = {ast.BinOp: 5, ast.Compare: 9, ast.BoolOp: 13, ast.While: 16, ast.Attribute: 17, ast.List: 20, ast.Subscript: 20, ast.Return: 23}
             yield type(node).__name__, kinds.get(type(node), 99)
 
 
@@ -90,16 +103,24 @@ def trace(code, said=()):
     """What is stored, and what has been shown, after each line that runs."""
     seen, out = [], io.StringIO()
     space = {'input': asker(said)}
-    shot = lambda: ({k: v for k, v in space.items() if not k.startswith('__') and k != 'input' and not callable(v)}, out.getvalue())
+    keep = lambda d: {k: v for k, v in d.items() if not k.startswith('__') and k != 'input' and not callable(v)}
+    after = {}  # what the main program had stored when a function sent its answer back
 
     def spy(frame, event, _):
+        """A line's result is read when the next line starts. Inside a function, its own names are shown too.
+        For its last line, they are still shown, unless the answer was stored: then the main program's names are."""
         if frame.f_code.co_filename != 'lesson':
             return None
-        if event in ('line', 'return'):
-            if seen:
-                seen[-1] += shot()
+        inside = frame.f_code.co_name != '<module>'
+        if event == 'return' and inside:
+            seen[-1] = (seen[-1][0], keep({**space, **frame.f_locals}), out.getvalue())
+            after['names'] = keep(space)
+        elif event in ('line', 'return'):
+            if seen and (after.get('names') is None or after['names'] != keep(space)):
+                seen[-1] = (seen[-1][0], json.loads(json.dumps(keep({**space, **frame.f_locals} if inside else space))), out.getvalue())
+            after.clear()
             if event == 'line':
-                seen.append((frame.f_lineno,))
+                seen.append((frame.f_lineno, {}, ''))
         return spy
     with contextlib.redirect_stdout(out):
         sys.settrace(spy)
@@ -161,7 +182,7 @@ def order_faults(d):
         yield 'the last rule must have no conditions, so that every wrong program gets a reply'
     for size in range(1, len(lines) + 1):
         for mine in itertools.permutations(lines, size):
-            if mine and mine[0].startswith(' ') or 'while' in ''.join(mine) and size > len(right):
+            if mine and mine[0].startswith(' '):
                 continue
             if accepted(mine) and (set(mine) != set(right)):
                 yield 'this program is accepted too: ' + ' | '.join(mine)
@@ -205,7 +226,7 @@ def main():
             faults += lab_faults(f'Lesson {n}, {part}', lesson[part], int(n))
         if lesson['problem'].get('code') and 'sign' in lesson['problem']:
             text, err = run(lesson['problem']['code'], lesson['problem'].get('said', []))
-            if not err and text.rstrip('\n') != lesson['problem']['sign']:
+            if not err and text.replace('[still waiting for an answer]', '').rstrip() != lesson['problem']['sign']:
                 faults.append(f'Lesson {n}, problem: the program shows {text!r}')
     for u, page in z['together'].items():
         last = sum(len(x['lessons']) for x in z['units'][:int(u)])

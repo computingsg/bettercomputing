@@ -91,7 +91,7 @@ const parts = {
   problem: (d, done, sid, end = 'Show me how') => [...d.p.map((x) => para(x)), h('div', { class: d.code ? 'z-two' : 'z-goal' }, d.code ? codeBox(d.code) : null, scene(d.sign).el), para(d.then), h('p', { class: 'row' }, btn(end, done, 'go'))],
 
   walk(d, done) {
-    const end = h('div', { hidden: true }, h('ul', { class: 'z-key' }, ...d.key.map((x) => h('li', { html: rich(x) }))), d.word ? h('p', {}, h('b', {}, 'New word: ' + d.word[0] + '. '), h('span', { html: rich(d.word[1]) })) : null);
+    const end = h('div', { hidden: true }, h('ul', { class: 'z-key' }, ...d.key.map((x) => h('li', { html: rich(x) }))), d.word ? h('p', {}, h('b', {}, 'New word: ' + d.word[0] + '. '), h('span', { html: rich(d.word[1]) })) : null, d.scratch ? h('p', { class: 'z-scratch' }, h('b', {}, 'If you know Scratch: '), h('span', { html: rich(d.scratch) })) : null);
     const finish = () => { end.hidden = false; done(); };
     const more = d.then ? h('div', { hidden: true }, para(d.then.p), walker(d.then, { done: finish })) : null;
     return [para(d.p), walker(d, { done: () => { if (more) more.hidden = false; else finish(); } }), more, end];
@@ -144,7 +144,7 @@ const parts = {
     const prog = h('ol', { class: 'z-prog z-mine', 'aria-label': 'Your program' });
     const c = scene('', 'Your ' + here.noun);
     const move = (l, to) => { mine = to ? [...mine, l] : mine.filter((x) => x !== l); fb.clear(); c.show(''); paint(); };
-    const line = (l, to) => h('button', { type: 'button', class: 'z-line', 'aria-label': (to ? 'Add: ' : 'Take out: ') + l.trim(), html: codeLines(l), onclick: () => move(l, to) });
+    const line = (l, to) => h('button', { type: 'button', class: 'z-line', 'aria-label': (to ? 'Add: ' : 'Take out: ') + (l.startsWith(' ') ? 'with spaces in front, ' : '') + l.trim(), html: codeLines(l), onclick: () => move(l, to) });
     const paint = () => {
       const left = d.lines.filter((l) => !mine.includes(l));
       bank.replaceChildren(...left.map((l) => line(l, true)));
@@ -169,7 +169,7 @@ const parts = {
       done();
     }, 'go');
     paint();
-    return [para(d.p), h('div', { class: 'z-goal' }, scene(d.goal, `The ${here.noun} that we want`).el), typedNote(d), h('p', {}, h('b', {}, d.q || (d.lines.length > d.answer.length ? 'Tap the lines in the order that Python should run them. One line is not needed.' : 'Tap the lines in the order that Python should run them. You need them all.'))),
+    return [para(d.p), h('div', { class: 'z-goal' }, scene(d.goal, `The ${here.noun} that we want`).el), typedNote(d), h('p', {}, h('b', {}, d.q || (d.lines.length > d.answer.length ? 'Tap the lines to build the program from top to bottom. One line is not needed.' : 'Tap the lines to build the program from top to bottom. You need them all.'))),
       d.lines.some((l) => l.startsWith(' ')) ? para('The spaces at the start of a line are already there for you.') : null,
       h('div', { class: 'z-two' }, h('div', {}, h('p', { class: 'z-lab' }, 'Lines to choose from'), bank, h('p', { class: 'z-lab' }, 'Your program (tap a line to take it out)'), prog,
         h('p', { class: 'row' }, run, btn('Start again', () => { mine = []; fb.clear(); c.show(''); paint(); }, 'quiet'))), h('div', {}, h('p', { class: 'z-lab' }, 'Your ' + here.noun), c.el)), fb];

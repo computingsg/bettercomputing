@@ -123,6 +123,7 @@ assert "price*plates" in CODE.replace(" ", "") or "plates*price" in CODE.replace
         { line: 4, names: { total: 126 }, out: 'Total: 126', say: ['This line is the same as line 2, but `total` has changed, so the screen shows 126.'] },
       ],
       key: ['`total = total + 6` means: take the value of `total`, add 6, and store the answer as the new `total`.', 'A name keeps only its newest value.'],
+      scratch: '`total = total + 6` does the same job as **change total by 6**.',
     },
     predict: {
       p: 'The same name is on both sides of line 2. Do the right side first.',
@@ -239,6 +240,7 @@ assert "left" in OUT.lower(), "Show the word Left: before the number."
       },
       key: ['`input` shows a question and waits for an answer.', 'What the person types is stored under the name on the left of `=`.', 'The space after the question mark leaves a gap before the answer.'],
       word: ['input', 'Information that goes into a program is called **input**. What the program shows is called output.'],
+      scratch: 'This is like the **ask and wait** block. Scratch puts every answer in one place called **answer**. In Python, you choose the name.',
     },
     predict: {
       p: 'The person will type an answer on line 1. Decide what is stored under `dip`, and then read line 2.',

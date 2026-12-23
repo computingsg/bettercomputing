@@ -206,7 +206,7 @@ function stationPage(s) {
     sec('hood', h('h2', {}, s.hood.title), para(s.hood.intro), hood,
       h('div', { class: 'ideas' }, ...s.explain.map((t) => para(t))),
       h('details', {}, h('summary', {}, 'Go deeper: ' + s.deeper.title), ...s.deeper.text.map((t) => para(t)))),
-    sec('make', h('h2', {}, 'Make it in Python'), lab),
+    sec('make', h('h2', {}, 'Make it in Python'), h('p', { class: 'small' }, 'These programs use functions. If you are new to Python, ', h('a', { href: '../python/' }, 'Python from zero'), ' starts at the very beginning.'), lab),
     sec('heart', h('div', {}, h('h2', {}, 'Heart check: ' + s.value), para(s.heart.story), h('p', {}, h('b', {}, 'What would you do?')), heart), h('img', { src: '../img/think.webp', alt: 'Kaya thinking, hand on chin', loading: 'lazy' })),
     sec('home', h('div', { class: 'home2' },
       h('div', {}, h('h2', {}, 'Take it home'), para(s.home.mission), h('p', {}, h('label', { for: 'note', html: '<b>' + rich(s.home.prompt) + '</b>' })), note, h('p', { class: 'row' }, keep), nfb),

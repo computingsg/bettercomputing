@@ -1,0 +1,92 @@
+/* The professional development page (pd.html) */
+html{scroll-padding-top:55px}
+.pd-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:#ffc02e;color:#14233b}
+.pd-hero>div{align-self:center;padding:clamp(28px,4vw,60px) clamp(20px,4vw,60px) clamp(28px,4vw,60px) var(--side)}
+.pd-hero h1{font-size:clamp(44px,6.4vw,92px)!important;line-height:1!important;margin:0 0 .25em}
+.pd-hero p{font-size:clamp(18px,1.5vw,21px);max-width:34em}
+.pd-hero .kick{font-weight:700;font-size:16px;margin-bottom:14px}
+.pd-hero img{width:100%;height:100%;min-height:460px;max-height:640px;object-fit:cover;object-position:50% 40%;display:block}
+.pd-hero .go{background:#14233b}.pd-hero .chip{background:#fff;color:#14233b;box-shadow:none}
+.pd-soft{background:var(--soft)}
+#main .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pd-by{color:var(--mute);font-size:15.5px;margin:2px 0 8px;display:block}
+
+.pd-orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.pd-orders .chip{min-height:64px;font-size:18px}
+.pd-path{margin-top:22px;background:var(--hmm);border-radius:16px;padding:24px 28px 14px}
+.pd-path ol{list-style:none;counter-reset:s;padding:0;margin:18px 0 6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,3vw,44px)}
+.pd-path li{counter-increment:s;display:flex;flex-direction:column;align-items:flex-start;gap:6px;border-top:3px solid #ffc02e;padding-top:12px}
+.pd-path li b{font:700 20px/1.25 var(--disp)}.pd-path li b::before{content:counter(s) ". "}
+.pd-path li .pd-by{margin:0;color:inherit}
+.pd-path .mini{margin-top:auto}
+
+.pd-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:24px 0 10px}
+.pd-months button{border:0;background:none;border-radius:10px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;font-weight:600;line-height:1.2;min-height:44px}
+.pd-months button:hover:not(:disabled){background:var(--bg)}
+.pd-months [aria-pressed=true]{background:var(--ink)!important;color:var(--bg)}
+.pd-months small{font-weight:400}
+.pd-stack{display:flex;flex-direction:column-reverse;gap:4px;height:calc(var(--most)*18px);align-items:center}
+.pd-stack i,.pd-key i{display:block;width:clamp(16px,3vw,34px);height:14px;border-radius:4px;background:#8a9cba}
+.pd-stack .sg,.pd-key .sg{background:#e0452f}.pd-stack .net,.pd-key .net{background:#1c9a86}
+.pd-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:none;font-size:15px}.pd-key i{width:18px;display:inline-block;margin-right:7px}.pd-key span{margin-right:10px;white-space:nowrap}
+.pd-dates{list-style:none;margin:18px 0 0;padding:0}
+.pd-dates li{display:grid;grid-template-columns:170px minmax(0,1fr) 190px;gap:8px clamp(18px,3vw,40px);padding:20px 0;border-top:2px solid var(--line)}
+.pd-when b{display:block;font:700 19px/1.25 var(--disp)}.pd-when span{color:var(--mute);font-size:15.5px}
+.sg .pd-when b::before{content:"Singapore";display:table;font:700 13.5px/1 Figtree,sans-serif;background:#c2321d;color:#fff;border-radius:6px;padding:5px 8px;margin-bottom:8px}
+.pd-dates h3{font-size:21px;margin:0}.pd-dates p{margin-bottom:.4em}
+.pd-due{font-weight:700}.pd-due.shut{font-weight:400;color:var(--mute)}
+.pd-do{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.pd-do .quiet{font-size:15px;font-weight:600;padding-inline:0}
+.pd-add{white-space:nowrap}
+.pd-add[aria-pressed=true]{background:#1d7a4f;color:#fff;box-shadow:none}
+.pd-waits{margin-top:26px;padding-top:26px;border-top:2px solid var(--line)}
+.pd-waits ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(20px,4vw,56px)}
+.pd-waits li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center}.pd-waits li a{font-weight:600}.pd-waits li span{color:var(--mute);font-size:15.5px;grid-row:2}.pd-waits li button{grid-row:1/3;grid-column:2}
+.pd-old{background:var(--hmm);padding:12px 16px;border-radius:12px;font-weight:600}
+
+.pd-search{max-width:640px;margin-top:14px}.pd-search label,.pd-fields label{display:block;font-weight:600;font-size:15.5px;margin-bottom:4px}
+.pd-search input,.pd-fields select{width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink)}
+.pd-fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:16px 0 18px}
+.pd-fields .on select{background:var(--hmm)}
+#finder .chip small{margin-left:8px;font-size:15px;opacity:.8}
+.pd-count{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;max-width:none;min-height:46px;margin:6px 0 0}.pd-count b{font:700 22px var(--disp)}
+.pd-group{margin-top:26px}.pd-group h3{font-size:25px;margin-bottom:14px}
+.pd-cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pd-cards li{border:2px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;align-items:flex-start}
+.pd-cards h4{font:700 19px/1.25 var(--disp);margin:0;overflow-wrap:anywhere}
+.pd-cards p{font-size:16px;line-height:1.5}.pd-cards .small{font-size:15px}
+.pd-pick{background:#ffc02e;color:#14233b;font-weight:700;font-size:14px;line-height:1;border-radius:6px;padding:5px 8px;margin-bottom:9px}
+.pd-facts{display:flex;flex-wrap:wrap;gap:0 14px;margin:auto 0 12px;padding-top:6px;font-weight:600;font-size:15px!important}
+.pd-facts .free{color:light-dark(#17683f,#83dcae)}
+
+.pd-plan{background:var(--hmm)}
+.pd-mine{list-style:none;padding:0;margin:14px 0}.pd-mine li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:2px solid rgba(120,90,10,.3)}
+.pd-mine input{width:26px;height:26px;accent-color:#1d7a4f}.pd-mine a{font-weight:600;font-size:18px}.pd-mine .pd-by{margin:0;color:inherit}.pd-mine .done a{text-decoration:line-through}
+.pd-plan .small{color:inherit}
+.pd-help{background:#17325c;color:#fff}.pd-help .chip{background:none;box-shadow:inset 0 0 0 2px #fff;color:#fff}.pd-help .chip:hover{background:rgba(255,255,255,.14)}
+#main .pd-help .chip[aria-pressed=true],.pd-help .go{background:#ffc02e;color:#14233b;box-shadow:none}.pd-help .go:hover{background:#ffd36b!important}
+.pd-help h2+p{font-size:19px}
+.pd-ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(24px,5vw,72px);margin:22px 0}
+.pd-pill{position:fixed;right:max(16px,2vw);bottom:18px;z-index:18;background:#ffc02e;color:#14233b;font-weight:700;text-decoration:none;border-radius:14px;padding:13px 18px;box-shadow:0 4px 14px rgba(12,31,61,.35)}
+
+@media(max-width:1080px){.pd-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.pd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-orders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+ .pd-dates li{grid-template-columns:minmax(0,1fr)}.pd-do{flex-direction:row;align-items:center;gap:14px}
+ .pd-when{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.sg .pd-when b::before{display:inline-block;margin:0 10px 0 0}
+ .pd-waits ul,.pd-path ol,.pd-ask{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){.pd-hero{grid-template-columns:minmax(0,1fr)}.pd-hero img{order:-1;min-height:0;height:auto;max-height:42svh}.pd-hero>div{padding-right:var(--side)}}
+@media(max-width:600px){
+ html{scroll-padding-top:86px}
+ .pd-orders,.pd-cards{grid-template-columns:minmax(0,1fr)}.pd-orders{gap:8px}.pd-orders .chip{min-height:50px;font-size:17px}
+ .pd-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .pd-months{grid-template-columns:repeat(6,minmax(0,1fr))}.pd-path{padding:20px 18px 10px}
+ .pd-mine li{gap:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pd-stack i{animation:pd-drop .5s cubic-bezier(.2,.8,.2,1) both}
+ .pd-path{animation:pd-up .35s cubic-bezier(.2,.7,.2,1)}
+}
+@keyframes pd-drop{from{opacity:0;transform:translateY(-14px)}}
+@keyframes pd-up{from{opacity:0;transform:translateY(10px)}}
+@media print{.pd-pill,.pd-months,.pd-key,.row,.pd-do,.pd-add,.pd-search,.pd-fields{display:none!important}.only-plan :is(.pd-hero,#order,#dates,#find,#help,#about){display:none}.pd-mine .quiet{display:none}}

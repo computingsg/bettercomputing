@@ -27,6 +27,7 @@ SHARE = {
     'g3': ('Better G3 Computing', 'Python, algorithms, networks and AI, through real cases and ten Singapore places. For Secondary 3 and 4.', 'Kaya plans a program with cards and string'),
     'tasks': ('Independent tasks', 'One task for each level, done alone, with real files and a marking guide for teachers.', 'Kaya and three friends build a train track at sunrise'),
     'python': ('Python from zero', 'Learn Python from the very beginning, one small idea at a time.', 'Kaya and three friends build a train track at sunrise'),
+    'pd': ('Even bosses level up', 'Courses, events, resources and people for Computing teachers in Singapore, from here and around the world.', 'A kopitiam boss pours coffee while Kaya and Otah watch'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
 }
 
@@ -53,9 +54,9 @@ PYTHON = {
 
 
 def guard(key):
-    up = '' if key == 'home' else '../'
+    up = '' if key in ('home', 'pd') else '../'
     rules = dict(POLICY)
-    if key not in ('home', 'tasks'):
+    if key not in ('home', 'tasks', 'pd'):
         for k, v in PYTHON.items():
             rules[k] = rules.get(k, '') + v
     policy = '; '.join(f'{k} {v}' for k, v in rules.items())
@@ -68,18 +69,19 @@ def guard(key):
 
 def share(key):
     title, line, alt = SHARE[key]
-    art = 'home' if key in ('tasks', 'python') else key  # these have no pictures of their own
-    up = '' if key == 'home' else '../'
-    url = SITE + ('' if key == 'home' else key + '/')
+    icon = 'home' if key in ('tasks', 'python', 'pd') else key  # these have no icons of their own
+    art = 'home' if key in ('tasks', 'python') else key
+    up = '' if key in ('home', 'pd') else '../'
+    url = SITE + {'home': '', 'pd': 'pd.html'}.get(key, key + '/')
     tags = [('og:type', 'website'), ('og:site_name', 'Better Computing'), ('og:title', title), ('og:description', line), ('og:url', url),
             ('og:image', f'{SITE}img/share-{art}.jpg'), ('og:image:type', 'image/jpeg'), ('og:image:width', '1200'), ('og:image:height', '630'), ('og:image:alt', alt)]
     return '\n'.join([
         '<!-- share: written by tools/pages.py -->',
         *(f'<meta property="{k}" content="{v}">' for k, v in tags),
         '<meta name="twitter:card" content="summary_large_image">',
-        f'<link rel="icon" type="image/png" sizes="32x32" href="{up}img/icon/{art}-32.png">',
-        f'<link rel="icon" type="image/svg+xml" sizes="any" href="{up}img/icon/{art}.svg">',
-        f'<link rel="apple-touch-icon" href="{up}img/icon/{art}-180.png">',
+        f'<link rel="icon" type="image/png" sizes="32x32" href="{up}img/icon/{icon}-32.png">',
+        f'<link rel="icon" type="image/svg+xml" sizes="any" href="{up}img/icon/{icon}.svg">',
+        f'<link rel="apple-touch-icon" href="{up}img/icon/{icon}-180.png">',
         '<!-- /share -->'])
 
 
@@ -88,11 +90,11 @@ def bar(here):
     return f'<nav class="levels" aria-label="Courses"><a href="../" title="All courses">All</a>{links}</nav>'
 
 
-def stamp(path, version, here=None):
+def stamp(path, version, here=None, bars=True):
     s = re.sub(r'\?v=\d+', '?v=' + version, path.read_text())
     s = re.sub(r'<!-- guard.*?/guard -->', lambda _: guard(here or 'home'), s, flags=re.S)
     s = re.sub(r'<!-- share.*?/share -->', lambda _: share(here or 'home'), s, flags=re.S)
-    if here:
+    if here and bars:
         s = re.sub(r'<nav class="levels".*?</nav>', bar(here), s, flags=re.S)
     path.write_text(s)
 
@@ -155,3 +157,4 @@ if __name__ == '__main__':
     for k in ('g0', 'g3', 'tasks', 'python'):
         stamp(ROOT / k / 'index.html', V, k)
     stamp(ROOT / 'index.html', V)
+    stamp(ROOT / 'pd.html', V, 'pd', bars=False)  # it sits beside the front page, so its level bar has the front page's links

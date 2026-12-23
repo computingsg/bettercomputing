@@ -105,7 +105,7 @@ const pages = {
     };
     showPass(0);
     return [
-      band('guide', h('h1', {}, 'For teachers'), h('p', {}, h('a', { href: '../tasks/#g3-guide' }, 'An independent task for this level, with files and a marking guide')),
+      band('guide', h('h1', {}, 'For teachers'), h('p', {}, h('a', { href: '../tasks/#g3-guide' }, 'An independent task for this level, with files and a marking guide')), h('p', {}, h('a', { href: '../pd.html' }, 'Courses, events and resources for Computing teachers')),
         para('Prefer a course that goes topic by topic? Switch to **Classic** at the top of any page. It covers the syllabus in the usual order, with notes, worked examples and exam-style practice. This Story edition goes place by place. Each stop starts with a question a 15 year old might really ask, opens the thing up, and ends with a choice about people. The computing is rigorous; the way in is familiar.'),
         h('div', { class: 'cols' },
           h('div', {}, h('h3', {}, 'Four commitments'), h('ul', {}, ...['Play comes before explanation, and a guess comes before play.', 'Every idea is built from first principles. No step is "just magic".', 'Every stop has a person in it, and a values question without a tidy answer.', 'Progress is never timed or ranked. Mistakes are kept because they are useful.'].map((t) => h('li', {}, t)))),

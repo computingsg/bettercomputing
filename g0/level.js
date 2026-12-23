@@ -1,0 +1,18 @@
+// Settings for the G0 course (Secondary 1 and 2), read by js/core.js, js/classic.js and js/g0.js.
+window.LEVEL = {
+  id: 'g0', name: 'G0', title: 'Better Computing G0', root: '../', pic: 'g0-',
+  reviewed: 'December 2026', next: 'March 2027',
+  // Add a line at the top each time the course changes because something changed in the world.
+  changes: [
+    ['December 2026', 'First half-year published: Unit 1, Unit 2 and Heat Watch 1. Planned with England\'s draft computing curriculum of 30 November 2026 in view. That draft is open for comment until 7 February 2027, and it may still change.'],
+  ],
+  watch: [
+    ['England', 'The [draft key stage 3 computing curriculum](https://nationalcurriculum.uk/subjects/computing/by-keystage/ks3). The final version is due in 2027.'],
+    ['Singapore', 'MOE announcements on digital literacy and Code for Fun, and the [SEC computing syllabuses](https://www.seab.gov.sg/secondary-education-certificate-sec/syllabus-for-school-candidates/).'],
+    ['AI literacy', 'The framework from the European Commission and the OECD, and PISA 2029.'],
+    ['Elsewhere', 'Curriculum changes in the United States, China, South Korea, Hong Kong, Estonia and the IB.'],
+    ['This term', 'New kinds of scams, for the lesson "Keep your keys".'],
+  ],
+};
+// The story engine expects a story. G0 has one blended edition, so this is empty.
+window.SAGA = { episodes: [], plan: [], pics: [], book: { title: '' } };

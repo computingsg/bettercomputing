@@ -1,0 +1,437 @@
+// The G0 course: pages, and the interactives that only G0 uses. Content is in g0/units.js.
+const main = document.getElementById('main');
+const band = (cls, ...kids) => h('section', { class: 'band ' + cls }, h('div', { class: 'wrap' }, ...kids));
+const ALL = G0.flatMap((u) => u.lessons.map((l, i) => ({ u, l, i, id: `${u.id}-${i + 1}` })));
+const labsOf = (l) => [l, ...(l.more ? [l.more] : [])].filter((x) => x.use);
+const isDone = (x) => labsOf(x.l).every((_, k) => store.s.done[`${x.id}:${k}`]);
+
+/* ---------- Beats ---------- */
+const DRUM = 300; // high enough for a phone speaker
+let player = 0;
+const hush = () => { clearInterval(player); player = 0; };
+// Plays a pattern of 1s and 0s. each(i, hit) is called on every beat, and end() after the last one.
+function play(bits, each, end, gap = 320) {
+  hush();
+  let i = 0;
+  const step = () => {
+    if (i >= bits.length) { hush(); if (end) end(); return; }
+    if (bits[i] === '1') beep(DRUM);
+    each(i, bits[i] === '1');
+    i++;
+  };
+  step();
+  player = setInterval(step, gap);
+}
+// A row of boxes that the learner fills in. Returns { el, get, set, light, dark }.
+function beatRow(n, onchange) {
+  let bits = '0'.repeat(n);
+  const cells = Array.from({ length: n }, (_, i) => h('button', { type: 'button', class: 'beat', onclick: () => { api.set(bits.slice(0, i) + (bits[i] === '1' ? '0' : '1') + bits.slice(i + 1)); if (onchange) onchange(); } }));
+  const api = {
+    el: h('div', { class: 'beats', role: 'group', 'aria-label': `${n} beats` }, ...cells),
+    get: () => bits,
+    set(b) { bits = b; cells.forEach((c, i) => { const on = b[i] === '1'; c.setAttribute('aria-pressed', String(on)); c.setAttribute('aria-label', `Beat ${i + 1}: ${on ? 'strike' : 'rest'}`); c.replaceChildren(h('small', {}, String(i + 1)), h('i', { 'aria-hidden': 'true' })); }); },
+    light(i) { cells.forEach((c, k) => c.classList.toggle('now', k === i)); },
+    dark() { api.light(-1); },
+  };
+  api.set(bits);
+  return api;
+}
+const lampOf = () => {
+  const el = h('div', { class: 'lamp', 'aria-hidden': 'true' }, h('i'), h('span'));
+  return { el, on(i, hit) { el.classList.toggle('hit', hit); el.lastChild.textContent = `Beat ${i + 1}`; if (hit) setTimeout(() => el.classList.remove('hit'), 170); }, off() { el.classList.remove('hit'); el.lastChild.textContent = ''; } };
+};
+const wrongBeats = (a, b) => [...a].map((x, i) => (x === b[i] ? 0 : i + 1)).filter(Boolean);
+const listOf = (a) => (a.length === 1 ? `beat ${a[0]}` : `beats ${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+
+// Listen to a pattern, then write it. d: { rounds: [bits] }
+USE.echo = (root, d, done) => {
+  let r = 0;
+  const fb = feedback();
+  const ask = h('p', { class: 'ask' });
+  const lamp = lampOf();
+  const row = beatRow(8, () => fb.clear());
+  const title = () => { ask.innerHTML = rich(r < d.rounds.length ? `**Rhythm ${r + 1} of ${d.rounds.length}.** Listen, then fill in the strikes.` : '**All the rhythms are written.** Make up your own, and play it.'); };
+  const check = btn('Check my steps', () => {
+    if (r >= d.rounds.length) return fb.good('This one is yours. There is nothing to check.');
+    const bad = wrongBeats(row.get(), d.rounds[r]);
+    if (bad.length) return fb.hmm(`${8 - bad.length} of 8 beats match. Listen again, and look at ${listOf(bad.slice(0, 1))} first.`);
+    fb.good(['Exact. Anyone can play this from your boxes.', 'Two strikes next to each other sound fast. You wrote down the difference.', 'That one has uneven gaps, and it is the hardest to say in words.'][r]);
+    r++;
+    if (r === d.rounds.length) done(); else row.set('00000000');
+    title();
+  }, 'chip');
+  root.append(ask, h('p', { class: 'row' }, btn('Listen', () => { row.dark(); play(d.rounds[Math.min(r, d.rounds.length - 1)], (i, hit) => lamp.on(i, hit), () => lamp.off()); }, 'go'), lamp.el), row.el,
+    h('p', { class: 'row' }, btn('Play my boxes', () => { lamp.off(); play(row.get(), (i) => row.light(i), row.dark); }, 'chip'), check), fb);
+  title();
+};
+
+// The same message under two codes. d: { rounds: [[bits, which digit means strike]] }
+USE.codes = (root, d, done) => {
+  let r = 0;
+  const fb = feedback();
+  const ask = h('p', { class: 'ask' });
+  const msg = h('p', { class: 'bits' });
+  const row = beatRow(8, () => fb.clear());
+  const real = (x) => [...x[0]].map((b) => (+b === x[1] ? '1' : '0')).join('');
+  const show = () => {
+    const x = d.rounds[Math.min(r, d.rounds.length - 1)];
+    ask.innerHTML = rich(r < d.rounds.length ? `**Message ${r + 1} of ${d.rounds.length}.** In this group, **${x[1]} is a strike** and ${1 - x[1]} is a rest.` : '**All messages read.** The bits never told you which code to use. The people did.');
+    msg.textContent = x[0];
+    msg.setAttribute('aria-label', 'Message: ' + [...x[0]].join(' '));
+  };
+  root.append(ask, msg, row.el, h('p', { class: 'row' }, btn('Check', () => {
+    if (r >= d.rounds.length) return;
+    const x = d.rounds[r];
+    const bad = wrongBeats(row.get(), real(x));
+    if (bad.length === 8) return fb.hmm('Every beat is the opposite of what it should be. You used the other group\'s code.');
+    if (bad.length) return fb.hmm(`Look again at ${listOf(bad)}. In this group, which digit is a strike?`);
+    fb.good(['Now the other group receives exactly the same bits.', 'The same eight bits, and a different rhythm. Nothing was sent wrongly. Only the code was different.', 'You can now read either code.'][r]);
+    r++;
+    if (r === d.rounds.length) done(); else row.set('00000000');
+    show();
+  }, 'go'), btn('Play my boxes', () => play(row.get(), (i) => row.light(i), row.dark), 'chip')), fb);
+  show();
+};
+
+// Turn a small program of drum, rest and repeat into beats.
+const beatsOf = (L) => L.map(([op, n, inner]) => (op === 'drum' ? '1' : op === 'rest' ? '0' : beatsOf(inner).repeat(n))).join('');
+const beatBlocks = (script) => {
+  const one = ([op, a, inner]) => (op === 'repeat' ? h('div', { class: 'bk c-control' }, h('div', { class: 'bk-h' }, 'repeat ', h('b', {}, String(a))), h('div', { class: 'bk-in' }, ...inner.map(one)))
+    : h('div', { class: `bk c-${op === 'drum' ? 'sound' : 'control'}` }, h('div', { class: 'bk-h' }, op === 'drum' ? 'play drum for 1 beat' : 'rest for 1 beat')));
+  return h('div', { class: 'script ro' }, h('div', { class: 'bk hat c-event' }, h('div', { class: 'bk-h' }, 'when flag clicked'), h('div', { class: 'bk-in' }, ...script[1].map(one))));
+};
+// Predict the beats of a program, then run it. d: { rounds: [script] }
+USE.read = (root, d, done) => {
+  let r = 0;
+  let checked = false;
+  const fb = feedback();
+  const ask = h('p', { class: 'ask' });
+  const code = h('div');
+  const row = beatRow(8, () => { fb.clear(); });
+  const out = h('div', { class: 'beats ran', 'aria-hidden': 'true' });
+  const go = btn('Check my prediction', () => {
+    if (checked) { r++; if (r < d.rounds.length) show(); return; }
+    const want = beatsOf(d.rounds[r][1]);
+    const guess = row.get();
+    if (guess === '00000000') return fb.hmm('Predict first. Fill in every beat that you think will be a strike.');
+    go.disabled = true;
+    out.replaceChildren(...[...want].map((b, i) => h('span', { class: 'beat' }, h('small', {}, String(i + 1)))));
+    play(want, (i, hit) => { row.light(i); if (hit) out.children[i].classList.add('on'); }, () => {
+      row.dark();
+      go.disabled = false;
+      const bad = wrongBeats(guess, want);
+      if (bad.length) return fb.hmm(`The program did something different at ${listOf(bad)}. The lower row shows what it played. Read the blocks again, correct your boxes, then check.`);
+      fb.good(['Your prediction was right. The program did each block once, in order.', 'Right. Two blocks in a loop made eight beats.', 'Right. The loop ran twice, and then the program carried on below it.'][r]);
+      checked = true;
+      go.textContent = 'Next program';
+      if (r === d.rounds.length - 1) { go.hidden = true; ask.innerHTML = rich('**All three programs read.**'); done(); }
+    });
+  }, 'go');
+  const show = () => {
+    checked = false;
+    go.textContent = 'Check my prediction';
+    ask.innerHTML = rich(`**Program ${r + 1} of ${d.rounds.length}.** What will it play?`);
+    code.replaceChildren(beatBlocks(d.rounds[r]));
+    row.set('00000000');
+    out.replaceChildren();
+    fb.clear();
+  };
+  root.append(h('div', { class: 'split' }, code, h('div', {}, ask, row.el, out, h('p', { class: 'row' }, go), fb)));
+  show();
+};
+
+// Two parts of different lengths. d: { goals: [[a, b]] }
+USE.meet = (root, d, done, id) => {
+  let g = 0;
+  let a = 4;
+  let b = 6;
+  const N = 24;
+  const fb = feedback();
+  const ask = h('p', { class: 'ask' });
+  const lcm = (x, y) => { let k = x; while (k % y) k += x; return k; };
+  const cells = Array.from({ length: N + 1 }, (_, i) => h('li', {}, h('small', {}, String(i)), h('i'), h('i')));
+  const strip = h('ol', { class: 'meet', 'aria-label': 'Beats 0 to 24' }, ...cells);
+  const clear = () => cells.forEach((c) => { c.className = ''; });
+  const show = (i) => { const c = cells[i]; c.classList.toggle('a', i % a === 0); c.classList.toggle('b', i % b === 0); c.classList.add('now'); if (i) cells[i - 1].classList.remove('now'); };
+  const pickN = (label, now, set) => h('label', {}, label + ' ', h('select', { onchange: (e) => { set(+e.target.value); hush(); clear(); } }, ...[2, 3, 4, 5, 6, 7, 8].map((n) => h('option', { value: n, selected: n === now }, `every ${n} beats`))));
+  const A = pickN('Part one strikes', a, (v) => { a = v; });
+  const B = pickN('Part two strikes', b, (v) => { b = v; });
+  const inp = h('input', { type: 'text', inputmode: 'numeric', id: 'meet-' + id, size: 4, autocomplete: 'off' });
+  const title = () => {
+    if (g < d.goals.length) {
+      [a, b] = d.goals[g];
+      A.querySelector('select').value = a;
+      B.querySelector('select').value = b;
+      ask.innerHTML = rich(`**Pair ${g + 1} of ${d.goals.length}.** One part strikes every **${a}** beats and the other every **${b}**. They start together at 0. At which beat do they next strike together?`);
+    } else ask.innerHTML = rich('**All three found.** Now choose any two numbers, predict, and press Play.');
+  };
+  root.append(ask, h('p', { class: 'row' }, h('label', { for: inp.id }, 'My prediction: beat'), inp, btn('Check', () => {
+    if (g >= d.goals.length) { const n = lcm(a, b); return +inp.value === n ? fb.good(`Yes, beat ${n}.`) : fb.hmm(`Not ${inp.value || 'yet'}. Press Play and watch${n > N ? '. This pair meets after the end of the strip' : ''}.`); }
+    const [x, y] = d.goals[g];
+    const v = +inp.value;
+    if (!v) return fb.hmm('Type a number first. A wrong prediction is useful too.');
+    if (v !== lcm(x, y)) return fb.hmm(v % x && v % y ? `Neither part strikes on beat ${v}. Count in ${x}s, and then in ${y}s.` : v % x || v % y ? `Only one part strikes on beat ${v}.` : `They do meet on beat ${v}, but they also met before that.`);
+    fb.good(`Yes. ${v} is the first number in both the ${x} times table and the ${y} times table.${g === 2 ? ' 6 × 8 is 48, but they meet much earlier, because 6 and 8 are both even.' : ''}`);
+    g++;
+    inp.value = '';
+    clear();
+    if (g === d.goals.length) done();
+    title();
+  }, 'go')), h('p', { class: 'row meetset' }, A, B, btn('Play', () => {
+    clear();
+    hush();
+    let i = 0;
+    const step = () => { if (i > N) { hush(); cells[N].classList.remove('now'); return; } show(i); if (i % a === 0) beep(DRUM); if (i % b === 0) beep(480); i++; };
+    step();
+    player = setInterval(step, 260);
+  }, 'chip')), strip, h('p', { class: 'small' }, 'The upper mark is part one, and the lower mark is part two. A box with a border is a beat where they meet.'), fb);
+  title();
+};
+
+// Compose sixteen beats and write notes for a stranger. Saved with the learner's work.
+USE.compose = (root, d, done, id) => {
+  const key = 'piece';
+  const v = Object.assign({ bits: '0'.repeat(16), code: '', speed: '', times: '' }, store.s.notes[key]);
+  const fb = feedback();
+  const bits = h('p', { class: 'bits' });
+  const keep = () => { v.bits = row.get(); store.s.notes[key] = v; store.save(); bits.textContent = v.bits.slice(0, 8) + ' ' + v.bits.slice(8); };
+  const row = beatRow(16, keep);
+  row.set(v.bits);
+  const field = (k, label, eg) => h('label', { for: `c-${k}` }, h('b', {}, label), h('input', { type: 'text', id: `c-${k}`, value: v[k], placeholder: eg, autocomplete: 'off', oninput: (e) => { v[k] = e.target.value; keep(); } }));
+  root.append(row.el, bits, h('p', { class: 'row' }, btn('Play', () => play(row.get(), (i) => row.light(i), row.dark), 'go')),
+    h('div', { class: 'kit' }, field('code', 'What do 1 and 0 mean?', '1 is ... and 0 is ...'), field('speed', 'How fast?', 'One beat for each ...'), field('times', 'How many times, and how does it end?', 'Play it ... times, then ...')),
+    h('p', { class: 'row' }, btn('Is it ready for a stranger?', () => {
+      const n = v.bits.split('1').length - 1;
+      if (n < 3) return fb.hmm('Your piece needs at least three strikes.');
+      const miss = [['code', 'what 1 and 0 mean'], ['speed', 'how fast to play'], ['times', 'how many times to play it, and how to end']].filter(([k]) => v[k].trim().length < 3).map((x) => x[1]);
+      if (miss.length) return fb.hmm(`A stranger would still have to guess ${miss.join(', and ')}.`);
+      fb.good('Nothing important is missing. Now the real test: give it to someone, and watch without helping. It is saved in My book.');
+      done();
+    }, 'chip')), fb);
+  keep();
+};
+
+/* ---------- A message from a bus to a sign ---------- */
+USE.netout = (root, d, done) => {
+  const P = [['radio', 'Bus radio', 'It sends out where the bus is.'], ['mast', 'Mobile mast', 'It picks up the radio signal.'], ['router', 'Router', 'It passes the message towards the right computer.'], ['server', 'Server', 'It works out the arrival time, and answers every sign.']];
+  const on = { radio: 1, mast: 1, router: 1, server: 1, spare: 0, signA: 1, signB: 1 };
+  const fb = feedback();
+  const ask = h('p', { class: 'ask' });
+  const line = h('div', { class: 'path' });
+  const out = h('p', { class: 'small', role: 'status' });
+  const goals = [
+    { q: 'Leave every part on, and send the message.', ok: (R) => R.A && R.B, hint: 'Turn every part on first.', why: 'The message passed through four parts before it reached the two signs.' },
+    { q: 'Make **only Sign B** go dark. Turn off one part.', ok: (R, off) => R.A && !R.B && off === 1, hint: 'Which part is used by Sign B and by nothing else?', why: 'A fault in one sign affects one sign.' },
+    { q: 'Let the message get **past the router**, but make **both** signs go dark. Turn off one part.', ok: (R, off) => R.stop === 'server' && off === 1, hint: 'Which part comes after the router, and is shared by both signs?', why: 'The bus, the mast and the router all did their jobs. Both signs still failed, because they share one server.' },
+    { q: 'Keep the main server off. Make both signs work again.', ok: (R) => !on.server && R.A && R.B, hint: 'Is there a part that is waiting to be used?', why: 'A spare that takes over is called a **backup**. It costs money every day, so people must decide what is worth protecting.' },
+  ];
+  let g = 0;
+  const title = () => { ask.innerHTML = rich(g < goals.length ? `**Task ${g + 1} of ${goals.length}.** ${goals[g].q}` : '**All tasks complete.** Turn parts off and explain each result to a partner.'); };
+  const part = (k, name, what) => h('button', { type: 'button', class: 'part', 'data-k': k, 'aria-pressed': String(!!on[k]), onclick: (e) => { on[k] = on[k] ? 0 : 1; const b = e.currentTarget; b.setAttribute('aria-pressed', String(!!on[k])); b.querySelector('em').textContent = on[k] ? 'On' : 'Off'; reset(); } }, h('b', {}, name), h('span', {}, what), h('em', {}, on[k] ? 'On' : 'Off'));
+  const reset = () => { root.querySelectorAll('.part').forEach((p) => p.classList.remove('lit', 'stop')); out.textContent = ''; fb.clear(); };
+  line.append(...P.slice(0, 3).map((p) => part(...p)), h('div', { class: 'pair' }, part(...P[3]), part('spare', 'Spare server', 'It takes over if the main one is off.')), h('div', { class: 'pair' }, part('signA', 'Sign A', 'At Kaya\'s stop.'), part('signB', 'Sign B', 'At the next stop.')));
+  let busy = false;
+  const send = btn('Send the message', async () => {
+    if (busy) return;
+    busy = true;
+    reset();
+    const mark = (k, c) => root.querySelector(`[data-k=${k}]`).classList.add(c);
+    let stop = '';
+    for (const k of ['radio', 'mast', 'router', 'server']) {
+      if (on[k]) mark(k, 'lit'); else if (k === 'server' && on.spare) mark('spare', 'lit'); else { mark(k, 'stop'); stop = k; break; }
+      await wait(380);
+    }
+    const R = { stop, A: !stop && on.signA, B: !stop && on.signB };
+    if (!stop) for (const k of ['signA', 'signB']) mark(k, on[k] ? 'lit' : 'stop');
+    out.textContent = stop ? `The message stopped at the ${P.find((p) => p[0] === stop)[1].toLowerCase()}. Both signs show nothing new.` : `Sign A ${on.signA ? 'shows "3 min"' : 'is dark'}. Sign B ${on.signB ? 'shows "5 min"' : 'is dark'}.`;
+    busy = false;
+    if (g >= goals.length) return;
+    const off = ['radio', 'mast', 'router', 'server', 'signA', 'signB'].filter((k) => !on[k]).length;
+    if (goals[g].ok(R, off)) { fb.good(goals[g].why); g++; title(); if (g === goals.length) done(); } else fb.hmm(goals[g].hint);
+  }, 'go');
+  root.append(ask, line, h('p', { class: 'row' }, send), out, fb);
+  title();
+};
+
+/* ---------- A written rule against a learner ---------- */
+USE.arrive = (root, d, done, id) => {
+  const DAYS = [
+    { n: 'Dry school day', k: 'dry', real: 11, why: 'Both said 10, and the bus took 11. On an ordinary day, a simple rule is good enough.' },
+    { n: 'Rainy school day', k: 'rain', real: 17, why: 'The rule cannot notice rain. The learner had three rainy examples, so it was closer.' },
+    { n: 'Public holiday', k: 'hol', real: 8, why: 'The learner had **no** examples of a holiday. It used the average of all the days that it had, and was further away than the rule.' },
+  ];
+  const past = { dry: [10, 11, 9, 10], rain: [15, 17, 16], hol: [] };
+  const NAME = { dry: 'Dry school days', rain: 'Rainy school days', hol: 'Public holidays' };
+  const avg = (L) => Math.round(L.reduce((a, b) => a + b, 0) / L.length);
+  const learn = (k) => avg(past[k].length ? past[k] : Object.values(past).flat());
+  let now = 0;
+  const seen = new Set();
+  let end = false;
+  const fb = feedback();
+  const mem = h('ul', { class: 'mem' });
+  const view = h('div', { class: 'versus', role: 'status' });
+  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Kind of morning' });
+  const ask = h('p', { class: 'ask' });
+  const guess = h('p', { class: 'row' });
+  const teach = h('p', { class: 'row', hidden: true }, btn('Give it three holiday journeys: 8, 7 and 9 minutes', () => { past.hol = [8, 7, 9]; teach.hidden = true; now = 2; end = true; draw(); reveal(); fb.good('Now the learner says 8. Nobody rewrote its instructions. Only its **examples** changed.'); ask.innerHTML = rich('**You taught it.** Look at the other mornings again if you like.'); done(); }, 'go'));
+  const draw = () => {
+    seg.replaceChildren(...DAYS.map((x, i) => h('button', { type: 'button', 'aria-pressed': String(i === now), onclick: () => { now = i; fb.clear(); draw(); } }, x.n)));
+    mem.replaceChildren(...Object.entries(past).map(([k, L]) => h('li', { class: k === DAYS[now].k ? 'use' : '' }, h('b', {}, NAME[k] + ': '), L.length ? L.map((n) => n + ' min').join(', ') : 'no examples')));
+    view.replaceChildren();
+    if (end) return reveal();
+    guess.replaceChildren(h('span', {}, 'Which will be closer?'), ...['The rule', 'The learner', 'They will be equal'].map((t, i) => btn(t, () => { reveal(); const x = DAYS[now]; const a = Math.abs(10 - x.real); const b = Math.abs(learn(x.k) - x.real); const win = a < b ? 0 : b < a ? 1 : 2; seen.add(now); fb[win === i ? 'good' : 'hmm'](`${win === i ? 'You predicted it.' : 'A useful surprise.'} ${x.why}`); if (seen.size === 3 && !past.hol.length) { ask.innerHTML = rich('**You have seen all three mornings.** The learner failed on the holiday. How could you help it, without writing a rule?'); teach.hidden = false; } }, 'chip')));
+  };
+  const reveal = () => {
+    const x = DAYS[now];
+    const bar = (t, n, c) => h('div', { class: c || '' }, h('span', {}, t), h('div', { 'aria-hidden': 'true' }, h('i', { style: `width:${n * 5}%` })), h('b', {}, n + ' min'));
+    guess.replaceChildren();
+    view.replaceChildren(bar('The rule: 5 stops × 2', 10), bar('The learner', learn(x.k)), bar('What really happened', x.real, 'real'));
+  };
+  ask.innerHTML = rich('Predict which one will be closer on **each** kind of morning. Then see what happened.');
+  root.append(h('p', {}, h('b', {}, 'What the learner remembers')), mem, ask, seg, guess, view, fb, teach);
+  draw();
+};
+
+/* ---------- The heat flowchart. d: { days: [{ t, a }] } ---------- */
+USE.heatflow = (root, d, done) => {
+  const Q = [['Is anyone', 'unwell?', 'stop', 'Stop. Get help.'], ['Is the level', 'high?', 'shade', 'Move somewhere cool.'], ['Is the level', 'moderate?', 'rest', 'Play, with more rest.']];
+  const END = ['play', 'Play.'];
+  let i = 0;
+  const fb = feedback();
+  const ask = h('p', { class: 'ask' });
+  const fig = h('div', { class: 'fig flowfig' });
+  const draw = (to) => {
+    const k = Q.findIndex((q) => q[2] === to);
+    const last = to === 'play' ? 3 : k;
+    const hot = (n) => (to && n <= last ? ' class="hot"' : '');
+    fig.innerHTML = `<svg viewBox="0 0 440 530" role="img" aria-label="Flowchart. Is anyone unwell? If yes, stop and get help. If no, is the level high? If yes, move somewhere cool. If no, is the level moderate? If yes, play with more rest. If no, play."><path d="M110 34V50" class="wire"/><rect x="60" y="4" width="100" height="32" rx="16" class="cap"/><text x="110" y="26">Start</text>${Q.map((q, n) => { const y = 105 + n * 140; const yes = to === q[2]; return `<g${hot(n)}><path d="M110 ${y - 55}L212 ${y}L110 ${y + 55}L8 ${y}Z" class="dia"/><text x="110" y="${y - 3}">${q[0]}</text><text x="110" y="${y + 17}">${q[1]}</text></g><g${yes ? ' class="hot"' : ''}><path d="M212 ${y}H256" class="wire"/><text x="233" y="${y - 8}">Yes</text><rect x="256" y="${y - 25}" width="180" height="50" rx="6" class="act"/><text x="346" y="${y + 6}">${q[3]}</text></g><g${to && n < last ? ' class="hot"' : ''}><path d="M110 ${y + 55}V${y + 85}" class="wire"/><text x="132" y="${y + 75}">No</text></g>`; }).join('')}<g${to === 'play' ? ' class="hot"' : ''}><rect x="20" y="470" width="180" height="50" rx="6" class="act"/><text x="110" y="501">Play.</text></g></svg>`;
+  };
+  const title = () => { ask.innerHTML = rich(i < d.days.length ? `**${d.days[i].t}** Where does the flowchart end?` : '**All four days done.** Look at Thursday again. Why did the low level not matter?'); };
+  const acts = h('div', { class: 'row' }, ...[...Q.map((q) => [q[2], q[3]]), END].map(([k, t]) => btn(t, () => {
+    if (i >= d.days.length) return draw(k);
+    const x = d.days[i];
+    if (k !== x.a) { draw(); return fb.hmm('Start at the top. Answer one question at a time, and follow the arrow.'); }
+    draw(k);
+    fb.good(['Three questions, three times "no". The class plays.', 'The second question sent you out. The third was never asked.', 'The third question caught it.', 'The first question caught it. The heat level was never even read.'][i]);
+    i++;
+    title();
+    if (i === d.days.length) done();
+  }, 'chip')));
+  root.append(h('div', { class: 'split' }, fig, h('div', {}, ask, acts, fb)));
+  draw();
+  title();
+};
+
+/* ---------- Pages ---------- */
+// One multiple-choice question. o[0] is right.
+function ask1([q, o, why], onright) {
+  const fb = feedback();
+  const box = h('div', { class: 'choices' }, ...shuffle(o).map((t) => h('button', { type: 'button', class: 'choice', 'aria-pressed': 'false', onclick: (e) => {
+    box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    e.currentTarget.setAttribute('aria-pressed', 'true');
+    if (t === o[0]) { fb.good('Yes. ' + why); if (onright) onright(); } else fb.hmm('Not that one. Think back, then try again.');
+  } }, t)));
+  return h('div', { class: 'dq' }, para(q, 'ask'), box, fb);
+}
+// Spaced recall: the last lesson, the one three back, and one from about a unit ago.
+const recallFor = (n) => [...new Set([n - 1, n - 3, n - 6])].filter((k) => k >= 0).map((k) => ALL[k]);
+const outText = (s) => s.split(' ').map((c) => THREADS[c[0]][0]).join(', ');
+const tags = (l) => h('p', { class: 'tags' }, l.core ? h('span', { class: 'core' }, 'Core') : null, l.live ? h('span', { class: 'live' }, 'Refreshed every term') : null, h('span', {}, outText(l.out)));
+const box = (k, label, rows = 3) => h('label', { class: 'saybox', for: 'n-' + k }, h('b', {}, label), h('textarea', { id: 'n-' + k, rows, oninput: (e) => { store.s.notes[k] = e.target.value; store.save(); } }, store.s.notes[k] || ''));
+const sec = (id, no, title, mins, ...kids) => h('section', { class: 'c-sec', id: 's-' + id }, h('h2', {}, h('span', { class: 'no' }, no), title, h('small', {}, ` ${mins} min`)), ...kids);
+
+function unitCard(u) {
+  const L = ALL.filter((x) => x.u === u);
+  const n = L.filter(isDone).length;
+  return h('a', { class: 'card', href: '#' + u.id }, h('span', { class: 'tile art-' + u.id, 'aria-hidden': 'true' }, u.id === 'beat' ? h('span', { class: 'mini-beats' }, ...[...'10110010'].map((b) => h('i', { class: b === '1' ? 'on' : '' }))) : u.id === 'bus' ? '3 min' : '32°'), h('small', {}, `${u.no} · ${u.lessons.length} lessons`), h('b', {}, u.title), h('span', {}, u.q), h('small', {}, n ? `${n} of ${L.length} lessons done` : 'Not started'));
+}
+const spiral = () => h('table', { class: 'stack spiral' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Thread'), ...TURNS.map((t, i) => h('th', { scope: 'col' }, `${i + 1}. ${t}`)))),
+  h('tbody', {}, ...Object.values(THREADS).map(([n, q, o]) => h('tr', {}, h('th', { scope: 'row' }, n, h('small', {}, q)), ...o.map((t, i) => h('td', { 'data-l': TURNS[i], class: i ? '' : 'here' }, t))))));
+
+const pages = {
+  home() {
+    const next = ALL.find((x) => !isDone(x));
+    const any = ALL.some(isDone);
+    return [
+      h('section', { class: 'g0-hero' }, h('div', {}, h('p', { class: 'kick' }, 'Secondary 1 and 2'), h('h1', {}, 'Look at ordinary things until they open.'), para('A drum beat, a bus stop and a hot afternoon all have computing inside them. You do not need any experience to begin.'), h('p', { class: 'row' }, h('a', { class: 'go', href: '#' + (next ? next.id : 'book') }, !next ? 'Turn 1 complete. Open My book' : any ? `Continue: ${next.l.t}` : `Start with ${next.l.t}`))), h('img', { src: '../img/think.webp', alt: 'Kaya, a student in Singapore, thinking', width: 448, height: 720 })),
+      band('unit', h('h2', {}, 'Turn 1: Notice'), para('The first half of Secondary 1. Each lesson is about one hour, with things to try on screen and things to do away from it.'), h('div', { class: 'cards' }, ...G0.map(unitCard))),
+      band('unit', h('h2', {}, 'The same ideas come back, and ask for more'), para('There are eight threads. You meet each of them four times in two years: first you **notice**, then you **tinker**, then you **build**, and then you **judge**. One question, "Is it too hot to play?", ends every turn, so you can see how far you have come.'),
+        h('div', { class: 'ahead' }, ...AHEAD.map((a) => h('div', {}, h('h3', {}, `Turn ${a.turn + 1}: ${TURNS[a.turn]}`), h('ul', {}, ...a.units.map(([t, q]) => h('li', {}, h('b', {}, t), h('span', {}, q)))), h('small', {}, 'Planned, not yet written')))),
+        h('details', { class: 'spiralbox' }, h('summary', {}, 'See all eight threads'), spiral())),
+    ];
+  },
+  book() {
+    const L = ALL.filter((x) => (store.s.notes['say-' + x.id] || '').trim());
+    const p = store.s.notes.piece;
+    const said = store.s.notes['say-heat1-2'];
+    return [band('', h('h1', {}, 'My book'), para('What you wrote, in your own words. It is kept in this browser only. Print it, or copy it, if you want to keep it safely.'),
+      h('h2', {}, 'My questions'), para('Curious people collect questions, even the ones that nobody can answer yet. Add one whenever something makes you wonder how it works.'), box('wall', 'I wonder...', 5),
+      h('h2', { class: 'gap' }, 'Is it too hot to play?'), para(said ? `**Turn 1, with a flowchart.** ${said}` : 'Your first answer will appear here after Heat Watch 1. Three more will join it.'),
+      p && p.bits.includes('1') ? h('div', {}, h('h2', { class: 'gap' }, 'My piece for strangers'), h('p', { class: 'bits' }, p.bits.slice(0, 8) + ' ' + p.bits.slice(8)), h('ul', { class: 'pts-list' }, ...[['Code', p.code], ['Speed', p.speed], ['Repeats', p.times]].map(([a, b]) => h('li', {}, h('b', {}, a + ': '), b || 'not written yet')))) : null,
+      h('h2', { class: 'gap' }, 'What I said'), L.length ? h('dl', { class: 'saidlist' }, ...L.flatMap((x) => [h('dt', {}, h('a', { href: '#' + x.id }, `${x.u.no}: ${x.l.t}`), h('small', {}, x.l.say)), h('dd', {}, store.s.notes['say-' + x.id])])) : para('Nothing yet. Each lesson ends with one question for you.'),
+      h('p', { class: 'row' }, btn('Print my book', () => print(), 'chip')))];
+  },
+  teachers() {
+    return [band('guide', h('h1', {}, 'Teaching G0 Computing'),
+      para('G0 is our name for a lower secondary course that leads to G1, G2 and G3 Computing. It is **not** an MOE subject or syllabus. It is designed for Secondary 1 and 2, as 56 one-hour lessons in four turns. The first 14 are on this site.'),
+      para('Lessons marked **Core** make a shorter course for schools that have only a few hours. There are 20 in the full plan, and ' + ALL.filter((x) => x.l.core).length + ' in this turn.'),
+      h('div', { class: 'cols' },
+        h('div', {}, h('h3', {}, 'The shape of a lesson'), h('ul', {}, ...['**Remember**, 5 minutes: questions from earlier lessons, spaced on purpose.', '**Predict**, 5 minutes: commit to an answer before seeing it.', '**Investigate and change**, 30 minutes: on screen, in pairs.', '**Make**, 15 minutes: usually away from the screen.', '**Say it**, 5 minutes: one question, in the learner\'s own words.'].map((x) => h('li', { html: rich(x) })))),
+        h('div', {}, h('h3', {}, 'Care'), h('ul', {}, ...['Use invented names and invented travel records only. Never ask a learner to show their own.', 'No generative AI is used in this turn. Learners meet the idea of a learning machine by being one.', 'Learners do not need phones. One shared laptop or tablet for each pair is enough.', 'Unit 1 uses kompang vocabulary. If you can, invite a kompang player to hear the lesson and correct us.', 'In Heat Watch, your school\'s own heat advice always comes first.'].map((x) => h('li', {}, x)))),
+        h('div', {}, h('h3', {}, 'The habit of Turn 1: curiosity'), h('ul', {}, ...['Keep a question wall in the room. Learners can also keep one in My book.', 'Praise a good question as you would praise a good answer.', 'Return to one question from the wall each week.'].map((x) => h('li', {}, x)))))),
+    band('guide', h('h2', {}, 'Lesson plan'), h('table', { class: 'stack' }, h('thead', {}, h('tr', {}, ...['Lesson', 'Aim', 'You need', 'If learners need a start', 'If learners need more'].map((x) => h('th', { scope: 'col' }, x)))),
+      h('tbody', {}, ...ALL.map((x) => h('tr', {}, h('td', { 'data-l': 'Lesson' }, h('span', {}, h('a', { href: '#' + x.id }, `${x.u.no}.${x.i + 1} ${x.l.t}`), x.l.core ? ' (Core)' : '', h('small', {}, outText(x.l.out)))), h('td', { 'data-l': 'Aim' }, x.l.aim), h('td', { 'data-l': 'You need' }, x.l.need), h('td', { 'data-l': 'Start' }, x.l.start), h('td', { 'data-l': 'More' }, x.l.further)))))),
+    band('guide', h('h2', {}, 'How each thread grows'), para('Each row is one thread. Turn 1 is on the site now.'), spiral()),
+    band('guide', h('h2', {}, 'Kept up to date'), para(`Last reviewed: **${LEVEL.reviewed}**. Next review: **${LEVEL.next}**. These are the things we watch:`), h('ul', { class: 'pts-list' }, ...LEVEL.watch.map(([a, b]) => h('li', { html: `<b>${a}.</b> ` + rich(b) }))),
+      h('h3', { class: 'gap' }, 'What changed, and why'), h('dl', { class: 'saidlist' }, ...LEVEL.changes.flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])),
+      h('h2', { class: 'gap' }, 'Not done yet'), h('ul', { class: 'pts-list' }, ...['Turns 2, 3 and 4.', 'A trial with a real class. The lesson times are estimates until then.', 'A check by a Computing teacher, and by a kompang player.', 'Pictures for each unit.'].map((x) => h('li', {}, x))))];
+  },
+};
+function unitPage(u) {
+  return [h('header', { class: 'c-head' }, h('p', { class: 'crumb' }, h('a', { href: '#home' }, 'Home'), ' / ', u.no), h('h1', {}, u.title), para(u.q, 'lead'), para('Works with ' + u.works + '.', 'small')),
+    band('', ...(Array.isArray(u.about) ? u.about : [u.about]).map((t) => para(t)), para(u.note, 'keypt'),
+      h('ol', { class: 'lessons' }, ...ALL.filter((x) => x.u === u).map((x) => h('li', { class: isDone(x) ? 'ok' : '' }, h('a', { href: '#' + x.id }, h('b', {}, x.l.t), h('span', {}, x.l.aim), tags(x.l), h('em', {}, isDone(x) ? 'Done' : 'Open'))))))];
+}
+function lab(x, k, L) {
+  const act = h('div', { class: 'act' });
+  USE[L.use](act, L.d, () => { store.s.done[`${x.id}:${k}`] = 1; store.save(); say('Activity complete'); }, `${x.id}-${k}`);
+  return h('div', { class: 'lab-box', 'data-use': L.use }, act);
+}
+function lessonPage(x) {
+  const { u, l, i } = x;
+  const n = ALL.indexOf(x);
+  const past = recallFor(n);
+  const next = ALL[n + 1];
+  const g = l.guess;
+  const gfb = feedback();
+  const gbox = h('div', { class: 'choices' }, ...g.options.map((t, k) => h('button', { type: 'button', class: 'choice', 'aria-pressed': 'false', onclick: (e) => { gbox.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); gfb[k === g.a ? 'good' : 'hmm'](`${k === g.a ? 'You saw it coming.' : 'Many people think so.'} ${g.why}`); } }, t)));
+  return [h('header', { class: 'c-head' }, h('p', { class: 'crumb' }, h('a', { href: '#home' }, 'Home'), ' / ', h('a', { href: '#' + u.id }, `${u.no}: ${u.title}`)), h('h1', {}, l.t), para(l.aim, 'lead'), tags(l),
+    h('nav', { class: 'hops', 'aria-label': 'Lessons in this unit' }, ...u.lessons.map((y, k) => h('a', { href: `#${u.id}-${k + 1}`, 'aria-label': `Lesson ${k + 1}: ${y.t}`, 'aria-current': k === i ? 'page' : null }, String(k + 1))))),
+  h('div', { class: 'wrap c-body g0-body' },
+    past.length ? sec('recall', '1', 'Remember', 5, ...past.map((y) => h('div', {}, h('p', { class: 'small from' }, 'From ', h('a', { href: '#' + y.id }, y.l.t)), ask1(y.l.recall)))) : sec('recall', '1', 'Look around', 5, para('Tap a rhythm on the table with one finger. Ask the person next to you to copy it. How do they know when to tap?')),
+    sec('guess', '2', 'Predict', 5, para(g.q, 'ask'), gbox, gfb),
+    sec('try', '3', 'Investigate and change', 30, ...l.p.map((b) => block(b)), lab(x, 0, l), ...(l.more ? [h('h3', { class: 'gap' }, l.more.title), para(l.more.p), lab(x, 1, l.more)] : []), para(l.after, 'keypt'),
+      l.live ? para(`The examples in this lesson were last checked in ${l.live}. They are replaced as scams change.`, 'small') : null),
+    sec('make', '4', 'Make', 15, para(`**You need:** ${l.need}.`), h('ol', { class: 'pts-list' }, ...l.make.map((t) => h('li', { html: rich(t) }))), h('details', { class: 'ways' }, h('summary', {}, 'An easier start, or a harder end'), para('**Easier:** ' + l.start), para('**Harder:** ' + l.further))),
+    sec('say', '5', 'Say it', 5, box('say-' + x.id, l.say), para('This is saved in My book. It stays in this browser.', 'small')),
+    h('p', { class: 'row next-l' }, next ? h('a', { class: 'go', href: '#' + next.id }, `Next: ${next.l.t}`) : h('a', { class: 'go', href: '#book' }, 'Turn 1 complete. Open My book'), h('a', { class: 'quiet', href: '#' + u.id }, 'Back to the unit')))];
+}
+
+const NAV = [['home', 'Units'], ['book', 'My book'], ['teachers', 'Teachers']];
+for (const at of ['.top nav', '#foot-links']) document.querySelector(at).replaceChildren(...NAV.map(([a, b]) => h('a', { href: '#' + a }, b)));
+document.documentElement.dataset.level = LEVEL.id;
+function route() {
+  hush();
+  const id = location.hash.slice(1) || 'home';
+  const x = ALL.find((y) => y.id === id);
+  const u = G0.find((y) => y.id === id);
+  const page = pages[id] ? id : 'home';
+  main.replaceChildren(...(x ? lessonPage(x) : u ? unitPage(u) : pages[page]()).filter(Boolean));
+  document.title = (x ? x.l.t + ' | ' : u ? u.title + ' | ' : page === 'home' ? '' : NAV.find((y) => y[0] === page)[1] + ' | ') + LEVEL.title;
+  document.querySelectorAll('.top nav a').forEach((a) => (a.getAttribute('href') === '#' + page && !x && !u ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (route.ran) main.focus({ preventScroll: true });
+  route.ran = true;
+}
+addEventListener('hashchange', route);
+route();

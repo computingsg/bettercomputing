@@ -36,6 +36,7 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | `js/classic.js` | Classic pages, working models, practice generators and the edition switch |
 | `js/classic-more.js` | Lookups, Goal Seek, charts, the project and the practice papers |
 | `g1/`, `g2/`, `h2/` | The G1, G2 and H2 (A-Level) courses: `topics.js` holds the content, `level.js` the settings and Teachers page text |
+| `g0/`, `js/g0.js`, `css/g0.css` | The G0 course (Secondary 1 and 2): `units.js` holds the lessons and the eight threads, `level.js` the review date, the watch list and the change log |
 | `js/sub.js` | Page router and Teachers page for the level courses |
 | `js/blocks.js` | Block programming, with a sprite stage and a simulated microcontroller |
 | `js/media.js` | Interactives for spreadsheets, vector, raster, video, documents and forms |
@@ -48,6 +49,15 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | `js/python.js` | The Python editor and runner |
 | `js/app.js` | Pages, map and navigation |
 | `img/` | Illustrations made in Canva for this site |
+
+## Keep G0 up to date
+
+G0 follows a spiral of eight threads over four turns. The first turn is built. The Teachers page shows when the course was last reviewed, what is being watched, and what changed.
+
+1. When something changes in the world, change the lesson in `g0/units.js`, and add a line at the top of `changes` in `g0/level.js` that says what changed and why.
+2. Update `reviewed` and `next` in `g0/level.js`.
+3. Lessons with `live` are refreshed every term. Check the examples, then set `live` to the new month.
+4. To write a planned unit, add it to `G0` and remove it from `AHEAD`.
 
 ## Add a stop
 

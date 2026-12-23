@@ -87,6 +87,7 @@ Multiple-choice options, at every level, must not give the answer away:
 
 - A learner who has done only the earlier lessons must be able to explain every line. `python3 tools/zero.py` checks this for every program, and checks that walks, predictions and tasks match what Python really does. Run it after any change in `python/`. If a lesson uses a new kind of Python, add it to `ideas()` there, with the number of the lesson that teaches it.
 - Each lesson has the same seven steps: a problem, the new line explained, a prediction, a change, lines to put in order, a short program to write, and three questions.
+- In the lines to put in order, the spare line must look different from the others and show a real mistake, such as `if` in place of `while`. Never use the same line with other spaces. Its reply says why it is wrong.
 - Explain the new line before you ask about it. Every question has a way to say "I am not sure", which leads to an explanation.
 
 ## Add a stop

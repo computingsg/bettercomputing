@@ -307,10 +307,10 @@ assert rows == ["32100"], "The total of the five values is 32100. Your program s
     order: {
       p: 'Mr Ong drinks tea after his walks. The screen should show how many cups he had in three days:',
       goal: 'Cups: 6',
-      lines: ['    total = total + cup', 'cups = [2, 3, 1]', 'print("Cups:", total)', '    total = 0', 'for cup in cups:', 'total = 0'],
+      lines: ['    total = total + cup', 'cups = [2, 3, 1]', 'print("Cups:", total)', '    total = total + 1', 'for cup in cups:', 'total = 0'],
       answer: [1, 5, 4, 0, 2],
       rules: [
-        { has: '    total = 0', always: 1, say: 'One line sets the total back to 0 **inside** the loop, so the cups that were counted are lost. Use the line that has no spaces in front.' },
+        { has: '    total = total + 1', say: 'One line adds 1 for each day, so it counts the days and not the cups. Use the line that adds the number of cups.' },
         { err: 1, lacks: ['cups = [2, 3, 1]', 'total = 0'], say: 'Python stopped at a name that has nothing stored under it. The list and the first total must come before the loop.' },
         { err: 1, lacks: ['for cup in cups:'], say: 'Python stopped at a line with spaces in front. It must belong to a line that ends with a colon.' },
         { err: 1, say: 'Python stopped. Store the list and the first total, and then write the `for` line, with the line that adds straight below it.' },

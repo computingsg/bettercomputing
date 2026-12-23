@@ -176,6 +176,8 @@ def order_faults(d):
     def accepted(mine):
         text, err = run('\n'.join(mine), d.get('said', []))
         return not err and text.rstrip('\n') == d['goal'] and not any((not r.get('has') or r['has'] in mine) and (not r.get('lacks') or any(x not in mine for x in r['lacks'])) for r in always)
+    if len({x.strip() for x in lines}) < len(lines):
+        yield 'two lines differ only in their spaces, so the spare one looks like a copy'
     if not accepted(right):
         yield 'the answer does not make the goal: ' + repr(run('\n'.join(right), d.get('said', [])))
     if 'say' not in d['rules'][-1] or len(d['rules'][-1]) > 1:

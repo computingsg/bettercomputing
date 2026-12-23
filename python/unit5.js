@@ -74,17 +74,17 @@ assert "Lap 1" in play("7", "20", "11", "1"), "It should keep asking for as long
     order: {
       p: 'The board counts down to the start of the race:',
       goal: '3\n2\n1\nGo!',
-      lines: ['    count = count - 1', 'print("Go!")', 'while count > 0:', 'count = count - 1', 'count = 3', '    print(count)'],
+      lines: ['    count = count - 1', 'print("Go!")', 'while count > 0:', 'if count > 0:', 'count = 3', '    print(count)'],
       answer: [4, 2, 5, 0, 1],
       rules: [
-        { always: 1, has: 'count = count - 1', say: 'One line takes 1 away but has no spaces in front, so it is not inside the loop. Take it out, and use the one with spaces.' },
+        { has: 'if count > 0:', say: 'One line starts with `if`. An `if` tests only once, so the program cannot count down with it. Use the line that makes Python go back and test again.' },
         { err: 1, lacks: ['count = 3'], say: 'Python stopped, because nothing is stored under `count` yet. Which line stores the first number?' },
         { err: 1, lacks: ['while count > 0:'], say: 'Python stopped at a line with spaces in front. It must belong to a line that ends with a colon.' },
         { err: 1, say: 'Python stopped. Store the first number, then write the `while` line. The lines with spaces go straight below it.' },
         { lacks: ['print("Go!")'], say: 'It counts down, but the board does not say `Go!` yet.' },
         { say: 'The program runs, but the board is not right yet. Should it show the number before or after it takes 1 away?' },
       ],
-      loop: 'The program did not stop, so it was stopped for you. `count` must get smaller inside the loop. Which line does that, with spaces in front?',
+      loop: 'The program did not stop, so it was stopped for you. `count` must get smaller inside the loop. Which line does that?',
       good: 'That works. When `count` is 0, the test is `False`, and Python goes on to `Go!`',
     },
     write: {
@@ -315,10 +315,10 @@ assert rows == ["run a lap", "drink water"] * 6 + ["finish"], "Drink water shoul
     order: {
       p: 'After the run, everybody stretches. The board should show this:',
       goal: 'Left leg\nRight leg\nLeft leg\nRight leg\nSit down',
-      lines: ['    print("Right leg")', 'for turn in range(2):', '    print("Sit down")', 'print("Sit down")', '    print("Left leg")'],
+      lines: ['    print("Right leg")', 'for turn in range(2):', 'for turn in range(4):', 'print("Sit down")', '    print("Left leg")'],
       answer: [1, 4, 0, 3],
       rules: [
-        { has: '    print("Sit down")', say: 'One `Sit down` line has spaces in front, so it belongs to the loop. It should run only once. Use the other line.' },
+        { has: 'for turn in range(4):', say: 'One line repeats 4 times. The board has four lines about legs, but each time round the loop shows two of them, left and right. So how many times should it repeat?' },
         { err: 1, lacks: ['for turn in range(2):'], say: 'Python stopped at a line with spaces in front. It must belong to a line that ends with a colon.' },
         { err: 1, say: 'Python stopped. The lines with spaces go straight below the `for` line.' },
         { lacks: ['    print("Left leg")', '    print("Right leg")', 'print("Sit down")'], say: 'A line of the board is missing. Which one?' },

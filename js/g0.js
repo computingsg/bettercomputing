@@ -97,7 +97,7 @@ USE.codes = (root, d, done) => {
 // Turn a small program of drum, rest and repeat into beats.
 const beatsOf = (L) => L.map(([op, n, inner]) => (op === 'drum' ? '1' : op === 'rest' ? '0' : beatsOf(inner).repeat(n))).join('');
 const beatBlocks = (script) => {
-  const one = ([op, a, inner]) => (op === 'repeat' ? h('div', { class: 'bk c-control' }, h('div', { class: 'bk-h' }, 'repeat ', h('b', {}, String(a))), h('div', { class: 'bk-in' }, ...inner.map(one)))
+  const one = ([op, a, inner]) => (op === 'repeat' ? h('div', { class: 'bk c-control' }, h('div', { class: 'bk-h' }, 'repeat ', h('b', {}, String(a)), ' times'), h('div', { class: 'bk-in' }, ...inner.map(one)))
     : h('div', { class: `bk c-${op === 'drum' ? 'sound' : 'control'}` }, h('div', { class: 'bk-h' }, op === 'drum' ? 'play drum for 1 beat' : 'rest for 1 beat')));
   return h('div', { class: 'script ro' }, h('div', { class: 'bk hat c-event' }, h('div', { class: 'bk-h' }, 'when flag clicked'), h('div', { class: 'bk-in' }, ...script[1].map(one))));
 };
@@ -328,6 +328,7 @@ USE.heatflow = (root, d, done) => {
 };
 
 /* ---------- Pages ---------- */
+DEF.repeat[1] = 'repeat %n times'; // clearer for beginners than Scratch's "repeat 3"
 // A small drawing that belongs to a question, so that nobody has to remember an earlier page.
 function figOf(f) {
   if (!f) return null;
@@ -342,7 +343,8 @@ function figOf(f) {
   else if (f.chain) el = h('ol', { class: 'chainfig' }, ...f.chain.map((t) => h('li', {}, t)));
   else if (f.cards) el = h('div', { class: 'exs' }, ...f.cards.map(([t, b]) => h('div', {}, mini5(b), h('small', {}, t))));
   else if (f.bars) el = h('div', { html: barSvg(f.bars, f.from, f.top, f.unit) });
-  return h('figure', { class: 'qfig' }, el, f.cap ? h('figcaption', {}, f.cap) : null);
+  const loop = f.blocks && /"repeat"/.test(JSON.stringify(f.blocks));
+  return h('figure', { class: 'qfig' }, el, loop ? h('figcaption', {}, 'A repeat block runs the blocks inside it, from top to bottom, as many times as its number says.') : null, f.cap ? h('figcaption', {}, f.cap) : null);
 }
 // One question for memory. d: { p, fig, q, o: [[choice, reply]] }. The first choice is right.
 function ask1(d) {

@@ -37,6 +37,9 @@ Then open http://localhost:8000. Python labs run on the copy of [Pyodide](https:
 | `g3/paper.js`, `g3/practical.js` | The written and practical practice papers |
 | `js/classic.js` | Classic pages, working models, practice generators and the edition switch |
 | `<level>/paper.js`, `js/exam.js` | A level's own practice papers (G1, G2 and H2), and the page that runs and marks its practical |
+| `g3/full.js`, `js/files.js` | The full-length G3 practical, and the code that saves and opens .py and .xlsx files |
+| `tasks/`, `js/tasks.js` | One independent task for each level, with its marking guide. The files and the answers both come from a set number |
+| `tools/marks.js` | Checks that marking and the spreadsheet are right. Run it after a change to either |
 | `js/classic-more.js` | Lookups, Goal Seek, charts, the project and the practice papers |
 | `g1/`, `g2/`, `h2/` | The G1, G2 and H2 (A-Level) courses: `topics.js` holds the content, `level.js` the settings and Teachers page text |
 | `g0/`, `js/g0.js`, `css/g0.css` | The G0 course (Secondary 1 and 2): `units.js` and `turn2.js` hold the lessons and the eight threads, `deep.js` holds the opening scene, prediction, explanation and recall questions of each lesson (put the right answer first in a recall question), `js/g0-more.js` holds the interactives for Turn 2, `level.js` the review date, the watch list and the change log |

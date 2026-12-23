@@ -184,6 +184,13 @@ function codeLab(root, lab, done, sid) {
   const go = () => { said = []; return turn(); };
   const turn = async () => {
     if (run.disabled) return;
+    // A starter may have gaps, written ____.
+    const gap = ta.value.split('\n').findIndex((l) => l.replace(/#.*/, '').includes('____'));
+    if (gap >= 0) {
+      asked.hidden = true;
+      hint.hidden = !hintText.hidden;
+      return fb.hmm(`There is a gap on line ${gap + 1}. Write your own code in place of ____.`);
+    }
     asked.hidden = true;
     run.disabled = true;
     if (!said.length) out.textContent = 'Waking up Python. The first time needs a download and can take a little while...';
@@ -231,6 +238,7 @@ function codeLab(root, lab, done, sid) {
   see.hidden = true;
   hint.hidden = !!lab.exam;
   root.append(lab.exam ? '' : para(lab.story), lab.exam ? '' : h('p', { class: 'ask', html: rich((sid.startsWith('t-') ? '**Task.** ' : '**Your job.** ') + lab.task) }),
+    lab.steps ? h('ol', { class: 'labsteps' }, ...lab.steps.map((x) => h('li', { html: rich(x) }))) : '',
     h('div', { class: 'lab' }, h('div', { class: 'ed' }, under, ta), out), lab.ask ? asked : '',
     h('p', { class: 'row' }, run, hint, see, btn('Put the starter back', () => { put(lab.starter); keep(); }, 'quiet')), hintText, answer, fb);
   put(store.s.code[sid] || lab.starter);

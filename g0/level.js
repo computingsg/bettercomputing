@@ -4,6 +4,7 @@ window.LEVEL = {
   reviewed: 'December 2026', next: 'January 2027',
   // Add a line at the top each time the course changes because something changed in the world.
   changes: [
+    ['December 2026', 'Secondary 2 begins: Unit 5, "What would Badang do?". Learners move from blocks to Python, build a story game, and check an AI-style answer against library and museum sources.'],
     ['December 2026', 'Answer options rewritten after feedback. The right answer no longer stands out by its length or its place, and wrong options now hold mistakes that learners really make.'],
     ['December 2026', 'Block programs now use the words, shapes and colours of Scratch 3 and of MakeCode for the micro:bit. Every unit has its own picture.'],
     ['December 2026', 'All 28 lessons rewritten after feedback. Each recall question now carries its own context, predictions need a reason and are tested before the answer is shown, and every lesson explains its idea in full.'],

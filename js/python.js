@@ -4,7 +4,7 @@ const PY = (() => {
   const src = `
     let py;
     onmessage = async (e) => {
-      const { code, check, id, files } = e.data;
+      const { code, check, id, files, said } = e.data;
       try {
         if (!py) {
           importScripts('${base}pyodide.js');
@@ -20,19 +20,47 @@ const PY = (() => {
       }
       py.globals.set('_code', code);
       py.globals.set('_check', check || '');
+      py.globals.set('_said', said ? JSON.stringify(said) : '');
       const out = await py.runPythonAsync(RUN);
       postMessage({ id, out });
     };
     const RUN = ${JSON.stringify(`
-import io, json, sys, contextlib, traceback
+import builtins, io, json, sys, contextlib, traceback
 _buf = io.StringIO()
 _ns = {'__name__': '__main__'}
 _err = ''
 _msg = ''
 _line = 0
+_wait = False
+class _Ask(BaseException):
+    pass
+# input() takes the next answer in the list. With none left, the program stops, and the page asks for one more.
+def _asker(left):
+    def ask(prompt=''):
+        print(prompt, end='')
+        if not left:
+            raise _Ask()
+        a = left.pop(0)
+        print(a)
+        return a
+    return ask
+# For tests: runs the whole program again with these answers, and gives back what it prints.
+def _play(*answers):
+    b = io.StringIO()
+    builtins.input = _asker([str(a) for a in answers])
+    with contextlib.redirect_stdout(b):
+        try:
+            exec(compile(_code, 'your code', 'exec'), {'__name__': '__main__'})
+        except _Ask:
+            print('[still waiting for an answer]')
+    return b.getvalue()
+if _said:
+    builtins.input = _asker(json.loads(_said))
 with contextlib.redirect_stdout(_buf):
     try:
         exec(compile(_code, 'your code', 'exec'), _ns)
+    except _Ask:
+        _wait = True
     except BaseException as e:
         _err = type(e).__name__ + ': ' + str(e)
         _line = getattr(e, 'lineno', 0) or 0
@@ -40,22 +68,23 @@ with contextlib.redirect_stdout(_buf):
             if f.filename == 'your code':
                 _line = f.lineno
 _text = _buf.getvalue()
-if not _err and _check:
+if not _err and not _wait and _check:
     with contextlib.redirect_stdout(io.StringIO()):
         try:
-            exec(_check, {**_ns, 'OUT': _text, 'CODE': _code})
+            exec(_check, {**_ns, 'OUT': _text, 'CODE': _code, 'play': _play})
         except AssertionError as e:
             _msg = str(e) or 'Not yet.'
         except BaseException as e:
             _msg = 'The test could not use your code: ' + type(e).__name__ + ': ' + str(e)
-json.dumps({'text': _text[:4000], 'err': _err, 'line': _line, 'msg': _msg})
+json.dumps({'text': _text[:4000], 'err': _err, 'line': _line, 'msg': _msg, 'wait': _wait})
 `)};
   `;
   let w = null;
   let n = 0;
   const kill = () => { if (w) w.terminate(); w = null; };
+  // said: answers for input(), if the program may ask. The result has `wait` when it needs one more.
   // files: { name: text } for programs that read text files. secs: how long the program may run.
-  const run = (code, check, onready, { files, secs = 6, wait = 60 } = {}) => new Promise((ok) => {
+  const run = (code, check, onready, { files, said, secs = 6, wait = 60 } = {}) => new Promise((ok) => {
     if (!w) {
       try {
         w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
@@ -77,7 +106,7 @@ json.dumps({'text': _text[:4000], 'err': _err, 'line': _line, 'msg': _msg})
       }
       ok(JSON.parse(e.data.out));
     };
-    w.postMessage({ id, code, check, files });
+    w.postMessage({ id, code, check, files, said });
   });
   return { run };
 })();
@@ -85,7 +114,7 @@ json.dumps({'text': _text[:4000], 'err': _err, 'line': _line, 'msg': _msg})
 // Colours for the editor.
 function paintPython(t) {
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const re = /(#[^\n]*)|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?)|\b(def|return|if|elif|else|for|while|in|not|and|or|import|from|True|False|None|break|continue)\b|\b(print|len|range|str|int|float|round|abs|min|max|sum|sorted|ord|chr|append)\b|\b(\d+\.?\d*)\b/g;
+  const re = /(#[^\n]*)|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?)|\b(def|return|if|elif|else|for|while|in|not|and|or|import|from|True|False|None|break|continue)\b|\b(print|input|len|range|str|int|float|round|abs|min|max|sum|sorted|ord|chr|append)\b|\b(\d+\.?\d*)\b/g;
   let out = '';
   let i = 0;
   for (const m of t.matchAll(re)) {
@@ -146,12 +175,19 @@ function codeLab(root, lab, done, sid) {
     KeyError: 'That key is not in the dictionary.',
   };
   let tries = 0;
-  const go = async () => {
+  // A lab with `ask` may use input(). Each answer runs the program again from the top, with all the answers so far.
+  let said = [];
+  const reply = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Your answer to the program', onkeydown: (e) => { if (e.key === 'Enter') answerIt(); } });
+  const asked = h('p', { class: 'row short asked', hidden: true }, h('b', {}, 'It is waiting for you:'), reply, btn('Enter', () => answerIt(), 'go'));
+  const answerIt = () => { said.push(reply.value); turn(); };
+  const go = () => { said = []; return turn(); };
+  const turn = async () => {
     if (run.disabled) return;
+    asked.hidden = true;
     run.disabled = true;
-    out.textContent = 'Waking up Python. The first time needs a download and can take a little while...';
+    if (!said.length) out.textContent = 'Waking up Python. The first time needs a download and can take a little while...';
     fb.clear();
-    const r = await PY.run(ta.value, lab.check, () => { out.textContent = 'Running...'; }, lab);
+    const r = await PY.run(ta.value, lab.check, () => { if (!said.length) out.textContent = 'Running...'; }, lab.ask ? { ...lab, said } : lab);
     run.disabled = false;
     if (r.fail) {
       out.textContent = 'Python could not start here.';
@@ -168,6 +204,12 @@ function codeLab(root, lab, done, sid) {
       out.textContent += (r.text ? '\n' : '') + (r.line ? 'Line ' + r.line + '. ' : '') + r.err;
       fb.hmm((help[r.err.split(':')[0]] || 'Read the message: it names the line and the problem.') + ' Errors are clues, and every programmer meets them daily.');
       return;
+    }
+    if (r.wait) {
+      asked.hidden = false;
+      reply.value = '';
+      out.scrollTop = out.scrollHeight;
+      return reply.focus({ preventScroll: true });
     }
     if (r.msg) {
       tries++;
@@ -186,7 +228,7 @@ function codeLab(root, lab, done, sid) {
   see.hidden = true;
   hint.hidden = !!lab.exam;
   root.append(lab.exam ? '' : para(lab.story), lab.exam ? '' : h('p', { class: 'ask', html: rich((sid.startsWith('t-') ? '**Task.** ' : '**Your job.** ') + lab.task) }),
-    h('div', { class: 'lab' }, h('div', { class: 'ed' }, under, ta), out),
+    h('div', { class: 'lab' }, h('div', { class: 'ed' }, under, ta), out), lab.ask ? asked : '',
     h('p', { class: 'row' }, run, hint, see, btn('Put the starter back', () => { put(lab.starter); keep(); }, 'quiet')), hintText, answer, fb);
   put(store.s.code[sid] || lab.starter);
 }

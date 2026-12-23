@@ -256,7 +256,7 @@ function beep(s) {
     o.stop(beeper.currentTime + 0.3);
   } catch (e) { /* no sound on this device */ }
 }
-const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 function drawStage(d, M) {
   const zone = Object.entries(d.zones || {}).map(([, z]) => z[5] ? `<circle cx="${(z[0] + z[2]) / 2}" cy="${-(z[1] + z[3]) / 2}" r="${(z[2] - z[0]) / 2}" fill="${z[4]}"/>` : `<rect x="${z[0]}" y="${-z[3]}" width="${z[2] - z[0]}" height="${z[3] - z[1]}" fill="${z[4]}"/>`).join('');
   const bub = [];
@@ -271,7 +271,7 @@ function drawStage(d, M) {
 function drawBoard(d, M) {
   const led = M.leds === '' ? `<text x="100" y="118" text-anchor="middle" font-size="${String(M.show).length > 3 ? 30 : 52}" fill="#ff5a3c" font-weight="800">${esc(M.show)}</text>` : [...M.leds].map((b, i) => `<rect x="${52 + (i % 5) * 21}" y="${50 + Math.floor(i / 5) * 21}" width="12" height="14" rx="3" fill="${b === '1' ? '#ff5a3c' : '#33415c'}"/>`).join('');
   const out = Object.entries(d.parts || {}).map(([p, n], i) => { const on = M.pins[p] > 0; return `<g transform="translate(${236} ${48 + i * 62})"><path d="M-36 12H-6" stroke="#8495ad" stroke-width="4"/><circle cx="12" cy="12" r="17" fill="${on ? '#ffc02e' : '#8495ad'}" stroke="var(--ink)" stroke-width="2"/><text x="38" y="9" font-size="15">${p}: ${n}</text><text x="38" y="27" font-size="15" font-weight="800">${on ? 'On' : 'Off'}</text></g>`; }).join('');
-  return `<svg viewBox="0 0 ${d.parts ? 400 : 200} 200" role="img" aria-label="Microcontroller. Screen shows ${M.leds === '' ? M.show : Object.keys(ICONS).find((k) => ICONS[k] === M.leds) || 'nothing'}. ${Object.entries(M.pins).map(([k, v]) => `${k} ${v ? 'on' : 'off'}`).join(', ')}"><rect x="4" y="22" width="192" height="156" rx="20" fill="#14233b"/><circle cx="25" cy="100" r="12" fill="#bccbe0"/><circle cx="175" cy="100" r="12" fill="#bccbe0"/><g font-size="14" font-weight="800" text-anchor="middle"><text x="25" y="105" style="fill:#14233b">A</text><text x="175" y="105" style="fill:#14233b">B</text></g>${led}${out}</svg>`;
+  return `<svg viewBox="0 0 ${d.parts ? 400 : 200} 200" role="img" aria-label="Microcontroller. Screen shows ${M.leds === '' ? esc(M.show) : Object.keys(ICONS).find((k) => ICONS[k] === M.leds) || 'nothing'}. ${Object.entries(M.pins).map(([k, v]) => `${k} ${v ? 'on' : 'off'}`).join(', ')}"><rect x="4" y="22" width="192" height="156" rx="20" fill="#14233b"/><circle cx="25" cy="100" r="12" fill="#bccbe0"/><circle cx="175" cy="100" r="12" fill="#bccbe0"/><g font-size="14" font-weight="800" text-anchor="middle"><text x="25" y="105" style="fill:#14233b">A</text><text x="175" y="105" style="fill:#14233b">B</text></g>${led}${out}</svg>`;
 }
 
 /* ---------- Showing and editing blocks ---------- */

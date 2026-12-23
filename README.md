@@ -25,7 +25,7 @@ There is no build step and nothing to install.
 python3 -m http.server
 ```
 
-Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.org) from a CDN the first time, so they need an internet connection.
+Then open http://localhost:8000. Python labs run on the copy of [Pyodide](https://pyodide.org) in `lib/pyodide/`. Labs that use NumPy, scikit-learn or SQLite download those packages from a CDN the first time, so they need an internet connection.
 
 ## Where things are
 
@@ -52,7 +52,9 @@ Then open http://localhost:8000. Python labs download [Pyodide](https://pyodide.
 | `js/python.js` | The Python editor and runner |
 | `js/app.js` | G3 pages, map and navigation |
 | `index.html`, `css/overview.css`, `js/overview.js` | The front page, with its "teach a computer" activity and its animation (off when a device asks for reduced motion). Its figures link to their sources: check them once a year. It also sends old G3 links, such as `#topic-data`, to `g3/` |
-| `tools/pages.py` | Writes the G1, G2 and H2 `index.html` files, the level bar, the version number, and the words that WhatsApp and Telegram show for a link |
+| `lib/pyodide/`, `css/fonts/` | Our own copies of Python for the browser and of the fonts, with their licences |
+| `tools/secure.py` | Checks the security rules in [SECURITY.md](SECURITY.md). Run it before you push |
+| `tools/pages.py` | Writes the G1, G2 and H2 `index.html` files, the level bar, the security policy, the version number, and the words that WhatsApp and Telegram show for a link |
 | `img/share-<level>.jpg`, `img/icon/` | Link preview pictures (1200 by 630, under 300 KB, with the subject inside the middle square), and the Otah icons. `-nap` is Otah asleep, shown while the tab is hidden |
 | `img/` | Illustrations made for this site in Canva, Google Flow and ChatGPT |
 
@@ -93,7 +95,7 @@ After any change to CSS or JavaScript, run `python3 tools/pages.py <number>` wit
 
 ## Privacy
 
-Progress and reflections stay in the learner's own browser. The site has no accounts and no tracking. Fonts load from Google Fonts and Python from the jsDelivr CDN, so those two services receive ordinary web requests.
+Progress and reflections stay in the learner's own browser. The site has no accounts. Fonts and Python are served from this site. Two other services receive ordinary web requests: the jsDelivr CDN, when a lab uses NumPy, scikit-learn or SQLite, and Cloudflare, which carries the traffic of computing.sg and adds its own visitor count (Cloudflare Web Analytics) to every page.
 
 ## Levels
 

@@ -3,7 +3,7 @@
 Run from anywhere:  python3 tools/pages.py 68
 
 G1, G2 and H2 are written in full from the template below. The other pages keep their own HTML, and get the new
-version number, the level bar, and the tags for link previews and icons.
+version number, the level bar, the security policy, the fonts, and the tags for link previews and icons.
 """
 import pathlib
 import re
@@ -29,6 +29,41 @@ SHARE = {
 }
 
 
+# What a page may load, enforced by the browser. Anything not listed is refused, so a page cannot run a script typed into
+# it or fetched from elsewhere. Keep scripts in files: an inline <script> or onclick="" will not run.
+# cloudflareinsights.com is the visitor count that Cloudflare adds to every page of computing.sg.
+POLICY = {
+    'default-src': "'none'",
+    'script-src': "'self' https://static.cloudflareinsights.com",
+    'style-src': "'self' 'unsafe-inline'",
+    'font-src': "'self'",
+    'img-src': "'self' data:",
+    'connect-src': "'self' https://cloudflareinsights.com",
+    'base-uri': "'none'",
+    'form-action': "'none'",
+}
+# Courses also run Python (lib/pyodide), which needs WebAssembly, a worker, and larger packages from this one folder.
+PYTHON = {
+    'script-src': " 'wasm-unsafe-eval'",
+    'connect-src': ' https://cdn.jsdelivr.net/pyodide/v0.29.5/full/',
+    'worker-src': 'blob:',
+}
+
+
+def guard(key):
+    up = '' if key == 'home' else '../'
+    rules = dict(POLICY)
+    if key != 'home':
+        for k, v in PYTHON.items():
+            rules[k] = rules.get(k, '') + v
+    policy = '; '.join(f'{k} {v}' for k, v in rules.items())
+    return '\n'.join([
+        '<!-- guard: written by tools/pages.py -->',
+        f'<meta http-equiv="Content-Security-Policy" content="{policy}">',
+        f'<link rel="stylesheet" href="{up}css/fonts/fonts.css">',
+        '<!-- /guard -->'])
+
+
 def share(key):
     title, line, alt = SHARE[key]
     up = '' if key == 'home' else '../'
@@ -52,6 +87,7 @@ def bar(here):
 
 def stamp(path, version, here=None):
     s = re.sub(r'\?v=\d+', '?v=' + version, path.read_text())
+    s = re.sub(r'<!-- guard.*?/guard -->', lambda _: guard(here or 'home'), s, flags=re.S)
     s = re.sub(r'<!-- share.*?/share -->', lambda _: share(here or 'home'), s, flags=re.S)
     if here:
         s = re.sub(r'<nav class="levels".*?</nav>', bar(here), s, flags=re.S)
@@ -65,14 +101,12 @@ def course(key, version):
 <html lang="en-SG" data-edition="classic">
 <head>
 <meta charset="utf-8">
+{guard(key)}
 <title>Better {name} Computing</title>
 <meta name="description" content="Better {name} Computing for students in Singapore. {line}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17325c">
 {share(key)}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:ital,wght@0,400;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="../css/style.css?v={version}">
 <link rel="stylesheet" href="../css/classic.css?v={version}">
 <link rel="stylesheet" href="../css/blocks.css?v={version}">

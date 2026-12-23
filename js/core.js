@@ -43,7 +43,7 @@ function h(tag, attrs, ...kids) {
 // Light markup for authored text: **bold**, `code`, [words](https://link)
 function rich(t) {
   return t
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/`(.+?)`/g, '<code>$1</code>')
     .replace(/\[(.+?)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');

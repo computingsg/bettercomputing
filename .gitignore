@@ -1,0 +1,10 @@
+# Things that must never reach a public repository
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+__pycache__/
+.DS_Store
+node_modules/

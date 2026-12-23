@@ -1,6 +1,8 @@
 // Python in the browser, using Pyodide inside a worker so an endless loop can be stopped.
 const PY = (() => {
-  const base = 'https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
+  // Python itself is this site's own copy. Larger packages come from the CDN, and Pyodide checks each one against lib/pyodide/pyodide-lock.json.
+  const base = new URL('../lib/pyodide/', document.currentScript.src).href;
+  const packages = 'https://cdn.jsdelivr.net/pyodide/v0.29.5/full/';
   const src = `
     let py;
     onmessage = async (e) => {
@@ -8,7 +10,7 @@ const PY = (() => {
       try {
         if (!py) {
           importScripts('${base}pyodide.js');
-          py = await loadPyodide({ indexURL: '${base}' });
+          py = await loadPyodide({ indexURL: '${base}', packageBaseUrl: '${packages}' });
         }
         // Downloads numpy, scikit-learn or sqlite3 only when the code imports them.
         await py.loadPackagesFromImports(code + '\\n' + (check || ''));

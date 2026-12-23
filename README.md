@@ -113,6 +113,14 @@ Every level has its own folder, and shares the code in `js/`, `css/` and `img/`.
 - Pictures are `img/s-g0-<episode id>.jpg`, with a small `-s.jpg` copy for the map.
 - The program `LAMPU` appears in episode 1 as a puzzle, and in episode 16 it is read line by line. If you change it, check the line numbers in the `readcode` scene.
 
+## The second story in G0
+
+G0 has two stories that teach the same ideas in different worlds, so that learners can choose. The second is "Anything But the Stage", behind the curtain of a school show. `#stories` is the page where they choose, `#story` opens the first and `#stage` the second.
+
+- `g0/stage.js` holds `STAGE`, in the same form as `SAGA`. `js/g0-stage.js` holds its activities. `js/g0.js` points `SAGA` at the story that is open, and remembers it.
+- Episode ids must be unique across both stories, because progress is saved by id. Pictures are `img/s-g0-<episode id>.jpg` for both.
+- Episodes that are in `plan` but not yet in `episodes` show as "Being written".
+
 ## The stories in G1, G2 and H2
 
 Each level subsite has its own story beside its Classic edition: "One Rubber Band" (G1), "Who Else Is Awake?" (G2) and "It Did Not Ring" (H2). All 55 episodes are written.

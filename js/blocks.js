@@ -30,7 +30,7 @@ const MCDEF = {
 };
 const BOARDOPS = ['start', 'always', 'button', 'radio', 'icon', 'num', 'clear', 'pin', 'tone', 'rsend', 'pause'];
 const KEYWORDS = { up: 'up arrow', down: 'down arrow', left: 'left arrow', right: 'right arrow' };
-const REPS = { 'x position': ['motion'], 'y position': ['motion'], answer: ['sensing'], timer: ['sensing'], distance: ['sensing'], 'light level': ['input'], temperature: ['input', 'temperature (°C)'], tilt: ['input', 'rotation (°) roll'], received: ['vars', 'receivedString'] };
+const REPS = { 'x position': ['motion'], 'y position': ['motion'], answer: ['sensing'], timer: ['sensing'], distance: ['sensing'], 'light level': ['input'], 'sound level': ['input'], temperature: ['input', 'temperature (°C)'], tilt: ['input', 'rotation (°) roll'], received: ['vars', 'receivedString'] };
 const MCICONS = ['heart', 'happy', 'sad', 'yes', 'no']; // MakeCode has these as icons. Other pictures are drawn with "show leds".
 const catOf = (op, board) => ((board && MCDEF[op]) || DEF[op])[0];
 // The words of a block. A few depend on the value inside: MakeCode has one block for numbers and another for text.
@@ -43,7 +43,7 @@ function wordsOf(b, board, known = () => false) {
 }
 const plainWords = (op, board) => wordsOf([op], board).replace('⚑', 'green flag').replace('↻ ', '').replace(/\{\w+:|\}/g, '').replace('%x', 'all');
 const ICONS = { heart: '0101011111111110111000100', happy: '0000001010000001000101110', sad: '0000001010000000111010001', yes: '0000000001000101010001000', no: '1000101010001000101010001', sun: '1010101110111110111010101', arrow: '0010001110101010010000100', full: '1111111111111111111111111', drop: '0010001110111111111101110' };
-const SENSORS = ['x position', 'y position', 'answer', 'timer', 'light level', 'temperature', 'tilt', 'distance', 'received'];
+const SENSORS = ['x position', 'y position', 'answer', 'timer', 'light level', 'sound level', 'temperature', 'tilt', 'distance', 'received'];
 const KEYNAMES = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', space: ' ' };
 const FPS = 30;
 
@@ -51,7 +51,7 @@ const FPS = 30;
 function machine(d, scripts, env = {}) {
   let seed = env.seed || 7;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const M = { frame: 0, vars: {}, lists: {}, shown: new Set(d.watch || []), sprites: {}, keys: new Set(), sensors: { 'light level': 120, temperature: 27, tilt: 0, distance: 50, ...env.sensors }, answer: '', said: [], sounds: [], sent: [], shownLeds: [], leds: '0'.repeat(25), pins: {}, backdrop: d.backdrop, asking: null, threads: [], error: '', over: false };
+  const M = { frame: 0, vars: {}, lists: {}, shown: new Set(d.watch || []), sprites: {}, keys: new Set(), sensors: { 'light level': 120, 'sound level': 60, temperature: 27, tilt: 0, distance: 50, ...env.sensors }, answer: '', said: [], sounds: [], sent: [], shownLeds: [], leds: '0'.repeat(25), pins: {}, backdrop: d.backdrop, asking: null, threads: [], error: '', over: false };
   for (const [k, v] of Object.entries(d.vars || {})) M.vars[k] = v;
   for (const [k, v] of Object.entries(d.lists || {})) M.lists[k] = v.slice();
   for (const [k, v] of Object.entries(d.sprites || { board: {} })) M.sprites[k] = { x: 0, y: 0, dir: 90, size: 100, show: true, r: 22, costume: k, ...v, name: k, text: '' };
@@ -295,7 +295,7 @@ const iconPic = (n) => h('span', { class: 'ledpic', 'aria-hidden': 'true' }, ...
 // How a value in a menu is written in the real editor.
 const shown = (type, v, board) => (type === 'k' ? KEYWORDS[v] || v : type === 'o' && board ? { '*': '×', '/': '÷', '-': '−' }[v] || v : type === 'i' && v === 'arrow' ? 'North' : v);
 // A value is a reporter if it names a variable, a list or a sensor.
-const repCat = (v, board, vars, lists = []) => (vars.includes(v) ? (board ? 'vars' : 'data') : lists.includes(v) ? (board ? 'arrays' : 'list') : REPS[v] && (board || !['light level', 'temperature', 'tilt', 'received'].includes(v)) ? REPS[v][0] : '');
+const repCat = (v, board, vars, lists = []) => (vars.includes(v) ? (board ? 'vars' : 'data') : lists.includes(v) ? (board ? 'arrays' : 'list') : REPS[v] && (board || !['light level', 'sound level', 'temperature', 'tilt', 'received'].includes(v)) ? REPS[v][0] : '');
 const repName = (v) => (REPS[v] && REPS[v][1]) || v;
 const SAID = /(\[[^\]]+\])/; // text such as "Score: [score]" is a join block
 const pieces = (v) => String(v).split(SAID).filter(Boolean);

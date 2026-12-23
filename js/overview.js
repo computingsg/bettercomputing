@@ -66,6 +66,7 @@ const KAYA = {
   B: [[[0.5, 0.12], [0.14, 0.45], [0.86, 0.45], [0.5, 0.12]], [[0.24, 0.45], [0.24, 0.86], [0.76, 0.86], [0.76, 0.45]], [[0.44, 0.86], [0.44, 0.64], [0.57, 0.64], [0.57, 0.86]]],
 };
 let last = [0, 0];
+let fresh = [0, 0, 0]; // new drawings after the fix: right, wrong, unsure
 let taught, step, fix, drawing, target;
 
 const pad = el('canvas', 'pad');
@@ -110,7 +111,7 @@ const fine = (d) => d.map((s) => s.flatMap((q, i) => {
 }));
 let down = false;
 pad.addEventListener('pointerdown', (e) => {
-  if (step > 5) return;
+  if (step > 5 && step < 8) return;
   cancelAnimationFrame(film);
   down = true;
   pad.setPointerCapture(e.pointerId);
@@ -152,13 +153,13 @@ const words = (k) => (k < 0 ? 'I cannot tell.' : `I think it is sign ${SIGNS[k]}
 function go(n) {
   cancelAnimationFrame(film);
   step = n;
-  if (n < 6) drawing = [];
+  if (n < 6 || n === 8) drawing = [];
   render();
 }
 function kaya() {
-  const k = step < 4 ? Math.floor(step / 2) : target;
+  const k = step < 4 ? Math.floor(step / 2) : step === 8 ? Math.round(Math.random()) : target;
   const j = () => (Math.random() - 0.5) * 0.05;
-  const d = fine(step === 5 ? place(KAYA[SIGNS[k]], 0.27, 0.03, 0.04) : place(KAYA[SIGNS[k]], 0.95 + j(), 0.025 + j(), 0.025 + j()));
+  const d = fine(step === 5 ? place(KAYA[SIGNS[k]], 0.27, 0.03, 0.04) : step === 8 ? place(KAYA[SIGNS[k]], 0.4 + j(), 0.3 + 6 * j(), 0.3 + 6 * j()) : place(KAYA[SIGNS[k]], 0.95 + j(), 0.025 + j(), 0.025 + j()));
   play(700, (t) => upTo(d, t), () => { drawing = d; render(); });
 }
 function start() {
@@ -195,16 +196,16 @@ function render() {
       if (!calm.matches && last[i] !== v) m.firstChild.animate([{ width: last[i] + '%' }, { width: v + '%' }], { duration: 500, easing: 'cubic-bezier(.2,.8,.2,1)' });
       last[i] = v;
       const line = el('div', k === i ? 'win' : '');
-      line.append(el('span', '', `Sign ${n}`), m, el('span', '', v + '%'));
+      line.append(el('span', '', `Like ${n}`), m, el('span', '', v + '%'));
       bars.append(line);
     });
     g.append(grid(ready(drawing), 'What it sees'), bars);
-    out.push(el('p', 'verdict', words(k)), g);
+    out.push(el('p', 'verdict', words(k)), g, el('p', 'small', 'Each bar shows how closely your drawing matches an example of that sign. They are not chances, so both can be high.'));
     say(words(k));
     return k;
   };
   tools.replaceChildren();
-  if (step < 6) {
+  if (step < 6 || step === 8) {
     const clear = button('Clear', 'quiet', () => { cancelAnimationFrame(film); drawing = []; render(); });
     clear.disabled = !has;
     tools.append(clear, button('Let Kaya draw', 'quiet', kaya));
@@ -234,29 +235,44 @@ function render() {
     if (has) {
       const k = guess();
       if (k === target) p('It got that one. Clear the pad, and try smaller or closer to the edge.');
-      else row(button('Fooled! Show me why', 'go', () => go(6)));
+      else row(button(k < 0 ? 'It is unsure. Show me why' : 'Fooled! Show me why', 'go', () => go(6)));
     }
   } else if (step === 6) {
     h('It never saw a sign. It saw squares.');
     const pair = el('div', 'pair');
     pair.append(grid(taught.find((t) => t.k === target).d, `You taught it this ${SIGNS[target]}`), grid(drawing, `Then you drew this ${SIGNS[target]}`));
     out.push(pair);
-    p('It counts how many squares match, and yours filled different ones. You could teach it a thousand tiny signs in every corner. Or you could think of something better.');
+    p('It compares where the ink is, and nearby squares count a little too. Your tiny sign put its ink in other places. You could teach it a thousand tiny signs in every corner. Or you could think of something better.');
     row(button('Centre and stretch every drawing first', 'go', () => {
       const a = drawing;
       const b = centred(a);
       const ease = (t) => 1 - (1 - t) ** 3;
       play(900, (t) => a.map((st, i) => st.map(([x, y], j) => [x + (b[i][j][0] - x) * ease(t), y + (b[i][j][1] - y) * ease(t)])), () => { drawing = b; fix = true; go(7); });
     }));
+  } else if (step === 8) {
+    const n = fresh[0] + fresh[1] + fresh[2];
+    h('Now test it fairly');
+    p('Draw either sign, any size, anywhere. Better still, ask somebody else to draw it.');
+    if (has) {
+      const k = guess();
+      const mark = (i) => () => { fresh[i]++; go(8); };
+      if (k < 0) row(button('It was unsure. Next drawing', 'go', mark(2)));
+      else row(button('Right. Next drawing', 'go', mark(0)), button('Wrong. Next drawing', 'quiet', mark(1)));
+    }
+    if (n) p(`New drawings so far: ${n}. Right: ${fresh[0]}. Wrong: ${fresh[1]}. Unsure: ${fresh[2]}.${n > 4 ? ' This tells you about these two signs and these drawings, and not about every sign.' : ''}`);
+    p('When could it be a mistake to centre and stretch every drawing? Think of a sign whose size or place means something, such as a comma and an apostrophe.');
+    const a = el('a', 'quiet', 'Choose a course');
+    a.href = '#courses';
+    row(a, button('Start again', 'quiet', start));
   } else {
     const k = verdict(scores());
     h(k === target ? 'One idea fixed it' : 'Better, but not solved');
     guess();
-    p(k === target ? 'You trained a model, tested it, found where it fails and fixed the cause. Engineers go round the same loop with real AI.' : 'Your idea helped it to see the shape, but these two signs still look alike in 16 by 16 squares. More examples would help, and so would signs that differ more. Engineers go round this loop many times.');
+    p(k === target ? 'It now gets this drawing right. That is one drawing, and it is the one that you made the fix for. A fair test needs drawings that it has never met.' : 'Your idea helped it to see the shape, but these two signs still look alike in 16 by 16 squares. More examples would help, and so would signs that differ more. Engineers go round this loop many times.');
     p('Now imagine that the sign is a face, a voice or a name. Who might it get wrong?');
-    const a = el('a', 'go', 'Choose a course');
+    const a = el('a', 'quiet', 'Choose a course');
     a.href = '#courses';
-    row(a, button('Start again', 'quiet', () => { start(); pad.focus?.(); }));
+    row(button('Test it on new drawings', 'go', () => { fresh = [0, 0, 0]; go(8); }), a, button('Start again', 'quiet', () => { start(); pad.focus?.(); }));
   }
   if (taught.length && step < 6) {
     const t = el('div', 'taught');
@@ -270,7 +286,7 @@ function render() {
     dots.append(li);
   });
   const note = el('p', 'small', 'Your drawings stay on this page. They are not saved or sent.');
-  const top = step < 6 ? 2 : 1; // the heading, and what to do
+  const top = step < 6 || step === 8 ? 2 : 1; // the heading, and what to do
   brief.replaceChildren(dots, ...out.slice(0, top));
   panel.replaceChildren(...out.slice(top), ...(step ? [] : [note]));
 }

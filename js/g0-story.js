@@ -453,13 +453,14 @@ function likesBand() {
   const tap = (x, y) => { taps = [...taps.slice(-2), { x, y, at: performance.now(), paint: PAINT[n++ % 3] }]; if (!raf) run(); };
   c.addEventListener('pointerdown', (e) => { const b = c.getBoundingClientRect(); tap((e.clientX - b.left) * 800 / b.width, (e.clientY - b.top) * 240 / b.height); });
   draw(0);
+  if (SAGA.toy) return SAGA.toy(likesList());
   return band('sg-likes', h('h2', {}, 'Tap the hall'),
     para('Nobody steers these lights. Each one asks only: **how far away was the tap?** It waits that long, and then it shines.'),
     h('div', { class: 'stage pxl hall' }, c), h('p', { class: 'row' }, btn('Send a ring from the middle', () => tap(400, 120), 'quiet')),
-    h('h2', {}, 'What are you into?'),
-    para('Start with whatever you like. If you want the mystery of the second player, begin at Bus Stop 14 and go in order.'),
-    h('ul', { class: 'likes' }, ...SAGA.likes.map(([a, id, q, py]) => h('li', {}, h('a', { href: '#ep-' + id }, h('b', {}, a), h('span', {}, q), py ? h('small', {}, 'With Python') : null)))));
+    ...likesList());
 }
+const likesList = () => [h('h2', {}, 'What are you into?'), para(SAGA.likesText),
+  h('ul', { class: 'likes' }, ...SAGA.likes.filter((x) => epById(x[1])).map(([a, id, q, py]) => h('li', {}, h('a', { href: '#ep-' + id }, h('b', {}, a), h('span', {}, q), py ? h('small', {}, 'With Python') : null))))];
 
 /* ---------- What a learner's program does in Errand Road. The words come from the program, so they are only ever set as text. ---------- */
 const showOrders = (el, text) => {

@@ -1,6 +1,6 @@
 // Settings for the G0 course (Secondary 1 and 2), read by js/core.js, js/classic.js and js/g0.js.
 window.LEVEL = {
-  id: 'g0', name: 'G0', title: 'Better Computing G0', root: '../', pic: 'g0-',
+  id: 'g0', name: 'G0', title: 'G0 Computing (The Missing Years)', root: '../', pic: 'g0-',
   reviewed: 'December 2026', next: 'January 2027',
   // Add a line at the top each time the course changes because something changed in the world.
   changes: [

@@ -109,3 +109,4 @@
 .twotab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin-bottom:12px}.twotab caption{font-weight:800;text-align:left;padding-bottom:6px}.twotab table{min-width:0;width:100%}
 .daytab td,.daytab th{padding:5px 8px;white-space:nowrap}.daytab .off{background:#ffc02e;color:#14233b;font-weight:800}
 @media (max-width:600px){.sndfig text{font-size:19px}}
+@media(max-width:350px){.brand{font-size:16.5px!important}}

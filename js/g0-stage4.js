@@ -113,7 +113,7 @@ USE.credits = (root, d, done, id) => {
   const roll = h('div', { class: 'roll', hidden: true });
   const go = btn('Roll the credits', () => {
     const miss = d.L.length - on.size;
-    if (miss) return fb.hmm(`${miss} ${miss === 1 ? 'is' : 'are'} still missing. Who would sit in the audience, and wait for a name that does not come?`);
+    if (miss) return fb.hmm(`${miss} ${miss === 1 ? 'is' : 'are'} still missing. Think of the sound, the light, the food, and the people outside the school.`);
     fb.good(d.good);
     roll.hidden = false;
     roll.replaceChildren(h('div', {}, h('h3', {}, STAGE.title), ...d.L.map(([n, w]) => h('p', {}, h('b', {}, n), h('span', {}, w))), h('p', {}, h('b', {}, who.value.trim() || 'You'), h('span', {}, d.you))));

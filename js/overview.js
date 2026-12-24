@@ -311,14 +311,13 @@ document.querySelectorAll('.lifted,.dots100,.view,.spot').forEach((e) => watch.o
 // A line with a closing date shows only until that day, in Singapore.
 document.querySelectorAll('[data-until]').forEach((e) => { e.hidden = new Date(Date.now() + 288e5).toISOString().slice(0, 10) > e.dataset.until; });
 
-// The spotlight. The line under a slide's name fills up, and then the next slide comes. It waits while somebody points at it, and stops once they choose.
+// The spotlight. The line under a slide's name fills up, and then the next slide comes. It waits while somebody reads the words or uses the keyboard there. The CSS does the timing, and leaves it still for people who have turned off animation.
 const spot = document.querySelector('.spot');
 const reel = spot.querySelector('.reel');
 spot.querySelectorAll('.open[hidden],button[hidden]').forEach((e) => e.remove()); // a slide whose last day has passed
 const slides = [...reel.children];
 const nav = spot.querySelector('.reel-nav');
-const names = [...nav.querySelectorAll('button:not(.hold)')];
-const hold = nav.querySelector('.hold');
+const names = [...nav.querySelectorAll('button')];
 let shown = 0;
 slides.forEach((s, n) => s.setAttribute('aria-label', `${n + 1} of ${slides.length}`));
 function mark(i) {
@@ -326,29 +325,21 @@ function mark(i) {
   slides.forEach((s, n) => { s.classList.toggle('on', n === i); s.inert = n !== i; });
   names.forEach((b, n) => b.setAttribute('aria-current', String(n === i)));
 }
-function auto(on) {
-  spot.classList.toggle('auto', on);
-  hold.textContent = on ? 'Pause' : 'Play';
-}
 function show(i) {
   mark(i);
   reel.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
 }
 names.forEach((b, i) => {
-  b.onclick = () => { auto(false); show(i); };
+  b.onclick = () => show(i);
   b.firstElementChild.onanimationend = () => show((i + 1) % slides.length);
 });
-hold.onclick = () => auto(!spot.classList.contains('auto'));
-['touchstart', 'wheel'].forEach((t) => reel.addEventListener(t, (e) => { if (t === 'touchstart' || Math.abs(e.deltaX) > Math.abs(e.deltaY)) auto(false); }, { passive: true }));
 let settle;
 reel.addEventListener('scroll', () => {
   clearTimeout(settle);
   settle = setTimeout(() => { const i = Math.round(reel.scrollLeft / reel.clientWidth); if (i !== shown) mark(i); }, 150);
 }, { passive: true });
-hold.hidden = calm.matches;
 nav.hidden = false;
 mark(0);
-auto(!calm.matches);
 
 // Otah, on the browser tab, falls asleep when you leave the page, and wakes when you come back.
 document.addEventListener('visibilitychange', () => {

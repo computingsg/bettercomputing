@@ -43,7 +43,7 @@
 .alt{display:inline-flex;align-items:center;padding:10px 20px;font-weight:600;text-decoration:none;border:2px solid #fff;border-radius:12px}
 .alt:hover{background:#fff;color:#14233b}
 
-/* The spotlight: slides side by side, which move by themselves until somebody takes over */
+/* The spotlight: slides side by side, which move by themselves */
 .spot{background:var(--deep)}
 .reel{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
@@ -55,11 +55,19 @@
 #main .reel-nav button{position:relative;border:0;background:none;color:#fff;font:600 16px/1.2 Figtree,sans-serif;min-height:48px;padding:6px 2px;cursor:pointer;text-align:left}
 @media(max-width:360px){#main .reel-nav button{font-size:14px}}
 #main .reel-nav button:hover{text-decoration:underline;text-underline-offset:4px}
-.reel-nav button:not(.hold)::before,.reel-nav i{content:"";position:absolute;left:0;right:0;bottom:2px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+.reel-nav button::before,.reel-nav i{content:"";position:absolute;left:0;right:0;bottom:2px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
 .reel-nav i{background:var(--mango);transform:scaleX(0);transform-origin:0 50%}
 .reel-nav [aria-current=true] i{transform:none}
-#main .reel-nav .hold{margin-left:auto}
 .reel-nav button{white-space:nowrap}.reel-nav b{font:700 19px/1.2 var(--disp)}@media(max-width:760px){.reel-nav b{display:none}}
+/* The spotlight and the names of its slides fit in a laptop window, under the 101px header */
+@media(min-width:761px){
+ .spot{display:flex;flex-direction:column;min-height:min(100svh - 101px,690px)}.reel{flex:1}
+ .spot .open{min-height:0;grid-template-columns:minmax(0,48fr) minmax(0,52fr)}
+ .spot .open>div:first-child{padding-block:clamp(20px,4svh,56px)}
+ .spot .open :is(h1,h2){font-size:clamp(32px,min(4.3vw,7.3svh),60px)}
+ .spot .open p{font-size:clamp(17px,min(1.5vw,2.8svh),20px);line-height:1.5;margin-top:clamp(12px,2.2svh,20px)}
+ .spot .open .row{font-size:17px;gap:10px}.spot .open .fine{font-size:15px}
+}
 /* Teach, test, fool, fix */
 .teach{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px clamp(24px,4vw,56px);margin-top:24px;align-items:start}
 .pad{display:block;width:100%;aspect-ratio:1;background:#fff;border:3px solid var(--coral);border-radius:18px;touch-action:none;cursor:crosshair}
@@ -138,7 +146,7 @@
 
 @media(prefers-reduced-motion:no-preference){
  .open.on>div:first-child>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
- .spot.auto [aria-current=true] i{animation:fill 8s linear both}:is(.spot.auto:not(.live),.reel:is(:hover,:focus-within)+.reel-nav) i{animation-play-state:paused!important}
+ .reel-nav [aria-current=true] i{animation:fill 8s linear both}:is(.spot:not(.live),.reel:has(.on>:first-child:hover,:focus-visible)+.reel-nav) i{animation-play-state:paused!important}
  .open p{animation-delay:.15s!important}.open .row{animation-delay:.3s!important}
  .on .begin{animation:underline .9s .7s cubic-bezier(.6,0,.2,1) both}
  .view img{animation:settle 7s cubic-bezier(.2,.6,.2,1) both}

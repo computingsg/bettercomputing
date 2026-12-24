@@ -54,9 +54,9 @@ PYTHON = {
 
 
 def guard(key):
-    up = '' if key in ('home', 'pd') else '../'
+    up = '' if key in ('home', 'pd', 'students') else '../'
     rules = dict(POLICY)
-    if key not in ('home', 'tasks', 'pd', 'pd-old'):
+    if key not in ('home', 'tasks', 'pd', 'pd-old', 'students'):
         for k, v in PYTHON.items():
             rules[k] = rules.get(k, '') + v
     policy = '; '.join(f'{k} {v}' for k, v in rules.items())
@@ -162,5 +162,6 @@ if __name__ == '__main__':
         stamp(ROOT / k / 'index.html', V, k)
     stamp(ROOT / 'index.html', V)
     stamp(ROOT / 'pd.html', V, 'pd', bars=False)  # it sits beside the front page, so its level bar has the front page's links
+    stamp(ROOT / 'students.html', V, 'students', bars=False)
     for page in sorted((ROOT / 'pd').glob('*.html')):  # the copies of earlier months, from tools/pd-archive.js
         stamp(page, V, 'pd-old', bars=False)

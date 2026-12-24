@@ -1,25 +1,9 @@
 // The professional development page. The entries are in js/pd-list.js.
-const pdById = (id) => PD.find((x) => x.id === id);
-const TODAY = new Date(Date.now() + 288e5).toISOString().slice(0, 10); // the date in Singapore
 const KINDS = { course: 'Courses', resource: 'Resources', people: 'Communities', student: 'For your students', event: 'Events' };
-const COST = { free: 'Free', part: 'Some of it is free', paid: 'Paid', ask: 'Ask about the price' };
-const HOW = { online: 'Online', person: 'In person', both: 'Online and in person' };
+const TEACH = { self: 'Students sign up themselves.', teacher: 'A teacher signs students up.', either: 'A teacher signs students up. Private candidates can also enter.', ask: 'The page does not say who signs up.' };
 const TIME = { 1: 'Up to an hour', 2: 'Up to a day', 3: 'A few days or weeks', 4: 'A term or longer' };
 const WHO = { sec1: 'Secondary 1 and 2', sec3: 'Secondary 3 and 4', jc: 'JC and IB' };
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const put = (id, ...kids) => document.getElementById(id).replaceChildren(...kids.flat().filter(Boolean));
-
-const past = (x) => x.end && x.end < TODAY;
 const LIVE = PD.filter((x) => !past(x) || x.k !== 'event'); // an event leaves the page when it is over. A course or contest stays, without its old date
-const dated = (x) => x.start && !past(x);
-const day = (d) => (d.length < 10 ? `${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : `${+d.slice(8)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`);
-const span = (x) => {
-  if (x.start.length < 10 || x.start === x.end) return day(x.start);
-  const [a, b] = [day(x.start), day(x.end)].map((s) => s.split(' '));
-  return a[1] === b[1] ? `${a[0]} to ${b.join(' ')}` : a[2] === b[2] ? `${a[0]} ${a[1]} to ${b.join(' ')}` : `${a.join(' ')} to ${b.join(' ')}`;
-};
-const daysTo = (d) => Math.round((Date.parse(d) - Date.parse(TODAY)) / 864e5);
-const count = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
 const soon = (x) => {
   const n = daysTo(x.start.length < 10 ? x.start + '-01' : x.start);
   return n < 1 ? 'On now' : n === 1 ? 'Tomorrow' : n < 60 ? `In ${n} days` : `In ${Math.round(n / 30.4)} months`;
@@ -58,7 +42,6 @@ const addBtn = (x) => {
   dressAdd(b);
   return b;
 };
-const out = (x, cls) => h('a', { href: x.u, target: '_blank', rel: 'noopener', class: cls }, x.n);
 
 // A calendar file, which Google, Apple and Outlook calendars can open.
 function calFile(x) {
@@ -139,7 +122,7 @@ const allowed = (k, v) => (k === 'q' ? v.slice(0, 60) : k === 'kind' ? (KINDS[v]
 const address = () => { const s = new URLSearchParams(Object.entries(pick).filter(([, v]) => v)).toString(); return '#find' + (s ? '?' + s : ''); };
 const UNSEEN = { list: 'Not checked in full. We took this from the organiser\'s list, and have not opened its own page.', blocked: 'Not checked. The website did not let us open it, so look before you rely on this.' };
 const facts = (x) => [HOW[x.how], COST[x.cost], TIME[x.time], dated(x) && span(x)].filter(Boolean);
-const card = (x) => h('li', { class: x.w === 'sg' ? 'sg' : '' }, h('div', { class: 'pd-marks' }, mark(x), x.pick && h('span', { class: 'pd-pick' }, 'Our pick')), h('h4', {}, out(x)), h('p', { class: 'pd-by' }, x.by), para(x.t), x.note && para(x.note, 'small'), x.unseen && para(UNSEEN[x.unseen], 'small'), change(x) && para(`**Changed for ${edition(NOW.month)}:** ${change(x)}`, 'small'),
+const card = (x) => h('li', { class: x.w === 'sg' ? 'sg' : '' }, h('div', { class: 'pd-marks' }, mark(x), x.pick && h('span', { class: 'pd-pick' }, 'Our pick')), h('h4', {}, out(x)), h('p', { class: 'pd-by' }, x.by), para(x.t), x.note && para(x.note, 'small'), x.unseen && para(UNSEEN[x.unseen], 'small'), x.k === 'student' && x.s && para(TEACH[x.s.who], 'small'), change(x) && para(`**Changed for ${edition(NOW.month)}:** ${change(x)}`, 'small'),
   h('p', { class: 'pd-facts' }, ...facts(x).map((f) => h('span', { class: f === 'Free' ? 'free' : '' }, f))), addBtn(x));
 const LABEL = (k) => (k === 'q' ? `"${pick.q}"` : k === 'kind' ? KINDS[pick.kind] : FIELDS.find((f) => f[0] === k)[3][pick[k]]);
 
@@ -185,12 +168,6 @@ function drawFinder() {
       !all && h('p', { class: 'row' }, btn(`Show ${l.length - many} more`, () => { opened.add(id); drawFinder(); const next = document.querySelectorAll(`#g-${id} h4 a`)[many]; if (next) next.focus(); }, 'chip')));
   }));
 }
-const copyText = async (text, b, done) => {
-  const was = b.textContent;
-  try { await navigator.clipboard.writeText(text); b.textContent = done; } catch (e) { b.textContent = 'This browser did not allow it'; }
-  say(b.textContent);
-  setTimeout(() => { b.textContent = was; }, 2500);
-};
 function copyLink() { const b = btn('Copy a link to this search', () => copyText(location.href, b, 'Link copied'), 'quiet'); return b; }
 function readAddress() {
   if (!location.hash.startsWith('#find?')) return false;

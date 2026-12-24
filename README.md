@@ -60,8 +60,16 @@ Then open http://localhost:8000. Python labs run on the copy of [Pyodide](https:
 | `tools/secure.py` | Checks the security rules in [SECURITY.md](SECURITY.md). Run it before you push |
 | `tools/pages.py` | Writes the G1, G2 and H2 `index.html` files, the level bar, the security policy, the version number, and the words that WhatsApp and Telegram show for a link |
 | `img/share-<level>.jpg`, `img/icon/` | Link preview pictures (1200 by 630, under 300 KB, with the subject inside the middle square), and the Otah icons. `-nap` is Otah asleep, shown while the tab is hidden |
-| `pd.html`, `js/pd-list.js`, `js/pd-news.js`, `js/pd.js`, `css/pd.css`, `pd/` | The professional development page for teachers. Every entry is in `js/pd-list.js`, and the notes at the top of that file explain how to write one |
+| `pd.html`, `js/pd-list.js`, `js/pd-news.js`, `js/pd-share.js`, `js/pd.js`, `css/pd.css`, `pd/` | The professional development page for teachers. Every entry is in `js/pd-list.js`, and the notes at the top of that file explain how to write one |
 | `img/` | Illustrations made for this site in Canva, Google Flow and ChatGPT |
+
+## The page for students
+
+`students.html` lists contests, programmes and courses for students. No page links to it yet, and it asks search engines to leave it out (`noindex`). To open it up, remove that line, add the links, and give it a share picture in `tools/pages.py`.
+
+It has no list of its own. It shows the entries in `js/pd-list.js` that have an `s`, so a contest is corrected once for both pages. `js/students.js` fills each section by its id, so sections can be moved in `students.html`.
+
+Every entry says who signs up, who may join and what it costs. If the organiser's page does not say, the entry says so. Leave out commercial coding classes. The page must not ask students for anything about themselves.
 
 ## Keep the professional development page up to date
 

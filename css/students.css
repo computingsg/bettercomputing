@@ -1,0 +1,39 @@
+/* The page for students (students.html). It also uses css/pd.css */
+.sp-hero{position:relative;background:#17325c;color:#fff}
+.sp-hero img{display:block;width:100%;height:clamp(380px,56vh,600px);object-fit:cover;object-position:78% 35%}
+.sp-hero div{position:absolute;inset:auto 0 0;padding:120px var(--side) clamp(22px,3vw,40px);background:linear-gradient(transparent,rgba(12,31,61,.88) 60%)}
+.sp-hero h1{font-size:clamp(40px,6vw,84px)!important;line-height:1!important;margin:0 0 .2em;color:#fff}
+.sp-hero p{font-size:clamp(18px,1.6vw,22px);max-width:34em;margin:0}
+.sp-me{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(24px,5vw,72px);margin:16px 0 28px}
+.sp-me h3{font-size:20px;margin-bottom:10px}
+.sp-three{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sp-three>li{display:flex;flex-direction:column;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:20px 22px}
+.sp-three>li{background:var(--hmm);border-color:#ffc02e}
+.sp-three h3{font-size:21px;margin:0;overflow-wrap:anywhere}
+.sp-three .pd-by{color:inherit}
+.sp-top{font-weight:700;margin:0 0 12px;padding-bottom:10px;border-bottom:3px solid #ffc02e;width:100%}
+.sp-when{font-weight:700;margin-bottom:.8em}
+.sp-facts{list-style:none;padding:0;margin:auto 0 6px;width:100%}
+#main .sp-facts li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.4;padding:7px 0;margin:0;border-top:1px solid var(--line)}
+.sp-three .quiet,.sp-in .quiet{padding-inline:0;font-weight:600;text-align:left}
+.sp-dates{list-style:none;padding:0;margin:10px 0 0}
+.sp-dates li{display:grid;grid-template-columns:170px minmax(0,1fr) 220px;gap:6px clamp(18px,3vw,40px);padding:18px 0;border-top:2px solid var(--line)}
+.sp-dates div b{display:block;font:700 19px/1.25 var(--disp)}.sp-dates div span{font-size:16px}
+.sp-dates h3{font-size:20px;margin:0 0 4px}.sp-dates p{margin:0 0 .3em}.sp-dates li>p{font-weight:600}
+.sp-told{max-width:none}
+.sp-rows{list-style:none;padding:0;margin:0}.sp-rows>li{border-top:2px solid var(--line)}
+#main .sp-rows details{all:unset;display:block}
+#main .sp-rows summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 20px;gap:4px 20px;align-items:center;padding:14px 0;cursor:pointer;min-height:48px;list-style:none}
+.sp-rows summary::-webkit-details-marker{display:none}
+.sp-rows summary::after{content:"+";font:700 24px/1 var(--disp);text-align:center;grid-column:3;grid-row:1}.sp-rows [open] summary::after{content:"\2212"}
+.sp-rows summary span{font:400 17px/1.4 Figtree,sans-serif}
+.sp-rows summary b{font:700 19px/1.25 var(--disp)}
+.sp-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(20px,4vw,56px);padding-bottom:18px}.sp-in .sp-facts{margin:0}
+.sp-rows .pd-new{display:inline-block;font-style:normal;margin:0 0 0 10px;font-family:Figtree,sans-serif}
+.sp-rows summary:hover b{text-decoration:underline;text-underline-offset:4px}
+.sp-in a.mini{text-decoration:none}
+.sp-before{background:var(--hmm)}
+.sp-before ol{padding:0;margin:18px 0 26px;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,40px)}
+.sp-before li{border-top:3px solid #ffc02e;padding-top:12px}.sp-before li b{display:block;font:700 20px/1.25 var(--disp);margin-bottom:6px}
+@media(max-width:1080px){.sp-three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sp-before ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.sp-me,.sp-three,.sp-in,.sp-before ol,.sp-dates li{grid-template-columns:minmax(0,1fr)}#main .sp-rows summary{grid-template-columns:minmax(0,1fr) 20px}.sp-rows summary span{grid-column:1}.sp-rows summary::after{grid-column:2;grid-row:1/3}}

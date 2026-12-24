@@ -28,6 +28,12 @@ for (const x of PD) {
   need(x.lv.length && x.lv.every((l) => ['sec1', 'sec3', 'jc'].includes(l)), `${x.id}: unknown level`);
   need(!x.unseen || ['list', 'blocked'].includes(x.unseen), `${x.id}: unknown unseen`);
   if (x.start) need((isDay(x.start) || /^\d{4}-\d\d$/.test(x.start)) && isDay(x.end || '') && x.start <= x.end, `${x.id}: check start and end`);
+  if (x.s) {
+    need(['enter', 'join', 'learn'].includes(x.s.g), `${x.id}: unknown s.g`);
+    need(['self', 'teacher', 'either', 'ask'].includes(x.s.who), `${x.id}: unknown s.who`);
+    need([0, 1, 2].includes(x.s.need), `${x.id}: s.need must be 0, 1 or 2`);
+    need((x.s.lv || x.lv).every((l) => ['sec1', 'sec3', 'jc'].includes(l)), `${x.id}: unknown s.lv`);
+  }
   if (x.by_) need(isDay(x.by_[1]), `${x.id}: check the date in by_`);
   need(!/\u2014/.test(JSON.stringify(x)), `${x.id}: has an em-dash`);
 }

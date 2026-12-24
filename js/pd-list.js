@@ -17,7 +17,7 @@
 //           g     enter (a contest), join (a programme, camp or community) or learn (something a student does alone)
 //           who   who signs up: self, teacher, either (a teacher, or a parent for a private candidate) or ask (the page does not say)
 //           need  0 for no coding, 1 for some, 2 for a lot. This is our judgement when the page does not say
-//           m     the months when it usually happens or closes, for a yearly one without a new date. 1 is January
+//           m     the months when it usually happens or closes, for a yearly one without a new date, or when it starts if only the month is known. 1 is January
 //           age   who may join, and what the sign-up asks for. acc: an account that it needs. pick: 1 for what we suggest first
 //   seen    the day somebody last opened the link and checked the facts. After 120 days, the page asks teachers to check for themselves
 const SEEN = '2026-12-23';
@@ -202,9 +202,9 @@ const PD = [
   { id: 'bblocs', n: 'BuildingBloCS', by: 'Run by students', u: 'https://buildingblocs.sg/', k: 'student', w: 'sg', how: 'person', cost: 'ask', lv: ALL, tp: ['code', 'ai', 'make'], last: 'The last conference was in December 2026',
     t: 'Computing workshops by students, for students, in June and December. In 2026, June was about making games and December was about data in Python.', note: 'Dates for 2027 were not out when we checked.',
     s: { m: [6, 12], g: 'join', who: 'self', need: 0, pick: 1, age: 'In a secondary school, JC, polytechnic or international school', t: 'A week of workshops taught by other students, in June and in December. In 2026, June was about making games and December was about data in Python. Beginners are welcome.' } },
-  { id: 'bitbybit', n: 'Bit by Bit Coding', by: 'Bit by Bit Coding, a non-profit run by young people', u: 'https://www.bbbcoding.org/', k: 'student', w: 'sg', how: 'person', cost: 'free', time: 4, lv: ALL, tp: ['code', 'ai'], last: 'This term runs from November 2026 to 13 March 2027',
-    t: 'Free Python lessons on Saturdays, taught by volunteers, over a whole term. Students go from beginner to intermediate, and places are limited.', note: 'We took the details of this term from its listing on a National Youth Council website, because its own site would not load fully for us.',
-    s: { m: [11], g: 'join', who: 'self', need: 0, pick: 1, age: 'Its site says 10 to 18. This term is for 13 and above', t: 'Free Python lessons, about three hours most Saturdays for a whole term. You can start as a beginner. Places are limited, so look for the next term early.' } },
+  { id: 'bitbybit', n: 'Bit by Bit Coding', by: 'Bit by Bit Coding, a non-profit run by young people', u: 'https://www.bbbcoding.org/', k: 'student', w: 'sg', how: 'person', cost: 'free', time: 4, lv: ALL, tp: ['code', 'ai'],
+    t: 'Free Python lessons for 12 weeks, taught by volunteers, from beginner to intermediate. Sign-up is open for the next group, which starts in April 2027. Places are limited.', note: 'One of its pages says ages 13 to 22, and another says 13 to 18. The site does not give the exact dates or the place.',
+    s: { m: [4], g: 'join', who: 'self', need: 0, pick: 1, age: '13 to 18. There is a short, informal interview', t: 'Free Python lessons for 12 weeks. You can start as a beginner. Sign-up is open for the next group, which starts in April 2027. Places are limited.' } },
   { id: 'pip', n: 'Pathways in Python 2027', by: 'NTU College of Computing and Data Science', u: 'https://www.ntu.edu.sg/computing/news-events/events/pathways-in-python', k: 'student', w: 'sg', how: 'both', cost: 'free', lv: ['jc'], tp: ['code'], start: '2027-01-09', end: '2027-02-20', place: 'NTU and online',
     t: 'Three Saturday mornings of beginner Python, and then a team hackathon. Students can join one part or both.', note: 'The page does not say when registration closes.',
     s: { g: 'join', who: 'self', need: 0, pick: 1, age: 'In JC, IB, NUS High School, a polytechnic or similar', t: 'Learn Python on three Saturday mornings from 9 January, then build something with a team. If you can already code, you can join only the hackathon.' } },

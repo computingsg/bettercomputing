@@ -71,7 +71,7 @@ function yearWay() {
   const [school, small, id] = STOPS[m - 1];
   const x = id && byId(id);
   const here = on(m).sort((a, b) => ready(b) - ready(a));
-  const say1 = (y) => (dated(y) && !shut(y) ? `${next(y)[0].replace(/ by$/, '')} ${day(next(y)[1])}` : 'Usually around now');
+  const say1 = (y) => (dated(y) && !shut(y) ? `${next(y)[0].replace(/ by$/, '')} ${day(next(y)[1])}` : ready(y) ? 'Around now' : 'Usually around now');
   return [h('div', { class: 'sp-loop', role: 'group', 'aria-label': 'Months' }, ...MONTHS.map((t, i) => { const n = on(i + 1).length; const now = i + 1 === +TODAY.slice(5, 7); return h('button', { type: 'button', class: now ? 'now' : '', 'data-stop': i + 1, 'aria-pressed': String(m === i + 1), 'aria-label': `${t}, ${count(n, 'thing')}${now ? ', this month' : ''}`, onclick: () => again(() => { me.stop = i + 1; }, `[data-stop="${i + 1}"]`) }, h('i', {}, String(n || '')), h('b', {}, t), now && h('span', {}, 'You are here')); })),
     h('div', { class: 'sp-stop', 'aria-live': 'polite' }, h('h3', {}, ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]), school && para(school),
       here.length ? h('ul', { class: 'sp-lines' }, ...here.map((y) => line(y, '', say1(y)))) : para(me.year || me.coded !== '' ? 'Nothing here that fits you. Do something small instead.' : 'A quiet month. Do something small.'),

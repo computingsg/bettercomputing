@@ -69,8 +69,24 @@ html{scroll-padding-top:55px}
 .pd-ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(24px,5vw,72px);margin:22px 0}
 .pd-pill{position:fixed;right:max(16px,2vw);bottom:18px;z-index:18;background:#ffc02e;color:#14233b;font-weight:700;text-decoration:none;border-radius:14px;padding:13px 18px;box-shadow:0 4px 14px rgba(12,31,61,.35)}
 
+/* What is new, and the copies of earlier months */
+.pd-newband{padding-top:0}
+.pd-new{display:table;background:#1d7a4f;color:#fff;font-weight:700;font-size:14px;line-height:1;border-radius:6px;padding:5px 8px;margin-bottom:9px}
+.pd-new.was{background:#1f5fae}.pd-new.gone{background:#5a6474}
+.pd-marks{display:flex;gap:8px}
+.pd-newband .pd-cards{margin-top:18px}
+.pd-diff{margin-top:26px}.pd-diff ul{list-style:none;padding:0;margin:10px 0 0}
+.pd-diff li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:4px clamp(16px,3vw,40px);align-items:center;padding:12px 0;border-top:2px solid var(--line)}.pd-diff a{font-weight:600}
+.pd-past{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:6px 26px}.pd-past a{font-weight:600;display:inline-block;padding:8px 0}
+#about h3{margin-top:26px}
+.pd-then{background:#ffc02e;color:#14233b;padding:clamp(32px,5vw,64px) var(--side)}.pd-then .go{background:#14233b}.pd-then p{font-size:19px}
+.pd-old-list,.pd-was{list-style:none;padding:0;margin:18px 0 0}
+.pd-old-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(24px,4vw,60px)}.pd-old-list h3{font-size:20px;overflow-wrap:anywhere}.pd-old-list p{margin-bottom:.4em}
+.pd-was li{padding:8px 0}.pd-was .pd-new{display:inline-block;margin:0 8px 0 0}
+
 @media(max-width:1080px){.pd-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.pd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-orders{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){
+ .pd-diff li,.pd-old-list{grid-template-columns:minmax(0,1fr)}.pd-diff li button{justify-self:start}
  .pd-dates li{grid-template-columns:minmax(0,1fr)}.pd-do{flex-direction:row;align-items:center;gap:14px}
  .pd-when{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.sg .pd-when b::before{display:inline-block;margin:0 10px 0 0}
  .pd-waits ul,.pd-path ol,.pd-ask{grid-template-columns:minmax(0,1fr)}

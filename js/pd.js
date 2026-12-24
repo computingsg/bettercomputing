@@ -25,6 +25,14 @@ const soon = (x) => {
   return n < 1 ? 'On now' : n === 1 ? 'Tomorrow' : n < 60 ? `In ${n} days` : `In ${Math.round(n / 30.4)} months`;
 };
 
+// What is new in this edition, and the copies of earlier months.
+const FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const edition = (m) => `${FULL[+m.slice(5) - 1]} ${m.slice(0, 4)}`;
+const NOW = PD_NEWS[0];
+const isNew = (x) => NOW.added.includes(x.id);
+const change = (x) => (NOW.changed.find((c) => c[0] === x.id) || [])[1];
+const mark = (x) => (isNew(x) ? h('span', { class: 'pd-new' }, 'New') : change(x) ? h('span', { class: 'pd-new was' }, 'Changed') : null);
+
 // The saved plan: a list of ids, and which are done.
 const PLAN = 'pd-plan1';
 let plan = [];
@@ -98,7 +106,7 @@ function drawCal() {
     h('ul', { class: 'pd-dates' }, ...seen.map((x) => {
       const n = x.by_ && daysTo(x.by_[1]);
       return h('li', { class: x.w === 'sg' ? 'sg' : '' }, h('div', { class: 'pd-when' }, h('b', {}, span(x)), h('span', {}, soon(x))),
-        h('div', {}, h('h3', {}, out(x)), h('p', { class: 'pd-by' }, [x.by, x.place, x.cost !== 'ask' && COST[x.cost]].filter(Boolean).join(' · ')), para(x.t), x.note && para(x.note, 'small'),
+        h('div', {}, mark(x), h('h3', {}, out(x)), h('p', { class: 'pd-by' }, [x.by, x.place, x.cost !== 'ask' && COST[x.cost]].filter(Boolean).join(' · ')), para(x.t), x.note && para(x.note, 'small'),
           x.by_ && h('p', { class: 'pd-due' + (n < 0 ? ' shut' : '') }, n < 0 ? `${x.by_[0].replace('closes', 'closed').replace('due', 'were due')} ${day(x.by_[1])}` : `${x.by_[0]} ${day(x.by_[1])}${n < 60 ? `, in ${count(n, 'day')}` : ''}`)),
         h('div', { class: 'pd-do' }, addBtn(x), x.start.length === 10 && h('button', { type: 'button', class: 'quiet', 'aria-label': `Save to my calendar: ${x.n}`, onclick: () => calFile(x) }, 'Save to my calendar')));
     })),
@@ -131,7 +139,7 @@ const allowed = (k, v) => (k === 'q' ? v.slice(0, 60) : k === 'kind' ? (KINDS[v]
 const address = () => { const s = new URLSearchParams(Object.entries(pick).filter(([, v]) => v)).toString(); return '#find' + (s ? '?' + s : ''); };
 const UNSEEN = { list: 'Not checked in full. We took this from the organiser\'s list, and have not opened its own page.', blocked: 'Not checked. The website did not let us open it, so look before you rely on this.' };
 const facts = (x) => [HOW[x.how], COST[x.cost], TIME[x.time], dated(x) && span(x)].filter(Boolean);
-const card = (x) => h('li', { class: x.w === 'sg' ? 'sg' : '' }, x.pick && h('span', { class: 'pd-pick' }, 'Our pick'), h('h4', {}, out(x)), h('p', { class: 'pd-by' }, x.by), para(x.t), x.note && para(x.note, 'small'), x.unseen && para(UNSEEN[x.unseen], 'small'),
+const card = (x) => h('li', { class: x.w === 'sg' ? 'sg' : '' }, h('div', { class: 'pd-marks' }, mark(x), x.pick && h('span', { class: 'pd-pick' }, 'Our pick')), h('h4', {}, out(x)), h('p', { class: 'pd-by' }, x.by), para(x.t), x.note && para(x.note, 'small'), x.unseen && para(UNSEEN[x.unseen], 'small'), change(x) && para(`**Changed for ${edition(NOW.month)}:** ${change(x)}`, 'small'),
   h('p', { class: 'pd-facts' }, ...facts(x).map((f) => h('span', { class: f === 'Free' ? 'free' : '' }, f))), addBtn(x));
 const LABEL = (k) => (k === 'q' ? `"${pick.q}"` : k === 'kind' ? KINDS[pick.kind] : FIELDS.find((f) => f[0] === k)[3][pick[k]]);
 
@@ -165,7 +173,8 @@ function drawFinder() {
       h('p', { class: 'row' }, ...ways.map(([k, n]) => btn(`Without ${LABEL(k)} (${n})`, () => { pick[k] = ''; if (k === 'q') search.value = ''; refresh(); }, 'chip'))), h('p', {}, h('a', { href: '#help' }, 'Ask us for help')));
     return;
   }
-  const sort = (a, b) => (b.pick || 0) - (a.pick || 0);
+  const rank = (x) => (isNew(x) ? 2 : 0) + (x.pick || 0);
+  const sort = (a, b) => rank(b) - rank(a);
   const groups = Object.keys(KINDS).flatMap((k) => ['sg', 'world'].map((w) => [k, w, list.filter((x) => x.k === k && x.w === w).sort(k === 'event' ? (a, b) => (a.start || '9').localeCompare(b.start || '9') : sort)])).filter((g) => g[2].length);
   const many = groups.length > 1 ? 6 : 99;
   results.replaceChildren(status, ...[unsaid].filter(Boolean), ...groups.map(([k, w, l]) => {
@@ -222,12 +231,28 @@ function drawAsk() {
     h('p', { class: 'row' }, h('a', { class: 'go', href: `mailto:${MAIL}?subject=${encodeURIComponent('Support for a Computing teacher')}&body=${encodeURIComponent(body)}` }, 'Write the email'), copy), h('p', {}, 'Or write to ', h('a', { href: 'mailto:' + MAIL }, MAIL), ' in your own words.'));
 }
 
+// Something new may be an event that is already over, so it is left out here.
+function drawNews() {
+  const fresh = NOW.added.map(pdById).filter((x) => x && LIVE.includes(x));
+  const other = NOW.changed.map(([id, t]) => [pdById(id), t]).filter(([x]) => x && LIVE.includes(x));
+  const next = LIVE.filter((x) => dated(x) && x.start.slice(0, 7) === NOW.month).length;
+  put('news', h('h2', {}, `New for ${edition(NOW.month)}`),
+    NOW.first ? para('This is our first edition, so everything is new. At the end of every month, we check the list again. Then you can see here what we added, changed or removed.')
+      : fresh.length + other.length + NOW.gone.length ? para(`${[fresh.length && `${fresh.length} added`, other.length && `${other.length} changed`, NOW.gone.length && `${NOW.gone.length} removed`].filter(Boolean).join(', ')}. Published on ${day(NOW.on)}.`) : para(`We checked the list on ${day(NOW.on)}, and nothing needed to change.`),
+    fresh.length ? h('ul', { class: 'pd-cards' }, ...fresh.map(card)) : null,
+    other.length ? h('div', { class: 'pd-diff' }, h('h3', {}, 'Changed'), h('ul', {}, ...other.map(([x, t]) => h('li', {}, out(x), h('span', {}, t), addBtn(x))))) : null,
+    NOW.gone.length ? h('div', { class: 'pd-diff' }, h('h3', {}, 'Removed'), h('ul', {}, ...NOW.gone.map(([n, t]) => h('li', {}, h('b', {}, n), h('span', {}, t))))) : null,
+    next && !NOW.first ? h('p', {}, h('a', { href: '#dates' }, `${count(next, 'thing')} with a date in ${edition(NOW.month)}`)) : null);
+  put('past', h('ul', { class: 'pd-past' }, ...PD_NEWS.map((e, i) => h('li', {}, h('a', { href: `pd/${e.month}.html` }, edition(e.month)), i ? null : ' (this one)'))));
+}
+
 put('finder', h('div', { class: 'pd-search' }, h('label', { for: 'pd-q' }, 'Search'), search), h('div', { class: 'pd-fields' }, ...selects), kindRow, results);
 const age = daysTo(SEEN) * -1;
 put('fresh', `We last checked this list on ${day(SEEN)}. ${PD.some((x) => x.unseen) ? 'Where we have not opened a page ourselves, the entry says so. ' : ''}An event leaves the page by itself when it is over. ` + (age > 120 ? 'That was some time ago, so check prices and dates with the organiser first.' : 'Prices and dates can change, so check with the organiser before you book.'));
 if (age > 120) document.querySelector('#dates h2').after(h('p', { class: 'pd-old' }, `We last checked these dates on ${day(SEEN)}. Please check them with the organiser.`));
 readAddress();
 drawOrders();
+drawNews();
 drawCal();
 drawFinder();
 drawPlan();

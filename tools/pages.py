@@ -56,7 +56,7 @@ PYTHON = {
 def guard(key):
     up = '' if key in ('home', 'pd') else '../'
     rules = dict(POLICY)
-    if key not in ('home', 'tasks', 'pd'):
+    if key not in ('home', 'tasks', 'pd', 'pd-old'):
         for k, v in PYTHON.items():
             rules[k] = rules.get(k, '') + v
     policy = '; '.join(f'{k} {v}' for k, v in rules.items())
@@ -93,7 +93,8 @@ def bar(here):
 def stamp(path, version, here=None, bars=True):
     s = re.sub(r'\?v=\d+', '?v=' + version, path.read_text())
     s = re.sub(r'<!-- guard.*?/guard -->', lambda _: guard(here or 'home'), s, flags=re.S)
-    s = re.sub(r'<!-- share.*?/share -->', lambda _: share(here or 'home'), s, flags=re.S)
+    if '<!-- share' in s:
+        s = re.sub(r'<!-- share.*?/share -->', lambda _: share(here or 'home'), s, flags=re.S)
     if here and bars:
         s = re.sub(r'<nav class="levels".*?</nav>', bar(here), s, flags=re.S)
     path.write_text(s)
@@ -152,9 +153,14 @@ if __name__ == '__main__':
     if len(sys.argv) != 2 or not sys.argv[1].isdigit():
         sys.exit(__doc__)
     V = sys.argv[1]
+    was = int(re.search(r'\?v=(\d+)', (ROOT / 'index.html').read_text())[1])
+    if int(V) < was:
+        sys.exit(f'The site is at version {was}. A lower number would show returning visitors old files, so use {was + 1}.')
     for k in COURSES:
         (ROOT / k / 'index.html').write_text(course(k, V))
     for k in ('g0', 'g3', 'tasks', 'python'):
         stamp(ROOT / k / 'index.html', V, k)
     stamp(ROOT / 'index.html', V)
     stamp(ROOT / 'pd.html', V, 'pd', bars=False)  # it sits beside the front page, so its level bar has the front page's links
+    for page in sorted((ROOT / 'pd').glob('*.html')):  # the copies of earlier months, from tools/pd-archive.js
+        stamp(page, V, 'pd-old', bars=False)

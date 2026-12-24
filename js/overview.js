@@ -314,11 +314,13 @@ document.querySelectorAll('[data-until]').forEach((e) => { e.hidden = new Date(D
 // The spotlight. The line under a slide's name fills up, and then the next slide comes. It waits while somebody points at it, and stops once they choose.
 const spot = document.querySelector('.spot');
 const reel = spot.querySelector('.reel');
+spot.querySelectorAll('.open[hidden],button[hidden]').forEach((e) => e.remove()); // a slide whose last day has passed
 const slides = [...reel.children];
 const nav = spot.querySelector('.reel-nav');
 const names = [...nav.querySelectorAll('button:not(.hold)')];
 const hold = nav.querySelector('.hold');
 let shown = 0;
+slides.forEach((s, n) => s.setAttribute('aria-label', `${n + 1} of ${slides.length}`));
 function mark(i) {
   shown = i;
   slides.forEach((s, n) => { s.classList.toggle('on', n === i); s.inert = n !== i; });

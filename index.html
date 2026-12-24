@@ -10,7 +10,7 @@
 <meta name="description" content="Start your future here. Free, hands-on computing courses for students in Singapore: G0 for lower secondary, G1, G2 and G3 for upper secondary, H2 for A-Level, and IB Computer Science.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17325c">
-<script src="js/forward.js?v=126"></script>
+<script src="js/forward.js?v=127"></script>
 <!-- share: written by tools/pages.py -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Better Computing">
@@ -27,10 +27,10 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="img/icon/home.svg">
 <link rel="apple-touch-icon" href="img/icon/home-180.png">
 <!-- /share -->
-<link rel="stylesheet" href="css/style.css?v=126">
-<link rel="stylesheet" href="css/classic.css?v=126">
-<link rel="stylesheet" href="css/blocks.css?v=126">
-<link rel="stylesheet" href="css/overview.css?v=126">
+<link rel="stylesheet" href="css/style.css?v=127">
+<link rel="stylesheet" href="css/classic.css?v=127">
+<link rel="stylesheet" href="css/blocks.css?v=127">
+<link rel="stylesheet" href="css/overview.css?v=127">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,9 +41,10 @@
 </header>
 <main id="main" tabindex="-1">
   <section class="spot" aria-roledescription="carousel" aria-label="Current spotlight">
-  <!-- To add a slide, copy the second one, and add its name to the buttons below. js/overview.js moves them -->
+  <!-- To add a slide, copy the second one, and add its name to the buttons below, in the same order. js/overview.js moves them.
+       data-until takes a slide and its button away after that day -->
   <div class="reel">
-  <div class="open on" role="group" aria-roledescription="slide" aria-label="1 of 2">
+  <div class="open on" role="group" aria-roledescription="slide">
     <div>
       <h1>Why need SkillsFuture when you can <span class="begin">start your future here</span>?</h1>
       <p>SkillsFuture Credit begins at 25. Computing can begin at 13. Understand how things work under the hood, and build things that help others.</p>
@@ -51,7 +52,15 @@
     </div>
     <div class="view"><img src="img/tomorrow.jpg" alt="Kaya and three friends fit colourful blocks into an unfinished train track at sunrise, with Otah the otter in a safety helmet" width="1800" height="1012"><i class="sun" aria-hidden="true"></i></div>
   </div>
-  <div class="open" role="group" aria-roledescription="slide" aria-label="2 of 2">
+  <div class="open xmas" role="group" aria-roledescription="slide" data-until="2026-12-26" hidden>
+    <div>
+      <h2>Make a list. Check it twice. <span class="begin">That's verification.</span></h2>
+      <p>Santa checks his list against the letters, so that nobody gets the wrong present. Computers need their data checked too.</p>
+      <p class="due">Merry Christmas from Kaya, Otah and all of us!</p>
+    </div>
+    <div class="view"><img src="img/christmas.jpg" alt="Kaya laughs and holds a very long list while Otah, in a Santa hat, checks it with a magnifying glass. Friends hang lights on a Christmas tree at a void deck" width="1512" height="1008" style="object-position:52% 50%"></div>
+  </div>
+  <div class="open" role="group" aria-roledescription="slide">
     <div>
       <h2>Get ready for the <span class="begin">AI olympiad</span></h2>
       <p>SG NOAI Prep has free study guides, quizzes and timed mock papers for the National Olympiad in AI, with Python that runs in your browser.</p>
@@ -62,7 +71,7 @@
     <div class="view"><img src="img/sp-kaya.jpg" alt="Kaya compares cat shapes on a laptop with a toy cat on a library table" width="1200" height="800" style="object-position:72% 50%"></div>
   </div>
   </div>
-  <div class="reel-nav" hidden><button type="button" aria-current="true">Start here<i></i></button><button type="button">Spotlight: AI olympiad<i></i></button><button type="button" class="hold">Pause</button></div>
+  <div class="reel-nav" hidden><b>Current spotlight</b><button type="button" aria-current="true">Start here<i></i></button><button type="button" data-until="2026-12-26" hidden>Christmas<i></i></button><button type="button">AI olympiad<i></i></button><button type="button" class="hold">Pause</button></div>
   </section>
   <section class="band" id="try">
     <div class="wrap">
@@ -178,6 +187,6 @@
   <div><b>Better Computing</b><p>Computing courses for students in Singapore. The pictures were made with Canva, Google Flow and ChatGPT.</p></div>
 </footer>
 <div id="live" class="sr" aria-live="polite"></div>
-<script src="js/overview.js?v=126"></script>
+<script src="js/overview.js?v=127"></script>
 </body>
 </html>

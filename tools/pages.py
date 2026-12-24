@@ -128,8 +128,9 @@ def course(key, version):
 </header>
 <main id="main" tabindex="-1"><p class="boot">Opening the course...</p></main>
 <footer>
-  <div><b>Better {name} Computing</b><p>{line} Characters and scenes were made with Canva for this site. Your progress stays in this browser and is never sent anywhere.</p></div>
+  <div><b>Better {name} Computing</b><p>{line} Your progress stays in this browser and is never sent anywhere.</p><p class="made">Made by humans steering AI. Spot a hallucination? <span aria-hidden="true">✉️</span> <a href="mailto:hello@computing.sg">hello@computing.sg</a></p></div>
   <p id="foot-links"></p>
+  <a class="by" href="https://computing.sg/"><img src="../img/computingsg.svg" alt="ComputingSG" width="198" height="28"></a>
 </footer>
 <div id="live" class="sr" aria-live="polite"></div>
 <script src="level.js?v={version}"></script>

@@ -351,3 +351,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0}
 .nosave{margin:0;padding:12px var(--side);background:#ffe9a8;color:#14233b;font-weight:600}
 .lablines{margin:0 0 20px}.lablines ol{list-style:none;margin:0;padding:0;max-width:1000px}.lablines li{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:4px 18px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.lablines pre.answer{margin:0;padding:8px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}.lablines li p{margin:0;font-size:16px;line-height:1.45}
 @container (max-width:640px){.lablines li{grid-template-columns:minmax(0,1fr);padding:8px 0}}
+/* A banner for another ComputingSG site */
+.promo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:#0d2b3a;color:#fff;border-radius:18px;overflow:hidden;text-decoration:none;margin:26px 0 10px}
+.promo img{width:100%;height:100%;max-height:360px;object-fit:cover;display:block}
+.promo span{align-self:center;padding:26px clamp(20px,3.4vw,48px);font-size:18px}
+.promo b{display:block;font:700 clamp(28px,3.2vw,42px)/1.1 var(--disp);margin-bottom:10px;text-wrap:balance}
+.promo em{display:block;font-style:normal;font-weight:600;color:#ffd36b;margin-top:10px}.promo em[hidden]{display:none}
+.promo i{display:table;font-style:normal;font-weight:600;background:#ffc02e;color:#14233b;border-radius:12px;padding:11px 18px;margin-top:16px}
+.promo:hover i{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.promo{grid-template-columns:minmax(0,1fr)}.promo img{max-height:230px;order:-1}}

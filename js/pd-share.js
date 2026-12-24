@@ -23,3 +23,5 @@ const copyText = async (text, b, done) => {
   say(b.textContent);
   setTimeout(() => { b.textContent = was; }, 2500);
 };
+// A line with a closing date shows only until that day, in Singapore.
+document.querySelectorAll('[data-until]').forEach((e) => { e.hidden = new Date(Date.now() + 288e5).toISOString().slice(0, 10) > e.dataset.until; });

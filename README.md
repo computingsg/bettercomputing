@@ -71,6 +71,8 @@ It has no list of its own. It shows the entries in `js/pd-list.js` that have an 
 
 Students choose one of three ways through it: a year on a map, one step at a time, or following a person. Their words and their choice of entries are in `js/students-ways.js`. If you remove an entry from the list, take it out there too. `node tools/pd-archive.js` tells you where. A teacher can share one way, such as `students.html#people-tricia`.
 
+The SG NOAI Prep banner (`.promo`) is written in `index.html`, `students.html` and `pd.html`. Its `data-until` line hides itself after that date. When the olympiad's next dates are out, change the banner on all three pages.
+
 Every entry says who signs up, who may join and what it costs. If the organiser's page does not say, the entry says so. Leave out commercial coding classes. The page must not ask students for anything about themselves.
 
 ## Keep the professional development page up to date

@@ -8,8 +8,8 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const box = {};
-vm.runInNewContext(read('js/pd-list.js') + read('js/pd-news.js') + ';Object.assign(out, { PD, ORDERS, SEEN, TOPICS, PD_NEWS });', { out: box });
-const { PD, ORDERS, SEEN, TOPICS, PD_NEWS } = box;
+vm.runInNewContext(read('js/pd-list.js') + read('js/pd-news.js') + read('js/students-ways.js') + ';Object.assign(out, { PD, ORDERS, SEEN, TOPICS, PD_NEWS, STOPS, STEPS, PEOPLE });', { out: box });
+const { PD, ORDERS, SEEN, TOPICS, PD_NEWS, STOPS, STEPS, PEOPLE } = box;
 const now = PD_NEWS[0];
 
 const faults = [];
@@ -32,12 +32,14 @@ for (const x of PD) {
     need(['enter', 'join', 'learn'].includes(x.s.g), `${x.id}: unknown s.g`);
     need(['self', 'teacher', 'either', 'ask'].includes(x.s.who), `${x.id}: unknown s.who`);
     need([0, 1, 2].includes(x.s.need), `${x.id}: s.need must be 0, 1 or 2`);
+    need((x.s.m || []).every((m) => m >= 1 && m <= 12), `${x.id}: s.m must be months from 1 to 12`);
     need((x.s.lv || x.lv).every((l) => ['sec1', 'sec3', 'jc'].includes(l)), `${x.id}: unknown s.lv`);
   }
   if (x.by_) need(isDay(x.by_[1]), `${x.id}: check the date in by_`);
   need(!/\u2014/.test(JSON.stringify(x)), `${x.id}: has an em-dash`);
 }
 for (const [t, , steps] of ORDERS) for (const [id] of steps) need(ids.has(id), `"${t}" points to ${id}, which is not in the list`);
+for (const id of [...STOPS.map((m) => m[2]), ...STEPS.flatMap((m) => m.ids), ...PEOPLE.flatMap((p) => p.stops.map((m) => m[0]))]) if (typeof id === 'string' && id) need(PD.some((x) => x.id === id && x.s), `js/students-ways.js names ${id}, which is not on the page for students`);
 for (const e of PD_NEWS) need(/^\d{4}-\d\d$/.test(e.month) && isDay(e.on), `Edition ${e.month}: check month and on`);
 PD_NEWS.forEach((e, i) => i && need(e.month < PD_NEWS[i - 1].month, 'Editions must be in order, newest first, one for each month'));
 for (const id of [...now.added, ...now.changed.map((c) => c[0])]) need(ids.has(id), `The newest edition names ${id}, which is not in the list`);

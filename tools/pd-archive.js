@@ -92,7 +92,7 @@ ${news}
 ${group('With a date', dated)}
 ${[['Courses', 'course'], ['Resources', 'resource'], ['Communities', 'people'], ['For students', 'student'], ['Events without a new date', 'event']].map(([t, k]) => group(t, rest.filter((x) => x.k === k).sort((a, b) => (a.w === b.w ? 0 : a.w === 'sg' ? -1 : 1)))).filter(Boolean).join('\n')}
 </main>
-<footer><div><b>Better Computing</b><p>Computing courses for students in Singapore, and support for the people who teach them.</p><p class="made">Made by humans steering AI. Spot a hallucination? <span aria-hidden="true">✉️</span> <a href="mailto:hello@computing.sg">hello@computing.sg</a></p></div><a class="by" href="https://computing.sg/"><img src="../img/computingsg.svg" alt="ComputingSG" width="198" height="28"></a></footer>
+<footer><div><b>Better Computing</b><p>Computing courses for students in Singapore, and support for the people who teach them.</p><p class="made">Made with <span role="img" aria-label="love">❤️</span> by humans steering AI. Spot a hallucination? <span aria-hidden="true">✉️</span> <a href="mailto:hello@computing.sg">hello@computing.sg</a></p></div><a class="by" href="https://computing.sg/"><img src="../img/computingsg.svg" alt="ComputingSG" width="198" height="28"></a></footer>
 </body>
 </html>
 `;

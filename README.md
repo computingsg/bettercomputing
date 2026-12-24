@@ -62,7 +62,7 @@ Then open http://localhost:8000. Python labs run on the copy of [Pyodide](https:
 | `img/share-<level>.jpg`, `img/icon/` | Link preview pictures (1200 by 630, under 300 KB, with the subject inside the middle square), and the Otah icons. `-nap` is Otah asleep, shown while the tab is hidden |
 | `pd.html`, `js/pd-list.js`, `js/pd-news.js`, `js/pd-share.js`, `js/pd.js`, `css/pd.css`, `pd/` | The professional development page for teachers. Every entry is in `js/pd-list.js`, and the notes at the top of that file explain how to write one |
 | `img/` | Illustrations made for this site in Canva, Google Flow and ChatGPT |
-| `img/computingsg.svg` | The ComputingSG logo from computing.sg in white and mango, for the dark footer. Every page's footer has it and the "Made by humans steering AI" line; G1, G2 and H2 get them from `tools/pages.py`, and the monthly copies from `tools/pd-archive.js` |
+| `img/computingsg.svg` | The ComputingSG logo from computing.sg in white and mango, for the dark footer. Every page's footer has it and the "Made with ❤️ by humans steering AI" line; G1, G2 and H2 get them from `tools/pages.py`, and the monthly copies from `tools/pd-archive.js` |
 
 ## The page for students
 

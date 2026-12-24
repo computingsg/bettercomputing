@@ -128,7 +128,7 @@ def course(key, version):
 </header>
 <main id="main" tabindex="-1"><p class="boot">Opening the course...</p></main>
 <footer>
-  <div><b>Better {name} Computing</b><p>{line} Your progress stays in this browser and is never sent anywhere.</p><p class="made">Made by humans steering AI. Spot a hallucination? <span aria-hidden="true">✉️</span> <a href="mailto:hello@computing.sg">hello@computing.sg</a></p></div>
+  <div><b>Better {name} Computing</b><p>{line} Your progress stays in this browser and is never sent anywhere.</p><p class="made">Made with <span role="img" aria-label="love">❤️</span> by humans steering AI. Spot a hallucination? <span aria-hidden="true">✉️</span> <a href="mailto:hello@computing.sg">hello@computing.sg</a></p></div>
   <p id="foot-links"></p>
   <a class="by" href="https://computing.sg/"><img src="../img/computingsg.svg" alt="ComputingSG" width="198" height="28"></a>
 </footer>

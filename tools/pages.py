@@ -27,7 +27,7 @@ SHARE = {
     'g3': ('Better G3 Computing', 'Python, algorithms, networks and AI, through real cases and ten Singapore places. For Secondary 3 and 4.', 'Kaya plans a program with cards and string'),
     'tasks': ('Independent tasks', 'One task for each level, done alone, with real files and a marking guide for teachers.', 'Kaya works alone at a library table in the late afternoon'),
     'python': ('Python from zero', 'Learn Python from the very beginning, one small idea at a time.', 'Kaya and three friends build a train track at sunrise'),
-    'pd': ('Even bosses level up', 'Courses, events, resources and people for Computing teachers in Singapore, from here and around the world.', 'A kopitiam boss pours coffee while Kaya and Otah watch'),
+    'pd': ('Supporting Computing Bosses', 'Professional development for Computing teachers, with courses, events, resources and people from here and around the world.', 'A kopitiam boss pours coffee while Kaya and Otah watch'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
 }
 

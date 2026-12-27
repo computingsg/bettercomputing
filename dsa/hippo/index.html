@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Have You Seen This Hippo? Wrong DSA, Episode 5</title>
+<meta name="description" content="A playable comic episode that teaches breadth-first search. In January 1974 a hippo escaped from the new Singapore zoo, and Devi and Irfan must find the shortest way to bring him home. Readers search a hidden map, and open a tin with four levels of puzzle. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Have You Seen This Hippo?">
+<meta property="og:description" content="In 1974 a hippo escaped from the zoo. Search the forest and find the shortest way to bring him home.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/hippo/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-hippo.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devi holds up a drawing of a hippo, and the hippo stands right behind her">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=146">
+<link rel="stylesheet" href="../bottom-box/yard.css?v=146">
+<link rel="stylesheet" href="hippo.css?v=146">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Have You Seen This Hippo?</h1>
+    <p>He is big, he is grey, and he left the zoo in the middle of the night. Devi and Irfan have to find him, and he will not walk far.</p>
+    <p class="meta">Episode 5</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../">New here? Read Episode 1</a></div>
+  </div>
+  <div class="pic"><img src="../img/5-cover.jpg" width="1280" height="853" alt="Devi holds up a drawing of a hippo and asks everybody. Irfan looks at a map. The hippo stands right behind them with a leaf on his head, and looks at the drawing."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Seletar Reservoir, January 1974. The zoo is seven months old, and one hippo short.</p>
+    <div class="art"><img src="../img/5-p1.jpg" width="980" height="980" alt="A wooden fence has a big hole in the shape of a hippo. A worried zookeeper in khaki points at it with his thumb. Devi and Irfan stare at the hole.">
+    <ul class="says"><li style="--x:5%;--y:18%;--w:60%;--t:24%"><b>Mr Siva</b>Congo went out last night.</li><li style="--x:42%;--y:35%;--w:54%;--t:80%"><b>Irfan</b>Not through the gate.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">They have been in the forest since breakfast. Every path looks the same.</p>
+    <div class="art"><img src="../img/5-p2.jpg" width="980" height="980" loading="lazy" alt="Devi waves at a big old tree with a friendly face in its bark. Irfan wipes his forehead. Footprints go all the way round the tree.">
+    <ul class="says"><li style="--x:26%;--y:17%;--w:46%;--t:24%"><b>Irfan</b>I know this tree.</li><li style="--x:5%;--y:35%;--w:52%;--t:28%"><b>Devi</b>We say hello every time.</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">A packet of tissue is lying at the gate, where the map used to be.</p>
+    <div class="art flat"><img src="../img/5-w.jpg" width="1280" height="853" loading="lazy" alt="A wooden board at the zoo gate is empty except for a packet of tissue. Mr Siva scratches his head. Devi picks up the packet, and Irfan looks at the empty board.">
+    <ul class="says"><li style="--x:5%;--y:6%;--w:72%;--t:40%"><b>Mr Siva</b>Somebody has choped my map.</li><li style="--x:30%;--y:32%;--w:68%;--t:30%"><b>Devi</b>Good. Now we have tissue.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Devi has a plan. She leaves one packet at every place where they have looked.</p>
+    <div class="art"><img src="../img/5-p3.jpg" width="980" height="980" loading="lazy" alt="Devi puts a packet of tissue on a big rock in the forest. There is one on a log and one on a tree stump too. Irfan writes in his red binder and frowns.">
+    <ul class="says"><li style="--x:44%;--y:9%;--w:52%;--t:72%"><b>Irfan</b>You are choping the forest.</li><li style="--x:6%;--y:25%;--w:56%;--t:46%"><b>Devi</b>Only the parts with no hippo.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Congo walks only if somebody feeds him. He eats one bunch of bananas on every path.</p>
+    <div class="art"><img src="../img/5-p4.jpg" width="980" height="980" loading="lazy" alt="Mr Siva gives Devi a bunch of bananas and holds up one finger. Irfan counts on his fingers.">
+    <ul class="says"><li style="--x:5%;--y:13%;--w:62%;--t:34%"><b>Mr Siva</b>The zoo pays for the shortest way. Not for one bunch more.</li><li style="--x:46%;--y:35%;--w:50%;--t:66%"><b>Irfan</b>Then we need the shortest way.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="jam"><div class="wrap">
+  <h2>Find Congo</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>The hippo is at one of the places in the forest. You have no map. You see a place only when a path leads to it from somewhere you have been.</p>
+    <p><b class="h">Your job</b>Tap a place to look there. The number on it is the number of paths in your route from the gate.</p>
+    <p><b class="h">The bananas</b>When you find him, your route must be the shortest one, or the bananas run out. Q always hides him where your plan is weakest.</p>
+  </div>
+  <div class="box" id="game">
+    <div class="trip dock">
+      <div class="forest"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="lake" d="M100 0H78C70 6 82 14 80 22s-2 20 6 24 6 6 14 4z"/><g id="paths"></g></svg><div id="spots"></div></div>
+      <div class="desk">
+        <div class="fact" id="fact"><b id="factyear"></b><p id="factsay"></p></div>
+        <p class="say" id="say" aria-live="polite"></p>
+        <div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Mr Siva</button></div>
+        <p class="left" id="left"></p>
+        <ul class="stubs few" id="stubs" aria-label="Your tickets, with the number of the place that each one was for"></ul>
+      </div>
+    </div>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Teachers: show the rest without playing</button></p>
+</div></section>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Congo follows the bananas all the way home.</p>
+    <div class="art"><img src="../img/5-h.jpg" width="980" height="980" loading="lazy" alt="A big happy hippo walks behind Devi, who holds out a bunch of bananas. Mr Siva opens the gate. Irfan carries the empty bag.">
+    <ul class="says"><li style="--x:42%;--y:13%;--w:54%;--t:44%"><b>Devi</b>Last bunch, last path!</li><li style="--x:5%;--y:35%;--w:52%;--t:14%"><b>Irfan</b>I counted them twice.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">There was already a packet of tissue at the last place, and some footprints.</p>
+    <div class="art"><img src="../img/5-c.jpg" width="980" height="980" loading="lazy" alt="Irfan sits beside big footprints in the mud and looks at the sole of his own shoe. It has the same pattern, but it is smaller. Devi holds up an old packet of tissue. Mr Siva thinks.">
+    <ul class="says"><li style="--x:38%;--y:8%;--w:58%;--t:72%"><b>Irfan</b>These shoes are the same as mine.</li><li style="--x:6%;--y:24%;--w:50%;--t:60%"><b>Devi</b>But the feet are bigger.</li></ul></div>
+  </article>
+  <p class="wide free">Places with paths between them are called a <strong>graph</strong>. If you finish all the places that are 1 path away, then all that are 2 paths away, and so on, you reach every place by a shortest route. The packets of tissue stop you from looking anywhere twice.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>Ring by ring</h2>
+  <p>These are all the places in the forest, with the number of paths from the gate.</p>
+  <div class="box"><div class="rings" id="rings"></div>
+  <p><strong>The question to ask yourself:</strong> have I finished everything that is nearer?</p></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g fill="none" stroke="#17181c" stroke-width="5"><circle cx="100" cy="65" r="58" fill="#ffd873"/><circle cx="100" cy="65" r="38" fill="#fff"/><circle cx="100" cy="65" r="17" fill="#cf2233"/></g><g fill="#17181c"><circle cx="66" cy="48" r="6"/><circle cx="128" cy="90" r="6"/><circle cx="146" cy="30" r="6"/><circle cx="58" cy="105" r="6"/><circle cx="118" cy="32" r="6"/></g></svg><b>Explore</b>Power 5 of 8</div>
+  <div><h2>Your fifth power</h2>
+  <p>Look at everything near you before you go further. Mark every place, so that you never look there twice.</p>
+  <p>Programmers call this a <strong>breadth-first search</strong>. The places that are waiting stand in a <strong>queue</strong>: the first one in is the first one out.</p>
+  <ul class="powers" id="powers" aria-label="Your powers"></ul></div>
+</div></section>
+
+<section class="band teal" id="middle"><div class="wrap">
+  <h2>Why did we walk through mud?</h2>
+  <p>Explore found a route with 2 paths. Both paths were long and muddy, 5 km in all. There was also a dry route with 4 short paths, only 1 km in all. Why did Explore choose the mud?</p>
+  <div class="box"><div class="opts" id="mid"></div><p class="reply" aria-live="polite"></p></div>
+</div></section>
+
+<section class="band mango" id="when"><div class="wrap">
+  <h2>Which power?</h2>
+  <p>You have five powers now. Which of these jobs need Explore?</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>Look for places and paths.</strong> A place can be a train line or a position in a puzzle. If you want the fewest steps, Explore can help.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>Did you hear?</h3>
+    <p>Aisha has some news on Monday. Everybody who hears it tells all their friends on the next day. A line joins two people who are friends.</p>
+    <div class="friends"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="pals"></svg><div id="kids"></div></div>
+    <div class="row"><button class="go" id="rumgo"></button><button class="plain" id="rumagain">Start again</button></div>
+    <p class="say" aria-live="polite" id="rumsay"></p>
+    <div id="rum2" hidden><p><strong>Next time, somebody else will have the news on Monday.</strong> Who should it be, so that everybody knows as early as possible?</p><div class="opts" id="who5"></div><p class="reply" aria-live="polite"></p></div></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>Teach the keeper</h3>
+    <p><code>paths[here]</code> is a list of the places next to <code>here</code>. The program must find the number of steps from <code>start</code> to every place. Fill in the three gaps.</p>
+    <pre id="code"></pre>
+    <div class="row"><button class="go" id="run">Run it on five maps</button></div>
+    <p class="say" aria-live="polite" id="runsay">The maps are a straight road, a star, a map with a loop, a map with a long way and a short way, and a map with only one place. The start is always A.</p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>The first number stays</h3>
+    <p>In this search, a place gets its number when somebody sees it for the first time. The number never changes after that.</p>
+    <p>Devi is worried that a shorter route will turn up later. Which reason proves that this cannot happen?</p>
+    <div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>Two buttons, seven presses</h3>
+    <p>This machine has only two buttons. Get from 3 to 37 with 7 presses. If you only double until you are close, you will run out.</p>
+    <p class="macnum" id="macnum"></p>
+    <div class="row"><button class="go" id="dbl">Double it</button><button class="go" id="less">Take away 1</button><button class="plain" id="macagain">Start again</button></div>
+    <ol class="trail" id="trail" aria-label="The numbers so far"></ol>
+    <p class="left" id="macleft"></p><p class="say" aria-live="polite" id="macsay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The tin opens.</p>
+    <div class="art"><img src="../img/5-i.jpg" width="980" height="980" loading="lazy" alt="An open round biscuit tin full of thread and buttons. A small brass lantern lies in the middle and glows. Kopi the cat lies in the light with his eyes closed. Devi reaches for the lantern. Irfan hugs his binder.">
+    <ul class="says"><li style="--x:6%;--y:13%;--w:58%;--t:40%"><b>Devi</b>Now we can explore at night!</li><li style="--x:42%;--y:35%;--w:54%;--t:72%"><b>Irfan</b>We can also stay at home.</li></ul></div>
+  </article>
+  <div class="panel"><p class="cap">You got the Explore lantern.</p><div class="in"><p>Light it, and the light spreads one step at a time. Tap a square to plant trees or to cut them down.</p>
+    <div class="grid9" id="grid"></div>
+    <div class="row"><button class="go" id="lamp">Light the lantern</button><button class="plain" id="clear">Cut down all the trees</button></div>
+    <p class="say" id="lampsay" aria-live="polite">Can you plant trees so that the light needs 20 steps?</p></div></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">April 2002. The Merlion is moving to a new home.</p>
+    <div class="art flat"><img src="../img/5-n.jpg" width="1280" height="853" loading="lazy" alt="The white Merlion statue stands in a giant wooden box by the river. Beside it is a row of open boxes, each one smaller than the one before. Devi climbs into one of them, and Irfan holds a lid and looks worried.">
+    <ul class="says"><li style="--x:34%;--y:8%;--w:64%;--t:58%"><b>Devi</b>There is another box in here!</li><li style="--x:61%;--y:31%;--w:37%;--t:68%"><b>Irfan</b>There always is.</li></ul></div>
+  </article>
+  <div class="ad"><p>This was under the old packet of tissue.</p><b>Things to chope</b><ol><li><s>The cats</s></li><li><s>The container ship</s></li><li><s>The parade</s></li><li><s>The letters</s></li><li><s>The hippo</s></li><li>The Merlion, April 2002</li><li>All the tissue in the shop</li></ol></div>
+  <div class="soon"><h2>Next: a box in a box in a box</h2><p>The Merlion weighs 70 tonnes, and somebody has choped the way out. How do you solve a problem that has a smaller copy of itself inside?</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">Mr Siva, the map of the forest and the packets of tissue are invented. Congo, his escape and the facts are real. Your progress stays in this browser. <a href="../">Episode 1</a> <a href="../bottom-box/">Episode 2</a> <a href="../taller/">Episode 3</a> <a href="../holes/">Episode 4</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=146"></script>
+<script src="episode.js?v=146"></script>
+</body>
+</html>

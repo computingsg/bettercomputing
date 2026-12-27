@@ -44,6 +44,7 @@ Then open http://localhost:8000. Python labs run on the copy of [Pyodide](https:
 | `g1/`, `g2/`, `h2/` | The G1, G2 and H2 (A-Level) courses: `topics.js` holds the content, `level.js` the settings and Teachers page text |
 | `g0/`, `js/g0.js`, `css/g0.css` | The G0 course (Secondary 1 and 2): `units.js` and `turn2.js` hold the lessons and the eight threads, `deep.js` holds the opening scene, prediction, explanation and recall questions of each lesson (put the right answer first in a recall question), `js/g0-more.js` holds the interactives for Turn 2, `level.js` the review date, the watch list and the change log |
 | `python/`, `js/zero.js`, `css/zero.css` | Python from zero, a beginner path. `lessons.js` holds the plan and lesson 3, and `unit1.js` to `unit6.js` hold the others. `tools/zero.py` checks them |
+| `dsa/` | Wrong DSA, a comic adventure in data structures and algorithms, linked from Other Productions on the front page. `episode.js` holds the games, `years.js` one true fact for each year, and `img/` the pictures |
 | `js/sub.js` | Page router and Teachers page for the level courses |
 | `js/blocks.js` | Block programming, with a sprite stage and a simulated micro:bit. The words, shapes and categories follow the real editors: `DEF` for Scratch 3 (package `scratch-blocks`), `MCDEF` for MakeCode (package `pxt-microbit`). Scratch blocks use that editor's high contrast colours. Text such as `Score: [score]` is drawn as a join block. Check both packages before you add a block. Blocks can be dragged (mouse, touch or grip), pressed, or moved with the keyboard: keep all three. The list of blocks must stay in view beside a long program (on a phone, it is docked at the bottom). A Scratch block with a mouth closes round the blocks below the place where it is dropped |
 | `js/media.js` | Interactives for spreadsheets, vector, raster, video, documents and forms |
@@ -132,6 +133,15 @@ Multiple-choice options, at every level, must not give the answer away:
 3. Add `img/c-<id>.jpg` (1280 by 853) and `img/c-<id>-s.jpg` (480 by 320), then add the id to `PICS`. Until the id is in `PICS`, the topic shows a plain numbered tile.
 4. If the topic replaces or splits an older one, keep the old topic's id, and give a lab that moved its old `sid` and a new lab its own `id`, so that saved programs stay with their task. `js/classic.js` moves the ticks (see `store.s.split`).
 5. Raise the version, as below.
+
+## Wrong DSA
+
+`dsa/` holds the comic. Episode 1 teaches binary search: the reader visits years from 1965 to 2027 to find the one where the cats stopped.
+
+- Speech bubbles sit inside the pictures. In `index.html`, `--x`, `--y` and `--w` place a bubble, and `--t` slides its tail towards the speaker, all in per cent. Keep the top 40% of a new picture calm, and keep bubbles short, because they must also fit a phone.
+- `ERAS` in `episode.js` gives the background for each group of years. The stool stands in exactly the same place in all of them, because the cat and the packet are cut-out pictures placed on it (`.scene .on` in `episode.css`).
+- Every line in `years.js` must be true. Look it up before you add or change one, and update 2026 and 2027 as the years pass.
+- Tease queues, forms and portfolios, never the students who enter a school by Direct School Admission.
 
 ## Raise the version
 

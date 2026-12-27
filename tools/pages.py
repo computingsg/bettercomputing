@@ -28,6 +28,7 @@ SHARE = {
     'tasks': ('Independent tasks', 'One task for each level, done alone, with real files and a marking guide for teachers.', 'Kaya works alone at a library table in the late afternoon'),
     'python': ('Python from zero', 'Learn Python from the very beginning, one small idea at a time.', 'Kaya and three friends build a train track at sunrise'),
     'pd': ('Supporting Computing Bosses', 'Professional development for Computing teachers, with courses, events, resources and people from here and around the world.', 'A kopitiam boss pours coffee while Kaya and Otah watch'),
+    'dsa': ('Wrong DSA', 'A comical adventure in Data Structures and Algorithms. Every cat has vanished, and you have 8 tickets to find out when.', 'Devi and Irfan ride a flying ribbon of tickets over Singapore, with a ginger cat just out of reach'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
 }
 
@@ -56,7 +57,7 @@ PYTHON = {
 def guard(key):
     up = '' if key in ('home', 'pd', 'students') else '../'
     rules = dict(POLICY)
-    if key not in ('home', 'tasks', 'pd', 'pd-old', 'students'):
+    if key not in ('home', 'tasks', 'dsa', 'pd', 'pd-old', 'students'):
         for k, v in PYTHON.items():
             rules[k] = rules.get(k, '') + v
     policy = '; '.join(f'{k} {v}' for k, v in rules.items())
@@ -69,7 +70,7 @@ def guard(key):
 
 def share(key):
     title, line, alt = SHARE[key]
-    icon = 'home' if key in ('tasks', 'python', 'pd') else key  # these have no icons of their own
+    icon = 'home' if key in ('tasks', 'python', 'pd', 'dsa') else key  # these have no icons of their own
     art = 'home' if key == 'python' else key
     up = '' if key in ('home', 'pd') else '../'
     url = SITE + {'home': '', 'pd': 'pd.html'}.get(key, key + '/')
@@ -161,6 +162,7 @@ if __name__ == '__main__':
         (ROOT / k / 'index.html').write_text(course(k, V))
     for k in ('g0', 'g3', 'tasks', 'python'):
         stamp(ROOT / k / 'index.html', V, k)
+    stamp(ROOT / 'dsa/index.html', V, 'dsa', bars=False)  # Wrong DSA, the comic
     stamp(ROOT / 'index.html', V)
     stamp(ROOT / 'pd.html', V, 'pd', bars=False)  # it sits beside the front page, so its level bar has the front page's links
     stamp(ROOT / 'students.html', V, 'students', bars=False)

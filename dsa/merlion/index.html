@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>There's Another Me in This Box! Wrong DSA, Episode 6</title>
+<meta name="description" content="A playable comic episode that teaches recursion. In April 2002 the Merlion is too tall to go under a bridge, and Devi finds a smaller Devi in a box. Readers move a stack of boxes by hand, then write a card of three lines that moves any stack, and open a tin with four levels of puzzle. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="There's Another Me in This Box!">
+<meta property="og:description" content="The Merlion is too tall to go under the bridge. Write a card of three lines that moves any stack of boxes.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/merlion/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-merlion.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devi opens a box and finds a smaller Devi, who opens a smaller box">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=147">
+<link rel="stylesheet" href="../bottom-box/yard.css?v=147">
+<link rel="stylesheet" href="merlion.css?v=147">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>There's Another Me in This Box!</h1>
+    <p>The Merlion has to cross a bridge, and nobody wants to lift all his boxes. Then Devi opens one, and somebody familiar looks out.</p>
+    <p class="meta">Episode 6</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../">New here? Read Episode 1</a></div>
+  </div>
+  <div class="pic"><img src="../img/6-cover.jpg" width="1280" height="853" alt="Devi opens a big wooden box, and a smaller Devi jumps out with a smaller box. An even smaller Devi is in that one, and a tiny Devi waves from a tiny box. Irfan drops his binder, the white Merlion stares, and Kopi the cat lies on the lid, bored."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Marina Bay, April 2002. The Merlion is moving to a new home, 120 metres away.</p>
+    <div class="art"><img src="../img/6-p1.jpg" width="980" height="980" alt="The white Merlion rides on a flat boat towards a bridge. His head is higher than the opening. Puan Laila, a crane driver with a headscarf and a yellow hard hat, shows with her hands how much too tall he is. Devi looks doubtful, and Irfan looks worried.">
+    <ul class="says"><li style="--x:5%;--y:10%;--w:64%;--t:14%"><b>Puan Laila</b>He is 60 cm too tall to go under.</li><li style="--x:22%;--y:28%;--w:56%;--t:26%"><b>Devi</b>Can he bend his knees?</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">He has no knees. He is a fish. So he goes over the bridge, and his boxes go too.</p>
+    <div class="art"><img src="../img/6-p2.jpg" width="980" height="980" loading="lazy" alt="Five wooden boxes stand in a stack beside the river, with the biggest at the bottom. Kopi the ginger cat looks out of the smallest one at the top. Irfan holds up a hand to stop Devi, who brings another box and grins.">
+    <ul class="says"><li style="--x:28%;--y:9%;--w:66%;--t:38%"><b>Irfan</b>Never put a big box on a small one.</li><li style="--x:38%;--y:30%;--w:58%;--t:66%"><b>Devi</b>Is that a law, or is it for Kopi?</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Three places are free: the old park, the bridge and the new park. Somebody has choped everything else.</p>
+    <div class="art flat"><img src="../img/6-w.jpg" width="1280" height="853" loading="lazy" alt="Hundreds of small packets of tissue lie in neat rows on the ground, the benches and the railings of a riverside square. Puan Laila scratches her hard hat, Devi balances on one foot, and Irfan writes in his binder.">
+    <ul class="says"><li style="--x:5%;--y:8%;--w:60%;--t:30%"><b>Puan Laila</b>Who needs this much tissue?</li><li style="--x:38%;--y:29%;--w:61%;--t:80%"><b>Irfan</b>Somebody with a lot of plans.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="jam"><div class="wrap">
+  <h2>Move three boxes</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>All the boxes are at the old park. They have to go to the new park, in the same order.</p>
+    <p><b class="h">Your job</b>Tap a place to pick up its top box. Then tap the place where you want to put it.</p>
+    <p><b class="h">The rules</b>The crane lifts one box at a time. A big box never goes on top of a smaller one. Each lift costs one ticket.</p>
+  </div>
+  <div class="box" id="game">
+    <div class="trip dock">
+      <div><div class="river" id="hand"></div><ul class="who" id="key1" aria-label="What is in the boxes"></ul></div>
+      <div class="desk">
+        <div class="fact" id="fact1"></div>
+        <p class="say" id="say" aria-live="polite"></p>
+        <div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Puan Laila</button></div>
+        <p class="left" id="left"></p>
+        <ul class="stubs few" id="stubs" aria-label="Your tickets, with the number of the box that each one lifted"></ul>
+      </div>
+    </div>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Teachers: show the rest without playing</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Now all five boxes. That takes 31 lifts, and Devi has 3 tickets left. She opens a box to think.</p>
+    <div class="art"><img src="../img/6-p3.jpg" width="980" height="980" loading="lazy" alt="Devi lifts the lid of a wooden box, and a smaller Devi in the same yellow hoodie stands up inside it and waves. Irfan falls backwards, and his binder flies through the air.">
+    <ul class="says"><li style="--x:5%;--y:10%;--w:58%;--t:34%"><b>Devi</b>There is another me in here!</li><li style="--x:26%;--y:28%;--w:70%;--t:36%"><b>Small Devi</b>I can move any stack smaller than yours.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Irfan wants to know how she does it.</p>
+    <div class="art"><img src="../img/6-p4.jpg" width="980" height="980" loading="lazy" alt="The smaller Devi proudly opens an even smaller box, and an even smaller Devi looks out of it. Irfan bends down and stares. Devi laughs.">
+    <ul class="says"><li style="--x:32%;--y:9%;--w:64%;--t:66%"><b>Irfan</b>How do you move four boxes?</li><li style="--x:18%;--y:28%;--w:62%;--t:34%"><b>Small Devi</b>I ask a smaller me to move three.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="cards"><div class="wrap">
+  <h2>Write one card</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>You have 3 tickets, and each line on the card costs one. The card must move the whole stack from here to there.</p>
+    <p><b class="h">Your job</b>Every Devi gets the same card. She lifts one box herself, and asks a smaller Devi to do the rest.</p>
+    <p><b class="h">The test</b>Q tries your card with 1, 2, 3, 4 and 5 boxes, and shows you the first number that breaks it.</p>
+  </div>
+  <div class="box" id="game2">
+    <div class="trip dock even">
+      <div class="note6"><b>Every Devi's card</b><p><strong>Here</strong> is where the stack is now. <strong>There</strong> is where it must go. <strong>Spare</strong> is the third place.</p><ol id="card"></ol><div class="fact" id="fact2"></div></div>
+      <div>
+        <div class="river" id="auto"></div><ul class="who" id="key2" aria-label="What is in the boxes"></ul>
+        <p class="count" id="count"></p>
+        <div class="row"><button class="go" id="go">Run the card</button><button class="plain" id="end" hidden>Skip to the end</button><button class="plain" id="hint2">Ask the small Devi</button><button class="plain" id="more" hidden>Two more boxes</button></div>
+        <p class="say" id="say2" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The Merlion flies over the bridge. In 2002 this took about five minutes.</p>
+    <div class="art"><img src="../img/6-h.jpg" width="980" height="980" loading="lazy" alt="The white Merlion hangs from the hooks of yellow cranes high above a bridge. Kopi hangs next to him in a small box and looks very dizzy. Devi cheers, and Irfan counts on his fingers.">
+    <ul class="says"><li style="--x:5%;--y:10%;--w:40%;--t:30%"><b>Devi</b>He only flew once!</li><li style="--x:6%;--y:32%;--w:38%;--t:64%"><b>Irfan</b>Kopi flew 16 times.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">In the smallest box, under the cat, there is a receipt for 500 packets of tissue. The date on it is 2067.</p>
+    <div class="art"><img src="../img/6-c.jpg" width="980" height="980" loading="lazy" alt="Irfan holds a very long paper receipt that rolls across the ground. Devi leans over his shoulder. Kopi sits in the small box with some tissue on his head.">
+    <ul class="says"><li style="--x:33%;--y:10%;--w:62%;--t:36%"><b>Irfan</b>2067 is not a real year.</li><li style="--x:26%;--y:30%;--w:40%;--t:60%"><b>Devi</b>Not yet.</li></ul></div>
+  </article>
+  <p class="wide free">When a problem has a smaller copy of itself inside, one short plan can solve every size. Do your own small part, give the smaller copy to the same plan, and stop when nothing is left.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>Who did the work?</h2>
+  <p>This is how often each box was lifted. Devi lifted the Merlion once. There were two smaller Devis for the cub, four for the pump, and so on.</p>
+  <div class="box"><div class="bars" id="workers"></div>
+  <p>That is 31 lifts in all. The plan is short, but the work is not.</p>
+  <p><strong>The question to ask yourself:</strong> what is the smaller copy, and when do I stop?</p></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g stroke="#17181c" stroke-width="5" stroke-linejoin="round"><path fill="#fff" d="M35 8h130v114H35z"/><path fill="#ff9d3c" d="M52 34h96v82H52z"/><path fill="#fff" d="M68 56h64v54H68z"/><path fill="#cf2233" d="M82 74h36v30H82z"/></g><path stroke="#17181c" stroke-width="5" d="M35 24h130"/></svg><b>Box in a Box</b>Power 6 of 8</div>
+  <div><h2>Your sixth power</h2>
+  <p>Find the smaller copy of the problem. Ask the same plan to solve it, and trust the answer. You do not have to follow every small Devi in your head.</p>
+  <p>Programmers call this <strong>recursion</strong>. While a small Devi works, the bigger one waits. A computer keeps the waiting jobs in a <strong>stack</strong>, the power from Episode 2.</p>
+  <ul class="powers" id="powers" aria-label="Your powers"></ul></div>
+</div></section>
+
+<section class="band teal" id="middle"><div class="wrap">
+  <h2>What does one more box cost?</h2>
+  <p>Five boxes took 31 lifts. How many lifts does the same card need for six boxes?</p>
+  <div class="box"><div class="opts" id="mid"></div><p class="reply" aria-live="polite"></p>
+  <div id="grow" hidden><p><label for="boxes"><strong>Now move the slider.</strong> How many boxes can one person move in a lifetime?</label></p>
+    <input type="range" id="boxes" min="1" max="64" value="6"><p class="many" id="manysay"></p></div></div>
+</div></section>
+
+<section class="band mango" id="when"><div class="wrap">
+  <h2>Which power?</h2>
+  <p>You have six powers now. Which of these jobs need Box in a Box?</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>Look for the smaller copy.</strong> A folder in a folder, a family in a family, a branch on a branch. If the inside looks like the outside, Box in a Box can help.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>How many boxes?</h3>
+    <p>Give every box a number. The number counts the box itself and all the boxes inside it. Where is the easiest place to begin?</p>
+    <div id="nest"></div>
+    <div class="row" style="margin-top:14px"><button class="go" id="nestgo">Check the numbers</button></div>
+    <p class="say" aria-live="polite" id="nestsay"></p>
+    <div id="nest2" hidden><p><strong>Which boxes can you number without knowing the number of any other box?</strong></p><div class="opts" id="first"></div><p class="reply" aria-live="polite"></p></div></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>Teach the box to count</h3>
+    <p>In this program, a box is a list of the boxes directly inside it. An empty box is <code>[]</code>. The answer must count the box itself and everything inside it. Fill in the three gaps.</p>
+    <pre id="code"></pre>
+    <div class="row"><button class="go" id="run">Run it on five boxes</button></div>
+    <p class="say" aria-live="polite" id="runsay">The five are an empty box, a box with one box in it, a box with three boxes side by side, five boxes each inside the next, and a mixed box.</p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>Will it work for 100?</h3>
+    <p>Q has tried your card with 1 to 5 boxes, and it works. Irfan wants to be sure that it works for 100 boxes too, and for any other number.</p>
+    <p>Which reason proves it?</p>
+    <div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>Lift number 768</h3>
+    <p>Your card moves 10 boxes with 1,023 lifts. Box 1 is the smallest, and box 10 is the biggest. Which box moves on each of these lifts?</p>
+    <div class="asks" id="asks"></div>
+    <div class="row"><button class="go" id="askgo">Check all three</button></div>
+    <p class="say" aria-live="polite" id="asksay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The tin opens.</p>
+    <div class="art"><img src="../img/6-i.jpg" width="980" height="980" loading="lazy" alt="An open round biscuit tin full of thread and buttons on a low table. In the middle is a small wooden box with smaller and smaller boxes in it, and the smallest one glows. Devi looks into it with a magnifying glass. Kopi has his head in the tin, and Irfan looks worried.">
+    <ul class="says"><li style="--x:6%;--y:13%;--w:58%;--t:40%"><b>Devi</b>I hope there is another me.</li><li style="--x:52%;--y:35%;--w:42%;--t:66%"><b>Irfan</b>One is enough.</li></ul></div>
+  </article>
+  <div class="panel"><p class="cap">You got the box stamp.</p><div class="in"><p>Tap the small squares to change the stamp. Every full square becomes a small copy of the whole stamp, again and again.</p>
+    <div class="stampit"><div id="seed"></div><canvas id="print" width="729" height="729" role="img"></canvas></div>
+    <label for="depth"><strong>How many times?</strong></label><input type="range" id="depth" min="1" max="5" value="3">
+    <p class="say" id="stampsay" aria-live="polite"></p></div></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">7 November 1987. The first MRT trains are leaving, and somebody has choped the seats.</p>
+    <div class="art flat"><img src="../img/6-n.jpg" width="1280" height="853" loading="lazy" alt="A bright new train stands at a station platform, and a packet of tissue lies on every seat. Happy families in 1980s clothes wait. Devi presses her nose against the train window, Irfan writes in his binder, and Kopi sits between them.">
+    <ul class="says"><li style="--x:40%;--y:5%;--w:59%;--t:52%"><b>Devi</b>How many ways can we go?</li><li style="--x:5%;--y:29%;--w:76%;--t:62%"><b>Irfan</b>I have worked that out three times.</li></ul></div>
+  </article>
+  <div class="ad"><p>This was on the back of the receipt.</p><b>Things to chope</b><ol><li><s>The cats</s></li><li><s>The container ship</s></li><li><s>The parade</s></li><li><s>The letters</s></li><li><s>The hippo</s></li><li><s>The Merlion</s></li><li>The first MRT train, 7 November 1987</li><li>All the tissue in the shop</li></ol></div>
+  <div class="soon"><h2>Next: never work it out twice</h2><p>Sometimes the smaller Devis all solve the same small problem, again and again. What if one of them wrote down the answer?</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">Puan Laila, the boxes, the smaller Devis and the packets of tissue are invented. The Merlion's move and the facts are real. Your progress stays in this browser. <a href="../">Episode 1</a> <a href="../bottom-box/">Episode 2</a> <a href="../taller/">Episode 3</a> <a href="../holes/">Episode 4</a> <a href="../hippo/">Episode 5</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=147"></script>
+<script src="episode.js?v=147"></script>
+</body>
+</html>

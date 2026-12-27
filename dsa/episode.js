@@ -1,36 +1,11 @@
 /* Wrong DSA, episode 1. Q is an adversary: it moves the packet to the larger side, and tosses a coin when the sides are about the same. Luck never helps. */
 (() => {
-const $ = id => document.getElementById(id);
-const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
-/* A message. kind 'yes' is a green block with a tick, 'no' is a red block with a cross, and no kind is plain text */
-const tell = (box, text, kind, title) => {
-  box.classList.remove('yes', 'no');
-  if (!kind) { box.textContent = text; return; }
-  box.replaceChildren(el('b', title || (kind === 'yes' ? 'Right' : 'Wrong')), ' ', el('span', text));
-  box.classList.add(kind);
-};
-const num = n => n.toLocaleString('en-SG');
-const KEY = 'wrongdsa-1';
-let S = { wall: {}, locks: {}, solved: null, seen: {} };
-try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* no storage */ }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* no storage */ } };
-
-/* The Wall of Wrong */
-const WALL = [
-  ['slow', 'e', 'One at a time. It works in the end, but the tickets run out first.', 'Run out of tickets in the search for the year.'],
-  ['forever', 'k', 'The range stops shrinking, so Q goes back to the same year for ever.', 'Hiding in Lock 2.'],
-  ['past', 'l', 'The program stops too early, with the last year still unchecked.', 'Also hiding in Lock 2.']];
-function wall() {
-  $('wall').replaceChildren(...WALL.map(([id, pic, text, clue]) => {
-    const f = el('figure');
-    if (S.wall[id]) { const i = el('img'); i.src = `img/${pic}.jpg`; i.alt = ''; f.append(i, el('figcaption', text)); }
-    else f.append(el('div', '?', 'shut'), el('figcaption', 'Not found yet. ' + clue));
-    return f;
-  }));
-  const n = WALL.filter(w => S.wall[w[0]]).length;
-  $('wallcount').textContent = n === 3 ? 'You have found all 3 in this episode.' : `You have found ${n} of the 3 in this episode.`;
-}
-const wrong = id => { if (!S.wall[id]) { S.wall[id] = 1; save(); wall(); } };
+const { $, el, num, tell, failPic, clearFail, quiz } = window.KIT;
+const [S, save] = window.KIT.store('wrongdsa-1');
+const wrong = window.KIT.wall([
+  ['slow', 'img/e.jpg', 'One at a time. It works in the end, but the tickets run out first.', 'Run out of tickets in the search for the year.'],
+  ['forever', 'img/k.jpg', 'The range stops shrinking, so Q goes back to the same year for ever.', 'Hiding in Lock 2.'],
+  ['past', 'img/l.jpg', 'The program stops too early, with the last year still unchecked.', 'Also hiding in Lock 2.']], S, save);
 
 /* The search for the year. seat: where the stool stands in each picture, as [left, bottom, width] in % */
 const LO = 1965, HI = 2027, STUBS = 8, YEARS = window.YEARS;
@@ -85,7 +60,7 @@ function choose(y) {
 }
 const focus = y => $('years').children[y - LO].focus({ preventScroll: true });
 function ask() {
-  if (over) { free = false; $('failpic') && clearFail(); start(); $('scene').scrollIntoView({ block: 'center' }); return; }
+  if (over) { free = false; clearFail(); start(); $('scene').scrollIntoView({ block: 'center' }); return; }
   const y = at; if (y === null) return;
   const before = y - lo, after = hi - y; let what;
   if (!before && !after) what = 'packet';
@@ -106,15 +81,8 @@ function ask() {
   clearFail(); draw();
   tell($('say'), `${what === 'cat' ? 'There are cats' : 'There are no cats'} in ${y}, so the packet came ${what === 'cat' ? 'later' : 'earlier'}. ${left} ${left === 1 ? 'ticket' : 'tickets'} left.`);
 }
-function clearFail() { const f = $('failpic'); if (f) f.remove(); }
-function showFail(n) {
-  clearFail();
-  const p = el('article', null, 'panel'); p.id = 'failpic';
-  const art = el('div', null, 'art flat'), i = el('img'); i.src = 'img/e.jpg'; i.alt = 'Devi and Irfan are buried up to their necks in used tickets. Kopi sleeps on top of the pile.';
-  const u = el('ul', null, 'says');
-  [['Devi', `Only ${n} more to try!`, '4%', '5%', '40%', '40%'], ['Irfan', 'We need a better year, not more tickets.', '48%', '8%', '48%', '62%']].forEach(([who, t, x, y, w, tail]) => { const l = el('li'); l.append(el('b', who), t); l.style.cssText = `--x:${x};--y:${y};--w:${w};--t:${tail}`; u.append(l); });
-  art.append(i, u); p.append(art); $('game').append(p);
-}
+const showFail = n => failPic($('game'), 'img/e.jpg', 'Devi and Irfan are buried up to their necks in used tickets. Kopi sleeps on top of the pile.',
+  [['Devi', `Only ${n} more to try!`, '4%', '5%', '40%', '40%'], ['Irfan', 'We need a better year, not more tickets.', '48%', '8%', '48%', '62%']]);
 function win(y) {
   over = true; clearFail(); S.solved = { y, log: log.map(g => [g.y, g.n]) }; save(); free = true; draw(); reveal();
   tell($('say'), `You used ${log.length} ${log.length === 1 ? 'ticket' : 'tickets'}. Now read on, or tap any year to visit it.`, 'yes', 'Found it');
@@ -136,15 +104,6 @@ $('ask').addEventListener('click', ask);
 $('hint').addEventListener('click', () => { tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]); });
 $('skip').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
 
-/* Questions with a reply for every option */
-function quiz(box, opts, done) {
-  const reply = box.nextElementSibling;
-  box.replaceChildren(...opts.map(([text, why, ok]) => {
-    const b = el('button', text);
-    b.addEventListener('click', () => { tell(reply, why, ok ? 'yes' : 'no'); b.classList.add(ok ? 'yes' : 'no'); if (ok) { [...box.children].forEach(x => { x.disabled = true; }); done(); } });
-    return b;
-  }));
-}
 quiz($('dbl'), [
   ['6 more tickets', 'Twice the years feels like twice the work. But your first ticket leaves you with 63 years or fewer, and you already know how to finish from there.'],
   ['It depends on your luck', 'Luck can end a search early, but Q is never lucky. In the worst case the number is fixed.'],
@@ -161,28 +120,16 @@ function roll() {
 $('size').addEventListener('input', roll);
 
 /* When does it work? */
-const JOBS = [
+window.KIT.sorter($('sort'), ['Halve works', 'Leave it alone'], [
   ['Find "otah" in the index at the back of a cookbook.', 1, 'The index is in alphabetical order, so the middle entry tells you which way to go.', 'It would work. The index is in alphabetical order, so the middle entry tells you which way to go.'],
   ['Find the heaviest of 30 school bags in a row. You can lift one at a time.', 0, 'The middle bag tells you nothing about the bags on either side of it.', 'It would let you down. The middle bag tells you nothing about the bags on either side of it, so you cannot throw either half away.'],
   ['Find a cat photo in a class chat. You have no idea when it was sent.', 0, 'The chat is in order of time, but a time is not what you are looking for.', 'It would let you down. The chat is in order of time, but you do not know the time, so the middle message cannot point either way.'],
   ['Your slides have 40 saved versions. A chart broke in one of them, and has been broken ever since. Find the first broken one.', 1, 'If the middle version is broken, look earlier. If it is fine, look later.', 'It would work. If the middle version is broken, look earlier. If it is fine, look later.'],
   ['Find Zara in a list of names, in the order that people signed up.', 0, 'Sign-up order has nothing to do with names. Sort the list by name first, and then Halve works.', 'It would let you down. Sign-up order has nothing to do with names. Sort the list by name first, and then Halve works.'],
-  ['A seedling is photographed every day. Find the first day that it was taller than the ruler.', 1, 'It only grows, so one photo tells you about all the days before it or all the days after it.', 'It would work. A seedling only grows, so one photo tells you about all the days before it or all the days after it.']];
-let sorted = 0;
-$('sort').replaceChildren(...JOBS.map(([job, ok, yes, no]) => {
-  const d = el('div', null, 'item'), r = el('div', null, 'row'), why = el('p', '', 'reply'); why.setAttribute('aria-live', 'polite');
-  let first = true;
-  const bs = ['Halve works', 'Leave it alone'].map((t, i) => { const b = el('button', t, 'plain'); b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', () => { const good = (i === 0) === !!ok; bs.forEach(x => { x.setAttribute('aria-pressed', x === b); x.classList.remove('yes', 'no'); }); b.classList.add(good ? 'yes' : 'no'); tell(why, good ? yes : no, good ? 'yes' : 'no'); if (first) { first = false; if (++sorted === JOBS.length) $('sortend').hidden = false; } }); return b; });
-  r.append(...bs); d.append(el('p', job), r, why); return d;
-}));
+  ['A seedling is photographed every day. Find the first day that it was taller than the ruler.', 1, 'It only grows, so one photo tells you about all the days before it or all the days after it.', 'It would work. A seedling only grows, so one photo tells you about all the days before it or all the days after it.']], () => { $('sortend').hidden = false; });
 
 /* The tin */
-const tabs = [1, 2, 3, 4].map(i => $('t' + i));
-function tab(i) { tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; $('k' + (j + 1)).hidden = i !== j; }); }
-tabs.forEach((t, i) => { t.addEventListener('click', () => tab(i)); t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: 3 }[e.key]; if (d) { const j = (i + d) % 4; tab(j); tabs[j].focus(); } }); });
-function locks() { tabs.forEach((t, i) => t.classList.toggle('open', !!S.locks[i + 1])); const any = Object.keys(S.locks).length > 0; $('open').hidden = $('next').hidden = !any; }
-const unlock = i => { S.locks[i] = 1; save(); locks(); };
+const unlock = window.KIT.tin(S, save);
 
 /* Lock 1: 64 bulbs. The first dark bulb is the broken one. */
 let bl, bh, opened;
@@ -213,7 +160,7 @@ $('bulbagain').addEventListener('click', bulbs);
 
 /* Lock 2: three gaps, tested on every year and with no packet */
 const GAP = { cmp: ['<=', '<'], low: ['middle', 'low + 1', 'middle + 1'], high: ['high - 1', 'middle - 1', 'middle'] };
-const gap = id => { const s = el('select'); s.id = 'g-' + id; s.setAttribute('aria-label', { cmp: 'Comparison in the loop', low: 'New value of low', high: 'New value of high' }[id]); s.append(...['____'].concat(GAP[id]).map(v => { const o = el('option', v); o.value = v; return o; })); return s; };
+const gap = id => window.KIT.gap(id, { cmp: 'Comparison in the loop', low: 'New value of low', high: 'New value of high' }[id], GAP[id]);
 $('code').append('low = 1965\nhigh = 2027\nresult = None\nwhile low ', gap('cmp'), ' high and result is None:\n    middle = (low + high) // 2\n    seat = look(middle)\n    if seat == "tissue":\n        result = middle\n    elif seat == "cat":\n        low = ', gap('low'), '\n    else:\n        high = ', gap('high'), '\nprint(result)');
 function runFor(packet, c) {
   let l = LO, h = HI, n = 0, result = null; const t = [];
@@ -284,8 +231,7 @@ $('pull').addEventListener('click', () => {
   const r = runFor(y, { cmp: '<=', low: 'middle + 1', high: 'middle - 1' });
   $('pulled').textContent = `${r.t.map(t => t[2]).join(', ')}. Found in ${r.n} ${r.n === 1 ? 'ticket' : 'tickets'}.`;
 });
-$('reset').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch (e) { /* no storage */ } location.reload(); });
 
-start(); wall(); tab(0); locks(); bulbs(); folders();
+start(); bulbs(); folders();
 if (S.solved) { free = true; at = null; draw(); reveal(); tell($('say'), 'You have solved this one. Tap any year to visit it.'); over = true; draw(); }
 })();

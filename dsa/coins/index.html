@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>But It Always Works! Wrong DSA, Episode 8</title>
+<meta name="description" content="A playable comic episode about counterexamples and proof. On the day of Singapore's first own coins in November 1967, a shopkeeper has no 5-cent and 10-cent coins left. Readers find the amount of change that breaks the rule of the biggest coin first, then prove with six swaps why the rule works when all the coins are there. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="But It Always Works!">
+<meta property="og:description" content="Irfan has a rule for giving change, and it has never failed. Find the one amount that breaks it.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/coins/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-coins.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devi pours tiny coins onto the counter of an old shop in front of Irfan, who proudly holds up one big coin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=149">
+<link rel="stylesheet" href="../bottom-box/yard.css?v=149">
+<link rel="stylesheet" href="coins.css?v=149">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>But It Always Works!</h1>
+    <p>Irfan has a rule for giving change. It has been right for 40 customers in a row. Devi wants to find the one customer who breaks it.</p>
+    <p class="meta">Episode 8, the last of Season 1</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../">New here? Read Episode 1</a></div>
+  </div>
+  <div class="pic"><img src="../img/8-cover.jpg" width="1280" height="853" alt="Devi and Irfan stand on two sides of the counter in an old provision shop. Irfan proudly holds up one big coin. Devi pours a whole stream of tiny coins out of a tin in front of him. Between them, Kopi the cat bites into a coin. The shopkeeper watches from behind."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">20 November 1967. Singapore's first own coins come out today, and everybody wants some.</p>
+    <div class="art"><img src="../img/8-p1.jpg" width="980" height="980" alt="A long queue of customers in an old provision shop, each with one packet of tissue. Mr Lau, a thin old shopkeeper with a pencil behind his ear, holds up two empty hands. Irfan stands next to him behind the counter with one finger raised. Devi leans on the counter and looks at him.">
+    <ul class="says"><li style="--x:40%;--y:5%;--w:56%;--t:50%"><b>Mr Lau</b>Everybody wants change today!</li><li style="--x:4%;--y:26%;--w:52%;--t:72%"><b>Irfan</b>Easy. Biggest coin first.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">The 5-cent and the 10-cent coins are gone. Only 50, 20 and 1 are left for small change.</p>
+    <div class="art"><img src="../img/8-p2.jpg" width="980" height="980" loading="lazy" alt="A wooden cash drawer with six bowls stands open on the counter. Four bowls hold coins, and two hold only a packet of tissue. Mr Lau points at them, shocked. Devi bends over the drawer, and Irfan scratches his head.">
+    <ul class="says"><li style="--x:14%;--y:5%;--w:64%;--t:55%"><b>Mr Lau</b>Somebody has choped my small coins!</li><li style="--x:46%;--y:26%;--w:50%;--t:65%"><b>Devi</b>No fives, and no tens.</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Irfan gives change with his rule: take the biggest coin that still fits, and do it again.</p>
+    <div class="art flat"><img src="../img/8-w.jpg" width="1280" height="853" loading="lazy" alt="A very long queue goes out of the door of the shop. Irfan stands behind the counter with his arms folded, very proud, and gives a customer her change. Devi sits on a sack of rice and counts the customers on her fingers. Kopi the cat lies on the counter.">
+    <ul class="says"><li style="--x:56%;--y:4%;--w:34%;--t:80%"><b>Irfan</b>40 out of 40!</li><li style="--x:63%;--y:21%;--w:36%;--t:62%"><b>Devi</b>And number 41?</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="shop"><div class="wrap">
+  <h2>Break the rule</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Irfan says that his rule always uses the fewest coins. Is there an amount of change where it does not?</p>
+    <p><b class="h">Your job</b>Choose an amount from 1 to 99 cents, and test the rule. Q checks whether fewer coins would be enough.</p>
+    <p><b class="h">The rules</b>There are plenty of coins of 50, 20 and 1 cent, and no others. Each test costs one ticket.</p>
+  </div>
+  <div class="box" id="game">
+    <div class="trip under">
+      <div>
+        <p class="ask"><label for="amount">Amount of change</label> <b id="amt"></b></p>
+        <div class="slide"><button class="plain" id="less" aria-label="One cent less">−</button><input type="range" id="amount" min="1" max="99" value="30"><button class="plain" id="plus" aria-label="One cent more">+</button></div>
+        <div class="row"><button class="go" id="test">Test the rule</button></div>
+        <div class="his" id="his"></div>
+        <div id="beat" hidden><p><strong>Your way.</strong> Tap a coin to add it. Tap it again below to take it back.</p>
+          <div class="coins give" id="give"></div><div class="coins mine" id="mine"></div><p class="left" id="minesay"></p>
+          <div class="row"><button class="go" id="pay">Pay with these coins</button></div></div>
+      </div>
+      <div><p class="say" id="say" aria-live="polite"></p>
+        <div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Mr Lau</button></div>
+        <p class="left" id="left"></p><ul class="stubs few" id="stubs" aria-label="Your tickets, with the amounts that you tested"></ul>
+        <div class="fact" id="fact1"></div></div>
+    </div>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Teachers: show the rest without playing</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Kopi has found the missing coins. He was sitting on them.</p>
+    <div class="art"><img src="../img/8-p3.jpg" width="980" height="980" loading="lazy" alt="Kopi sits on top of a big glass jar full of small coins. Mr Lau throws his arms up with joy, Devi laughs and points at the cat, and Irfan hugs his red binder.">
+    <ul class="says"><li style="--x:20%;--y:5%;--w:56%;--t:30%"><b>Mr Lau</b>My small coins are back!</li><li style="--x:4%;--y:24%;--w:54%;--t:22%"><b>Irfan</b>So my rule is right again.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Now there are coins of $1, 50, 20, 10, 5 and 1 cent. You cannot test them all, because there is always a bigger amount.</p>
+    <div class="art"><img src="../img/8-p4.jpg" width="980" height="980" loading="lazy" alt="Mr Lau tips a big sack of coins onto the counter, and coins of all sizes roll everywhere. Irfan steps back. Devi rolls up her sleeves, and Kopi runs after a coin.">
+    <ul class="says"><li style="--x:34%;--y:5%;--w:62%;--t:78%"><b>Devi</b>Right for every amount? Prove it.</li><li style="--x:4%;--y:24%;--w:58%;--t:18%"><b>Irfan</b>I cannot test every amount!</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="swaps"><div class="wrap">
+  <h2>The swap shop</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>All six kinds of coin are back. Why does "biggest coin first" now give the fewest coins for every amount?</p>
+    <p><b class="h">Your job</b>Pick up some coins that Mr Lau can swap for fewer coins of the same value. Find all six kinds of swap.</p>
+    <p><b class="h">The rules</b>Finish at least one heap, until nothing is left to swap. Each swap costs one ticket.</p>
+  </div>
+  <div class="box" id="game2">
+    <div class="coins heap" id="heap"></div>
+    <div class="row under"><button class="go" id="swap">Swap these coins</button><span class="left" id="hand"></span></div>
+    <div class="trip under">
+      <div><p class="say" id="say2" aria-live="polite"></p>
+        <div class="row"><button class="plain" id="more">Tip out another heap</button><button class="plain" id="hint2">Ask Devi</button><button class="plain" id="again2">Start again</button></div>
+        <p class="left" id="left2"></p></div>
+      <div class="fact" id="fact2"></div>
+    </div>
+    <ul class="kinds" id="list" aria-label="The kinds of swap that you have found"></ul>
+  </div>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Six swaps, and no more tests. The queue moves again.</p>
+    <div class="art"><img src="../img/8-h.jpg" width="980" height="980" loading="lazy" alt="Devi and Irfan show one small, neat pile of coins on the counter and smile at each other. Mr Lau writes in his notebook. Behind them, the happy queue moves on.">
+    <ul class="says"><li style="--x:30%;--y:5%;--w:66%;--t:28%"><b>Irfan</b>It always works. Now I know why.</li><li style="--x:4%;--y:25%;--w:48%;--t:60%"><b>Devi</b>And when it does not.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">At the bottom of the jar lies a coin that Mr Lau has never seen before.</p>
+    <div class="art"><img src="../img/8-c.jpg" width="980" height="980" loading="lazy" alt="Devi holds a shiny coin close to her eye. On the coin there is a picture of a chubby cat. Irfan looks at it through a magnifying glass, and Kopi sits next to it in exactly the same pose.">
+    <ul class="says"><li style="--x:44%;--y:6%;--w:50%;--t:55%"><b>Devi</b>That is Kopi!</li><li style="--x:4%;--y:25%;--w:62%;--t:45%"><b>Irfan</b>And it was made in 2067.</li></ul></div>
+  </article>
+  <p class="wide free">To break a rule, one example is enough. To prove a rule, no number of examples is enough. You need a reason that is true for every case, and the six swaps are that reason.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>Why did the rule break without the small coins?</h2>
+  <p>Look at the same three coins on both days.</p>
+  <div class="box"><div class="both">
+    <div><p><strong>With a 10-cent coin</strong>, three 20s can be swapped for fewer coins.</p><div class="swapped" id="with"></div></div>
+    <div><p><strong>Without a 10-cent coin</strong>, the same swap makes everything worse.</p><div class="swapped" id="without"></div></div></div>
+  <p>Irfan's rule was not wrong, and it was not right. It was right for one drawer and wrong for the other.</p>
+  <p><strong>The question to ask yourself:</strong> can I find one case that breaks it? If not, what is the reason?</p></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g stroke="#17181c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="88" cy="58" r="46" fill="#fff"/><circle cx="88" cy="58" r="28" fill="#f2c230"/><path fill="none" d="m88 30-7 16 13 9-9 14 5 17"/><path stroke-width="17" d="m124 92 34 28"/><path stroke="#cf2233" stroke-width="8" d="m128 96 28 22"/></g></svg><b>Prove It</b>Power 8 of 8</div>
+  <div><h2>Your eighth power</h2>
+  <p>When somebody says "always", try to break it. Look for one case where it goes wrong, and begin with the strange ones. If you cannot find any, look for the reason.</p>
+  <p>A case that breaks a rule is called a <strong>counterexample</strong>. A rule that takes the best-looking choice at every step, like Irfan's, is called a <strong>greedy algorithm</strong>. Greedy algorithms are short and fast, and many of them are wrong.</p></div>
+</div></section>
+
+<section class="band teal" id="middle"><div class="wrap">
+  <h2>Right ten times in a row</h2>
+  <p>Q has a rule too. Take any number, multiply it by the next number, and add 41. Q says that the answer is always a prime number, which only 1 and the number itself can divide.</p>
+  <p>Q has tested the numbers from 0 to 9. All ten answers are prime. What do you know now?</p>
+  <div class="box"><div class="opts" id="mid"></div><p class="reply" aria-live="polite"></p>
+  <div id="grow" hidden><p><label for="n"><strong>Now move the slider.</strong> Which is the first number that breaks the rule?</label></p>
+    <input type="range" id="n" min="0" max="60" value="9"><p class="sum" id="sum"></p><p class="say" id="primesay" aria-live="polite"></p></div></div>
+</div></section>
+
+<section class="band mango" id="when"><div class="wrap">
+  <h2>Which power?</h2>
+  <p>You have all eight powers now. Which of these need Prove It?</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>Listen for the words "always", "every" and "never".</strong> They are easy to say and hard to prove. One example is enough to break them.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>One is enough</h3>
+    <p>Here are five rules. For each one, choose the example that breaks it. One of the five rules is true, so nothing breaks it.</p>
+    <div class="asks" id="claims"></div>
+    <div class="row"><button class="go" id="claimgo">Check all five</button></div>
+    <p class="say" aria-live="polite" id="claimsay"></p>
+    <div id="claim2" hidden><p><strong>Two odd numbers always add up to an even number. How can you be sure?</strong></p><div class="opts" id="odd"></div><p class="reply" aria-live="polite"></p></div></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>The rule breaker</h3>
+    <p>This program looks for the first amount that breaks Irfan's rule. Mr Lau has already written <code>fewest(amount, coins)</code>. It tries everything, so it is slow, but it always gives the smallest number of coins. If nothing up to 199 breaks the rule, the program returns <code>None</code>. Fill in the three gaps.</p>
+    <pre id="code"></pre>
+    <div class="row"><button class="go" id="run">Run it on five drawers</button></div>
+    <p class="say" aria-live="polite" id="runsay">The five drawers have different coins. The last one has old British coins, counted in pence.</p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>Double, double, double</h3>
+    <p>In another country, every coin is worth twice as much as the one before: 1, 2, 4, 8, 16, and so on without end. There, "biggest coin first" always gives the fewest coins.</p>
+    <p>Which of these proves it?</p>
+    <div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>One badminton court</h3>
+    <p>Many people want the only court, and each game has a start and an end. You want to fit in as many games as you can. One game may start when another one ends.</p>
+    <p>Here are three rules and three days. Take a game by the rule, cross out the games that clash with it, and go on. Which day breaks which rule?</p>
+    <div class="days" id="days"></div>
+    <div class="asks" id="rules"></div>
+    <div class="row"><button class="go" id="rulego">Check all three</button></div>
+    <p class="say" aria-live="polite" id="rulesay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The tin opens.</p>
+    <div class="art"><img src="../img/8-i.jpg" width="980" height="980" loading="lazy" alt="An open round biscuit tin full of thread and buttons. In the middle lie some large, shiny, empty coins and a small stamp. Devi picks up a coin, Irfan reaches for the stamp, and Kopi looks into the tin.">
+    <ul class="says"><li style="--x:44%;--y:6%;--w:54%;--t:55%"><b>Devi</b>There is nothing on them.</li><li style="--x:4%;--y:26%;--w:62%;--t:62%"><b>Irfan</b>Then we can make our own!</li></ul></div>
+  </article>
+  <div class="panel"><p class="cap">You got the coin stamp.</p><div class="in"><p>Design the coins for a new country. The 1-cent coin is already there. Choose three more, and Q tests "biggest coin first" on every amount from 1 to 200.</p>
+    <div class="coins design" id="design"></div>
+    <div class="strip" id="strip" role="img"></div>
+    <p class="say" id="designsay" aria-live="polite"></p>
+    <p><strong>Can you find three coins that never break the rule?</strong> Can you find three that break it for more than 100 amounts?</p></div></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">31 December 2027. The last night of the year, back at Mdm Oh's centre.</p>
+    <div class="art flat"><img src="../img/8-n.jpg" width="1280" height="853" loading="lazy" alt="The waiting room of a small tuition centre at night, with fireworks far away in the window. A stranger with grey hair and a long brown coat, seen from behind, puts a packet of tissue on a red stool with a green cushion. Under one arm is a very old, worn red binder. Devi and Irfan stand in the doorway and stare. Kopi rubs his head against the leg of the stranger.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:42%;--t:34%"><b>Devi</b>Why did you chope it all?</li><li style="--x:49%;--y:4%;--w:46%;--t:35%"><b>Stranger</b>I was only keeping a seat.</li></ul></div>
+  </article>
+  <div class="ad"><p>This fell out of the red binder.</p><b>Things to chope</b><ol><li><s>The cats</s></li><li><s>The container ship</s></li><li><s>The parade</s></li><li><s>The letters</s></li><li><s>The hippo</s></li><li><s>The Merlion</s></li><li><s>The first MRT train</s></li><li><s>All the tissue in the shop</s></li><li>One seat at Mdm Oh's, 2027</li></ol></div>
+  <div class="soon"><h2>The end of Season 1</h2><p>You have met all eight powers. In Season 2, "Now Serving", Devi and Irfan use the same eight again, and this time they write the code. It is not ready yet.</p></div>
+  <div class="box wide"><h2>Your eight powers</h2><p>Each power is a question. A power is yellow when you have solved its episode in this browser.</p>
+    <ul class="eight" id="eight"></ul></div>
+  <div class="box wide"><h2>Make your own episode</h2><p>Fold a sheet of paper in four. You need one problem, one wrong idea and one power.</p>
+    <ol class="fold"><li><b>The problem</b>Something real that takes too long, at home or in school.</li><li><b>The wrong idea</b>What does Irfan try first? Why does it look right?</li><li><b>The case that breaks it</b>Draw the moment when it goes wrong.</li><li><b>The power</b>Which question from the list helps Devi?</li></ol>
+    <p>Give it to a friend. If your friend can find the wrong idea before the last picture, it is a good episode.</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">Mr Lau, his shop and the tissue are invented. The first coins and the facts are real. Your progress stays in this browser. <a href="../">Episode 1</a> <a href="../bottom-box/">Episode 2</a> <a href="../taller/">Episode 3</a> <a href="../holes/">Episode 4</a> <a href="../hippo/">Episode 5</a> <a href="../merlion/">Episode 6</a> <a href="../first-train/">Episode 7</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=149"></script>
+<script src="episode.js?v=149"></script>
+</body>
+</html>

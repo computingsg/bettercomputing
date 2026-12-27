@@ -34,6 +34,7 @@ SHARE = {
     'dsa/holes': ("You've Got Mail. Somewhere.", 'Ten thousand letters are in one heap. Find a rule that tells you which hole to look in, and serve the queue.', 'Devi bursts out of a hill of letters and holds one up, while a ginger cat sleeps in a pigeonhole'),
     'dsa/merlion': ("There's Another Me in This Box!", 'The Merlion is too tall to go under the bridge. Write a card of three lines that moves any stack of boxes.', 'Devi opens a box and finds a smaller Devi, who opens a smaller box'),
     'dsa/first-train': ("Haven't We Done This Already?", 'Somebody has choped the first MRT train. Find the best walk through six cars without trying all 239.', 'Five small Devis queue in a train to ask a tired Devi the same question, and Irfan offers her a pad of notes'),
+    'dsa/coins': ('But It Always Works!', 'Irfan has a rule for giving change, and it has never failed. Find the one amount that breaks it.', 'Devi pours tiny coins onto the counter of an old shop in front of Irfan, who proudly holds up one big coin'),
     'dsa/hippo': ('Have You Seen This Hippo?', 'In 1974 a hippo escaped from the zoo. Search the forest and find the shortest way to bring him home.', 'Devi holds up a drawing of a hippo, and the hippo stands right behind her'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
 }
@@ -63,7 +64,7 @@ PYTHON = {
 def guard(key):
     up = '' if key in ('home', 'pd', 'students') else '../' * (key.count('/') + 1)
     rules = dict(POLICY)
-    if key not in ('home', 'tasks', 'dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'pd', 'pd-old', 'students'):
+    if key not in ('home', 'tasks', 'dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'pd', 'pd-old', 'students'):
         for k, v in PYTHON.items():
             rules[k] = rules.get(k, '') + v
     policy = '; '.join(f'{k} {v}' for k, v in rules.items())
@@ -76,7 +77,7 @@ def guard(key):
 
 def share(key):
     title, line, alt = SHARE[key]
-    icon = 'home' if key in ('tasks', 'python', 'pd', 'dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train') else key  # these have no icons of their own
+    icon = 'home' if key in ('tasks', 'python', 'pd', 'dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins') else key  # these have no icons of their own
     art = 'home' if key == 'python' else key.replace('/', '-')
     up = '' if key in ('home', 'pd') else '../' * (key.count('/') + 1)
     url = SITE + {'home': '', 'pd': 'pd.html'}.get(key, key + '/')
@@ -168,7 +169,7 @@ if __name__ == '__main__':
         (ROOT / k / 'index.html').write_text(course(k, V))
     for k in ('g0', 'g3', 'tasks', 'python'):
         stamp(ROOT / k / 'index.html', V, k)
-    for k in ('dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train'):  # the episodes of Wrong DSA, the comic
+    for k in ('dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins'):  # the episodes of Wrong DSA, the comic
         stamp(ROOT / k / 'index.html', V, k, bars=False)
     stamp(ROOT / 'index.html', V)
     stamp(ROOT / 'pd.html', V, 'pd', bars=False)  # it sits beside the front page, so its level bar has the front page's links

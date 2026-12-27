@@ -1,0 +1,50 @@
+/* Wrong DSA: Extra Tickets, the optional practice page. Loaded after the shared styles in episode.css */
+.cover.own h1{font-size:clamp(46px,6vw,84px)}
+.parts{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.parts li{position:relative;border:4px solid #17181c;border-radius:8px;overflow:hidden;background:light-dark(#fff,#1f2026);color:var(--ink);padding-bottom:14px}
+.parts img{aspect-ratio:3/2;object-fit:cover;border-bottom:4px solid #17181c}
+.parts a{display:block;padding:12px 14px 0;font:400 25px/1.1 var(--disp);color:inherit;text-decoration:none}.parts a::after{content:"";position:absolute;inset:0}.parts li:hover a{text-decoration:underline}
+.parts p{margin:6px 14px 0;font-size:16px;line-height:1.4}.parts .need{font-weight:700}
+/* The warm-ups */
+.drill h3{margin-top:22px}.drill .what{font-weight:600;font-size:18px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none}
+.tiles li,.tiles b{display:grid;place-items:center;min-width:46px;min-height:46px;padding:4px 10px;border:2.5px solid #17181c;border-radius:8px;background:#fff;color:#17181c;font-weight:700}
+.tiles .take{background:#d5dbe6}.tiles .mono{font:700 24px/1 "JetBrains Mono",ui-monospace,monospace}
+.line{display:flex;flex-wrap:wrap;gap:8px 4px;align-items:center;margin:14px 0}
+.line b{display:grid;place-items:center;min-width:46px;min-height:52px;padding:4px 8px;border:2.5px solid #17181c;border-radius:8px;background:#fff;color:#17181c}
+.line .here{min-width:44px;min-height:52px;padding:0;border:2.5px dashed var(--line);border-radius:8px;background:var(--mango);color:#17181c;font-weight:800}
+.line .here:hover{background:#ffd66e}.hand{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-weight:700}.hand b{display:grid;place-items:center;min-width:58px;min-height:62px;border:3px solid #17181c;border-radius:8px;background:var(--red);color:#fff;font-size:22px}
+.answer{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:14px 0}.answer label{display:grid;gap:4px;font-weight:700}
+.short{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.short button{min-width:72px;min-height:56px;font:700 24px/1 "JetBrains Mono",ui-monospace,monospace}
+.drill .enough{font-weight:700}
+/* The mixed bag */
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.pick button{display:grid;gap:3px;text-align:left;padding:11px 16px;border:2.5px solid #17181c;border-radius:12px;background:#fff;color:#17181c}
+.pick button:hover:not(:disabled){background:#ffeab8}.pick b{font:400 21px/1.15 var(--disp)}.pick span{font-size:15.5px;font-weight:600;line-height:1.35}
+.pick button.yes,.pick button.no{color:#fff;border-color:transparent}.pick .no:hover:not(:disabled){background:#94121f}
+.bagjob{border-top:3px dashed var(--line);margin-top:20px;padding-top:4px}.bagjob .story{font-size:19px;font-weight:600}.bagjob h4{font:400 23px/1.2 var(--disp);margin:26px 0 0}
+.modes .plain[aria-pressed=true]{background:light-dark(#17181c,#f4f1ea);color:light-dark(#fff,#17181c)}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.twins button{position:relative;text-align:left;min-height:84px;padding:12px 16px;border:3px solid #17181c;border-radius:10px;background:#fff;color:#17181c;font-weight:600}
+.twins button[aria-pressed=true]{background:var(--mango)}.twins button:disabled{cursor:default;background:#dcefe3;border-color:#0b6b3a}.twins small{display:block;margin-top:4px;font-size:15px;font-weight:800;color:#0b6b3a}
+/* The real job */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}.steps>li{counter-increment:s;border-top:3px solid var(--line);padding:20px 0 24px}.steps>li:first-child{border-top:0}
+.steps h3::before{content:counter(s) ". ";color:light-dark(var(--red),var(--mango))}
+textarea{width:100%;min-height:92px;padding:10px 14px;font:inherit;color:var(--ink);background:var(--paper);border:2.5px solid var(--line);border-radius:10px;resize:vertical}
+input[type=text]{width:100%;min-height:46px;padding:6px 12px;font:inherit;color:var(--ink);background:var(--paper);border:2.5px solid var(--line);border-radius:10px}
+.steps label,.five label.plan{display:block;font-weight:700;margin:14px 0 6px}.steps select{min-height:46px;max-width:100%;padding:4px 8px;border:2.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:700}
+.three{display:flex;flex-wrap:wrap;gap:12px}.three input{width:92px}.three label{margin:0}
+.labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:14px 0}.labels label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;margin:0;overflow-wrap:anywhere}
+.holes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}.holes div{border:3px solid #17181c;border-radius:8px;background:#f3d9ae;color:#17181c;padding:8px 10px;overflow-wrap:anywhere}.holes b{display:block;font:400 20px/1.2 var(--disp)}.holes p{margin:4px 0 0;font-size:15.5px;line-height:1.35}
+.ticks{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}.ticks label,.accepted{display:grid!important;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;margin:0!important;font-weight:600!important}.ticks input,.accepted input{width:24px;height:24px;margin:1px 0 0;accent-color:#0b6b3a}
+/* The contest jobs */
+.match{list-style:none;margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.match li,.five>li{border:3px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--paper)}
+.match h4,.five h4{margin:0;font:400 23px/1.2 var(--disp)}.match p,.five p{margin:8px 0 0}.match .from{font-weight:700;font-size:15.5px}
+.match .accepted{margin-top:12px!important}.five{list-style:none;margin:18px 0;padding:0;display:grid;gap:16px}.five details{margin-top:12px}.five summary{font-weight:700;cursor:pointer;min-height:32px}.five .row{margin-top:12px}
+.signs{width:100%;border-collapse:collapse;margin-top:14px}.signs th,.signs td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:2px solid currentColor}
+a{color:light-dark(#17489e,#a9c8ff)}.teal a:not(.go),.red a:not(.go){color:#fff}.mango a:not(.go){color:#17181c}
+.red .box a:not(.go),.teal .box a:not(.go),.mango .box a:not(.go){color:light-dark(#17489e,#a9c8ff)}.red .box .note,.teal .box .note,.mango .box .note{color:var(--mute)}
+@media(max-width:1000px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.match,.labels,.twins{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pick{grid-template-columns:minmax(0,1fr)}.parts{gap:10px}.parts a{font-size:21px;padding:10px 10px 0}.parts p{margin:6px 10px 0;font-size:15px}.signs,.signs tbody,.signs tr,.signs td{display:block}.signs thead{display:none}.signs td{border:0;padding:4px 0}.signs tr{border-bottom:2px solid currentColor;padding:10px 0;display:block}.signs td:first-child{font-weight:800}}

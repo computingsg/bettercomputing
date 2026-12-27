@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extra Tickets: practice for Wrong DSA</title>
+<meta name="description" content="Optional practice for Wrong DSA. Short warm-ups with new numbers each time, mixed jobs that do not say which power to use, one real job to do at school or at home, and contest problems with a judge.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Extra Tickets">
+<meta property="og:description" content="Short questions, mixed jobs, one real mess to fix and contest problems. Use one, use ten, or leave them all.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/extra/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-extra.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devi is wrapped in a long ribbon of tickets that flies out of a red ticket machine">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=151">
+<link rel="stylesheet" href="extra.css?v=151">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Extra Tickets</h1>
+    <p>Q has printed too many. Use one, use ten, or leave them all here.</p>
+    <p>This page is for you if you want more practice with the powers from the comic. You can finish every episode without it. There are no scores, no timers and nothing to unlock.</p>
+    <div class="row"><a class="go" href="#parts">Choose a ticket</a><a class="go white" href="../#episodes">All eight episodes</a></div>
+  </div>
+  <div class="pic"><img src="../img/k.jpg" width="1280" height="853" alt="Devi is wrapped in a long ribbon of paper tickets that flies out of Q, the red ticket machine. Mdm Oh drinks her coffee behind the counter and does not look up."></div>
+</div></header>
+
+<main>
+<section class="band" id="parts"><div class="wrap">
+  <h2>What do you feel like doing?</h2>
+  <ul class="parts">
+    <li><img src="../img/x-1.jpg" width="560" height="373" alt=""><a href="#warm">Warm-ups</a><p>Short questions about one power, with new numbers each time.</p><p class="need">After Episode 1, 2, 3 or 4</p></li>
+    <li><img src="../img/x-2.jpg" width="560" height="373" alt=""><a href="#bag">Mixed bag</a><p>Short jobs. Nobody tells you which power to use.</p><p class="need">After Episodes 1 to 4</p></li>
+    <li><img src="../img/x-3.jpg" width="560" height="373" alt=""><a href="#real">A real job</a><p>Fix a real mess, and measure how much better it is.</p><p class="need">After Episodes 1 to 4</p></li>
+    <li><img src="../img/x-4.jpg" width="560" height="373" alt=""><a href="#contest">Contest jobs</a><p>Write a program, and let a judge test it.</p><p class="need">You need Python or C++</p></li>
+  </ul>
+</div></section>
+
+<section class="band mango" id="warm"><div class="wrap">
+  <h2>Warm-ups</h2>
+  <p>Choose the power that you want to practise. If you get stuck, "Show me" gives the answer and the reason.</p>
+  <div class="box drill">
+    <div class="locks" role="tablist" aria-label="Choose a power">
+      <button role="tab" id="w1" aria-controls="drill">Halve<small>Episode 1</small></button><button role="tab" id="w2" aria-controls="drill">Stack Up<small>Episode 2</small></button><button role="tab" id="w3" aria-controls="drill">Line Up<small>Episode 3</small></button><button role="tab" id="w4" aria-controls="drill">Pigeonhole<small>Episode 4</small></button>
+    </div>
+    <div id="drill" role="tabpanel" aria-labelledby="w1">
+      <h3 id="dtitle"></h3>
+      <p class="note" id="since" hidden></p>
+      <p class="what" id="what"></p>
+      <div id="dbox"></div>
+      <p class="reply" id="dsay" aria-live="polite"></p>
+      <div class="row"><button class="go" id="again">Another one</button><button class="plain" id="showme">Show me</button><a id="back" href="../">Read the episode again</a></div>
+      <p class="enough" id="enough" hidden>Three right in a row. You have this one. Try another power, or go to the <a href="#bag">mixed bag</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band teal" id="bag"><div class="wrap">
+  <h2>Mixed bag</h2>
+  <p>In an episode, you already know which power is coming. Outside the comic, nobody tells you. Each job here has three parts: choose a power, say why another one goes wrong, and deal with a surprise.</p>
+  <div class="box">
+    <div class="row modes" role="group" aria-label="Which episodes have you done?"><button class="plain" id="m4" aria-pressed="true">I have done Episodes 1 to 4</button><button class="plain" id="m8" aria-pressed="false">I have done all eight</button></div>
+    <div id="job"></div>
+  </div>
+  <div class="box">
+    <h2>Find the twins</h2>
+    <p>These eight jobs look different, but they are four pairs. Two jobs are twins if the same idea solves both. Tap two that belong together.</p>
+    <div class="twins" id="twins"></div>
+    <p class="reply" id="twinsay" aria-live="polite"></p>
+    <p id="twinend" hidden>The things in a story change. What helps you is the question underneath: <strong>what do I know after one step?</strong></p>
+  </div>
+</div></section>
+
+<section class="band" id="real"><div class="wrap">
+  <h2>A real job: the lost property box</h2>
+  <p>Every school has one, and nobody can find anything in it. Find a rule that makes it easy, and show with numbers that your rule works. If you cannot use the box at school, use a messy drawer, a bookshelf or your school bag.</p>
+  <p class="note">Everything that you type stays in this browser. Do not write anybody's name.</p>
+  <div class="box"><ol class="steps">
+    <li><h3>Look inside</h3>
+      <label for="things">Write down at least 12 things, one on each line.</label><textarea id="things" rows="8"></textarea>
+      <div class="row"><button class="plain" id="example">Try it with our box first</button></div><p id="thingsay" class="note"></p></li>
+    <li><h3>Measure the mess</h3>
+      <p>Ask a friend to name one thing. Count how many things you touch until you have it. Do this three times, with three different things.</p>
+      <div class="three"><label>First <input type="number" min="1" id="b1"></label><label>Second <input type="number" min="1" id="b2"></label><label>Third <input type="number" min="1" id="b3"></label></div></li>
+    <li><h3>Make a rule</h3>
+      <p>What does the owner still know about the thing? The rule may only use that.</p>
+      <label for="rule">My rule</label><input type="text" id="rule" placeholder="For example: what is it used for?">
+      <p>Now use your rule. Write the name of a hole beside each thing.</p>
+      <div class="labels" id="labels"></div>
+      <div class="holes" id="holes"></div>
+      <p class="say" id="holesay" aria-live="polite"></p></li>
+    <li><h3>Measure again</h3>
+      <p>Sort the real things by your rule. Ask somebody who has not seen your rule to find three things. Count what they touch.</p>
+      <div class="three"><label>First <input type="number" min="1" id="a1"></label><label>Second <input type="number" min="1" id="a2"></label><label>Third <input type="number" min="1" id="a3"></label></div>
+      <p id="better"></p></li>
+    <li><h3>A surprise</h3>
+      <p>Next month, 30 more things arrive. Then somebody comes in who remembers only the colour.</p>
+      <label for="change">What stops working, and what will you change?</label><textarea id="change"></textarea></li>
+    <li><h3>Explain it to the school</h3>
+      <label for="used">The power that I used</label><select id="used"></select>
+      <label for="why">I chose it because</label><textarea id="why"></textarea>
+      <label for="notused">A power that I did not use</label><select id="notused"></select>
+      <label for="whynot">It would be worse here because</label><textarea id="whynot"></textarea></li>
+    <li><h3>Check your work</h3>
+      <p>Tick what is true. Then ask a friend or a teacher if they agree.</p>
+      <ul class="ticks">
+        <li><label><input type="checkbox" data-ok="c1"><span>I used at least 12 real things.</span></label></li>
+        <li><label><input type="checkbox" data-ok="c2"><span>I counted in the same way before and after.</span></label></li>
+        <li><label><input type="checkbox" data-ok="c3"><span>Somebody else found a thing with my rule, and I did not help.</span></label></li>
+        <li><label><input type="checkbox" data-ok="c4"><span>I can say why another power would be worse for this job.</span></label></li>
+        <li><label><input type="checkbox" data-ok="c5"><span>I know what goes wrong when the box gets bigger, or when an owner forgets something.</span></label></li>
+      </ul>
+      <div class="row"><button class="go" id="copy">Copy my report</button><span id="copied" aria-live="polite"></span></div></li>
+  </ol></div>
+</div></section>
+
+<section class="band red" id="contest"><div class="wrap">
+  <h2>Contest jobs</h2>
+  <p>These problems come from CSES, a free practice site. You write a complete program and send it in, and a judge runs it on tests that you cannot see. They are harder than the comic, so take them slowly. Nobody is waiting.</p>
+  <div class="box">
+    <h2>Before the first one</h2>
+    <p>Reading CSES needs no account, but sending in a program does. It asks for a username and a password, and your email address is optional. Do not use your real name or a password that you use somewhere else. Ask a parent or a teacher first.</p>
+    <p>The judge gives your program the input as plain text. If the input is this:</p>
+    <pre>5
+2 3 2 2 3</pre>
+    <p>then these two lines read it:</p>
+    <pre>n = int(input())
+numbers = list(map(int, input().split()))</pre>
+    <p>The first line reads 5, which is how many numbers there are. The second line reads the rest, cuts it at the spaces, and turns each piece into a number.</p>
+    <ul>
+      <li>Print the answer and nothing else. "The answer is 2" is wrong, and "2" is right.</li>
+      <li>For Python, try the choice called PyPy3 first. It is often faster when a program has long loops.</li>
+      <li>Most people do not pass the first time. "Wrong answer" means that there is a case you have not thought of. You know how to look for it: that is Prove It.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h2>Step 1: problems that you half know</h2>
+    <p>You have already solved a puzzle like each of these. Now turn the idea into a program.</p>
+    <ol class="match">
+    <li><p class="from">You have done: <a href="../">three folders, Episode 1, Lock 4</a></p><h4><a href="https://cses.fi/problemset/task/1085" rel="noopener" target="_blank">Array Division</a></h4>
+      <p><strong>The same:</strong> Set a limit, fill the folders in order, and halve the limits that are left.</p><p><strong>New:</strong> There can be 200,000 numbers. Where should the smallest limit start? It can never be less than the biggest number.</p>
+      <label class="accepted"><input type="checkbox" data-ok="m1"><span>The judge accepted my program.</span></label></li>
+    <li><p class="from">You have done: <a href="../bottom-box/">partial sea view, Episode 2, Lock 4</a></p><h4><a href="https://cses.fi/problemset/task/1645" rel="noopener" target="_blank">Nearest Smaller Values</a></h4>
+      <p><strong>The same:</strong> Keep only the ones that can still matter, in a stack.</p><p><strong>New:</strong> Now you look for a smaller value and not for a taller block. Print its position, or 0 if there is none.</p>
+      <label class="accepted"><input type="checkbox" data-ok="m2"><span>The judge accepted my program.</span></label></li>
+    <li><p class="from">You have done: <a href="../taller/">the parade, Episode 3</a></p><h4><a href="https://cses.fi/problemset/task/1621" rel="noopener" target="_blank">Distinct Numbers</a></h4>
+      <p><strong>The same:</strong> After sorting, equal numbers stand next to each other.</p><p><strong>New:</strong> Pigeonhole works here too. Which program is shorter to write?</p>
+      <label class="accepted"><input type="checkbox" data-ok="m3"><span>The judge accepted my program.</span></label></li>
+    <li><p class="from">You have done: <a href="../holes/">one look at each parcel, Episode 4, Lock 4</a></p><h4><a href="https://cses.fi/problemset/task/1640" rel="noopener" target="_blank">Sum of Two Values</a></h4>
+      <p><strong>The same:</strong> For each number, ask the wall if the missing part has already passed.</p><p><strong>New:</strong> Print the two positions, so the wall must remember where each number was.</p>
+      <label class="accepted"><input type="checkbox" data-ok="m4"><span>The judge accepted my program.</span></label></li>
+    <li><p class="from">You have done: <a href="../hippo/">the hippo, Episode 5</a></p><h4><a href="https://cses.fi/problemset/task/1667" rel="noopener" target="_blank">Message Route</a></h4>
+      <p><strong>The same:</strong> Search ring by ring from the start.</p><p><strong>New:</strong> Print the route and not only its length. For each place, remember which place you came from.</p>
+      <label class="accepted"><input type="checkbox" data-ok="m5"><span>The judge accepted my program.</span></label></li>
+    <li><p class="from">You have done: <a href="../merlion/">the Merlion, Episode 6</a></p><h4><a href="https://cses.fi/problemset/task/2165" rel="noopener" target="_blank">Tower of Hanoi</a></h4>
+      <p><strong>The same:</strong> Your card of three lines already solves it.</p><p><strong>New:</strong> Print the number of moves before you print the moves.</p>
+      <label class="accepted"><input type="checkbox" data-ok="m6"><span>The judge accepted my program.</span></label></li>
+    <li><p class="from">You have done: <a href="../first-train/">ways to the platform, Episode 7, Lock 1</a></p><h4><a href="https://cses.fi/problemset/task/1638" rel="noopener" target="_blank">Grid Paths I</a></h4>
+      <p><strong>The same:</strong> Each square adds the number above it and the number on its left.</p><p><strong>New:</strong> The answers become huge, so the problem asks for the remainder after dividing by 1,000,000,007.</p>
+      <label class="accepted"><input type="checkbox" data-ok="m7"><span>The judge accepted my program.</span></label></li>
+    <li><p class="from">You have done: <a href="../coins/">one badminton court, Episode 8, Lock 4</a></p><h4><a href="https://cses.fi/problemset/task/1629" rel="noopener" target="_blank">Movie Festival</a></h4>
+      <p><strong>The same:</strong> Always take the one that ends first.</p><p><strong>New:</strong> There can be 200,000 films, so put them in order before you choose.</p>
+      <label class="accepted"><input type="checkbox" data-ok="m8"><span>The judge accepted my program.</span></label></li>
+    </ol>
+  </div>
+  <div class="box">
+    <h2>Step 2: nobody tells you the power</h2>
+    <p>Here are five problems in our own words. Write your plan before you open each one, because CSES shows the topic beside the problem. If you can solve three of the five without help, you can use your powers outside the comic.</p>
+    <ol class="five">
+    <li><h4>1. Factory Machines</h4><p>A factory has several machines, and each one needs its own number of seconds to make one toy. They all work at the same time. What is the shortest time in which they can make a given number of toys together?</p>
+      <label class="plan" for="p1">Your plan: which power, and why?</label><textarea id="p1" data-plan="1"></textarea>
+      <div class="row"><a class="go" href="https://cses.fi/problemset/task/1620" rel="noopener" target="_blank">Open it on CSES</a></div>
+      <details><summary>Compare your plan with ours</summary><p><strong>Halve.</strong> Guess a time, and count how many toys all the machines can make by then. With more time, they never make fewer toys, so every guess throws away half of the times that are left.</p></details>
+      <label class="accepted"><input type="checkbox" data-ok="u1"><span>The judge accepted my program, and I did not need your plan.</span></label></li>
+    <li><h4>2. Apartments</h4><p>Each person wants a flat of a certain size, and will accept one that is a little bigger or smaller. The allowed difference is the same for everybody. How many people can get a flat?</p>
+      <label class="plan" for="p2">Your plan: which power, and why?</label><textarea id="p2" data-plan="2"></textarea>
+      <div class="row"><a class="go" href="https://cses.fi/problemset/task/1084" rel="noopener" target="_blank">Open it on CSES</a></div>
+      <details><summary>Compare your plan with ours</summary><p><strong>Line Up.</strong> Put the people and the flats in order of size. Walk along both lines together. If a flat is too small for the first person, nobody behind that person can use it either.</p></details>
+      <label class="accepted"><input type="checkbox" data-ok="u2"><span>The judge accepted my program, and I did not need your plan.</span></label></li>
+    <li><h4>3. Building Roads</h4><p>Some towns are joined by roads, but you cannot reach every town from every other town. Build as few new roads as possible, so that you can.</p>
+      <label class="plan" for="p3">Your plan: which power, and why?</label><textarea id="p3" data-plan="3"></textarea>
+      <div class="row"><a class="go" href="https://cses.fi/problemset/task/1666" rel="noopener" target="_blank">Open it on CSES</a></div>
+      <details><summary>Compare your plan with ours</summary><p><strong>Explore.</strong> Start in any town and mark everything that you can reach. That is one group. Start again from a town with no mark. Three groups need two new roads, and four groups need three.</p></details>
+      <label class="accepted"><input type="checkbox" data-ok="u3"><span>The judge accepted my program, and I did not need your plan.</span></label></li>
+    <li><h4>4. Minimizing Coins</h4><p>You have a list of coins, and as many of each as you like. Pay an exact amount with as few coins as possible, or say that it cannot be done.</p>
+      <label class="plan" for="p4">Your plan: which power, and why?</label><textarea id="p4" data-plan="4"></textarea>
+      <div class="row"><a class="go" href="https://cses.fi/problemset/task/1634" rel="noopener" target="_blank">Open it on CSES</a></div>
+      <details><summary>Compare your plan with ours</summary><p><strong>Write It Down.</strong> Work out the fewest coins for 1, then 2, then 3, up to the amount. Each answer uses the smaller ones. "Biggest coin first" can fail, as in Episode 8.</p></details>
+      <label class="accepted"><input type="checkbox" data-ok="u4"><span>The judge accepted my program, and I did not need your plan.</span></label></li>
+    <li><h4>5. Playlist</h4><p>A radio station gives you its list of songs, in order. What is the longest part of the list in which no song comes twice?</p>
+      <label class="plan" for="p5">Your plan: which power, and why?</label><textarea id="p5" data-plan="5"></textarea>
+      <div class="row"><a class="go" href="https://cses.fi/problemset/task/1141" rel="noopener" target="_blank">Open it on CSES</a></div>
+      <details><summary>Compare your plan with ours</summary><p><strong>Pigeonhole.</strong> Remember the place where you last heard each song. When a song comes again, the part must start after that place.</p></details>
+      <label class="accepted"><input type="checkbox" data-ok="u5"><span>The judge accepted my program, and I did not need your plan.</span></label></li>
+    </ol>
+    <p class="note">In Minimizing Coins, a correct Python program may still be too slow for the largest tests. If the judge says "time limit exceeded", your idea can be right. C++ would solve it.</p>
+  </div>
+  <div class="box">
+    <h2>Step 3: a real olympiad task</h2>
+    <p>The National Olympiad in Informatics (NOI) is Singapore's contest for school students. Its <a href="https://codebreaker.xyz/group/noi" rel="noopener" target="_blank">past tasks from 2012 on</a> are on Codebreaker, which may ask you to log in.</p>
+    <p>An NOI task is cut into smaller parts, called subtasks, and each part gives points. Read the whole task, and then solve only the easiest part. That is already a real result.</p>
+  </div>
+</div></section>
+
+<section class="band teal" id="teachers"><div class="wrap">
+  <h2>For teachers: can they really use it?</h2>
+  <p>Finishing an episode shows that a student can follow an idea. These four signs show more. Three out of five in Step 2 is our own starting point, and no student has tried this page yet, so please adjust it to your class.</p>
+  <table class="signs"><thead><tr><th scope="col">Look for this</th><th scope="col">Where to see it</th></tr></thead><tbody>
+    <tr><td>The student chooses the right power without being told.</td><td>Mixed bag, part 1. Contest jobs, Step 2.</td></tr>
+    <tr><td>The student can say why another power would fail.</td><td>Mixed bag, part 2. The last two boxes of the real job.</td></tr>
+    <tr><td>The student changes the plan when a fact changes.</td><td>Mixed bag, part 3. The surprise in the real job.</td></tr>
+    <tr><td>The student can still do it some weeks later.</td><td>Come back to the warm-ups after a month, before reading the episode again.</td></tr>
+  </tbody></table>
+</div></section>
+</main>
+<footer><div class="wrap">The people and jobs on this page are invented. The contest problems belong to CSES and are described in our own words. What you do here stays in this browser. <a href="../#episodes">All eight episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=151"></script>
+<script src="extra.js?v=151"></script>
+</body>
+</html>

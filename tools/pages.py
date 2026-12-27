@@ -31,6 +31,7 @@ SHARE = {
     'dsa': ('A Comical Adventure to DSA', 'Every cat in the world has vanished, and you have 8 tickets to find out when.', 'Devi and Irfan ride a flying ribbon of tickets over Singapore, with a ginger cat just out of reach'),
     'dsa/bottom-box': ('Why Is It Always at the Bottom?', 'Every shoe has vanished. The clue is in the bottom box, the crane can only lift the top one, and you have 5 tickets.', 'Devi rides a container high above a harbour, Irfan hangs on to the edge, and a ginger cat looks bored'),
     'dsa/taller': ('Are You Taller Than Me?', 'Nothing in the world is in order. Line up the first National Day Parade with 12 tickets, two people at a time.', 'Devi stretches to look as tall as a very tall marcher, and a ginger cat measures them with its tail'),
+    'dsa/holes': ("You've Got Mail. Somewhere.", 'Ten thousand letters are in one heap. Find a rule that tells you which hole to look in, and serve the queue.', 'Devi bursts out of a hill of letters and holds one up, while a ginger cat sleeps in a pigeonhole'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
 }
 
@@ -59,7 +60,7 @@ PYTHON = {
 def guard(key):
     up = '' if key in ('home', 'pd', 'students') else '../' * (key.count('/') + 1)
     rules = dict(POLICY)
-    if key not in ('home', 'tasks', 'dsa', 'dsa/bottom-box', 'dsa/taller', 'pd', 'pd-old', 'students'):
+    if key not in ('home', 'tasks', 'dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'pd', 'pd-old', 'students'):
         for k, v in PYTHON.items():
             rules[k] = rules.get(k, '') + v
     policy = '; '.join(f'{k} {v}' for k, v in rules.items())
@@ -72,7 +73,7 @@ def guard(key):
 
 def share(key):
     title, line, alt = SHARE[key]
-    icon = 'home' if key in ('tasks', 'python', 'pd', 'dsa', 'dsa/bottom-box', 'dsa/taller') else key  # these have no icons of their own
+    icon = 'home' if key in ('tasks', 'python', 'pd', 'dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes') else key  # these have no icons of their own
     art = 'home' if key == 'python' else key.replace('/', '-')
     up = '' if key in ('home', 'pd') else '../' * (key.count('/') + 1)
     url = SITE + {'home': '', 'pd': 'pd.html'}.get(key, key + '/')
@@ -164,7 +165,7 @@ if __name__ == '__main__':
         (ROOT / k / 'index.html').write_text(course(k, V))
     for k in ('g0', 'g3', 'tasks', 'python'):
         stamp(ROOT / k / 'index.html', V, k)
-    for k in ('dsa', 'dsa/bottom-box', 'dsa/taller'):  # the episodes of Wrong DSA, the comic
+    for k in ('dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes'):  # the episodes of Wrong DSA, the comic
         stamp(ROOT / k / 'index.html', V, k, bars=False)
     stamp(ROOT / 'index.html', V)
     stamp(ROOT / 'pd.html', V, 'pd', bars=False)  # it sits beside the front page, so its level bar has the front page's links

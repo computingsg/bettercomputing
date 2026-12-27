@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You've Got Mail. Somewhere. Wrong DSA, Episode 4</title>
+<meta name="description" content="A playable comic episode that teaches hashing. All the letters in Singapore are in one heap, so Devi and Irfan go to the General Post Office in 1950 to find a rule for the pigeonholes. Readers serve a queue with as few looks as they can, and open a tin with four levels of puzzle. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="You've Got Mail. Somewhere.">
+<meta property="og:description" content="Ten thousand letters are in one heap. Find a rule that tells you which hole to look in, and serve the queue.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/holes/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-holes.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devi bursts out of a hill of letters and holds one up, while a ginger cat sleeps in a pigeonhole">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=145">
+<link rel="stylesheet" href="../bottom-box/yard.css?v=145">
+<link rel="stylesheet" href="holes.css?v=145">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>You&#39;ve Got Mail. Somewhere.</h1>
+    <p>Ten thousand letters are in one heap, and everybody in the queue wants just one. Devi and Irfan must find it without searching.</p>
+    <p class="meta">Episode 4</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../">New here? Read Episode 1</a></div>
+  </div>
+  <div class="pic"><img src="../img/4-cover.jpg" width="1280" height="853" alt="Devi bursts out of a hill of letters and holds one up. Irfan looks at another letter through a magnifying glass. Kopi the cat sleeps in a wooden pigeonhole."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The General Post Office, 1950. Nobody in Singapore has got a letter this week.</p>
+    <div class="art"><img src="../img/4-p1.jpg" width="980" height="980" alt="Devi and Irfan stand on a hill of letters in a grand post office. A long queue of people in 1950s clothes stares at them.">
+    <ul class="says"><li style="--x:26%;--y:13%;--w:50%;--t:84%"><b>Devi</b>Why is everybody looking at us?</li><li style="--x:48%;--y:35%;--w:50%;--t:70%"><b>Irfan</b>We are standing on their letters.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Miss Pereira has been looking for one letter since breakfast.</p>
+    <div class="art"><img src="../img/4-p2.jpg" width="980" height="980" loading="lazy" alt="A tired post office clerk behind a wooden counter holds up one letter. Hills of letters stand around her. Irfan and Devi listen.">
+    <ul class="says"><li style="--x:14%;--y:14%;--w:58%;--t:56%"><b>Miss Pereira</b>I found it! It was the last one I looked at.</li><li style="--x:48%;--y:36%;--w:48%;--t:74%"><b>Irfan</b>It is always the last one.</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Behind the counter is a wall of wooden holes. They are called pigeonholes, and they are empty.</p>
+    <div class="art flat"><img src="../img/4-w.jpg" width="1280" height="853" loading="lazy" alt="A big wooden wall of empty pigeonholes behind the counter. A pigeon sits in one of them, and Kopi the cat stares at it. Devi points, and Irfan looks up.">
+    <ul class="says"><li style="--x:17%;--y:16%;--w:36%;--t:38%"><b>Devi</b>Do pigeons live in there?</li><li style="--x:60%;--y:24%;--w:34%;--t:68%"><b>Irfan</b>Only that one.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">A packet of tissue is pinned to the wall, in the place of a card.</p>
+    <div class="art"><img src="../img/4-p3.jpg" width="980" height="980" loading="lazy" alt="Miss Pereira points at a packet of tissue that is pinned to the wooden wall. Devi reaches for it, and Irfan opens his red binder.">
+    <ul class="says"><li style="--x:5%;--y:14%;--w:68%;--t:20%"><b>Miss Pereira</b>The card had the rule for the holes. Now nobody knows which hole!</li><li style="--x:44%;--y:36%;--w:50%;--t:34%"><b>Devi</b>Then we need a new rule.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Devi already has one.</p>
+    <div class="art"><img src="../img/4-p4.jpg" width="980" height="980" loading="lazy" alt="Devi pushes a huge bundle of letters into one pigeonhole that is far too full. All the other holes are empty. Irfan covers his eyes.">
+    <ul class="says"><li style="--x:10%;--y:18%;--w:58%;--t:40%"><b>Devi</b>Everything in one hole. So tidy!</li><li style="--x:42%;--y:35%;--w:56%;--t:72%"><b>Irfan</b>That is a heap with a box around it.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="jam"><div class="wrap">
+  <h2>Which hole?</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Five people are waiting. Each of them can tell you a name and an address, and nothing else.</p>
+    <p><b class="h">Your job</b>Choose a rule that puts every letter into one of ten holes. Then use the same rule to find each letter again.</p>
+    <p><b class="h">The tickets</b>Looking at one letter uses one ticket. In a full hole, you may have to look at all of them. Q always sends the hardest customer.</p>
+  </div>
+  <div class="box" id="game">
+    <div class="trip dock">
+      <div class="wood"><ul class="heap" id="heap" aria-label="The letters in the bag"></ul><div class="holes" id="holes"></div><div class="customer" id="customer"></div></div>
+      <div class="desk">
+        <div class="fact" id="fact"><b id="factyear"></b><p id="factsay"></p></div>
+        <p class="say" id="say" aria-live="polite"></p>
+        <div class="rules" id="rules" role="group" aria-label="Rules"></div>
+        <div class="row"><button class="go" id="serve">Open the counter</button><button class="plain" id="again">Choose another rule</button><button class="plain" id="hint">Ask Miss Pereira</button></div>
+        <p class="left" id="left"></p>
+        <ul class="stubs few" id="stubs" aria-label="Your tickets, with the customer that each one was for"></ul>
+      </div>
+    </div>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Teachers: show the rest without playing</button></p>
+</div></section>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Miss Pereira writes the new rule on a card, and takes down the tissue.</p>
+    <div class="art"><img src="../img/4-h.jpg" width="980" height="980" loading="lazy" alt="The queue moves fast. Miss Pereira hands out letters with both hands, and happy people wave theirs. Devi passes letters from the wooden wall.">
+    <ul class="says"><li style="--x:43%;--y:24%;--w:50%;--t:28%"><b>Miss Pereira</b>Next! Next! Next!</li><li style="--x:12%;--y:37%;--w:46%;--t:64%"><b>Devi</b>I like this job.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">The heap is gone. One letter is left, and it is for Irfan.</p>
+    <div class="art"><img src="../img/4-c.jpg" width="980" height="980" loading="lazy" alt="Irfan holds a closed envelope and looks worried. Devi leans in. Behind them, a person in a long brown coat and a hat walks out of the door with a very old red binder.">
+    <ul class="says"><li style="--x:25%;--y:23%;--w:56%;--t:28%"><b>Irfan</b>Nobody knows that I am here.</li><li style="--x:6%;--y:39%;--w:40%;--t:66%"><b>Devi</b>Somebody does.</li></ul></div>
+  </article>
+  <p class="wide free">A rule that turns a thing into the number of a place is called a <strong>hash function</strong>. You use it once to put the thing away, and once more to find it. A good rule needs only what you will know later, always gives the same answer, and spreads things out.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>How many holes?</h2>
+  <p>Now there are 1,000 letters and a good rule. Move the slider to build a bigger wall.</p>
+  <div class="box">
+    <label for="many"><strong id="manyout"></strong></label>
+    <input type="range" id="many" min="0" max="11" step="1" value="3">
+    <div class="meter"><p id="lookssay"></p><div><i id="looks"></i></div><p id="emptysay"></p><div><i id="empties" class="air"></i></div></div>
+    <p class="say" id="sizesay" aria-live="polite"></p>
+    <p><strong>The question to ask yourself:</strong> how much empty space will I pay for, to save time?</p></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g fill="#fff" stroke="#17181c" stroke-width="5" stroke-linejoin="round"><path d="M14 10h172v110H14z" fill="#a8713d"/><path d="M26 22h42v38H26zM79 22h42v38H79zM132 22h42v38h-42zM26 70h42v38H26zM132 70h42v38h-42z" fill="#5b3717"/><path d="M79 70h42v38H79z" fill="#ffc42e"/><path d="M84 80h32v22H84z"/><path d="m84 80 16 12 16-12" fill="none"/></g></svg><b>Pigeonhole</b>Power 4 of 8</div>
+  <div><h2>Your fourth power</h2>
+  <p>Do not search for a thing. Work out where it must be, and go there.</p>
+  <p>Programmers call the wall a <strong>hash table</strong>. When two things land in the same hole, that is a <strong>collision</strong>. It is not a mistake. You only need to keep the piles small.</p>
+  <ul class="powers" id="powers" aria-label="Your powers"></ul></div>
+</div></section>
+
+<section class="band teal" id="middle"><div class="wrap">
+  <h2>The postman has a question</h2>
+  <p>The wall uses the last digit of the house number. A postman wants every letter for houses 40 to 60 on one road. What must Miss Pereira do?</p>
+  <div class="box"><div class="opts" id="mid"></div><p class="reply" aria-live="polite"></p></div>
+</div></section>
+
+<section class="band mango" id="when"><div class="wrap">
+  <h2>Good rule or bad rule?</h2>
+  <p>Devi now has a rule for everything. Decide which ones will work. There are 100 holes for the numbers, and enough holes for everything else.</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>Ask three things about a rule.</strong> Will I know it later? Will it give the same answer every time? Does it spread things out?</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>Ten hooks</h3>
+    <p>Outside the school hall there are ten hooks, and only one bag fits on each. Every bag has a number. Start at the hook with the <strong>last digit</strong> of the number. If that hook is taken, try the next one, until you find a free hook.</p>
+    <p class="bagnow" id="bagnow"></p>
+    <div class="hooks" id="hooks"></div>
+    <button class="plain" id="hookagain">Start again</button>
+    <p class="say" aria-live="polite" id="hooksay"></p>
+    <div id="hook2" hidden><p><strong>The owner of bag 32 takes it from hook 3 and goes home.</strong> Next, somebody looks for bag 42. They start at hook 2, and stop when they find the bag or an empty hook. What should the owner of bag 32 do before going home?</p><div class="opts" id="sign"></div><p class="reply" aria-live="polite"></p></div></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>Teach the wall</h3>
+    <p><code>letters</code> is a list of house numbers. The program puts each one into one of ten holes, and every hole is a list. Then it looks for the house <code>wanted</code> in one hole only. Fill in the three gaps.</p>
+    <pre id="code"></pre>
+    <div class="row"><button class="go" id="run">Run it on six searches</button></div>
+    <p class="say" aria-live="polite" id="runsay">Five of the letters are in the wall, and one is not. The program must print True or False.</p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>The perfect rule</h3>
+    <p>Devi has a new wall with 10,000 holes. She wants a rule that turns any name into a hole, and never puts two different names into the same hole.</p>
+    <p>Irfan says that no such rule exists. Which reason proves that he is right?</p>
+    <div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>One look at each parcel</h3>
+    <p>Nine parcels come along a belt, one at a time. Two of them weigh exactly 1,000 g together. Every parcel that passes goes into the wall, where you can no longer see it.</p>
+    <p>For each parcel you may ask the wall one question: "Has a parcel of this weight passed?" Find the pair before the belt is empty.</p>
+    <ol class="belt" id="belt" aria-label="The parcels"></ol>
+    <form class="row" id="beltform"><label for="gram"><strong>Has a parcel of</strong></label><input type="number" id="gram" min="1" max="999" inputmode="numeric"><strong>g passed?</strong><button class="go" id="ask4">Ask</button></form>
+    <p class="left" id="beltleft"></p><p class="say" aria-live="polite" id="beltsay"></p><button class="plain" type="button" id="beltagain">Start again</button></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The tin opens.</p>
+    <div class="art"><img src="../img/4-i.jpg" width="980" height="980" loading="lazy" alt="An open round biscuit tin full of thread and buttons. A wooden rubber stamp lies in the middle and glows. Kopi the cat has ink on its paws. Devi reaches for the stamp.">
+    <ul class="says"><li style="--x:14%;--y:20%;--w:48%;--t:48%"><b>Devi</b>Can I stamp the cat?</li><li style="--x:44%;--y:35%;--w:52%;--t:66%"><b>Irfan</b>The cat has stamped itself.</li></ul></div>
+  </article>
+  <div class="panel"><p class="cap">You got the Pigeonhole stamp.</p><div class="in"><p>The stamp turns any word into the number of a hole, from 0 to 9. It counts A as 1, B as 2, and so on up to Z as 26.</p>
+    <label for="word"><strong>A name or a word</strong></label>
+    <input type="text" id="word" value="LISTEN" maxlength="14" autocomplete="off">
+    <div class="row"><button class="go" id="stampadd">Add the letters</button><button class="go" id="stampmix">Mix the letters</button></div>
+    <ul class="stamped" id="stamped"></ul>
+    <p class="say" id="stampsay" aria-live="polite">Try LISTEN and then SILENT, first with one button and then with the other.</p></div></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">Seletar Reservoir, January 1974. A hippo has left the new zoo.</p>
+    <div class="art flat"><img src="../img/4-n.jpg" width="1280" height="853" loading="lazy" alt="A wide green reservoir with forest around it. Devi holds up bananas at the edge of the water. A big wet hippo stands right behind Irfan and sniffs his hair. Irfan does not move. Kopi the cat watches.">
+    <ul class="says"><li style="--x:8%;--y:6%;--w:42%;--t:40%"><b>Devi</b>Here, hippo, hippo!</li><li style="--x:43%;--y:27%;--w:38%;--t:34%"><b>Irfan</b>It is behind me, right?</li></ul></div>
+  </article>
+  <div class="ad"><p>This was in Irfan&#39;s letter.</p><b>Things to chope</b><ol><li><s>The cats</s></li><li><s>The container ship</s></li><li><s>The parade</s></li><li><s>The letters</s></li><li>The hippo, 1974</li><li>All the tissue in the shop</li></ol></div>
+  <div class="soon"><h2>Next: one hippo, many paths</h2><p>This really happened. Congo the hippo was free for 47 days. How do you search a whole forest without walking in circles?</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">Miss Pereira, the letters, Jalan Sepuluh and the packet of tissue are invented. The post office and the facts are real. Your progress stays in this browser. <a href="../">Episode 1</a> <a href="../bottom-box/">Episode 2</a> <a href="../taller/">Episode 3</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=145"></script>
+<script src="episode.js?v=145"></script>
+</body>
+</html>

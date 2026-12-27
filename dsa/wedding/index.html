@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Not Beside That Auntie! Wrong DSA, Season 2, Episode 3</title>
+<meta name="description" content="A playable comic episode about backtracking. Seven aunties sit at one round wedding table, and some of them refuse to sit side by side. Readers seat them one by one, take back the last one when they are stuck, and write a rule that finds every possible answer. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Not Beside That Auntie!">
+<meta property="og:description" content="Seven aunties, one round table and at least ten old fights. Seat them one by one, and take the last one back when you are stuck.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/wedding/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-wedding.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aunties in bright dresses turn their backs on each other around a wedding table, and a ginger cat sleeps in the middle">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=157">
+<link rel="stylesheet" href="../serving.css?v=157">
+<link rel="stylesheet" href="wedding.css?v=157">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Not Beside That Auntie!</h1>
+    <p>Seven aunties, one round table, and at least ten old fights. Nobody eats until everybody sits.</p>
+    <p class="meta">Season 2, Episode 3</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../#episodes">New here? See all episodes</a></div>
+  </div>
+  <div class="pic"><img src="../img/s2-3-cover.jpg" width="1280" height="853" alt="A round wedding table seen from above at an angle. Colourful aunties turn their backs on each other with crossed arms, one hides behind a fan, and another holds a lobster like a sword. Devi carries a chair over her head, Irfan hides under the table with his binder, and Kopi sleeps on the lazy Susan."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Number 3 is a wedding. The stranger took one seat at this table, and now nobody knows who sits where.</p>
+    <div class="art"><img src="../img/s2-3-p1.jpg" width="980" height="980" alt="A wedding hall in the evening. The stranger carries one golden chair back through the door with an apologetic smile. Farah the bride, in a cream lace dress and a lace headscarf, points at an empty round table. Devi and Irfan stand between them.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:44%;--t:34%"><b>Stranger</b>I am sorry. Here is the seat.</li><li style="--x:52%;--y:4%;--w:44%;--t:38%"><b>Farah</b>Now it all starts again!</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Auntie Mei sits down first, because she is the oldest. The others look at each other.</p>
+    <div class="art"><img src="../img/s2-3-p2.jpg" width="980" height="980" alt="Auntie Mei, a tiny old lady with a white bun and big glasses, sits at the round table like a queen. Six other aunties in bright dresses stand behind her in a row. Two of them glare at each other so hard that sparks fly. Irfan stands at the door with his open binder and looks worried.">
+    <ul class="says"><li style="--x:3%;--y:4%;--w:42%;--t:20%"><b>Auntie Mei</b>I am not moving.</li><li style="--x:51%;--y:4%;--w:46%;--t:86%"><b>Irfan</b>Who had a fight with whom?</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Nobody wants to say it. You only find out when it is too late.</p>
+    <div class="art flat"><img src="../img/s2-3-w.jpg" width="1280" height="853" alt="Two aunties sit side by side at the round table and jump up from their chairs at the same moment, with their noses in the air. Bowls fly. Devi catches a bowl, Irfan writes in his red binder, and Farah covers her eyes. Kopi catches a prawn.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:30%;--t:36%"><b>Auntie</b>Hmph! Not beside her!</li><li style="--x:60%;--y:4%;--w:36%;--t:30%"><b>Devi</b>That is one fight for the list.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play"><div class="wrap">
+  <h2>Who sits beside whom?</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Seven aunties need a seat at a round table. Some of them do not want to sit side by side, but they never say so before they sit down.</p>
+    <p><b class="h">Your job</b>Fill the table, one seat after the other. Everybody must be happy with both neighbours. The last auntie also sits beside Auntie Mei.</p>
+    <p><b class="h">The rules</b>Each time an auntie sits down, it costs one ticket, even if she jumps up again. You have 32 tickets. Taking an auntie back is free.</p>
+  </div>
+  <div class="box" id="game">
+    <div class="party"><svg id="table" viewBox="0 0 360 330" role="img" aria-label="The round table"></svg>
+      <div><p class="tight"><strong id="ask"></strong></p><div class="guests" id="guests"></div><div class="row"><button class="go" id="back">Take back the last auntie</button></div><p class="tight" id="tried" aria-live="polite"></p></div></div>
+    <div class="trip under">
+      <div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Devi</button></div></div>
+      <div class="fact"><b>Irfan's list of fights</b><ul id="fights"></ul></div>
+    </div>
+    <p class="left" id="left"></p><ul class="stubs few" id="stubs" aria-hidden="true"></ul>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Skip this puzzle for now</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">The soup arrives. There is one last prawn, and two hands. Now Auntie Kamala and Auntie Swee do not speak to each other either.</p>
+    <div class="art flat"><img src="../img/s2-3-t.jpg" width="1280" height="853" loading="lazy" alt="At the round wedding table, two aunties have caught the same prawn with their chopsticks and pull at it from both sides over a big bowl of soup. The other aunties lean away. Farah holds her head, Irfan sits tired over a pile of paper, and Kopi watches the prawn.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:36%;--t:24%"><b>Farah</b>Is there still a way?</li><li style="--x:54%;--y:4%;--w:42%;--t:80%"><b>Irfan</b>I could try all day and never be sure.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play2"><div class="wrap">
+  <h2>A card for the waiter</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>With the new fight, perhaps no seating works at all. If you find nothing, you may just have been unlucky.</p>
+    <p><b class="h">Your job</b>Write a card for the waiter. He follows it exactly, and he never gets tired. He tests it on both tables, before and after the prawn.</p>
+    <p><b class="h">The rules</b>He has 500 tickets for each table. For the first one he must find a way. For the second one he must find a way, or say for certain that there is none.</p>
+  </div>
+  <div class="box" id="game2">
+    <div class="wcard"><label>When does he ask if the neighbours are happy?<select id="wa"><option value="">Choose</option><option value="0">Only when all seven are sitting</option><option value="1">Every time an auntie sits down</option></select></label>
+    <label>What does he do when no auntie is left to try in a seat?<select id="wb"><option value="">Choose</option><option value="0">He says that there is no way</option><option value="1">He sends everybody away and starts again</option><option value="2">He takes back only the auntie before</option></select></label>
+    <label>Whom does he try next in a seat?<select id="wc"><option value="">Choose</option><option value="0">The first free auntie on his list</option><option value="1">The next auntie on his list whom he has not tried there</option></select></label></div>
+    <div class="row"><button class="go" id="send">Send the waiter</button><button class="plain" id="hint2">Ask Irfan</button></div>
+    <div class="two-tables" id="tables"></div><p class="say" id="say2" aria-live="polite"></p>
+  </div>
+  <p id="skiprow2"><button class="plain" id="skip2">Skip this puzzle for now</button></p>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Farah moves one chair to the next table. Now there is peace, and there is cake.</p>
+    <div class="art"><img src="../img/s2-3-h.jpg" width="980" height="980" loading="lazy" alt="The wedding party in full swing. The aunties dance in a long line, all smiling, and Farah dances with her husband. Devi dances with Auntie Mei, Irfan holds a slice of cake, and Kopi wears a small bow tie.">
+    <ul class="says"><li style="--x:3%;--y:4%;--w:42%;--t:25%"><b>Devi</b>No way at all. For certain.</li><li style="--x:50%;--y:4%;--w:47%;--t:52%"><b>Farah</b>Now I know that it was not my fault.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">One card on table nine says Irfan. The stranger sits down there without thinking, and then he jumps up again.</p>
+    <div class="art"><img src="../img/s2-3-c.jpg" width="980" height="980" loading="lazy" alt="A small wedding table with one golden chair and a blank white place card. The stranger sits on it with raised hands, an alarmed face and a napkin in his collar. Irfan stands in front of him with a plate of cake. Devi looks at both of them over her drink.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:44%;--t:45%"><b>Irfan</b>Excuse me. That is my seat.</li><li style="--x:54%;--y:4%;--w:42%;--t:55%"><b>Stranger</b>Yes. Of course. It was.</li></ul></div>
+  </article>
+  <p class="wide free">The waiter never tries the same thing twice, and he never forgets a possibility. So when he says that there is no way, everybody can believe him.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>How much of the tree do you cut?</h2>
+  <p>Four guests, A, B, C and D, sit in a row. Every path from the left to the right is one way to seat them. Choose who does not like whom, and watch the tree.</p>
+  <div class="box"><div class="pairs" id="pairs"></div><svg class="tree" id="tree" viewBox="0 0 640 380" role="img"></svg><p class="big" id="treesay" aria-live="polite"></p>
+  <p>When two guests do not fit, you cut the whole branch behind them. You do not have to look at any of it.</p></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g fill="none" stroke="#17181c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 68h30l32-34h42M52 68l32 32h84"/><path stroke="#cf2233" stroke-width="8" d="M128 23l22 22M150 23l-22 22"/><path stroke="#cf2233" d="M112 56c-8 12-22 16-36 12M84 59l-9 8 11 7"/><circle cx="22" cy="68" r="9" fill="#fff"/><circle cx="176" cy="100" r="11" fill="#fff"/></g></svg><b>Try and Take Back</b>Season 2, power 3 of 8</div>
+  <div><h2>Your new power</h2>
+  <p>Take one step at a time, and check it at once. When nothing fits, take back only the last step, and try the next possibility there.</p>
+  <p>Programmers call this <strong>backtracking</strong>. After each step, the same problem is left with one guest less. That is Box in a Box again, from Season 1, so the program is usually recursive.</p>
+  <p><strong>The question to ask yourself:</strong> can I notice early that a half-finished answer is already wrong?</p>
+  <ul class="powers" aria-label="The powers of Season 2"><li>Running Total</li><li>Two Fingers</li><li class="on">Try and Take Back</li><li>?</li><li>?</li><li>?</li><li>?</li><li>?</li></ul></div>
+</div></section>
+
+<section class="band teal" id="when"><div class="wrap">
+  <h2>Is this a job for Try and Take Back?</h2>
+  <p>For each job, decide whether to build an answer step by step and take steps back.</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>Look for three things.</strong> You build an answer in steps, you can see early that it is wrong, and there is no faster way that is always right. It can still be slow, so it is often the last power to choose.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>Exactly 23 kilograms</h3>
+    <p>Farah and her husband fly to their honeymoon. They have already paid for exactly 23 kg, and they want to use all of it. Which bags do they take?</p>
+    <div class="bags" id="bags"></div><p class="big" id="bagsum"></p>
+    <div class="row"><button class="go" id="baggo">Go to the airport</button></div><p class="say" aria-live="polite" id="bagsay"></p></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>The waiter in Python</h3>
+    <p>First read the program. It seats people in a row. <code>fits(table, a)</code> says whether <code>a</code> can sit beside the last person at the table.</p>
+    <pre id="code1"></pre><p><strong>What does <code>table.pop()</code> do in this program?</strong></p><div class="opts" id="readq"></div><p class="reply" aria-live="polite"></p>
+    <div id="write" hidden><p>Now put the three missing parts back.</p>
+    <pre id="code2"></pre><div class="row"><button class="go" id="run">Run it on three parties</button></div><p class="say" aria-live="polite" id="runsay"></p></div></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>Sixteen aunties</h3>
+    <p>Next year there is a party with 16 guests at one table. The waiter checks after every guest and takes back one step at a time.</p><p>Which sentence is true?</p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>Six jealous photographers</h3>
+    <p>Six photographers stand on a floor with 6 rows and 6 columns. Nobody wants another photographer in the same row, in the same column, or anywhere on the same diagonal line. Find a place for all six.</p>
+    <div class="floor" id="floor" role="group" aria-label="The floor"></div>
+    <div class="row"><button class="plain" id="clearfloor">Clear the floor</button></div><p class="say" aria-live="polite" id="floorsay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap">
+  <h2>You got the maze maker</h2>
+  <div class="box"><p>The computer digs a tunnel into a wall. When it cannot dig on, it takes back steps until it can turn off. At the end, every place is open, and there is exactly one way. Take Kopi to the prawn with the arrow keys or the buttons.</p>
+  <svg class="maze" id="maze" viewBox="0 0 612 372" role="img" aria-label="A maze" tabindex="0"></svg>
+  <div class="pad"><button id="mu" aria-label="Up">↑</button><button id="ml" aria-label="Left">←</button><button id="md" aria-label="Down">↓</button><button id="mr" aria-label="Right">→</button></div>
+  <div class="row"><button class="go" id="newmaze">Dig a new maze</button><button class="plain" id="showway">Show the way</button></div><p class="say" id="mazesay" aria-live="polite"></p></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">Number 4 is the function hall. Everybody wants to use it on the same Saturday.</p>
+    <div class="art flat"><img src="../img/s2-3-n.jpg" width="1280" height="853" loading="lazy" alt="The door of a community hall. A lion dance troupe, a karaoke uncle with a silver jacket, a yoga class with rolled mats, a children&#x27;s birthday party with balloons and a chess club all try to squeeze through the same door at once. The caretaker, a tall woman with short hair and a big ring of keys, blocks the way. Devi and Irfan are stuck in the crowd.">
+    <ul class="says"><li style="--x:3%;--y:4%;--w:34%;--t:34%"><b>Caretaker</b>One hall! One day! One at a time!</li><li style="--x:66%;--y:4%;--w:30%;--t:38%"><b>Devi</b>Who goes first?</li></ul></div>
+  </article>
+  <div class="ad"><p>Three are done. Auntie Mei has asked for the leftovers.</p><b>Things to give back</b><ol><li><s>Makcik Ros's dry days</s></li><li><s>Ice for Uncle Hock's stall</s></li><li><s>A seat for every auntie</s></li><li>The function hall</li></ol></div>
+  <div class="soon"><h2>Next: who gets the hall?</h2><p>There is one hall and one Saturday, and far too many people want it. How many of them can you make happy?</p><p class="note">Episode 4 is being drawn. Do you want more practice until then? <a href="../extra/">Extra Tickets</a> has some for the powers of Season 1.</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">Farah, the aunties and all their fights are invented. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=157"></script>
+<script src="episode.js?v=157"></script>
+</body>
+</html>

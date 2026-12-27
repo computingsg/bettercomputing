@@ -2,6 +2,13 @@
 (() => {
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+/* A message. kind 'yes' is a green block with a tick, 'no' is a red block with a cross, and no kind is plain text */
+const tell = (box, text, kind, title) => {
+  box.classList.remove('yes', 'no');
+  if (!kind) { box.textContent = text; return; }
+  box.replaceChildren(el('b', title || (kind === 'yes' ? 'Right' : 'Wrong')), ' ', el('span', text));
+  box.classList.add(kind);
+};
 const num = n => n.toLocaleString('en-SG');
 const KEY = 'wrongdsa-1';
 let S = { wall: {}, locks: {}, solved: null, seen: {} };
@@ -42,7 +49,7 @@ function start() {
   lo = LO; hi = HI; log = []; over = false; at = null; $('stubs').hidden = false;
   scene(2027, null); $('stamp').textContent = 'Today'; $('talk').textContent = 'Pick a year. Any year.'; $('who').src = 'img/devi.webp'; $('who').className = 'who';
   $('factyear').textContent = '63 years, 8 tickets'; $('factsay').textContent = 'Every trip also shows you one true thing about that year.';
-  $('say').textContent = 'Tap a year below to choose it.';
+  tell($('say'), 'Tap a year below to choose it.');
   draw();
 }
 function scene(y, what) {
@@ -73,8 +80,8 @@ function draw() {
 function choose(y) {
   if (free) { at = y; const packet = S.solved && S.solved.y === y; scene(y, packet ? 'packet' : 'cat'); $('stamp').textContent = y; $('talk').textContent = packet ? 'This is where we found it.' : 'The cats are back.'; $('who').src = 'img/devi.webp'; fact(y); draw(); focus(y); return; }
   if (over) return;
-  if (y < lo || y > hi) { $('say').textContent = `You have already ruled out ${y}. No ticket used.`; return; }
-  at = y; draw(); focus(y); $('say').textContent = `One ticket will take you to ${y}.`;
+  if (y < lo || y > hi) { tell($('say'), `You have already ruled out ${y}. No ticket used.`); return; }
+  at = y; draw(); focus(y); tell($('say'), `One ticket will take you to ${y}.`);
 }
 const focus = y => $('years').children[y - LO].focus({ preventScroll: true });
 function ask() {
@@ -93,11 +100,11 @@ function ask() {
   if (what === 'packet') { win(y); return; }
   if (!left) {
     over = true; wrong('slow'); draw(); showFail(n);
-    $('say').textContent = `That was the last ticket, and ${n} ${n === 1 ? 'year is' : 'years are'} still possible. ${n > 15 ? 'Each trip crossed out only a few years.' : 'You were close.'} There is a new picture on the Wall of Wrong.`;
+    tell($('say'), `${n} ${n === 1 ? 'year is' : 'years are'} still possible. ${n > 15 ? 'Each trip crossed out only a few years.' : 'You were close.'} There is a new picture on the Wall of Wrong.`, 'no', 'Out of tickets');
     return;
   }
   clearFail(); draw();
-  $('say').textContent = `${what === 'cat' ? 'There are cats' : 'There are no cats'} in ${y}, so the packet came ${what === 'cat' ? 'later' : 'earlier'}. ${left} ${left === 1 ? 'ticket' : 'tickets'} left.`;
+  tell($('say'), `${what === 'cat' ? 'There are cats' : 'There are no cats'} in ${y}, so the packet came ${what === 'cat' ? 'later' : 'earlier'}. ${left} ${left === 1 ? 'ticket' : 'tickets'} left.`);
 }
 function clearFail() { const f = $('failpic'); if (f) f.remove(); }
 function showFail(n) {
@@ -110,7 +117,7 @@ function showFail(n) {
 }
 function win(y) {
   over = true; clearFail(); S.solved = { y, log: log.map(g => [g.y, g.n]) }; save(); free = true; draw(); reveal();
-  $('say').textContent = `You found it with ${log.length} ${log.length === 1 ? 'ticket' : 'tickets'}. Now read on, or tap any year to visit it.`;
+  tell($('say'), `You used ${log.length} ${log.length === 1 ? 'ticket' : 'tickets'}. Now read on, or tap any year to visit it.`, 'yes', 'Found it');
 }
 function reveal() {
   $('rest').hidden = false; $('skiprow').hidden = true; cats();
@@ -126,7 +133,7 @@ function reveal() {
     : `You needed ${k} tickets. Six is the best that anyone can promise against Q. Find the bars that are much longer than half the bar above: those trips did not cross out enough years.`;
 }
 $('ask').addEventListener('click', ask);
-$('hint').addEventListener('click', () => { $('say').textContent = HINTS[Math.min(hints++, HINTS.length - 1)]; });
+$('hint').addEventListener('click', () => { tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]); });
 $('skip').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
 
 /* Questions with a reply for every option */
@@ -134,14 +141,14 @@ function quiz(box, opts, done) {
   const reply = box.nextElementSibling;
   box.replaceChildren(...opts.map(([text, why, ok]) => {
     const b = el('button', text);
-    b.addEventListener('click', () => { reply.textContent = why; b.classList.add(ok ? 'yes' : 'no'); if (ok) { [...box.children].forEach(x => { x.disabled = true; }); done(); } });
+    b.addEventListener('click', () => { tell(reply, why, ok ? 'yes' : 'no'); b.classList.add(ok ? 'yes' : 'no'); if (ok) { [...box.children].forEach(x => { x.disabled = true; }); done(); } });
     return b;
   }));
 }
 quiz($('dbl'), [
   ['6 more tickets', 'Twice the years feels like twice the work. But your first ticket leaves you with 63 years or fewer, and you already know how to finish from there.'],
   ['It depends on your luck', 'Luck can end a search early, but Q is never lucky. In the worst case the number is fixed.'],
-  ['1 more ticket', 'Yes, 7 in total. One extra ticket turns 126 years into 63 or fewer, and that is the problem you have just solved.', 1],
+  ['1 more ticket', 'That makes 7 in total. One extra ticket turns 126 years into 63 or fewer, and that is the problem you have just solved.', 1],
   ['63 more tickets', 'That is the price of checking one year at a time, where every extra year costs an extra ticket.']], () => { $('rolls').hidden = false; roll(); });
 function roll() {
   const n = 10 ** +$('size').value, k = Math.floor(Math.log2(n)) + 1, m = n * .04;
@@ -166,7 +173,7 @@ $('sort').replaceChildren(...JOBS.map(([job, ok, yes, no]) => {
   const d = el('div', null, 'item'), r = el('div', null, 'row'), why = el('p', '', 'reply'); why.setAttribute('aria-live', 'polite');
   let first = true;
   const bs = ['Halve works', 'Leave it alone'].map((t, i) => { const b = el('button', t, 'plain'); b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', () => { bs.forEach(x => x.setAttribute('aria-pressed', x === b)); why.textContent = (i === 0) === !!ok ? 'Yes. ' + yes : no; if (first) { first = false; if (++sorted === JOBS.length) $('sortend').hidden = false; } }); return b; });
+    b.addEventListener('click', () => { const good = (i === 0) === !!ok; bs.forEach(x => { x.setAttribute('aria-pressed', x === b); x.classList.remove('yes', 'no'); }); b.classList.add(good ? 'yes' : 'no'); tell(why, good ? yes : no, good ? 'yes' : 'no'); if (first) { first = false; if (++sorted === JOBS.length) $('sortend').hidden = false; } }); return b; });
   r.append(...bs); d.append(el('p', job), r, why); return d;
 }));
 
@@ -179,7 +186,7 @@ const unlock = i => { S.locks[i] = 1; save(); locks(); };
 
 /* Lock 1: 64 bulbs. The first dark bulb is the broken one. */
 let bl, bh, opened;
-function bulbs() { bl = 1; bh = 64; opened = {}; $('bulbsay').textContent = 'All 64 covers are closed. 7 left to open.'; drawBulbs(); }
+function bulbs() { bl = 1; bh = 64; opened = {}; tell($('bulbsay'), 'All 64 covers are closed. 7 left to open.'); drawBulbs(); }
 function drawBulbs() {
   const done = bl === bh;
   $('bulbs').replaceChildren(...Array.from({ length: 64 }, (_, i) => {
@@ -191,16 +198,16 @@ function drawBulbs() {
 function openBulb(n) {
   const used = Object.keys(opened).length;
   if (bl === bh || used >= 7) return;
-  if (opened[n]) { $('bulbsay').textContent = 'That cover is already open.'; return; }
+  if (opened[n]) { tell($('bulbsay'), 'That cover is already open.'); return; }
   let dark;
   if (n < bl) dark = false; else if (n >= bh) dark = true;
   else { const d = n - bl + 1 - (bh - n); dark = d ? d > 0 : Math.random() < .5; if (dark) bh = n; else bl = n + 1; }
   opened[n] = dark ? 'off' : 'lit'; drawBulbs();
   const b = $('bulbs').children[n - 1]; b.focus({ preventScroll: true });
   const left = 6 - used;
-  if (bl === bh) { $('bulbsay').textContent = `Bulb ${bl} is the broken one. You opened ${used + 1} covers. This time a bulb never said "found". Lit or dark was enough, because everything before the break is lit and everything after it is dark.`; unlock(1); }
-  else if (!left) $('bulbsay').textContent = `That was the last cover. The broken bulb is somewhere from ${bl} to ${bh}. Start again, and look at how many bulbs each cover rules out.`;
-  else $('bulbsay').textContent = `Bulb ${n} is ${dark ? 'dark, so the break is there or before it' : 'lit, so the break is after it'}. It is from ${bl} to ${bh}. ${left} left.`;
+  if (bl === bh) { tell($('bulbsay'), `Bulb ${bl} is the broken one. You opened ${used + 1} covers. This time a bulb never said "found". Lit or dark was enough, because everything before the break is lit and everything after it is dark.`, 'yes'); unlock(1); }
+  else if (!left) tell($('bulbsay'), `The broken bulb is somewhere from ${bl} to ${bh}. Start again, and look at how many bulbs each cover rules out.`, 'no', 'Out of covers');
+  else tell($('bulbsay'), `Bulb ${n} is ${dark ? 'dark, so the break is there or before it' : 'lit, so the break is after it'}. It is from ${bl} to ${bh}. ${left} left.`);
 }
 $('bulbagain').addEventListener('click', bulbs);
 
@@ -229,16 +236,18 @@ function judge(c) {
   }
   return worst > STUBS ? { kind: 'slow', worst, slow } : { kind: 'ok', worst };
 }
+const RUNSAY = $('runsay').textContent;
+$('code').addEventListener('change', () => { tell($('runsay'), RUNSAY); $('trace').replaceChildren(); });
 $('run').addEventListener('click', () => {
   const c = { cmp: $('g-cmp').value, low: $('g-low').value, high: $('g-high').value };
   $('trace').replaceChildren();
-  if (Object.values(c).includes('____')) { $('runsay').textContent = 'There is still a gap to fill.'; return; }
+  if (Object.values(c).includes('____')) { tell($('runsay'), 'There is still a gap to fill.'); return; }
   const v = judge(c), lines = (t, a) => t.slice(a, a + 4).map(([l, h, m]) => el('li', `low = ${l}  high = ${h}  middle = ${m}`));
-  if (v.kind === 'ok') { $('runsay').textContent = `It is right for every year, and it stops when there is no packet. It never needs more than ${v.worst} tickets.`; unlock(2); return; }
+  if (v.kind === 'ok') { tell($('runsay'), `It finds the packet in every year, and it stops when there is no packet. It never needs more than ${v.worst} tickets.`, 'yes'); unlock(2); return; }
   wrong(v.kind);
-  if (v.kind === 'forever') { $('runsay').textContent = `${v.real ? 'With the packet on ' + v.p : 'With no packet in any year'}, Q never stops. The last lines below are all the same, so nothing is being ruled out. What must happen to the middle year once you have visited it?`; $('trace').append(...lines(v.r.t, v.r.t.length - 4)); }
-  else if (v.kind === 'past') { $('runsay').textContent = `With the packet on ${v.p}, the program prints None. It stopped when low was ${v.r.l} and high was ${v.r.h}. How many years were left to check?`; $('trace').append(...lines(v.r.t, Math.max(0, v.r.t.length - 4))); }
-  else $('runsay').textContent = `It finds every packet, but it can need ${v.worst} tickets, and you have 8. After each trip, the program throws away only a few years. How much could it throw away?`;
+  if (v.kind === 'forever') { tell($('runsay'), `${v.real ? 'With the packet on ' + v.p : 'With no packet in any year'}, Q never stops. The last lines below are all the same, so nothing is being ruled out. What must happen to the middle year once you have visited it?`, 'no'); $('trace').append(...lines(v.r.t, v.r.t.length - 4)); }
+  else if (v.kind === 'past') { tell($('runsay'), `With the packet on ${v.p}, the program prints None. It stopped when low was ${v.r.l} and high was ${v.r.h}. How many years were left to check?`, 'no'); $('trace').append(...lines(v.r.t, Math.max(0, v.r.t.length - 4))); }
+  else tell($('runsay'), `It finds every packet, but it can need ${v.worst} tickets, and you have 8. After each trip, the program throws away only a few years. How much could it throw away?`, 'no', 'Too slow');
 });
 
 /* Lock 3 */
@@ -246,13 +255,13 @@ quiz($('why'), [
   ['The middle gets closer to the packet with every ticket.', 'It often does not. Search 1 to 100 for 49: the first middle is 50, one away. The next is 25, which is 24 away.'],
   ['The packet is always somewhere from low to high.', 'That helps to show that the answer is right. But there may be no packet at all, and it does not show that the loop ends.'],
   ['Halving 63 years takes about 6 tickets, so it ends by then.', 'That says how long it takes if the range keeps shrinking. You still need a reason why the range must shrink every time.'],
-  ['Each ticket makes the range smaller, until no years are left.', 'Yes. The middle year is always thrown away, so the range loses at least one year each time. A whole number cannot go down for ever without reaching zero.', 1]], () => unlock(3));
+  ['Each ticket makes the range smaller, until no years are left.', 'The middle year is always thrown away, so the range loses at least one year each time. A whole number cannot go down for ever without reaching zero.', 1]], () => unlock(3));
 
 /* Lock 4: search on the answer */
 const PAGES = [8, 3, 9, 5, 4, 7, 6, 2];
 let fl, fh, used4;
 const pack = lim => { const out = [[]]; let sum = 0; for (const p of PAGES) { if (sum + p > lim) { out.push([]); sum = 0; } out[out.length - 1].push(p); sum += p; } return out; };
-function folders() { fl = 9; fh = 44; used4 = 0; $('try').disabled = false; $('folders').replaceChildren(); $('limsay').textContent = 'A limit of 44 puts everything in one folder. A limit below 9 cannot hold the longest section.'; range4(44); }
+function folders() { fl = 9; fh = 44; used4 = 0; $('try').disabled = false; $('folders').replaceChildren(); tell($('limsay'), 'A limit of 44 puts everything in one folder. A limit below 9 cannot hold the longest section.'); range4(44); }
 function range4(v) { $('lim').min = fl; $('lim').max = fh; $('lim').value = v; label4(); }
 function label4() { $('limlab').textContent = `Limit: ${$('lim').value} pages. The answer is from ${fl} to ${fh}. ${7 - used4} tickets left.`; }
 $('lim').addEventListener('input', label4);
@@ -263,9 +272,9 @@ $('try').addEventListener('click', () => {
   $('folders').replaceChildren(...f.map((x, i) => { const d = el('div', null, 'folder' + (i > 2 ? ' over' : '')); d.append(el('b', `Folder ${i + 1}: ${x.reduce((a, b) => a + b)}`), ...x.map(p => el('span', p, 'pg'))); return d; }));
   range4(ok ? fl : fh);
   const fact = `A limit of ${lim} needs ${f.length} ${f.length === 1 ? 'folder' : 'folders'}, so it is ${ok ? 'enough. Can it be smaller?' : 'too small.'}`;
-  if (fl === fh) { $('try').disabled = true; $('limsay').textContent = `The smallest limit is ${fl}. The pages were never sorted, so what did you halve? The answer itself. Every limit below ${fl} is too small, and every limit from ${fl} up is enough. Contest setters like to hide Halve this way.`; $('folders').replaceChildren(...pack(fl).map((x, i) => { const d = el('div', null, 'folder'); d.append(el('b', `Folder ${i + 1}: ${x.reduce((a, b) => a + b)}`), ...x.map(p => el('span', p, 'pg'))); return d; })); unlock(4); }
-  else if (used4 >= 7) { $('try').disabled = true; $('limsay').textContent = fact + ` No tickets left. Start again: which limit would rule out about half of the answers?`; }
-  else $('limsay').textContent = fact;
+  if (fl === fh) { $('try').disabled = true; tell($('limsay'), `The smallest limit is ${fl}. The pages were never sorted, so what did you halve? The answer itself. Every limit below ${fl} is too small, and every limit from ${fl} up is enough. Contest setters like to hide Halve this way.`, 'yes'); $('folders').replaceChildren(...pack(fl).map((x, i) => { const d = el('div', null, 'folder'); d.append(el('b', `Folder ${i + 1}: ${x.reduce((a, b) => a + b)}`), ...x.map(p => el('span', p, 'pg'))); return d; })); unlock(4); }
+  else if (used4 >= 7) { $('try').disabled = true; tell($('limsay'), fact + ' Start again: which limit would rule out about half of the answers?', 'no', 'Out of tickets'); }
+  else tell($('limsay'), fact);
 });
 
 /* The lever */
@@ -278,5 +287,5 @@ $('pull').addEventListener('click', () => {
 $('reset').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch (e) { /* no storage */ } location.reload(); });
 
 start(); wall(); tab(0); locks(); bulbs(); folders();
-if (S.solved) { free = true; at = null; draw(); reveal(); $('say').textContent = 'You have solved this one. Tap any year to visit it.'; over = true; draw(); }
+if (S.solved) { free = true; at = null; draw(); reveal(); tell($('say'), 'You have solved this one. Tap any year to visit it.'); over = true; draw(); }
 })();

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haven't We Done This Already? Wrong DSA, Episode 7</title>
+<meta name="description" content="A playable comic episode that teaches dynamic programming. On the first day of the MRT in November 1987, every seat is choped with a packet of tissue. Readers walk through six cars, find out why the biggest pile is a trap, then write one note on each seat and follow the notes back to the best walk. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Haven't We Done This Already?">
+<meta property="og:description" content="Somebody has choped the first MRT train. Find the best walk through six cars without trying all 239.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/first-train/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-first-train.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five small Devis queue in a train to ask a tired Devi the same question, and Irfan offers her a pad of notes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=148">
+<link rel="stylesheet" href="../bottom-box/yard.css?v=148">
+<link rel="stylesheet" href="train.css?v=148">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Haven't We Done This Already?</h1>
+    <p>It is the first day of the MRT, and somebody has choped the whole train. There are 239 ways to walk through it, and a very small Devi is tired of counting them.</p>
+    <p class="meta">Episode 7</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../">New here? Read Episode 1</a></div>
+  </div>
+  <div class="pic"><img src="../img/7-cover.jpg" width="1280" height="853" alt="In a new train, five small Devis stand in a queue, and each one holds up the same empty sheet of paper. A tired Devi sits at a small table full of crumpled paper. Irfan offers her a pad of yellow notes. Kopi the cat sleeps on the table."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Toa Payoh, 7 November 1987. The first MRT train is ready to go.</p>
+    <div class="art"><img src="../img/7-p1.jpg" width="980" height="980" alt="A bright new train with an orange stripe stands at a crowded station platform. Through its open doors you can see a packet of tissue on every seat. Happy families wait. Mr Koh, a station master in a white shirt and a dark blue cap, spreads his arms. Devi leans forward and looks in through a door, surprised.">
+    <ul class="says"><li style="--x:6%;--y:8%;--w:60%;--t:48%"><b>Mr Koh</b>Everybody wants a seat.</li><li style="--x:36%;--y:28%;--w:58%;--t:58%"><b>Devi</b>Somebody was here first.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">The tissue lies in piles. Every packet that Devi picks up is a free seat.</p>
+    <div class="art"><img src="../img/7-p2.jpg" width="980" height="980" loading="lazy" alt="Inside the train, three piles of tissue packets block the way. Mr Koh points along the train. Behind Devi, passengers are already sitting down. Irfan looks back, worried.">
+    <ul class="says"><li style="--x:5%;--y:8%;--w:68%;--t:24%"><b>Mr Koh</b>Walk through once. People sit down behind you.</li><li style="--x:34%;--y:30%;--w:60%;--t:42%"><b>Irfan</b>So we can never go back.</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Six cars. In each one there is a pile on the left, in the middle and on the right.</p>
+    <div class="art flat"><img src="../img/7-w.jpg" width="1280" height="853" loading="lazy" alt="A long view through a train with six open cars. In each car there are piles of tissue packets on the left seats, on the floor in the middle and on the right seats. Some are high and some are low. Irfan points at the piles, worried. Devi rolls up her sleeves and grins, and Kopi the cat sits on the highest pile.">
+    <ul class="says"><li style="--x:8%;--y:5%;--w:40%;--t:62%"><b>Irfan</b>Which pile?</li><li style="--x:46%;--y:7%;--w:53%;--t:58%"><b>Devi</b>The biggest. Always.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="train"><div class="wrap">
+  <h2>Walk through the train</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>You can take only one pile in each car. Which walk gives you the most packets?</p>
+    <p><b class="h">Your job</b>Tap one pile in each car, from car 1 to car 6. The number on a pile tells you how many packets are in it.</p>
+    <p><b class="h">The rules</b>You can go straight on, or one place to the side. You cannot go back. Each walk costs one ticket.</p>
+  </div>
+  <div class="box" id="game">
+    <div class="cars" id="walk"></div>
+    <div class="trip under">
+      <div><p class="say" id="say" aria-live="polite"></p>
+        <div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Mr Koh</button></div>
+        <p class="left" id="left"></p><ul class="stubs few" id="stubs" aria-label="Your tickets, with the packets from each walk"></ul></div>
+      <div class="fact" id="fact1"></div>
+    </div>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Teachers: show the rest without playing</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">There are 239 ways to walk through this train. Devi asks some smaller Devis for help.</p>
+    <div class="art"><img src="../img/7-p3.jpg" width="980" height="980" loading="lazy" alt="Devi stands in the doorway of a train car. In front of her stand three smaller Devis, one on the left, one in the middle and one on the right. The one in the middle points over her shoulder at the car behind her.">
+    <ul class="says"><li style="--x:5%;--y:8%;--w:70%;--t:18%"><b>Devi</b>How many can I have when I reach your seat?</li><li style="--x:27%;--y:28%;--w:68%;--t:40%"><b>Small Devi</b>Wait. I will ask the car before me.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Each small Devi asks the car before her. The three in car 1 get the same question 239 times.</p>
+    <div class="art"><img src="../img/7-p4.jpg" width="980" height="980" loading="lazy" alt="Three tiny Devis with messy hair sit in a train car, very tired. A long queue of other small Devis waits in front of them. One tiny Devi holds her head. Irfan leans in and offers her a pad of yellow notes.">
+    <ul class="says"><li style="--x:4%;--y:8%;--w:64%;--t:68%"><b>Tiny Devi</b>Haven't we done this already?</li><li style="--x:54%;--y:28%;--w:42%;--t:60%"><b>Irfan</b>Write it down!</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="write"><div class="wrap">
+  <h2>Write one note on each seat</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>You want to be sure that you have found the best walk, without trying all 239.</p>
+    <p><b class="h">Your job</b>A note says how many packets you can have when you arrive at that seat, if you walk as well as you can. Go car by car.</p>
+    <p><b class="h">The rules</b>Tap the note that you want to come from. Q adds the packets on the new seat. Each note costs one ticket.</p>
+  </div>
+  <div class="box" id="game2">
+    <div class="cars notes" id="notes"></div>
+    <div class="trip under">
+      <div><p class="say" id="say2" aria-live="polite"></p>
+        <div class="row"><button class="plain" id="again2">Start again</button><button class="plain" id="hint2">Ask the small Devi</button></div>
+        <p class="left" id="left2"></p><ul class="stubs few" id="stubs2" aria-label="Your tickets, with the notes that you wrote"></ul></div>
+      <div class="fact" id="fact2"></div>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">43 seats are free, and the train can leave.</p>
+    <div class="art"><img src="../img/7-h.jpg" width="980" height="980" loading="lazy" alt="Happy passengers sit on every seat of the train. Devi carries a huge armful of tissue packets and grins at Mr Koh, who salutes her. Kopi sits on the floor with a yellow note stuck on his head, and he is not amused.">
+    <ul class="says"><li style="--x:5%;--y:6%;--w:66%;--t:38%"><b>Mr Koh</b>You have done this before!</li><li style="--x:37%;--y:24%;--w:58%;--t:46%"><b>Devi</b>Only once. I wrote it down.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Under the last seat lies an old red notebook. Somebody has already written down every pile and every total.</p>
+    <div class="art"><img src="../img/7-c.jpg" width="980" height="980" loading="lazy" alt="Irfan kneels on the floor of the train and holds an old red notebook that is full of small squares. Devi bends over him, points at the page and raises one eyebrow. Mr Koh laughs, and Kopi sniffs at the notebook.">
+    <ul class="says"><li style="--x:41%;--y:5%;--w:56%;--t:56%"><b>Devi</b>This is your handwriting.</li><li style="--x:24%;--y:22%;--w:46%;--t:52%"><b>Irfan</b>Mine is neater.</li></ul></div>
+  </article>
+  <p class="wide free">Many walks go through the same seat. After that seat, they all have the same choices. So you only need to remember the best way to get there. Write it down once, and use it as often as you like.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>Who was asked the most?</h2>
+  <p>This is how many questions each car gets when nobody writes anything down. Every small Devi asks two or three others in the car before her.</p>
+  <div class="box"><div class="bars" id="asked"></div>
+  <p>That is 406 questions for a train with 18 seats. With notes, every seat works out its answer once, and then only reads it out.</p>
+  <p><strong>The question to ask yourself:</strong> will I need this answer again?</p></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g stroke="#17181c" stroke-width="5" stroke-linejoin="round"><path fill="#ffe98a" d="M40 12h104v84l-22 24H40z"/><path fill="#fff" d="M144 96h-22v24z"/><path fill="#cf2233" d="m108 78 52-58 16 14-52 58-22 8z"/></g><path stroke="#17181c" stroke-width="6" stroke-linecap="round" d="M56 36h56M56 56h40M56 76h30"/></svg><b>Write It Down</b>Power 7 of 8</div>
+  <div><h2>Your seventh power</h2>
+  <p>Break the problem into smaller questions, as in Box in a Box. If the same question comes back, solve it once, write down the answer, and read it the next time.</p>
+  <p>Programmers call this <strong>dynamic programming</strong>. Richard Bellman chose the name in 1950. He later wrote that it was meant to hide the mathematics from a boss who did not like research.</p>
+  <ul class="powers" id="powers" aria-label="Your powers"></ul></div>
+</div></section>
+
+<section class="band teal" id="middle"><div class="wrap">
+  <h2>What does one more car cost?</h2>
+  <p>There are 239 walks through six cars, and you have written 18 notes with the ones in car 1. Now the train gets a seventh car. How many more notes do you need?</p>
+  <div class="box"><div class="opts" id="mid"></div><p class="reply" aria-live="polite"></p>
+  <div id="grow" hidden><p><label for="cars"><strong>Now move the slider.</strong> How long can the train be before a computer cannot try every walk?</label></p>
+    <input type="range" id="cars" min="1" max="60" value="7"><p class="many" id="manysay"></p></div></div>
+</div></section>
+
+<section class="band mango" id="when"><div class="wrap">
+  <h2>Which power?</h2>
+  <p>You have seven powers now. Which of these jobs need Write It Down?</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>Look for a question that comes back.</strong> If the smaller questions are all different, notes do not help. If the same ones return again and again, a note saves all that work.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>How many ways to the platform?</h3>
+    <p>You can only walk to the right or down. The wet floor is closed. In every square, write how many ways there are to get there from the start.</p>
+    <div class="hall" id="hall"></div>
+    <div class="row"><button class="go" id="hallgo">Check the numbers</button></div>
+    <p class="say" aria-live="polite" id="hallsay"></p>
+    <div id="hall2" hidden><p><strong>Which squares did you need to look at for the last number?</strong></p><div class="opts" id="first"></div><p class="reply" aria-live="polite"></p></div></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>One step or two?</h3>
+    <p>You can go up the stairs one step or two steps at a time. This program counts the ways to do it. It has a dictionary called <code>notes</code> for the answers that it has already worked out. Fill in the three gaps.</p>
+    <pre id="code"></pre>
+    <div class="row"><button class="go" id="run">Run it on five stairs</button></div>
+    <p class="say" aria-live="polite" id="runsay">The five stairs have 2, 3, 5, 10 and 40 steps.</p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>Did you throw away the best one?</h3>
+    <p>On every seat you kept only the bigger note, and forgot the smaller ones. Irfan is worried. What if the best walk begins with one of the notes that you threw away?</p>
+    <p>Why can this never happen?</p>
+    <div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>The lazy cat</h3>
+    <p>Kopi starts on crate 1. He can jump to the next crate, or over one crate to the one after it. A jump takes as much energy as the difference between the two heights. From a height of 1 to a height of 8, that is 7.</p>
+    <div class="crates" id="crates" role="img"></div>
+    <div class="asks" id="asks"></div>
+    <div class="row"><button class="go" id="askgo">Check all three</button></div>
+    <p class="say" aria-live="polite" id="asksay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The tin opens.</p>
+    <div class="art"><img src="../img/7-i.jpg" width="980" height="980" loading="lazy" alt="An open round biscuit tin full of thread and buttons on a low table. In the middle lies a glowing yellow notebook. Irfan reaches for it with shining eyes, Devi laughs and holds him back by his shirt, and Kopi has one paw in the tin.">
+    <ul class="says"><li style="--x:32%;--y:6%;--w:64%;--t:28%"><b>Irfan</b>A notebook! Is it for me?</li><li style="--x:5%;--y:23%;--w:54%;--t:44%"><b>Devi</b>You have a binder.</li></ul></div>
+  </article>
+  <div class="panel"><p class="cap">You got the pattern stamp.</p><div class="in"><p>Begin with a 1 at the top. Every small square adds the two squares above it. Then divide the number, and the remainder gives the colour.</p>
+    <canvas id="print" width="768" height="768" role="img"></canvas>
+    <label for="mod"><strong>Divide by which number?</strong></label><input type="range" id="mod" min="2" max="12" value="2">
+    <p class="say" id="stampsay" aria-live="polite"></p></div></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">1967. Singapore has its first own coins, and the shop has only tissue.</p>
+    <div class="art flat"><img src="../img/7-n.jpg" width="1280" height="853" loading="lazy" alt="An old provision shop on a sunny street. Every shelf, jar and basket is full of packets of tissue. The shopkeeper scratches his head behind the counter. Irfan raises one finger, very sure of himself. Devi looks at the coins in her hand and thinks. Kopi sleeps on the scales.">
+    <ul class="says"><li style="--x:5%;--y:5%;--w:72%;--t:30%"><b>Irfan</b>Biggest coin first. Always.</li><li style="--x:54%;--y:30%;--w:45%;--t:66%"><b>Devi</b>Always? Prove it.</li></ul></div>
+  </article>
+  <div class="ad"><p>This was on the last page of the notebook.</p><b>Things to chope</b><ol><li><s>The cats</s></li><li><s>The container ship</s></li><li><s>The parade</s></li><li><s>The letters</s></li><li><s>The hippo</s></li><li><s>The Merlion</s></li><li><s>The first MRT train</s></li><li>All the tissue in the shop, 1967</li></ol></div>
+  <div class="soon"><h2>Next: it looks right, but is it?</h2><p>Irfan has a rule that has never failed. Devi wants to find the one time that it does. One power is left.</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">Mr Koh, the smaller Devis and the packets of tissue are invented. The first day of the MRT and the facts are real. Your progress stays in this browser. <a href="../">Episode 1</a> <a href="../bottom-box/">Episode 2</a> <a href="../taller/">Episode 3</a> <a href="../holes/">Episode 4</a> <a href="../hippo/">Episode 5</a> <a href="../merlion/">Episode 6</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=148"></script>
+<script src="episode.js?v=148"></script>
+</body>
+</html>

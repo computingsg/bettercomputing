@@ -94,7 +94,7 @@ function lose() {
   const p = piles.find(q => q.includes(next)), n = p.length - 1 - p.indexOf(next);
   tell($('say'), `Box ${next} still has ${n} ${n === 1 ? 'box' : 'boxes'} on top of it. ${blame(log)}`, 'no', 'Out of tickets');
   failPic($('game'), '../img/2-buried.jpg', 'Devi and Irfan sit worn out at the foot of a wobbly tower of containers. Six lorry drivers wait with folded arms.',
-    [['Devi', 'At least it is tidy.', '6%', '5%', '40%', '86%'], ['Irfan', 'It is one tower again.', '36%', '42%', '34%', '56%']]);
+    [['Devi', 'At least it is tidy.', '8%', '5%', '40%', '76%'], ['Irfan', 'It is one tower again.', '36%', '42%', '34%', '56%']]);
 }
 function win() {
   over = true;

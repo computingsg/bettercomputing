@@ -27,6 +27,7 @@ button{cursor:pointer}
 .cover .wrap{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(24px,4vw,48px);min-height:min(92svh,680px)}
 .cover h1{font-size:clamp(60px,9.4vw,124px);line-height:.88}
 .cover h1 s{text-decoration-thickness:.09em;text-decoration-color:var(--mango)}
+.cover.own h1{font-size:clamp(46px,6.4vw,88px);line-height:.95;text-wrap:balance}
 .cover p{font-size:clamp(17px,1.6vw,20px)}
 .cover .pic{border:5px solid #17181c;border-radius:10px;overflow:hidden;background:#17181c}
 .cover .meta{font-weight:700}

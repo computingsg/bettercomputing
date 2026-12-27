@@ -145,6 +145,8 @@ Multiple-choice options, at every level, must not give the answer away:
 - `ERAS` in Episode 1's `episode.js` gives the background for each group of years. The stool stands in exactly the same place in all of them, because the cat and the packet are cut-out pictures placed on it (`.scene .on` in `episode.css`).
 - Every line in `years.js` must be true. Look it up before you add or change one, and update 2026 and 2027 as the years pass.
 - Show a right or wrong answer with `tell(box, text, 'yes' or 'no', title)` from `kit.js`: a green block with a tick or a red block with a cross, always with a word. Leave out the kind for a clue or a step, which is neither right nor wrong.
+- The front page and link previews say only "DSA". What it stands for is a surprise that Episode 1 gives away, so do not explain it anywhere before that.
+- Only Episode 1's opening says "Wrong DSA". Every later episode opens with its own title about its topic (`<header class="cover own">`).
 - Tease queues, forms and portfolios, never the students who enter a school by Direct School Admission.
 
 ## Raise the version

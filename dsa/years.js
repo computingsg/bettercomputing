@@ -42,7 +42,7 @@ window.YEARS = {
   2004: ['Facebook starts, for students at one university only.'],
   2005: ['The first YouTube video goes up. It is 19 seconds long, and it is about elephants.'],
   2006: ['Pluto stops being a planet. Nobody tells Pluto.'],
-  2007: ['Scratch goes public. Its mascot is an orange cat.', 1],
+  2007: ['Scratch goes public. Its mascot is a cat.', 1],
   2008: ['Singapore holds the first Formula One race ever run at night.'],
   2009: ['One programmer in Sweden puts an early Minecraft online, after about a week of work.'],
   2010: ['Singapore hosts the first Youth Olympic Games.'],

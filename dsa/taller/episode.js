@@ -90,7 +90,7 @@ function lose(text) {
   const most = spent.reduce((m, v, p) => p && v - need(p) > m[0] ? [v - need(p), p] : m, [0, 0])[1];
   tell($('say'), `${text} ${n === 1 ? 'One person is' : n + ' people are'} still not in the line.` + (most ? ` ${FOLK[most][0]} used ${tickets(spent[most])}, and ${need(most)} would have been enough.` : ''), 'no', 'Out of tickets');
   failPic($('game'), '../img/3-mixed.jpg', 'The parade marches away in the distance. Devi, Irfan and one last marcher are left behind on an empty field.',
-    [['Devi', 'I asked everybody!', '6%', '6%', '40%', '50%'], ['Irfan', 'That was the problem.', '50%', '24%', '42%', '50%']]);
+    [['Devi', 'I asked everybody!', '24%', '8%', '36%', '58%'], ['Irfan', 'That was the problem.', '50%', '24%', '42%', '14%']]);
 }
 function win() {
   over = true; pair = null;

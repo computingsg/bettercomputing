@@ -253,6 +253,7 @@ lockHints([
   ['If a limit of 20 is enough, then 21 is enough too. So one try tells you about many limits.', 'The answer is from 9 to 44. Which limit is in the middle?', 'Try 26 first. If it is enough, the answer is 26 or less. If it is not, the answer is 27 or more. Then take the middle again.']]);
 /* The list of episodes: which ones are finished */
 [...$('eps').children].forEach((l, i) => { const s = window.KIT.read('wrongdsa-' + (i + 1)).solved; if (s && !s.skipped) l.append(el('p', 'Finished', 'done')); });
+[...$('eps2').children].forEach((l, i) => { const s = window.KIT.read('wrongdsa-s2-' + (i + 1)).solved; if (s && !s.skipped) l.append(el('p', 'Finished', 'done')); });
 
 start(); bulbs(); folders();
 if (S.solved && S.solved.skipped) reveal(); else if (S.solved) { free = true; at = null; draw(); reveal(); tell($('say'), 'You have solved this one. Tap any year to visit it.'); over = true; draw(); }

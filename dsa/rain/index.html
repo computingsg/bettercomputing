@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did It Rain on My Laundry? Wrong DSA, Season 2, Episode 1</title>
+<meta name="description" content="A playable comic episode about running totals, also called prefix sums. A laundry must pay for every millimetre of rain on 31 days of washing. Readers choose which notes to write, and then answer any question about any stretch of days with only two of them. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Did It Rain on My Laundry?">
+<meta property="og:description" content="Makcik Ros must pay for every millimetre of rain on 31 days of washing. Answer the whole queue with 14 tickets.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/rain/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-rain.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devi leans out of a window in heavy rain and grabs at flying washing, and a ginger cat floats past in a basket">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=155">
+<link rel="stylesheet" href="../serving.css?v=155">
+<link rel="stylesheet" href="rain.css?v=155">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Did It Rain on My Laundry?</h1>
+    <p>Makcik Ros must pay for every millimetre of rain on 31 days of washing. The customers are waiting, and adding it all up takes for ever.</p>
+    <p class="meta">Season 2, Episode 1</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../#episodes">New here? See all episodes</a></div>
+  </div>
+  <div class="pic"><img src="../img/s2-1-cover.jpg" width="1280" height="853" alt="Heavy rain at a block of flats. Devi leans out of a window and grabs at washing that flies off a pole. Irfan stands in a puddle under a tiny umbrella and catches the rain in a bucket. Kopi the cat floats past in a laundry basket with a wet sock on his head."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">1 January 2028. The stranger has given back Mdm Oh's seat. Now everybody else wants something back too.</p>
+    <div class="art"><img src="../img/s2-1-p1.jpg" width="980" height="980" alt="The waiting room of the tuition centre. A long queue of annoyed customers reaches out of the door. Mdm Oh rings a small bell behind the counter, and Q the ticket machine spits out a long ribbon of tickets. The stranger sits on the red stool and hides behind his old binder.">
+    <ul class="says"><li style="--x:50%;--y:3%;--w:46%;--t:80%"><b>Mdm Oh</b>Now serving number 1!</li><li style="--x:3%;--y:14%;--w:44%;--t:45%"><b>Irfan</b>Why are there so many?</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">He wrote down everything that he took. There are eight things on the first page.</p>
+    <div class="art"><img src="../img/s2-1-p2.jpg" width="980" height="980" alt="The stranger holds out his old, worn red binder. Irfan holds his own new one next to it, and the two look the same except for their age. Devi raises one eyebrow. Kopi sits between the binders.">
+    <ul class="says"><li style="--x:44%;--y:3%;--w:53%;--t:50%"><b>Stranger</b>I would like to give it all back.</li><li style="--x:3%;--y:16%;--w:40%;--t:25%"><b>Devi</b>You two have the same binder.</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Number 1 is Makcik Ros. She pays back 10 cents for every millimetre of rain on your washing. Then somebody took all her dry days.</p>
+    <div class="art flat"><img src="../img/s2-1-w.jpg" width="1280" height="853" alt="An old laundry shop that opens onto a rainy courtyard full of dripping washing. Customers hold up wet shirts and a wedding dress. Makcik Ros throws her arms in the air behind the counter, Devi rolls up her sleeves, and Irfan opens his red binder.">
+    <ul class="says"><li style="--x:28%;--y:4%;--w:42%;--t:84%"><b>Makcik Ros</b>How much rain fell on each one?</li><li style="--x:73%;--y:6%;--w:25%;--t:25%"><b>Devi</b>Easy. I just add it up.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play"><div class="wrap">
+  <h2>How much rain fell on it?</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Six customers left their washing outside in December. Each one asks how much rain fell on it, from one day to another.</p>
+    <p><b class="h">Your job</b>First choose which notes Devi writes, one for each day. Then use the notes to answer each customer.</p>
+    <p><b class="h">The rules</b>Every number in your sum costs one ticket when you answer. You have 14 tickets. Q does the adding for you.</p>
+  </div>
+  <div class="box" id="game">
+    <div id="choose"><p><strong>Which notes should Devi write tonight?</strong></p><div class="pickone" id="kinds"></div></div>
+    <div id="serve" hidden>
+      <div class="customer" id="cust"></div>
+      <div class="month" id="month"></div>
+      <div class="row"><span class="mode" role="group" aria-label="What a tap does"><button id="plus" aria-pressed="true">+ Add</button><button id="minus" aria-pressed="false">− Take away</button></span><div class="sum" id="sum" aria-live="polite"></div></div>
+      <div class="row"><button class="go" id="answer">Give this answer</button><button class="plain" id="clear">Clear the sum</button></div>
+    </div>
+    <div class="trip under">
+      <div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Irfan</button></div></div>
+      <div class="fact" id="fact"></div>
+    </div>
+    <p class="left" id="left"></p><ul class="stubs few" id="stubs" aria-hidden="true"></ul>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Skip this puzzle for now</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">The last customer has gone. Then Makcik Ros finds out who has been drinking from the rain gauge.</p>
+    <div class="art flat"><img src="../img/s2-1-t.jpg" width="1280" height="853" loading="lazy" alt="In the rainy courtyard, Kopi the cat drinks happily from a tall glass rain gauge. Makcik Ros and Devi have caught him and point at him. Irfan holds a long strip of paper and looks worried.">
+    <ul class="says"><li style="--x:5%;--y:5%;--w:44%;--t:55%"><b>Makcik Ros</b>On day 12, Kopi drank 10 mm!</li><li style="--x:56%;--y:8%;--w:40%;--t:30%"><b>Irfan</b>Then my notes are wrong.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play2"><div class="wrap">
+  <h2>The cat in the rain gauge</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>The gauge showed 6 mm on day 12. It was really 16 mm, because Kopi drank the rest.</p>
+    <p><b class="h">Your job</b>Find all the running totals that are wrong now. Tap the first wrong note and then the last one.</p>
+    <p><b class="h">The rules</b>Take as many tries as you like. This one costs no tickets.</p>
+  </div>
+  <div class="box" id="game2">
+    <div class="month" id="month2"></div>
+    <p class="say" id="say2" aria-live="polite"></p>
+    <div class="row"><button class="plain" id="hint2">Ask Irfan</button></div>
+    <div id="ask2" hidden><p><strong>Next month Kopi drinks from the gauge every night, and Makcik Ros corrects a number every morning. She asks for a total only once, on the last day. Which notes would you keep?</strong></p><div class="opts" id="catq"></div><p class="reply" aria-live="polite"></p></div>
+  </div>
+  <p id="skiprow2"><button class="plain" id="skip2">Skip this puzzle for now</button></p>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Everybody has the right money back, and the washing is dry at last.</p>
+    <div class="art"><img src="../img/s2-1-h.jpg" width="980" height="980" loading="lazy" alt="Sunshine in the courtyard, with rows of dry, colourful washing. Makcik Ros hugs a pile of clean towels, Devi stretches out on a chair, and Irfan rolls up his long strip of paper.">
+    <ul class="says"><li style="--x:36%;--y:5%;--w:58%;--t:50%"><b>Makcik Ros</b>Two numbers for each customer!</li><li style="--x:4%;--y:23%;--w:48%;--t:45%"><b>Devi</b>Any two days you like.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">One shirt is left on the shelf. Nobody has ever collected it.</p>
+    <div class="art"><img src="../img/s2-1-c.jpg" width="980" height="980" loading="lazy" alt="Devi holds up a faded, patched sky blue shirt next to Irfan. It looks exactly like the shirt that he is wearing, only much older. Irfan points at the same ink stain on his own shirt. Behind them the stranger looks away.">
+    <ul class="says"><li style="--x:46%;--y:3%;--w:51%;--t:65%"><b>Devi</b>It has the same ink stain as yours.</li><li style="--x:3%;--y:15%;--w:41%;--t:45%"><b>Irfan</b>This one is forty years old!</li></ul></div>
+  </article>
+  <p class="wide free">Makcik Ros has a new line in her book. Every evening she takes the total of the day before, adds the rain of that day, and writes down the answer.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>What is left when you take away the start?</h2>
+  <p>Choose any stretch of days. The long bar is all the rain up to the last day. Take away the rain that fell before the first day, and only the middle is left.</p>
+  <div class="box"><div class="two-in"><label>First day <b id="fv"></b><input type="range" id="from" min="1" max="31" value="10"></label><label>Last day <b id="tv"></b><input type="range" id="to" min="1" max="31" value="20"></label></div>
+  <div class="cut" id="cut" role="img"></div><p class="big" id="cutsay" aria-live="polite"></p>
+  <p>It takes two notes for 3 days, and it still takes only two notes for 3,000 days.</p></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g stroke="#17181c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="#fff" d="M24 112V92h30v20zM54 112V74h30v38zM84 112V62h30v50zM114 112V34h30v78zM144 112V18h30v94z"/><path fill="#cf2233" d="M84 62h30v50H84zM114 34h30v78h-30z"/><path fill="none" d="M12 112h176"/></g></svg><b>Running Total</b>Season 2, power 1 of 8</div>
+  <div><h2>Your new power</h2>
+  <p>Keep a total as you go. For any stretch in the middle, take the total at its end, and take away the total just before it starts.</p>
+  <p>Programmers call these totals <strong>prefix sums</strong>. Each note is the note before it plus one more number, so this is Write It Down again, from Season 1.</p>
+  <p><strong>The question to ask yourself:</strong> will people ask about many stretches of a list that does not change?</p>
+  <ul class="powers" aria-label="The powers of Season 2"><li class="on">Running Total</li><li>?</li><li>?</li><li>?</li><li>?</li><li>?</li><li>?</li><li>?</li></ul></div>
+</div></section>
+
+<section class="band teal" id="when"><div class="wrap">
+  <h2>Is this a job for Running Total?</h2>
+  <p>For each job, decide whether running totals would help.</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>Two things must be true.</strong> There are many questions about stretches, and the numbers stay the same.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>The door of the bus</h3>
+    <p>A bus has a counter at its door. It counts everybody who gets on, and it never goes back to 0. After each stop it showed these numbers.</p>
+    <div class="stops" id="stops"></div><div class="asks" id="busq"></div>
+    <div class="row"><button class="go" id="busgo">Check all three</button></div><p class="say" aria-live="polite" id="bussay"></p></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>Two small functions</h3>
+    <p>First read this function. It makes the running totals, and it puts a 0 in front of them.</p>
+    <pre id="code1"></pre><p><strong>What does <code>notes([3, 0, 5])</code> give back?</strong></p><div class="opts" id="readq"></div><p class="reply" aria-live="polite"></p>
+    <div id="write" hidden><p>Now fill in the gaps. <code>total</code> is the list from <code>notes</code>. The days begin at 1, and the washing was outside from the day <code>first</code> to the day <code>last</code>, both included.</p>
+    <pre id="code2"></pre><div class="row"><button class="go" id="run">Run it on five customers</button></div><p class="say" aria-live="polite" id="runsay"></p></div></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>A hundred thousand customers</h3>
+    <p>A weather station has 100,000 days of rain. One morning, 100,000 people ask about a stretch of days, and many of the stretches are very long.</p><p>Which sentence is true?</p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>Exactly 20</h3>
+    <p>A customer has forgotten his dates. He only knows that exactly 20 mm of rain fell on his washing. These were the last seven days.</p>
+    <div class="stops" id="seven"></div>
+    <p>How many different stretches of one or more days in a row have exactly 20 mm in all?</p>
+    <div class="row"><input type="number" id="n20" min="0" max="99" inputmode="numeric" aria-label="Number of stretches"><button class="go" id="go20">Check</button></div><p class="say" aria-live="polite" id="say20"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap">
+  <h2>You got the mountain pen</h2>
+  <div class="box"><p>Each number says how far the pen goes up or down in one step. The running total draws the mountain. Tap a step to change it.</p>
+  <svg class="peak" id="peak" viewBox="0 0 640 220" role="img" aria-label="A mountain drawn by the running total"></svg><div class="steps" id="steps"></div>
+  <div class="row"><button class="plain" id="wild">Surprise me</button><button class="plain" id="flat">Make it flat</button></div><p class="say" id="peaksay" aria-live="polite"></p>
+  <p><strong>Can you draw two mountains of the same height, and come back down to 0 at the end?</strong></p></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">Number 2 is Uncle Hock. He sells ice kachang, and he has only enough ice for some of the days.</p>
+    <div class="art flat"><img src="../img/s2-1-n.jpg" width="1280" height="853" loading="lazy" alt="An ice kachang stall on a very hot day. Uncle Hock, a thin man with a white cap, stands behind a giant hill of shaved ice in bright colours that is melting fast. Devi catches the drips in a bowl, Irfan fans the ice with his binder, and Kopi licks the edge.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:40%;--t:50%"><b>Uncle Hock</b>Which days are my best days?</li><li style="--x:55%;--y:6%;--w:38%;--t:45%"><b>Irfan</b>Days in a row, or any days?</li></ul></div>
+  </article>
+  <div class="ad"><p>This is the first page of the stranger's binder.</p><b>Things to give back</b><ol><li><s>Makcik Ros's dry days</s></li><li>Ice for Uncle Hock's stall</li></ol></div>
+  <div class="soon"><h2>Next: which days are the best days?</h2><p>Uncle Hock needs the best days in a row, and there are far too many ways to choose them. One question runs through the season: who is the stranger?</p><p class="note">Episode 2 is being drawn. Do you want more practice until then? <a href="../extra/">Extra Tickets</a> has some for the powers of Season 1.</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">Makcik Ros, her laundry and the numbers in her book are invented. The facts about rain in Singapore are real. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=155"></script>
+<script src="episode.js?v=155"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrong DSA, Episode 1</title>
+<meta name="claude:search" content="A playable comic episode that teaches binary search. Two teenagers in Singapore sign up for the wrong DSA class and must find one lost year in a thousand with a short roll of paper. Readers play the search, see their own steps, and open a tin with four levels of puzzle. Interactive comic, algorithms lesson, educational game.">
+<link rel="stylesheet" href="episode.css">
+</head>
+<body>
+<header class="cover"><div class="wrap">
+  <div>
+    <h1>Wrong<br>DSA</h1>
+    <p>A comical adventure in Data Structures and Algorithms. It is not about Direct School Admission. Irfan's mother found this out after paying.</p>
+    <p class="meta">Episode 1: The Third Floor</p>
+    <a class="go" href="#p1">Start reading</a>
+  </div>
+  <div class="pic"><img src="img/cover.jpg" width="1280" height="853" alt="Devi and Irfan ride a flying ribbon of queue tickets through old and future Singapore, with Q the red ticket machine behind them"></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel w4">
+    <p class="cap">Saturday, Level 3. Nobody comes up here on purpose.</p>
+    <img src="img/a.jpg" width="1280" height="853" alt="Irfan, hugging a huge red binder, is marched by his mother towards a door under an old sign that says DSA CENTRE. Devi looks out of the lift, holding an empty cup.">
+    <ul class="says"><li><b>Irfan's mother</b>DSA Fast Track. $888, no refund. Stand straight.</li><li><b>Irfan</b>Ma, why is nobody else here?</li><li><b>Irfan's mother</b>Good. Less competition.</li></ul>
+  </article>
+  <article class="panel w2">
+    <p class="cap">Devi got out of the lift too early.</p>
+    <img class="tall" src="img/devi.jpg" width="700" height="900" loading="lazy" alt="Devi points and grins, in a mustard yellow hoodie">
+    <ul class="says"><li><b>Devi</b>This is not the bubble tea floor.</li><li><b>Devi</b>But that boy is carrying a whole library. I am staying.</li></ul>
+  </article>
+  <article class="panel">
+    <img src="img/b.jpg" width="1280" height="853" loading="lazy" alt="Irfan's binder bursts, and certificates, medals and a violin pour over the counter. Mdm Oh lifts her mug above the flood.">
+    <ul class="says"><li><b>Irfan</b>Violin, sailing, chess. This one is for attending a talk about certificates.</li><li><b>Mdm Oh</b>214 pages. Can you find me the violin one?</li><li><b>Irfan</b>Give me an hour.</li></ul>
+  </article>
+  <article class="panel">
+    <img src="img/c.jpg" width="1280" height="853" loading="lazy" alt="Mdm Oh points a ruler at her sign. Irfan smiles in horror. The chalkboard behind them shows boxes, a tree and linked dots.">
+    <ul class="says"><li><b>Mdm Oh</b>Data Structures and Algorithms. Since 1987.</li><li><b>Irfan</b>Not Direct School Admission?</li><li><b>Mdm Oh</b>They took my three letters. I was here first.</li></ul>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Devi has seen a large green button.</p>
+    <img src="img/d.jpg" width="1280" height="853" loading="lazy" alt="Devi slaps the green button of Q. A blazing ribbon of paper tickets whips round her and Irfan and lifts them off the floor, among clocks that have stopped.">
+    <ul class="says"><li><b>Mdm Oh</b>That is Q, my ticket machine. It serves years, not customers. Do not press the...</li><li><b>Devi</b>Sorry, what?</li></ul>
+  </article>
+</div></section>
+
+<section class="band red" id="jam"><div class="wrap">
+  <h2>Every clock has stopped</h2>
+  <div class="brief">
+    <p><b>The problem</b>Someone has choped a year. A tissue packet is sitting on one year between 1027 and 2026, and time will not move until you find it.</p>
+    <p><b>Your job</b>Give Q a year. Q tells you if the packet is earlier or later. Each question prints one stub, and the roll has 12 stubs left.</p>
+  </div>
+  <p class="note">To chope is to save a seat, usually with a packet of tissues. There is no timer in this comic. Time has stopped, so take as long as you like.</p>
+  <div class="box" id="game">
+    <div class="strip" id="strip"><img src="img/strip.jpg" width="1536" height="512" alt="One riverside place across a thousand years, from forest on the left to towers on the right"><div class="dark l"></div><div class="dark r"></div><div class="pin"></div></div>
+    <div class="ends"><span>1027</span><span id="left">1,000 years possible</span><span>2026</span></div>
+    <div class="ask">
+      <label for="slide">Which year will you ask about?</label>
+      <input type="range" id="slide" min="1027" max="2026" value="2026">
+      <div class="row"><button class="plain" id="less" aria-label="One year earlier">−1</button><input type="number" id="year" min="1027" max="2026" value="2026" aria-label="Year"><button class="plain" id="more" aria-label="One year later">+1</button><button class="go" id="ask">Ask Q</button><button class="plain" id="hint">Ask Big Oh for help</button></div>
+    </div>
+    <p class="say" id="say" aria-live="polite">Q hums. It is ready for your first question.</p>
+    <ul class="stubs" id="stubs"></ul>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Teachers: show the rest without playing</button></p>
+</div></section>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel w4">
+    <p class="cap" id="foundcap">There it is.</p>
+    <img src="img/h.jpg" width="1280" height="853" loading="lazy" alt="A tissue packet sits on a red plastic stool by a quiet river. Raindrops hang still in the air. Devi and Irfan stare at it.">
+    <ul class="says"><li><b>Devi</b>A whole year. For one packet of tissues.</li><li><b>Irfan</b>At least they did not use an umbrella.</li></ul>
+  </article>
+  <div class="panel w2"><p class="cap">Q finally admits something.</p>
+    <img src="img/q.jpg" width="640" height="480" loading="lazy" alt="Q, a red ticket machine with a brass dial and a green button">
+    <ul class="says"><li><b>Q</b>I had not chosen a year. After every question, I kept the harder side: the one with more years. If they were about the same, I tossed a coin.</li><li><b>Irfan</b>So we could never be lucky?</li><li><b>Q</b>Never. If your plan beats me, it beats anyone.</li></ul>
+    <p style="padding:0 16px 14px;margin:0">Q never lied. Every answer it gave you is true for the year you found. Planning for the unluckiest case like this has a name: the <strong>worst case</strong>.</p>
+  </div>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>Look at what you did</h2>
+  <p>Each bar shows how many years were still possible after a stub.</p>
+  <div class="box"><div class="bars" id="bars"></div><p id="barsay"></p></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 110" aria-hidden="true"><g stroke="#17181c" stroke-width="5"><rect x="6" y="20" width="188" height="70" rx="6" fill="#fff"/><rect x="6" y="20" width="94" height="70" rx="6" fill="#17181c"/><path d="M100 4v102" stroke="#cf2233" stroke-width="7"/><path d="M118 55h54m-16-16 18 16-18 16" fill="none" stroke-width="7"/></g></svg><b>Halve</b>Power 1 of 8</div>
+  <div><h2>Your first power</h2>
+  <p>Ask about the middle. Throw away the half that cannot be right. Do it again with what is left.</p>
+  <p>Programmers call this <strong>binary search</strong>. "Binary" means two: every question splits what is left into two parts, and you keep one.</p>
+  <p>It finds one year in 1,000 with at most 10 stubs, even when Q is as unlucky as possible.</p></div>
+</div></section>
+
+<section class="band teal" id="twice"><div class="wrap">
+  <h2>"And if there are twice as many?"</h2>
+  <p>Mdm Oh asks this about everything, including dumplings. Halving needs 10 stubs for 1,000 years. How many does it need for 2,000?</p>
+  <div class="box"><div class="opts" id="dbl"></div><p class="reply" aria-live="polite"></p>
+    <div id="rolls" hidden><label for="size"><strong id="sizesay"></strong></label><input type="range" id="size" min="1" max="9" step="1" value="3"><div class="roll" id="roll"></div></div></div>
+</div></section>
+
+<section class="band" id="when"><div class="wrap">
+  <h2>When will Halve let you down?</h2>
+  <p>A power is only useful if you know when to leave it alone. For each job, decide whether Halve would work.</p>
+  <div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>The question to ask yourself:</strong> after I look in the middle, do I know which half to throw away?</p>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Every episode ends with a tin and four locks. Open one to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>The sign goes dark</h3>
+    <p>Mdm Oh's sign has 64 bulbs on one wire. Power enters at bulb 1. One bulb is broken, so that bulb and every bulb after it are dark.</p>
+    <p>The sign is covered up. Opening a cover shows whether that bulb is lit or dark. Find the broken bulb by opening at most 7 covers.</p>
+    <div class="bulbs" id="bulbs"></div><p class="say" aria-live="polite" id="bulbsay"></p><button class="plain" id="bulbagain">Start again</button></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>Teach Q to do it alone</h3>
+    <p><code>ask_q(year)</code> prints a stub and gives back "found", "later" or "earlier". "later" means that the packet is in a later year than the one you asked about. Fill in the three gaps.</p>
+    <pre id="code"></pre>
+    <div class="row"><button class="go" id="run">Run it on every year</button></div>
+    <p class="say" aria-live="polite" id="runsay">Q will test your program on all 1,000 years, and on rolls with no packet at all.</p><ul class="trace" id="trace"></ul></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>Why must it stop?</h3>
+    <p>Look at the finished program. <code>low</code> becomes <code>middle + 1</code>, or <code>high</code> becomes <code>middle - 1</code>. Irfan wants proof that it can never run for ever, with or without a packet. Which reason is a proof?</p>
+    <div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>Three folders</h3>
+    <p>Irfan's binder is dead. He must move eight sections into 3 folders, and keep them in order. The sections have 8, 3, 9, 5, 4, 7, 6 and 2 pages. He wants the thickest folder to be as thin as possible.</p>
+    <p>You set a page limit. Irfan fills a folder until the next section would break the limit, and then starts a new one. Find the smallest limit that needs no more than 3 folders. You have 7 stubs.</p>
+    <div class="ask"><label for="lim" id="limlab"></label><input type="range" id="lim" min="9" max="44" value="44"><div class="row"><button class="go" id="try">Try this limit</button><button class="plain" id="limagain">Start again</button></div></div>
+    <div class="folders" id="folders"></div><p class="say" aria-live="polite" id="limsay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap page">
+  <article class="panel w4"><p class="cap">The tin opens.</p>
+    <img src="img/i.jpg" width="1280" height="853" loading="lazy" alt="An open round biscuit tin full of sewing things. Under the thread, a brass lever glows. Devi and Irfan lean in.">
+    <ul class="says"><li><b>Devi</b>It is a sewing kit. It is always a sewing kit.</li><li><b>Irfan</b>Look under the buttons.</li></ul></article>
+  <div class="panel w2"><p class="cap">You got the Halve lever.</p><div style="padding:14px 16px"><p style="margin-top:0">Q can now halve by itself in every episode. Hide a packet, and pull the lever.</p>
+    <label for="hide"><strong>Hide it in the year</strong></label><div class="row" style="margin-top:6px"><input type="number" id="hide" min="1027" max="2026" value="1819"><button class="go" id="pull">Pull</button></div><p class="say" id="pulled" aria-live="polite"></p></div></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide"><p class="cap">June 1972, Tanjong Pagar. The first container ship is coming in.</p>
+    <img class="low" src="img/j.jpg" width="1280" height="853" loading="lazy" alt="Devi and Irfan land on a quay in 1972 beside a tall stack of shipping containers. A ship is arriving. A corner of a tissue packet sticks out from the lowest box.">
+    <ul class="says"><li><b>Devi</b>Another packet. Which box?</li><li><b>Irfan</b>The one at the bottom. It is always the one at the bottom.</li></ul></article>
+  <div class="panel w2" style="border:0;background:none;overflow:visible"><div class="packet"><b>Own a year today!</b><p>Good years going fast. No sharing. Refunds only in the past.</p><p style="margin-bottom:0"><strong>Next seat: June 1972</strong></p></div></div>
+  <div class="panel w4" style="border:0;background:none"><h2>Next: Bottom Box</h2><p>The box they need is under five others. Every lift costs a stub. One question runs through the whole comic: who is choping time?</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">Sample episode, December 2026. The people, the centre and the tissue packets are invented. Your progress stays in this browser. <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="episode.js"></script>
+</body>
+</html>

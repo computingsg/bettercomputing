@@ -56,7 +56,7 @@ PYTHON = {
 def guard(key):
     up = '' if key in ('home', 'pd', 'students') else '../'
     rules = dict(POLICY)
-    if key not in ('home', 'tasks', 'pd', 'pd-old', 'students'):
+    if key not in ('home', 'tasks', 'dsa', 'pd', 'pd-old', 'students'):
         for k, v in PYTHON.items():
             rules[k] = rules.get(k, '') + v
     policy = '; '.join(f'{k} {v}' for k, v in rules.items())
@@ -161,6 +161,7 @@ if __name__ == '__main__':
         (ROOT / k / 'index.html').write_text(course(k, V))
     for k in ('g0', 'g3', 'tasks', 'python'):
         stamp(ROOT / k / 'index.html', V, k)
+    stamp(ROOT / 'dsa/index.html', V, 'dsa', bars=False)  # the Wrong DSA sample episode
     stamp(ROOT / 'index.html', V)
     stamp(ROOT / 'pd.html', V, 'pd', bars=False)  # it sits beside the front page, so its level bar has the front page's links
     stamp(ROOT / 'students.html', V, 'students', bars=False)

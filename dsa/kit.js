@@ -120,5 +120,15 @@ function lockHints(all) {
 }
 /* A drop-down inside a program */
 const gap = (id, label, values) => { const s = el('select'); s.id = 'g-' + id; s.setAttribute('aria-label', label); s.append(...['____'].concat(values).map(v => { const o = el('option', v); o.value = v; return o; })); return s; };
-return { $, el, num, tell, read, store, wall, failPic, clearFail, quiz, sorter, tin, gap, guide, lockHints, showing: () => !!showing };
+/* Lines of a program that the reader puts in order with two buttons beside each line. It returns a function that gives the order as it is now */
+function lines(box, list, start) {
+  let now = start.slice();
+  const draw = (at, up) => {
+    box.replaceChildren(...now.map((k, i) => { const l = el('li'), c = el('code', list[k]), u = el('button', '↑'), d = el('button', '↓'), say = list[k].trim().split('\n')[0]; u.setAttribute('aria-label', `Move up: ${say}`); d.setAttribute('aria-label', `Move down: ${say}`); u.disabled = !i; d.disabled = i === now.length - 1; u.addEventListener('click', () => move(i, -1)); d.addEventListener('click', () => move(i, 1)); l.append(c, u, d); return l; }));
+    if (at !== undefined) { const b = box.children[at].querySelectorAll('button'), x = b[up ? 0 : 1]; (x.disabled ? b[up ? 1 : 0] : x).focus({ preventScroll: true }); }
+  };
+  const move = (i, by) => { [now[i], now[i + by]] = [now[i + by], now[i]]; draw(i + by, by < 0); };
+  draw(); return () => now.slice();
+}
+return { $, el, num, tell, read, store, wall, failPic, clearFail, quiz, sorter, tin, gap, lines, guide, lockHints, showing: () => !!showing };
 })();

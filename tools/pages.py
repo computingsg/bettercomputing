@@ -37,6 +37,7 @@ SHARE = {
     'dsa/first-train': ("Haven't We Done This Already?", 'Somebody has choped the first MRT train. Find the best walk through six cars without trying all 239.', 'Five small Devis queue in a train to ask a tired Devi the same question, and Irfan offers her a pad of notes'),
     'dsa/coins': ('But It Always Works!', 'Irfan has a rule for giving change, and it has never failed. Find the one amount that breaks it.', 'Devi pours tiny coins onto the counter of an old shop in front of Irfan, who proudly holds up one big coin'),
     'dsa/rain': ('Did It Rain on My Laundry?', 'Makcik Ros must pay for every millimetre of rain on 31 days of washing. Answer the whole queue with 14 tickets.', 'Devi leans out of a window in heavy rain and grabs at flying washing, and a ginger cat floats past in a basket'),
+    'dsa/ice': ('Sell Before It Melts!', 'Uncle Hock has 30 blocks of ice. Find the longest run of days that he can open, with two fingers and no going back.', 'A rainbow hill of ice kachang slides off its plate, and a ginger cat surfs down on a spoon'),
     'dsa/extra': ('Extra Tickets', 'Short questions, mixed jobs, one real mess to fix and contest problems. Use one, use ten, or leave them all.', 'Devi is wrapped in a long ribbon of tickets that flies out of a red ticket machine'),
     'dsa/hippo': ('Have You Seen This Hippo?', 'In 1974 a hippo escaped from the zoo. Search the forest and find the shortest way to bring him home.', 'Devi holds up a drawing of a hippo, and the hippo stands right behind her'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
@@ -65,7 +66,7 @@ PYTHON = {
 
 # Wrong DSA, the comic: Season 1, Extra Tickets, Season 2. A new episode also needs a line in SHARE
 DSA = ('dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'dsa/extra',
-       'dsa/rain')
+       'dsa/rain', 'dsa/ice')
 
 
 def guard(key):

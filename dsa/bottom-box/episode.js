@@ -1,6 +1,6 @@
 /* Wrong DSA, episode 2: stacks. The yard is a real problem in ports. Moving a box only because it is in the way is called a reshuffle. */
 (() => {
-const { $, el, tell, failPic, clearFail, quiz } = window.KIT;
+const { $, el, tell, failPic, clearFail, quiz, guide, showing, lockHints } = window.KIT;
 const [S, save] = window.KIT.store('wrongdsa-2');
 const wrong = window.KIT.wall([
   ['buried', '../img/2-buried.jpg', 'You put a box on top of one that was needed sooner. Now you have to move it again.', 'Run out of tickets in the yard.'],
@@ -23,25 +23,25 @@ const HINTS = [
   'Encik Rahim: "Put 3 down, then 2 on top of it. Lorry 2 comes before lorry 3, so nothing is in the way. Now do the same with 5 and 4."'];
 const top = p => p[p.length - 1], soonest = p => Math.min(99, ...p);
 
-/* The fewest moves that can empty a tower, found by trying every move, one step at a time */
+/* The shortest list of moves that can empty a tower, found by trying every move, one step at a time */
 function fewest(t) {
   const load = (s, n) => { let go = true; while (go) { go = false; for (const p of s) if (p.length && top(p) === n) { p.pop(); n++; go = true; } } return n; };
   const key = (s, n) => s.map(p => p.join('')).sort().join('|') + n;
   const s0 = [t.slice(), [], []], n0 = load(s0, 1), seen = new Set([key(s0, n0)]);
-  for (let level = [[s0, n0]], d = 0; level.length; d++) {
+  for (let level = [[s0, n0, []]]; level.length;) {
     const after = [];
-    for (const [s, n] of level) {
-      if (n > t.length) return d;
+    for (const [s, n, path] of level) {
+      if (n > t.length) return path;
       for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (i !== j && s[i].length) {
         const c = s.map(p => p.slice()); c[j].push(c[i].pop());
-        const m = load(c, n), k = key(c, m); if (!seen.has(k)) { seen.add(k); after.push([c, m]); }
+        const m = load(c, n), k = key(c, m); if (!seen.has(k)) { seen.add(k); after.push([c, m, [...path, [i, j]]]); }
       }
     }
     level = after;
   }
 }
 function start(t) {
-  tower = t; piles = [t.slice(), [], []]; next = 1; held = null; digs = 0; log = []; over = false; best = fewest(t); limit = best + 1; clearFail();
+  tower = t; piles = [t.slice(), [], []]; next = 1; held = null; digs = 0; log = []; over = false; best = fewest(t).length; limit = best + 1; clearFail(); how.off(false);
   $('factyear').textContent = `6 lorries, ${limit} tickets`; $('factsay').textContent = 'Every box that you load comes back to 2027, with one true thing about containers.';
   tell($('say'), 'Tap spot A to lift its top box.'); draw();
 }
@@ -87,10 +87,10 @@ $('lorry').addEventListener('click', () => {
   draw(); $('lorry').focus({ preventScroll: true });
   tell($('say'), `${LOAD[b][0]} are back in 2027. Lorry ${next} is here.`);
 });
-function drive(n) { const l = $('lorry').cloneNode(true); l.removeAttribute('id'); l.className = `lorry gone l${n}`; l.setAttribute('aria-hidden', 'true'); l.tabIndex = -1; l.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); l.querySelector('b').textContent = n; l.querySelector('.bed').append(box(n)); $('road').append(l); setTimeout(() => l.remove(), 1100); }
+function drive(n) { if (showing()) return; const l = $('lorry').cloneNode(true); l.removeAttribute('id'); l.className = `lorry gone l${n}`; l.setAttribute('aria-hidden', 'true'); l.tabIndex = -1; l.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); l.querySelector('b').textContent = n; l.querySelector('.bed').append(box(n)); $('road').append(l); setTimeout(() => l.remove(), 1100); }
 const blame = l => { const bad = l.filter(m => m.on); if (!bad.length) return ''; const m = bad[0]; return `You put box ${m.b} on top of box ${m.on}. Lorry ${m.on} comes first, so box ${m.b} was in the way again.`; };
 function lose() {
-  over = true; wrong('buried'); draw();
+  over = true; wrong('buried'); how.lost(); draw();
   const p = piles.find(q => q.includes(next)), n = p.length - 1 - p.indexOf(next);
   tell($('say'), `Box ${next} still has ${n} ${n === 1 ? 'box' : 'boxes'} on top of it. ${blame(log)}`, 'no', 'Out of tickets');
   failPic($('game'), '../img/2-buried.jpg', 'Devi and Irfan sit worn out at the foot of a wobbly tower of containers. Six lorry drivers wait with folded arms.',
@@ -100,18 +100,37 @@ function win() {
   over = true;
   const text = digs === best ? `You moved ${digs} ${digs === 1 ? 'box' : 'boxes'}, and nobody can do it with fewer.` : `You used ${digs} tickets. It can be done with ${best}.`;
   if (!free) { S.solved = { log, digs }; save(); }
-  free = true; draw(); reveal();
+  free = true; draw(); reveal(); how.off(true);
   tell($('say'), text + ' Read on, or try another tower.', 'yes', 'All loaded');
 }
 $('again').addEventListener('click', () => {
   if (!over || !free) { start(tower); return; }
-  let t; do { t = [1, 2, 3, 4, 5, 6].map(n => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map(x => x[1]); } while (fewest(t) < 3);
+  let t; do { t = [1, 2, 3, 4, 5, 6].map(n => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map(x => x[1]); } while (fewest(t).length < 3);
   start(t); $('game').scrollIntoView({ block: 'nearest' });
 });
-$('hint').addEventListener('click', () => tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]));
+$('hint').addEventListener('click', () => { tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]); if (hints >= HINTS.length) how.ready(); });
+let wasFree;
+const how = guide({
+  game: 'game', hint: 'hint', say: 'say', done: 'All six lorries have gone, and every box moved as few times as possible.',
+  begin() { wasFree = free; start(tower); }, end() { free = wasFree; start(tower); },
+  *steps() {
+    const load = () => { const got = []; while (next <= 6 && piles.some(p => top(p) === next)) { got.push(next); $('lorry').click(); } return got; };
+    const say = a => a.length === 1 ? `Lorry ${a[0]} can take its box now.` : `Lorries ${a.slice(0, -1).join(', ')} and ${a[a.length - 1]} can take their boxes now, one after the other.`;
+    const plan = fewest(tower), p = piles.find(q => q.includes(next)), n = p.length - 1 - p.indexOf(next);
+    yield `Lorry ${next} is first. ${n ? `There ${n === 1 ? 'is 1 box' : `are ${n} boxes`} on top of box ${next}, so ${n === 1 ? 'it' : 'they'} must move.` : 'Its box is on top already.'} Before each move, ask: will this box cover one that is needed sooner?`;
+    let got = load(); if (got.length) yield say(got);
+    for (const [i, j] of plan) {
+      const b = top(piles[i]), under = soonest(piles[j]), on = top(piles[j]); tap(i); tap(j);
+      yield under === 99 ? `Box ${b} goes to spot ${SPOTS[j]}. The spot is empty, so box ${b} covers nothing.` : under > b ? `Box ${b} goes on top of box ${on}. Lorry ${b} comes before lorry ${under}, so box ${b} will be gone in time.` : `Box ${b} goes into spot ${SPOTS[j]}, on top of box ${under}, which is needed sooner. So box ${b} must move once more. With this tower, every plan has at least one move like that.`;
+      got = load(); if (next > 6) return say(got) + ' Nothing was in the way.'; if (got.length) yield say(got);
+    }
+    return 'All the boxes are loaded.';
+  }
+});
 $('skip').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
 
 function reveal() {
+  if (showing()) return;
   $('rest').hidden = false; $('skiprow').hidden = true;
   const s = S.solved, moves = s && s.log ? s.log : [{ b: 3 }, { b: 2 }, { b: 5 }, { b: 4 }], count = n => moves.filter(m => m.b === n).length;
   $('bars').replaceChildren(...[1, 2, 3, 4, 5, 6].map(n => {
@@ -288,6 +307,11 @@ $('deeper').addEventListener('click', () => {
 });
 $('home').addEventListener('click', () => { const y = trips.pop(); drawTrips(); tell($('tripsay'), trips.length === 1 ? 'Home. You always pass through every year again, in reverse.' : `You leave ${y} and land in ${top(trips)}, because that is where you came from.`); });
 
+lockHints([
+  ['Van 3 must leave first. Which vans have to be in the lane at that moment?', 'Send vans 1, 2 and 3 in. Then let two vans out.', 'After 3 and 2 have left, send 4 and 5 in. Then let the last three out.'],
+  ['One of the towers has no red box, so the stack can become empty. What must the program check before it looks at the top box?', 'Python checks the part before "and" first. If that part is false, Python does not look at the other part.', 'The crane takes the top box off with pop(), and puts it on top of the pile called aside with append().'],
+  ['Do not count the loops. Count the vans that are taken out of the lane.', 'How many times can the same van enter the lane? So how many times can it leave?'],
+  ['You do not have to measure every block. If a new block is taller than its neighbour, can that neighbour ever be the answer for a later block?', 'A block that is hidden behind a taller and later one never matters again. Take it off your stack.', 'For each new block, begin with the block just before it. If that one is lower, go straight to the answer that you found for it.']]);
 start(FIRST); doodle(); vans(); blocks(); drawTrips();
-if (S.solved) { free = true; reveal(); tell($('say'), 'You have loaded this tower before. Do it again, or finish it to get a new one.'); draw(); }
+if (S.solved && S.solved.skipped) reveal(); else if (S.solved) { free = true; reveal(); tell($('say'), 'You have loaded this tower before. Do it again, or finish it to get a new one.'); draw(); }
 })();

@@ -1,6 +1,6 @@
 /* Wrong DSA, episode 1. Q is an adversary: it moves the packet to the larger side, and tosses a coin when the sides are about the same. Luck never helps. */
 (() => {
-const { $, el, num, tell, failPic, clearFail, quiz } = window.KIT;
+const { $, el, num, tell, failPic, clearFail, quiz, guide, showing, lockHints } = window.KIT;
 const [S, save] = window.KIT.store('wrongdsa-1');
 const wrong = window.KIT.wall([
   ['slow', 'img/e.jpg', 'One at a time. It works in the end, but the tickets run out first.', 'Run out of tickets in the search for the year.'],
@@ -50,7 +50,7 @@ function draw() {
   $('stubs').replaceChildren(...Array.from({ length: STUBS }, (_, i) => { const g = log[i]; return el('li', g ? g.y : '', g ? 'used ' + g.what : ''); }));
   const go = $('ask'); go.hidden = !!free && !over; go.disabled = !over && at === null;
   go.textContent = over ? (free ? 'Play again' : 'Try again') : at === null ? 'Choose a year' : `Go to ${at}`;
-  $('hint').hidden = over || free;
+  $('hint').hidden = over || free; how.off(free);
 }
 function choose(y) {
   if (free) { at = y; const packet = S.solved && S.solved.y === y; scene(y, packet ? 'packet' : 'cat'); $('stamp').textContent = y; $('talk').textContent = packet ? 'This is where we found it.' : 'The cats are back.'; $('who').src = 'img/devi.webp'; fact(y); draw(); focus(y); return; }
@@ -74,7 +74,7 @@ function ask() {
   const left = STUBS - log.length;
   if (what === 'packet') { win(y); return; }
   if (!left) {
-    over = true; wrong('slow'); draw(); showFail(n);
+    over = true; wrong('slow'); how.lost(); draw(); showFail(n);
     tell($('say'), `${n} ${n === 1 ? 'year is' : 'years are'} still possible. ${n > 15 ? 'Each trip crossed out only a few years.' : 'You were close.'} There is a new picture on the Wall of Wrong.`, 'no', 'Out of tickets');
     return;
   }
@@ -88,6 +88,7 @@ function win(y) {
   tell($('say'), `You used ${log.length} ${log.length === 1 ? 'ticket' : 'tickets'}. Now read on, or tap any year to visit it.`, 'yes', 'Found it');
 }
 function reveal() {
+  if (showing()) return;
   $('rest').hidden = false; $('skiprow').hidden = true; cats();
   const s = S.solved, rows = s && s.log ? s.log : [[1996, 31], [2012, 15], [2004, 7], [2008, 3], [2010, 1], [2009, 0]];
   $('foundcap').textContent = s && s.log ? `The year is ${s.y}. Devi picks up the packet.` : 'Devi picks up the packet.';
@@ -101,7 +102,20 @@ function reveal() {
     : `You needed ${k} tickets. Six is the best that anyone can promise against Q. Find the bars that are much longer than half the bar above: those trips did not cross out enough years.`;
 }
 $('ask').addEventListener('click', ask);
-$('hint').addEventListener('click', () => { tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]); });
+$('hint').addEventListener('click', () => { tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]); if (hints >= HINTS.length) how.ready(); });
+const how = guide({
+  game: 'game', hint: 'hint', say: 'say', done: 'The packet was in the last year that was left. The plan needs at most 6 tickets, and you have 8.',
+  begin: start, end() { free = false; start(); },
+  *steps() {
+    yield 'Here is the plan: always go to the middle year of the years that are left. Then one trip crosses out about half of them, whatever you find there.';
+    for (;;) {
+      const a = lo, b = hi, y = Math.floor((a + b) / 2); choose(y); ask();
+      if (over) return `Only ${y} was left, so the packet had to be there. That took ${log.length} tickets.`;
+      const n = hi - lo + 1, cat = lo > a;
+      yield `${y} is in the middle of ${a} to ${b}. ${cat ? 'There is a cat' : 'The seat is empty'}, so cross out ${y} and every year ${cat ? 'before' : 'after'} it. ${n === 1 ? 'Only 1 year is' : n + ' years are'} left.`;
+    }
+  }
+});
 $('skip').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
 
 quiz($('dbl'), [
@@ -232,6 +246,14 @@ $('pull').addEventListener('click', () => {
   $('pulled').textContent = `${r.t.map(t => t[2]).join(', ')}. Found in ${r.n} ${r.n === 1 ? 'ticket' : 'tickets'}.`;
 });
 
+lockHints([
+  ['One cover tells you about many bulbs. If a bulb is lit, all the bulbs before it are lit too.', 'Which cover leaves you with at most 32 bulbs, whether it is lit or dark?', 'Open cover 32. Then open the cover in the middle of the bulbs that are left, and go on like this.'],
+  ['The search goes on while at least one year is left. When low and high are the same, how many years are left?', 'You have just visited the middle year. Should it stay between low and high?', 'low must move to the year after the middle, and high must move to the year before it.'],
+  ['Three of the reasons are about something else: how close you are, where the packet is, or how long it takes. Which one is about stopping?', 'Look for something that gets smaller with every ticket, and can never go below zero.'],
+  ['If a limit of 20 is enough, then 21 is enough too. So one try tells you about many limits.', 'The answer is from 9 to 44. Which limit is in the middle?', 'Try 26 first. If it is enough, the answer is 26 or less. If it is not, the answer is 27 or more. Then take the middle again.']]);
+/* The list of episodes: which ones are finished */
+[...$('eps').children].forEach((l, i) => { const s = window.KIT.read('wrongdsa-' + (i + 1)).solved; if (s && !s.skipped) l.append(el('p', 'Finished', 'done')); });
+
 start(); bulbs(); folders();
-if (S.solved) { free = true; at = null; draw(); reveal(); tell($('say'), 'You have solved this one. Tap any year to visit it.'); over = true; draw(); }
+if (S.solved && S.solved.skipped) reveal(); else if (S.solved) { free = true; at = null; draw(); reveal(); tell($('say'), 'You have solved this one. Tap any year to visit it.'); over = true; draw(); }
 })();

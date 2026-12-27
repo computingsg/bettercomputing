@@ -10,12 +10,15 @@ const tell = (box, text, kind, title) => {
   box.replaceChildren(el('b', title || (kind === 'yes' ? 'Right' : 'Wrong')), ' ', el('span', text));
   box.classList.add(kind);
 };
+/* While "Show me how" is running, nothing is saved, and nothing is added to the Wall of Wrong */
+let showing = null, state, persist;
 /* Progress, kept in this browser only */
 const read = key => { try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; } };
 function store(key) {
-  const S = Object.assign({ wall: {}, locks: {}, solved: null, seen: {} }, read(key));
+  const S = state = Object.assign({ wall: {}, locks: {}, solved: null, seen: {}, how: {} }, read(key));
   $('reset').addEventListener('click', () => { try { localStorage.removeItem(key); } catch (e) { /* no storage */ } location.reload(); });
-  return [S, () => { try { localStorage.setItem(key, JSON.stringify(S)); } catch (e) { /* no storage */ } }];
+  persist = () => { if (showing) return; try { localStorage.setItem(key, JSON.stringify(S)); } catch (e) { /* no storage */ } };
+  return [S, persist];
 }
 /* The Wall of Wrong. list: [id, picture, caption, clue]. Returns wrong(id), which adds a picture */
 function wall(list, S, save) {
@@ -30,11 +33,11 @@ function wall(list, S, save) {
     $('wallcount').textContent = n === list.length ? `You have found all ${n} in this episode.` : `You have found ${n} of the ${list.length} in this episode.`;
   };
   draw();
-  return id => { if (!S.wall[id]) { S.wall[id] = 1; save(); draw(); } };
+  return id => { if (!showing && !S.wall[id]) { S.wall[id] = 1; save(); draw(); } };
 }
 /* A picture with speech bubbles, added when somebody runs out of tickets. says: [who, text, x, y, width, tail] */
 function failPic(after, src, alt, says) {
-  clearFail();
+  clearFail(); if (showing) return;
   const p = el('article', null, 'panel'), art = el('div', null, 'art flat'), i = el('img'), u = el('ul', null, 'says');
   p.id = 'failpic'; i.src = src; i.alt = alt;
   says.forEach(([who, t, x, y, w, tail]) => { const l = el('li'); l.append(el('b', who), t); l.style.cssText = `--x:${x};--y:${y};--w:${w};--t:${tail}`; u.append(l); });
@@ -75,7 +78,47 @@ function tin(S, save) {
   tab(0); locks();
   return i => { S.locks[i] = 1; save(); locks(); };
 }
+/* "Show me how": plays the solution of a game in the real game, one step at a time, and then gives the game back to the reader.
+   The button appears after two lost games, or when the hints run out. o: game (id of the box), hint (id of the button beside it), say (id of the
+   message), done (the last message), begin and end (both start the game again), and steps, a generator. The first text that it yields says what the
+   plan is. After that, it makes a move and yields the reason. It returns the last reason */
+function guide(o) {
+  const game = $(o.game), open = el('button', 'Show me how', 'plain show'); let lost = 0, off = false;
+  const draw = () => { open.hidden = !!showing || off || !state.how[o.game]; };
+  const ready = () => { if (showing || state.how[o.game]) return; state.how[o.game] = 1; persist(); draw(); };
+  open.addEventListener('click', () => {
+    const saved = JSON.stringify(state), box = el('div', null, 'guide'), text = el('p'), next = el('button', 'Next step', 'go'), stop = el('button', 'Stop', 'plain'), row = el('div', null, 'row'), count = el('b', 'Show me how');
+    text.setAttribute('aria-live', 'polite'); row.append(next, stop); box.append(count, text, row);
+    const others = [...game.children], finish = stay => {
+      document.removeEventListener('click', away, true); document.removeEventListener('input', away, true);
+      showing = null; Object.keys(state).forEach(k => delete state[k]); Object.assign(state, JSON.parse(saved));
+      others.forEach(c => { c.inert = false; }); box.remove(); o.end(); draw(); if (stay) { game.scrollIntoView({ block: 'start', behavior: 'instant' }); open.focus({ preventScroll: true }); }
+    };
+    /* Whoever goes on somewhere else on the page has finished watching */
+    const away = ev => { if (!game.contains(ev.target)) finish(false); };
+    let n = 0, over = false, it;
+    const step = () => {
+      if (over) { finish(true); return; }
+      const r = it.next(); text.textContent = r.value; if (n) count.textContent = `Step ${n}`; n++;
+      if (r.done) { over = true; next.textContent = 'Now I try'; stop.hidden = true; if (o.done) tell($(o.say), o.done, 'yes', 'Done'); }
+    };
+    clearFail(); showing = o.game; draw(); o.begin(); others.forEach(c => { c.inert = true; }); game.append(box);
+    it = o.steps(); step(); next.addEventListener('click', step); stop.addEventListener('click', () => finish(true));
+    document.addEventListener('click', away, true); document.addEventListener('input', away, true);
+    game.scrollIntoView({ block: 'start', behavior: 'instant' }); next.focus({ preventScroll: true });
+  });
+  $(o.hint).after(open); draw();
+  return { ready, lost: () => { if (!showing && ++lost > 1) ready(); }, off: x => { off = x; draw(); } };
+}
+/* Hints for the four locks: a list for each. They stay on the page, and the last one says almost everything */
+function lockHints(all) {
+  all.forEach((list, i) => {
+    const b = el('button', 'Give me a hint', 'plain'), ol = el('ol'), d = el('div', null, 'lockhints'); let n = 0;
+    ol.setAttribute('aria-live', 'polite'); d.append(ol, b); $('k' + (i + 1)).append(d);
+    b.addEventListener('click', () => { ol.append(el('li', list[n++])); b.textContent = 'Another hint'; b.hidden = n === list.length; });
+  });
+}
 /* A drop-down inside a program */
 const gap = (id, label, values) => { const s = el('select'); s.id = 'g-' + id; s.setAttribute('aria-label', label); s.append(...['____'].concat(values).map(v => { const o = el('option', v); o.value = v; return o; })); return s; };
-return { $, el, num, tell, read, store, wall, failPic, clearFail, quiz, sorter, tin, gap };
+return { $, el, num, tell, read, store, wall, failPic, clearFail, quiz, sorter, tin, gap, guide, lockHints, showing: () => !!showing };
 })();

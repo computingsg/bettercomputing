@@ -1,7 +1,7 @@
 /* Wrong DSA, episode 4: hashing. The reader picks a rule that turns a letter into a hole, then uses the same rule to find it again.
    Q sends the customer whose letter lies deepest, so luck never helps. */
 (() => {
-const { $, el, num, tell, failPic, clearFail, quiz } = window.KIT;
+const { $, el, num, tell, failPic, clearFail, quiz, guide, showing, lockHints } = window.KIT;
 const [S, save] = window.KIT.store('wrongdsa-4');
 const wrong = window.KIT.wall([
   ['queue', '../img/4-queue.jpg', 'The queue grew old while you were looking.', 'Run out of tickets at the counter.'],
@@ -60,7 +60,7 @@ function worst(h) {
 }
 function cost(r) { const h = fill(r); let t = 0; for (let i = 0; i < QUEUE; i++) { const [l, d] = worst(h); t += d; h.forEach(p => { const k = p.indexOf(l); if (k >= 0) p.splice(k, 1); }); } return t; }
 function reset() {
-  phase = 'rule'; rule = null; holes = null; who = null; served = 0; used = 0; spent = []; seen = []; clearFail();
+  phase = 'rule'; rule = null; holes = null; who = null; served = 0; used = 0; spent = []; seen = []; clearFail(); how.off(false);
   limit = Math.min(...RULES.filter(r => !r.blind).map(cost)) + 1;
   fact(start); tell($('say'), bag ? 'A new bag has arrived, from a road where the houses are numbered in tens. Choose a rule for these letters.' : 'Choose a rule. It decides which hole each letter goes into.');
   draw();
@@ -100,13 +100,13 @@ function look(h) {
 }
 const remind = () => rule.blind ? 'Your rule does not help, because the customer cannot tell you more than a name and an address.' : `Your rule was: ${rule.name.toLowerCase()}. The address is ${addr(who)}.`;
 function lose(text) {
-  phase = 'over'; wrong(rule.id === 'any' ? 'any' : 'queue'); draw();
+  phase = 'over'; wrong(rule.id === 'any' ? 'any' : 'queue'); how.lost(); draw();
   tell($('say'), `${text} ${served ? plural(served, 'customer') + ' got a letter.' : 'Nobody got a letter.'} ${!rule.blind && cost(rule) <= limit ? 'The rule is good. Look only in the hole that the rule gives you.' : rule.why}`, 'no', 'Out of tickets');
   if (rule.id === 'any') failPic($('game'), '../img/4-any.jpg', 'Devi has pulled letters out of every hole and is still searching. Irfan holds his head.', [['Devi', 'It was in a brown hole.', '22%', '15%', '40%', '46%'], ['Irfan', 'They are all brown.', '62%', '32%', '35%', '74%']]);
   else failPic($('game'), '../img/4-queue.jpg', 'The people in the queue have fallen asleep. One has a very long beard, and there are cobwebs. Devi and Irfan are still going through a tall pile of letters.', [['Devi', 'Almost there!', '34%', '14%', '34%', '68%'], ['Irfan', 'You said that yesterday.', '58%', '32%', '40%', '34%']]);
 }
 function win(text) {
-  phase = 'won'; if (!S.solved) { S.solved = { rule: rule.id, used }; } if (bag) S.solved.two = 1; save(); draw(); reveal();
+  phase = 'won'; if (!S.solved || S.solved.skipped) S.solved = { rule: rule.id, used }; if (bag) S.solved.two = 1; save(); draw(); reveal(); how.off(true);
   tell($('say'), `${text} You served ${QUEUE} people with ${plural(used, 'look')}, although Q always sent the hardest one. ` + (bag ? 'The best rule was a different one this time. A good rule depends on what you put into it.' : 'Read on, or try a new bag of letters.'), 'yes', 'The queue is moving');
 }
 function draw() {
@@ -128,9 +128,23 @@ function draw() {
 }
 $('serve').addEventListener('click', openCounter);
 $('again').addEventListener('click', () => { if (phase === 'won') bag = 1 - bag; start = (start + served) % FACT.length; reset(); });
-$('hint').addEventListener('click', () => tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]));
+$('hint').addEventListener('click', () => { tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]); if (hints >= HINTS.length) how.ready(); });
+const how = guide({
+  game: 'game', hint: 'hint', say: 'say', done: 'Five customers have their letters. You never had to search the other holes.', begin: reset, end: reset,
+  *steps() {
+    const r = RULES.filter(x => !x.blind).sort((a, b) => cost(a) - cost(b))[0], last = r.id === 'back';
+    const spot = () => `${who[0]} lives at number ${who[1]}. The ${last ? 'last' : 'first'} digit is ${r.hole(who)}, so look in hole ${r.hole(who)} and nowhere else.`;
+    yield 'A customer tells you only a name and an address. So the stamp cannot help, and "any hole" cannot help either. The rule must use the name or the address.';
+    choose(r); yield last ? 'Look at the house numbers in the bag. Many of them begin with 1 or 2, but they end in many different digits. So the last digit spreads the letters out well.' : 'Almost all of these house numbers end in 0, so the last digit is no use here. But they begin with many different digits.';
+    openCounter(); yield 'The counter is open. Now use the same rule again, this time to find the letters.';
+    for (let i = 0; i < 2; i++) { const t = spot(); look(r.hole(who)); yield t; }
+    while (phase === 'counter') look(r.hole(who));
+    return `It works in the same way for the other three. All five customers needed ${plural(used, 'look')}.`;
+  }
+});
 $('skip').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
 function reveal() {
+  if (showing()) return;
   $('rest').hidden = false; $('skiprow').hidden = true;
   $('powers').replaceChildren(...['Halve', 'Stack Up', 'Line Up', 'Pigeonhole'].map((p, i) => el('li', p, i === 3 || window.KIT.read('wrongdsa-' + (i + 1)).solved ? 'on' : '')), ...Array.from({ length: 4 }, () => el('li', '?')));
 }
@@ -267,6 +281,12 @@ function stamp(kind) {
 }
 $('stampadd').addEventListener('click', () => stamp('add')); $('stampmix').addEventListener('click', () => stamp('mix'));
 
+lockHints([
+  ['Look only at the last digit of the bag. That is the hook where you start.', 'If the hook is taken, go to the next higher number, until a hook is free.', 'Bag 42 goes to hook 4, and bag 13 goes to hook 6. For the question: what would stop somebody at hook 3 who is looking for bag 42?'],
+  ['There are ten holes, from 0 to 9. Which rule always gives a number from 0 to 9?', 'holes[n] is one list. The new letter must join the list, and the old letters must stay.', 'To find a letter, use the same rule that put it there. Use it on the house that is wanted.'],
+  ['How many different names can there be? How many holes are there?', 'Imagine that every hole already has one name in it. Where does the next name go?'],
+  ['A parcel of 300 g has just come. Which weight would make 1,000 g together with it?', 'You do not have to remember anything. For each parcel, ask for 1,000 minus its weight.', 'Do this for every parcel, in order. When the wall says yes, you have found the pair.']]);
 hookStart(); belt(); reset();
-if (S.solved) { reveal(); tell($('say'), 'You have already served this queue. Do it again, or finish it to open a new bag.'); }
+if (S.solved) reveal();
+if (S.solved && !S.solved.skipped) { tell($('say'), 'You have already served this queue. Do it again, or finish it to open a new bag.'); }
 })();

@@ -1,7 +1,7 @@
 /* Wrong DSA, episode 5: breadth-first search. The reader visits places on a map that is mostly hidden, and must find the shortest route to the hippo.
    Q hides the hippo wherever the plan is weakest: in the first place that is reached by a route that is too long, or else in the last place */
 (() => {
-const { $, el, num, tell, failPic, clearFail, quiz } = window.KIT;
+const { $, el, num, tell, failPic, clearFail, quiz, guide, showing, lockHints } = window.KIT;
 const [S, save] = window.KIT.store('wrongdsa-5');
 const wrong = window.KIT.wall([
   ['nap', '../img/5-nap.jpg', 'The hippo finished the bananas half way home, and lay down.', 'Find the hippo by a route that is too long.'],
@@ -43,7 +43,7 @@ function rings(starts) {
 }
 let round = 0, best, dist, from, seen, order, over, hippo, hints = 0, wentTo;
 function reset() {
-  clearFail(); best = rings(ROUNDS[round]); dist = PLACE.map(() => null); from = PLACE.map(() => -1); seen = []; order = []; over = ''; hippo = -1; wentTo = -1;
+  clearFail(); how.off(false); best = rings(ROUNDS[round]); dist = PLACE.map(() => null); from = PLACE.map(() => -1); seen = []; order = []; over = ''; hippo = -1; wentTo = -1;
   ROUNDS[round].forEach(s => { dist[s] = 0; seen.push(s); }); ROUNDS[round].forEach(open);
   fact(0); draw();
   tell($('say'), round ? 'Now a second keeper starts at Quiet bay. Each number counts the paths from the nearest keeper. Where do you look first?' : 'You can see three places from the gate. Where do you look first?');
@@ -65,12 +65,12 @@ const list = a => a.map(x => x[0].toLowerCase() + x.slice(1)).join(', ').replace
 /* The route on the map: by the reader's own numbers, or the best one */
 function route(p, good) { const r = [p]; while (!ROUNDS[round].includes(r[0])) r.unshift(good ? NEXT[r[0]].find(b => best[b] === best[r[0]] - 1) : from[r[0]]); return r; }
 function lose(p) {
-  over = 'lost'; wrong('nap'); draw();
+  over = 'lost'; wrong('nap'); how.lost(); draw();
   tell($('say'), `The hippo is at the ${low(p)}. Your route has ${plural(dist[p], 'path')}. But there is a way with ${best[p]}, so the zoo gave you only ${plural(best[p], 'bunch').replace('bunchs', 'bunches')} of bananas. The yellow line shows the shorter way.`, 'no', 'Out of bananas');
   failPic($('game'), '../img/5-nap.jpg', 'A big hippo sleeps across the forest path with banana skins around it. Devi pulls at one ear. Irfan holds an empty bag.', [['Devi', 'He is only resting.', '37%', '8%', '60%', '48%'], ['Irfan', 'He is on my foot.', '5%', '32%', '56%', '20%']]);
 }
 function win(p) {
-  over = 'won'; if (!S.solved) S.solved = { order }; if (round) S.solved.two = 1; save(); draw(); reveal();
+  over = 'won'; if (!S.solved || S.solved.skipped) S.solved = { order }; if (round) S.solved.two = 1; save(); draw(); reveal(); how.off(true);
   tell($('say'), `The hippo is at the ${low(p)}, the last place on the map. Your route has ${plural(dist[p], 'path')}, and no route is shorter. ` + (round ? 'The same plan works with two keepers.' : 'Read on, or try it with two keepers.'), 'yes', 'He follows you home');
 }
 function draw() {
@@ -90,9 +90,24 @@ function draw() {
   $('again').textContent = over === 'won' ? (round ? 'Back to one keeper' : 'Try it with two keepers') : 'Start again'; $('again').className = over ? 'go' : 'plain'; $('hint').hidden = !!over;
 }
 $('again').addEventListener('click', () => { if (over === 'won') round = 1 - round; reset(); });
-$('hint').addEventListener('click', () => tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]));
+$('hint').addEventListener('click', () => { tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]); if (hints >= HINTS.length) how.ready(); });
+const how = guide({
+  game: 'game', hint: 'hint', say: 'say', done: 'The hippo was in the last place, and the route home is as short as it can be.', begin: reset, end: reset,
+  *steps() {
+    yield `The number on a place counts the paths in your route to it. The plan: finish every place with a 1 before you go to a 2, and every 2 before you go to a 3.`;
+    for (let d = 1; !over; d++) {
+      const ring = PLACE.map((x, p) => p).filter(p => best[p] === d), names = list(ring.map(p => PLACE[p][0]));
+      if (d === 1) for (const p of ring.slice(0, -1)) { visit(p); yield `The ${low(p)} has a 1. No route can be shorter than one path, so this number is certainly right.`; }
+      ring.forEach(p => visit(p));
+      if (over) return `The last ${ring.length === 1 ? 'place has' : `${ring.length} places have`} a ${d}: ${names}. All the smaller numbers were finished, so there was no shorter way that you had missed.`;
+      yield d === 1 ? `Now every place with a 1 is finished: ${names}. Every other place needs at least 2 paths.` : `These places have a ${d}: ${names}. No smaller number is left on the map, so nobody can reach them with fewer than ${d} paths.`;
+    }
+    return 'The hippo is found.';
+  }
+});
 $('skip').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
 function reveal() {
+  if (showing()) return;
   $('rest').hidden = false; $('skiprow').hidden = true;
   $('powers').replaceChildren(...['Halve', 'Stack Up', 'Line Up', 'Pigeonhole', 'Explore'].map((p, i) => el('li', p, i === 4 || window.KIT.read('wrongdsa-' + (i + 1)).solved ? 'on' : '')), ...Array.from({ length: 3 }, () => el('li', '?')));
 }
@@ -219,6 +234,12 @@ $('lamp').addEventListener('click', () => {
 $('clear').addEventListener('click', () => { walls = new Set(); dark(); tell($('lampsay'), 'Tap squares to plant trees. Then light the lantern.'); });
 dark();
 
+lockHints([
+  ['Follow every line from a person who already knows. The person at the other end hears it on the next day.', 'On Tuesday it is Ben and Chitra, because they are the friends of Aisha.', 'For the question: count the steps from each person to the one who is farthest away. Somebody in the middle is best.'],
+  ['The keeper must finish the places that were found first. Are they at the beginning or at the end of the queue?', 'A place is known when it has a number. Where does the program keep the numbers?', 'A new place is one step farther than the place where you are now, not one step from the start.'],
+  ['When a place gets the number 5, which places have already been finished?', 'Imagine a shorter route to it. That route would come from a place with a smaller number. What do you know about those places?'],
+  ['Work back from 37. Doubling never gives an odd number, so what was the last button?', 'Before 37 comes 38, and before 38 comes 19. Go on like this until you are close to 3.', 'The numbers on the way back are 37, 38, 19, 20, 10, 5, 6 and 3. Now press the buttons in the other direction.']]);
 rumour(); machine(); reset();
-if (S.solved) { reveal(); tell($('say'), 'You have already found this hippo. Do it again, or finish it to try two keepers.'); }
+if (S.solved) reveal();
+if (S.solved && !S.solved.skipped) { tell($('say'), 'You have already found this hippo. Do it again, or finish it to try two keepers.'); }
 })();

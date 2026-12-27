@@ -1,7 +1,7 @@
 /* Wrong DSA, episode 6: recursion. First the reader moves three boxes by hand. Then the reader writes one card of three lines that moves any stack,
    because the card may ask "a smaller me" to follow the same card. Q tries the card with 1 to 5 boxes and shows the first number that breaks it */
 (() => {
-const { $, el, num, tell, failPic, clearFail, quiz } = window.KIT;
+const { $, el, num, tell, failPic, clearFail, quiz, guide, showing, lockHints } = window.KIT;
 const [S, save] = window.KIT.store('wrongdsa-6');
 const wrong = window.KIT.wall([
   ['jam', '../img/6-jam.jpg', 'The boxes are on the bridge. So are three buses.', 'Use up all your tickets when you move the boxes by hand.'],
@@ -49,7 +49,7 @@ const HINTS = [
 let size = 3, pegs, held, lifts, over, hints = 0;
 const least = n => 2 ** n - 1, tickets = () => least(size) + 2;
 function reset() {
-  clearFail(); pegs = [full(size), [], []]; held = -1; lifts = []; over = ''; fact('fact1', 0); key($('key1'), size); draw();
+  clearFail(); how.off(false); pegs = [full(size), [], []]; held = -1; lifts = []; over = ''; fact('fact1', 0); key($('key1'), size); draw();
   tell($('say'), `Move all ${size === 3 ? 'three' : 'four'} boxes to the new park. Tap a place to pick up its top box.`);
 }
 function draw() {
@@ -71,7 +71,7 @@ function tap(i) {
   pegs[i].push(pegs[held].pop()); held = -1; lifts.push(n); fact('fact1', lifts.length);
   if (pegs[2].length === size) { over = 'won'; draw(); won(); return; }
   if (lifts.length === tickets()) {
-    over = 'lost'; wrong('jam'); draw(); tell($('say'), `The boxes are not all at the new park. It can be done with ${least(size)} lifts.`, 'no', 'Out of tickets');
+    over = 'lost'; wrong('jam'); how.lost(); draw(); tell($('say'), `The boxes are not all at the new park. It can be done with ${least(size)} lifts.`, 'no', 'Out of tickets');
     failPic($('game'), '../img/6-jam.jpg', 'The Merlion and many wooden boxes stand in the middle of a road. Buses and cars wait in a long line, and an angry bus driver points at the Merlion. Devi sits on a box and shrugs. Irfan hides behind his binder.', [['Bus driver', 'Can the lion move a bit?', '38%', '6%', '61%', '76%'], ['Devi', 'He has no more tickets.', '5%', '31%', '60%', '26%']]); return;
   }
   draw(); tell($('say'), `Box ${n} is now at ${PLACE[i]}.`);
@@ -79,10 +79,29 @@ function tap(i) {
 function won() {
   const a = lifts.indexOf(size), best = lifts.length === least(size), small = size === 3 ? 'two' : 'three';
   tell($('say'), best ? `${lifts.length} lifts, and nobody can do it with fewer. Look at your tickets: ${plural(a, 'lift')} to put the ${small} small boxes away, 1 for the big box, and ${lifts.length - a - 1} to bring the ${small} small boxes back.` : `You needed ${lifts.length} lifts. It can be done with ${least(size)}. Read on, or try again.`, 'yes', 'All at the new park');
-  if (!S.hand) { S.hand = 1; save(); } $('part2').hidden = false;
+  part2(); how.off(true);
 }
 $('again').addEventListener('click', () => { if (over === 'won') size = 7 - size; reset(); });
-$('hint').addEventListener('click', () => tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]));
+$('hint').addEventListener('click', () => { tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]); if (hints >= HINTS.length) how.ready(); });
+const how = guide({
+  game: 'game', hint: 'hint', say: 'say', done: 'All the boxes are at the new park, with the fewest lifts.', begin: reset, end: reset,
+  *steps() {
+    const go = (a, b) => { tap(a); tap(b); }, move = (n, a, b) => { if (n) { move(n - 1, a, 3 - a - b); go(a, b); move(n - 1, 3 - a - b, b); } };
+    yield `Think about box ${size} first. It can only move when nothing is on top of it, and when the new park is empty. So all the smaller boxes must wait on the bridge.`;
+    if (size === 4) {
+      move(3, 0, 1); yield 'Move the three small boxes to the bridge. This is the puzzle with three boxes, which you know already.';
+      go(0, 2); yield 'Now box 4 is free, and the new park is empty. Box 4 moves only once.';
+      move(3, 1, 2); return 'Bring the three small boxes from the bridge to the new park. It is the same puzzle again.';
+    }
+    go(0, 2); yield 'Boxes 1 and 2 must both go to the bridge, and box 2 has to be at the bottom there. So box 1 steps aside to the new park.';
+    go(0, 1); yield 'Box 2 goes to the bridge.';
+    go(2, 1); yield 'Box 1 goes on top of box 2. Now the small boxes are out of the way, and the new park is empty.';
+    go(0, 2); yield 'Box 3 moves to the new park. It never has to move again.';
+    go(1, 0); yield 'Now bring the two small boxes from the bridge to the new park, in the same way. Box 1 steps aside to the old park.';
+    go(1, 2); yield 'Box 2 goes on top of box 3.';
+    go(0, 2); return 'Box 1 goes on top. That was two boxes away, one big box, and two boxes back.';
+  }
+});
 
 /* Part 2: the card */
 const STOP = { 'no boxes': 0, 'one box': 1, 'I never stop': -1e9 }, WHO = { 'A smaller me moves the boxes on top': 'top', 'I lift the biggest box': 'big', 'A smaller me moves the whole stack': 'all' };
@@ -139,6 +158,7 @@ $('go').addEventListener('click', () => {
   play(n, r, () => { if (r.bad) broke(n, r.bad); else win(); });
 });
 function broke(n, b) {
+  how2.lost();
   const q = `Q tried ${plural(n, 'box', 'boxes')}. `, no = (t, h) => tell($('say2'), q + t, 'no', h);
   if (b.t === 'endless') {
     wrong('endless'); no(read().stop < 0 ? 'Every Devi asks a smaller one, and nobody is told to stop.' : 'The smaller Devi gets the same stack again, so the job never gets smaller.', 'It never ends');
@@ -152,14 +172,30 @@ function broke(n, b) {
   } else no(read().stop === 1 ? `Box ${b.k} is still at ${PLACE[b.a]}. The smallest Devi stopped, but she still had one box.` : `Nobody has anything left to do, but box ${b.k} is at ${PLACE[b.a]}.`, 'Wrong place');
 }
 function win() {
-  if (!S.solved || S.solved.skipped) S.solved = { card: 1 }; save(); reveal(); $('more').hidden = false;
+  if (!S.solved || S.solved.skipped) S.solved = { card: 1 }; save(); reveal(); $('more').hidden = false; how2.off(!showing());
   tell($('say2'), '31 lifts, and you wrote only three lines. Your card works for every stack. Read on, or give it two more boxes.', 'yes', 'The Merlion is home');
 }
 $('more').addEventListener('click', () => { const c = read(), r = follow(7, c); if (r.bad) { tell($('say2'), 'You have changed the card. Run it with five boxes first.'); return; } clearFail(); tell($('say2'), 'Two more boxes, but the same card.'); play(7, r, () => tell($('say2'), '127 lifts. You did not have to change a single line.', 'yes', 'Seven boxes')); });
-$('hint2').addEventListener('click', () => tell($('say2'), HELP[Math.min(help++, HELP.length - 1)]));
-$('skip').addEventListener('click', () => { S.hand = 1; S.solved = S.solved || { skipped: 1 }; save(); $('part2').hidden = false; reveal(); $('found').scrollIntoView(); });
+$('hint2').addEventListener('click', () => { tell($('say2'), HELP[Math.min(help++, HELP.length - 1)]); if (help >= HELP.length) how2.ready(); });
+const blank = () => { $('card').querySelectorAll('select').forEach(s => { s.value = '____'; }); still(5); $('go').disabled = false; $('more').hidden = true; $('count').textContent = ''; tell($('say2'), 'Fill in the card, and run it.'); };
+const how2 = guide({
+  game: 'game2', hint: 'hint2', say: 'say2', begin: blank, end: blank,
+  *steps() {
+    const line = (i, who, way) => { $('g-w' + i).value = who; $('g-r' + i).value = way; };
+    yield 'Think about the biggest box, as you did by hand: small boxes away, big box across, small boxes back. That makes three lines.';
+    line(1, 'A smaller me moves the boxes on top', 'here to spare'); yield 'Line 1: the boxes on top must get out of the way. "There" must stay empty for the big box, so they go to the spare place. You do not have to know how. A smaller Devi does it.';
+    line(2, 'I lift the biggest box', 'here to there'); yield 'Line 2: now nothing is on top of the biggest box, and "there" is empty. You lift this one box yourself.';
+    line(3, 'A smaller me moves the boxes on top', 'spare to there'); yield 'Line 3: the small boxes are still at the spare place. A smaller Devi brings them from there and puts them on top of the big box.';
+    $('g-stop').value = 'no boxes'; yield 'When does it stop? A Devi with one box still has to lift it. A Devi with no boxes has nothing to do. So stop at no boxes.';
+    $('go').click(); $('auto').scrollIntoView({ block: 'start', behavior: 'instant' }); return 'Now Q runs the card with all five boxes. Every Devi follows the same three lines, with one box less each time.';
+  }
+});
+$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
+function part2() { if (showing()) return; if (!S.hand) { S.hand = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() {
-  $('rest').hidden = false; $('skiprow').hidden = true;
+  if (showing()) return;
+  $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true;
   $('powers').replaceChildren(...['Halve', 'Stack Up', 'Line Up', 'Pigeonhole', 'Explore', 'Box in a Box'].map((p, i) => el('li', p, i === 5 || window.KIT.read('wrongdsa-' + (i + 1)).solved ? 'on' : '')), ...Array.from({ length: 2 }, () => el('li', '?')));
 }
 
@@ -271,7 +307,13 @@ function press() {
 }
 $('depth').addEventListener('input', press); press();
 
+lockHints([
+  ['Begin with the boxes that have nothing inside. Each of them counts only itself, so its number is 1.', 'Then take a box when all the boxes inside it have a number. Add those numbers, and add 1 for the box itself.', 'F has only G inside, so F is 2. E has F and H inside, so E is 2 + 1 + 1.'],
+  ['An empty box must give 1, because the box itself counts. So where does total begin?', 'For each box inside, you want everything that it holds. Which function can tell you that?', 'Ask count about the smaller box that is inside, not about the same box again. At the end, give back the total.'],
+  ['Trying more numbers is never enough, because there is always a bigger number.', 'Look for a reason with two parts: a place to begin, and a step from any number to the next one.'],
+  ['With 10 boxes, box 10 moves exactly in the middle. There are 511 lifts before it and 511 after it.', 'The 511 lifts before it are the same job with 9 boxes, and so are the 511 after it. Box 9 is in the middle of each of those.', 'For lift 1,000, take away 512, and you have lift 488 of the job with 9 boxes. Its middle is 256, so take that away too, and go on. Stop when you are exactly in the middle.']]);
 reset(); still(5); fact('fact2', 9); tell($('say2'), 'Fill in the card, and run it. Q always looks for a number of boxes that breaks it.');
-if (S.hand) $('part2').hidden = false;
-if (S.solved) { reveal(); tell($('say2'), 'You have already moved the Merlion. You can write the card again.'); }
+if (S.hand) part2();
+if (S.solved) reveal();
+if (S.solved && !S.solved.skipped) { tell($('say2'), 'You have already moved the Merlion. You can write the card again.'); }
 })();

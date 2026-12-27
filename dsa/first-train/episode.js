@@ -1,7 +1,7 @@
 /* Wrong DSA, episode 7: dynamic programming. First the reader walks through a train of six cars and tries to pick up the most packets of tissue.
    Then the reader writes one note on each seat, the best total that can arrive there, and follows the notes back to find the best walk */
 (() => {
-const { $, el, num, tell, failPic, clearFail, quiz } = window.KIT;
+const { $, el, num, tell, failPic, clearFail, quiz, guide, showing, lockHints } = window.KIT;
 const [S, save] = window.KIT.store('wrongdsa-7');
 const wrong = window.KIT.wall([
   ['greedy', '../img/7-greedy.jpg', 'She always took the biggest pile. The next car had one packet.', 'Go to the biggest pile that you can reach, every time.'],
@@ -72,7 +72,7 @@ function drawWalk() {
   $('again').className = over ? 'go' : 'plain'; $('hint').hidden = !!over;
 }
 function reset() {
-  clearFail(); walk = []; totals = []; over = ''; fact('fact1', 0); drawWalk();
+  clearFail(); how.off(false); walk = []; totals = []; over = ''; fact('fact1', 0); drawWalk();
   tell($('say'), `Q says that one walk gets ${BEST} packets. Choose a pile in car 1 to begin.`);
 }
 function step(r, c) {
@@ -85,21 +85,32 @@ function step(r, c) {
   if (walk.length < CARS) { drawWalk(); tell($('say'), `${plural(sum(), 'packet')} so far.`); return; }
   const t = sum(), greedy = walk.every((x, i) => !i || PILE[x][i] === Math.max(...near(walk[i - 1]).map(y => PILE[y][i])));
   totals.push(t); fact('fact1', totals.length);
-  if (t === BEST) { over = 'won'; drawWalk(); tell($('say'), `${BEST} packets. You found it! But how can you be sure that nobody gets 44? There are 239 different walks. Read on.`, 'yes', 'The best walk'); on(); return; }
+  if (t === BEST) { over = 'won'; drawWalk(); tell($('say'), `${BEST} packets. You found it! But how can you be sure that nobody gets 44? There are 239 different walks. Read on.`, 'yes', 'The best walk'); part2(); how.off(true); return; }
   if (greedy) {
     wrong('greedy');
     failPic($('game'), '../img/7-greedy.jpg', 'Devi is stuck in a huge pile of tissue packets in a train. Only her head and one arm can be seen. Irfan stands in the next car and holds up one single packet.', [['Devi', 'The biggest pile!', '4%', '4%', '52%', '46%'], ['Irfan', 'This car has one.', '49%', '14%', '50%', '64%']]);
   }
   if (totals.length === WALKS) {
-    over = 'lost'; drawWalk(); wrong('sat');
+    over = 'lost'; drawWalk(); wrong('sat'); how.ready();
     tell($('say'), `Your best walk got ${Math.max(...totals)} packets. There are 239 different walks, so trying them all is slow. Read on for a better way, or start again.`, 'no', 'Out of tickets');
-    failPic($('game'), '../img/7-sat.jpg', 'Every seat in the train is full of happy people. Devi and Irfan are squashed between two big uncles, with a few packets of tissue in their arms. Kopi the cat sits on the lap of a happy grandmother.', [['Irfan', 'Can we get off?', '16%', '3%', '50%', '84%'], ['A grandmother', 'And lose a seat?', '58%', '16%', '42%', '70%']]); on(); return;
+    failPic($('game'), '../img/7-sat.jpg', 'Every seat in the train is full of happy people. Devi and Irfan are squashed between two big uncles, with a few packets of tissue in their arms. Kopi the cat sits on the lap of a happy grandmother.', [['Irfan', 'Can we get off?', '16%', '3%', '50%', '84%'], ['A grandmother', 'And lose a seat?', '58%', '16%', '42%', '70%']]); part2(); return;
   }
   drawWalk(); tell($('say'), greedy ? `${t} packets. You always took the biggest pile. The best walk gets ${BEST}.` : `${t} packets. The best walk gets ${BEST}. Choose a pile in car 1 to walk again.`, 'no', greedy ? 'A trap' : 'Not the best');
 }
-const on = () => { if (!S.hand) { S.hand = 1; save(); } $('part2').hidden = false; };
 $('again').addEventListener('click', reset);
-$('hint').addEventListener('click', () => tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]));
+$('hint').addEventListener('click', () => { tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]); if (hints >= HINTS.length) how.ready(); });
+const how = guide({
+  game: 'game', hint: 'hint', say: 'say', done: '43 packets, the best walk.', begin: reset, end: reset,
+  *steps() {
+    yield 'Plan before you walk. Look for the best piles near the end of the train, and find out which seats can take you there.';
+    step(1, 0); yield 'Car 5 has a 9 on the right. To reach it, you must be in the middle or on the right in car 4. So the walk has to end up on the right side. Begin in the middle, with 7, because from there you can still go everywhere.';
+    step(0, 1); yield 'Go to the 8 on the left. It is much better than the 3 and the 2.';
+    step(1, 2); yield 'The 9 on the left looks better than this 8. But from the left you cannot reach the right side in time for the 6 in the next car. The 9 would win 1 packet now and lose more later.';
+    step(2, 3); yield 'Now the 6 on the right is only one place away.';
+    step(2, 4); yield 'Here is the 9 that you planned for.';
+    step(2, 5); return 'Take the 5 at the end: 7 + 8 + 8 + 6 + 9 + 5 = 43. The plan worked, but it does not prove that 43 is the best. For that, you need the notes in the next part.';
+  }
+});
 
 /* Part 2: one note on each seat */
 const TICKETS = 18, HELP = {
@@ -109,7 +120,7 @@ let memo, cur, stubs, phase, back, help;
 const known = (r, c) => memo[r][c] != null;
 const next = () => { for (let c = 1; c < CARS; c++) for (let r = 0; r < 3; r++) if (!known(r, c)) return [r, c]; return null; };
 function restart() {
-  clearFail(); memo = PILE.map(r => [r[0]]); stubs = []; phase = 'write'; back = []; help = 0; cur = next(); fact('fact2', 6); drawNotes(); ask('Car 1 is done. ');
+  clearFail(); how2.off(false); memo = PILE.map(r => [r[0]]); stubs = []; phase = 'write'; back = []; help = 0; cur = next(); fact('fact2', 6); drawNotes(); ask('Car 1 is done. ');
 }
 function ask(before) { const [r, c] = cur; tell($('say2'), `${before || ''}The seat ${SIDE[r]} in car ${c + 1} has ${plural(PILE[r][c], 'packet')}. Tap the note in car ${c} that you want to come from.`); }
 function drawNotes() {
@@ -128,12 +139,12 @@ function pick(r, c) {
     const best = Math.max(...near(tr).map(x => memo[x][c])), v = memo[r][c];
     if (v !== best) {
       stubs.push('✗');
-      if (stubs.length === TICKETS) { phase = 'lost'; drawNotes(); tell($('say2'), 'Every seat needs only one note, and you have 18 tickets for 15 notes. Start again, and always look for the biggest note.', 'no', 'Out of tickets'); return; }
+      if (stubs.length === TICKETS) { phase = 'lost'; how2.lost(); drawNotes(); tell($('say2'), 'Every seat needs only one note, and you have 18 tickets for 15 notes. Start again, and always look for the biggest note.', 'no', 'Out of tickets'); return; }
       drawNotes(); tell($('say2'), `You could come from ${best}, but you chose ${v}. The rest of the train is the same for both, so ${v} can never catch up. Choose again.`, 'no', 'Not the best'); return;
     }
     const t = v + PILE[tr][tc]; memo[tr][tc] = t; stubs.push(t); fact('fact2', 6 + stubs.length); cur = next();
     if (!cur) { phase = 'back'; drawNotes(); tell($('say2'), `The notes in car 6 say ${memo.map(m => m[CARS - 1]).join(', ').replace(/, (\d+)$/, ' and $1')}. Which walk was the best? Tap the best note in car 6, and follow the notes back to car 1.`, 'yes', 'Every seat has a note'); return; }
-    if (stubs.length === TICKETS) { phase = 'lost'; drawNotes(); tell($('say2'), 'You used too many tickets on wrong notes. Start again, and always look for the biggest note.', 'no', 'Out of tickets'); return; }
+    if (stubs.length === TICKETS) { phase = 'lost'; how2.lost(); drawNotes(); tell($('say2'), 'You used too many tickets on wrong notes. Start again, and always look for the biggest note.', 'no', 'Out of tickets'); return; }
     drawNotes(); ask(`${v} + ${PILE[tr][tc]} = ${t}. Written down. `); return;
   }
   if (known(r, c)) { tell($('say2'), `That note is finished, and it will not change. ${label(tc)} needs a note now.`); return; }
@@ -151,14 +162,38 @@ function trace(r, c) {
   }
   back.push(r);
   if (back.length < CARS) { drawNotes(); tell($('say2'), `Yes, ${memo[r][c]}. Take away the ${plural(PILE[r][c], 'packet')} on this seat. Which note in car ${c} does that leave?`); return; }
-  phase = 'done'; drawNotes(); if (!S.solved || S.solved.skipped) S.solved = { notes: 1 }; save(); reveal();
+  phase = 'done'; drawNotes(); if (!S.solved || S.solved.skipped) S.solved = { notes: 1 }; save(); reveal(); how2.off(true);
   tell($('say2'), `${[...back].reverse().map((x, i) => PILE[x][i]).join(' + ')} = ${BEST}. You wrote 15 notes, and you can be sure that none of the 239 walks is better. Read on.`, 'yes', 'The best walk');
 }
 $('again2').addEventListener('click', restart);
-$('hint2').addEventListener('click', () => { const h = HELP[phase]; tell($('say2'), h[help++ % h.length]); });
-$('skip').addEventListener('click', () => { S.hand = 1; S.solved = S.solved || { skipped: 1 }; save(); $('part2').hidden = false; reveal(); $('found').scrollIntoView(); });
+$('hint2').addEventListener('click', () => { const h = HELP[phase]; tell($('say2'), h[help++ % h.length]); if (help >= h.length) how2.ready(); });
+const how2 = guide({
+  game: 'game2', hint: 'hint2', say: 'say2', done: '15 notes, and 43 packets. No walk can be better, because every note was the best for its seat.', begin: restart, end: restart,
+  *steps() {
+    const from = r => near(r).reduce((a, b) => memo[b][cur[1] - 1] > memo[a][cur[1] - 1] ? b : a);
+    yield 'For every seat, ask one thing: what is the best total that can arrive here? Look only at the notes in the car before. Take the biggest one that you can come from, and add the packets on the seat.';
+    while (cur[1] === 1) {
+      const [r] = cur, can = near(r).map(x => memo[x][0]), v = Math.max(...can); pick(from(r), 0);
+      yield `The seat ${SIDE[r]} in car 2 can be reached from ${can.join(', ').replace(/, (\d+)$/, ' and $1')}. The biggest is ${v}, and ${v} + ${PILE[r][1]} = ${memo[r][1]}.`;
+    }
+    while (phase === 'write') {
+      const c = cur[1]; while (phase === 'write' && cur[1] === c) pick(from(cur[0]), c - 1);
+      yield `Car ${c + 1} works in the same way. Its notes are ${memo.map(m => m[c]).join(', ')}. You never have to look at the cars before car ${c} again.`;
+    }
+    let r = memo.findIndex(m => m[CARS - 1] === BEST); pick(r, CARS - 1); yield `The biggest note at the end is ${BEST}. So the best walk gets ${BEST} packets. Now follow the notes back, to see which way it went.`;
+    for (let c = CARS - 2; c >= 0; c--) {
+      const need = memo[r][c + 1] - PILE[r][c + 1], was = memo[r][c + 1], pile = PILE[r][c + 1]; r = near(r).find(x => memo[x][c] === need); pick(r, c);
+      const t = `${was} - ${pile} = ${need}, so the walk came from the note ${need} in car ${c + 1}.`; if (!c) return t + ' That is the whole walk.'; yield t;
+    }
+    return 'That is the whole walk.';
+  }
+});
+$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
+function part2() { if (showing()) return; if (!S.hand) { S.hand = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() {
-  $('rest').hidden = false; $('skiprow').hidden = true;
+  if (showing()) return;
+  $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true;
   $('powers').replaceChildren(...['Halve', 'Stack Up', 'Line Up', 'Pigeonhole', 'Explore', 'Box in a Box', 'Write It Down'].map((p, i) => el('li', p, i === 6 || window.KIT.read('wrongdsa-' + (i + 1)).solved ? 'on' : '')), el('li', '?'));
 }
 
@@ -282,7 +317,13 @@ function press() {
 }
 $('mod').addEventListener('input', press); press();
 
+lockHints([
+  ['The last step into a square comes from above or from the left. There is no other way in.', 'So add the number above and the number on the left. A wet floor counts as nothing.', 'Work from the top row down, and from left to right. The first empty square is 1 + 1 = 2.'],
+  ['If there is already a note for this number of steps, the program can give back that note.', 'Your last move was one step or two steps. So which two smaller stairs do you have to ask about?', 'Before the function returns, it must write the answer into notes, under the number of steps.'],
+  ['Compare two walks that arrive at the same seat with different notes. What can they do after that seat?', 'From that seat on, both have exactly the same choices. So which of the two can never win?'],
+  ['Write one number for each crate: the least energy to get there. Crate 1 needs 0.', 'Kopi can come from the crate before, or from the one before that. Add the energy of the jump to the note of each, and keep the smaller total.', 'The heights begin with 1, 3, 8. Crate 2 needs 2. Crate 3 needs 7, whichever way he goes. Now do crate 4.']]);
 reset(); restart();
-if (S.hand) $('part2').hidden = false;
-if (S.solved) { reveal(); tell($('say2'), 'You have already found the best walk. You can write the notes again.'); }
+if (S.hand) part2();
+if (S.solved) reveal();
+if (S.solved && !S.solved.skipped) { tell($('say2'), 'You have already found the best walk. You can write the notes again.'); }
 })();

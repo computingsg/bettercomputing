@@ -1,7 +1,7 @@
 /* Wrong DSA, episode 8: counterexamples and proof. First the reader looks for the amount of change that breaks the rule "biggest coin first" when two
    kinds of coin are missing. Then all six kinds are back, and the reader finds the six swaps that prove the rule */
 (() => {
-const { $, el, num, tell, failPic, clearFail, quiz } = window.KIT;
+const { $, el, num, tell, failPic, clearFail, quiz, guide, showing, lockHints } = window.KIT;
 const [S, save] = window.KIT.store('wrongdsa-8');
 const wrong = window.KIT.wall([
   ['tests', '../img/8-tests.jpg', 'Five tests, and five times right. He has ordered a trophy.', 'Use up all your tickets on amounts that do not break the rule.'],
@@ -44,7 +44,7 @@ const TESTS = 5, HINT = {
   test: ['Mr Lau: "Look for change with a lot of 1-cent coins in it. That makes my hands hurt."', 'Mr Lau: "He always takes a 50 if he can. When would you rather have no 50 at all?"', 'Mr Lau: "Which amounts can you pay with 20-cent coins only?"'],
   beat: ['Mr Lau: "Forget the 50. What can you do with the 20s?"', 'Mr Lau: "Use as many 20s as you can. Then add 1-cent coins."']};
 let phase, stubs, amount = 30, mine, hints = 0;
-function reset() { clearFail(); phase = 'test'; stubs = []; mine = []; hints = 0; fact('fact1', 0); $('his').replaceChildren(); $('beat').hidden = true; draw(); tell($('say'), 'Choose an amount of change, and test the rule. Irfan has only coins of 50, 20 and 1 cent.'); }
+function reset() { clearFail(); how.off(false); phase = 'test'; stubs = []; mine = []; hints = 0; fact('fact1', 0); $('his').replaceChildren(); $('beat').hidden = true; draw(); tell($('say'), 'Choose an amount of change, and test the rule. Irfan has only coins of 50, 20 and 1 cent.'); }
 function draw() {
   $('amount').value = amount; $('amt').textContent = cents(amount);
   const busy = phase !== 'test'; ['amount', 'less', 'plus', 'test'].forEach(i => { $(i).disabled = busy; });
@@ -60,7 +60,7 @@ $('test').addEventListener('click', () => {
   stubs.push([amount, broken]); fact('fact1', stubs.length); $('his').replaceChildren(el('b', `Irfan gives ${plural(his.length, 'coin')} for ${cents(amount)}`), row(his));
   if (broken) { phase = 'beat'; mine = []; $('beat').hidden = false; draw(); drawMine(); tell($('say'), `Irfan needs ${his.length} coins for ${cents(amount)}. Q thinks that this is too many. Can you pay it with fewer?`); return; }
   if (stubs.length === TESTS) {
-    phase = 'lost'; draw(); wrong('tests'); tell($('say'), 'The rule was right five times. Is it always right? You do not know, because you tested only 5 of 99 amounts. Start again, and look for the worst one.', 'no', 'Out of tickets');
+    phase = 'lost'; draw(); wrong('tests'); how.lost(); tell($('say'), 'The rule was right five times. Is it always right? You do not know, because you tested only 5 of 99 amounts. Start again, and look for the worst one.', 'no', 'Out of tickets');
     failPic($('game'), '../img/8-tests.jpg', 'Irfan stands on a wooden crate in the shop, eyes closed, and holds up a golden trophy. Devi puts her face in her hand. Kopi looks away, bored, and Mr Lau claps.', [['Irfan', 'Five out of five!', '8%', '4%', '46%', '74%'], ['Devi', 'Five is not all.', '3%', '21%', '42%', '58%']]); return;
   }
   draw(); tell($('say'), `${plural(his.length, 'coin')}, and nobody can do it with fewer. The rule is right for ${cents(amount)}. That is ${stubs.length} of 99.`);
@@ -75,20 +75,33 @@ $('give').append(...LEFT.map(v => { const b = coin(v, 'button'); b.setAttribute(
 $('pay').addEventListener('click', () => {
   const his = biggest(amount, LEFT).length;
   if (mine.length >= his) { tell($('say'), `You used ${plural(mine.length, 'coin')}, and Irfan used ${his}. Tap a coin to take it back, and try another way.`, 'no', 'Not fewer yet'); return; }
-  phase = 'won'; draw(); drawMine(); wrong('ones'); if (!S.hand) { S.hand = 1; save(); } $('part2').hidden = false;
+  phase = 'won'; draw(); drawMine(); wrong('ones'); part2(); how.off(true);
   tell($('say'), `${plural(mine.length, 'coin')} instead of ${his}. You needed only one example to break the rule, and it stays broken, even if it is right for a million other amounts. Read on.`, 'yes', 'The rule is broken');
   failPic($('game'), '../img/8-ones.jpg', 'A customer holds out both hands, and far too many tiny coins run through her fingers. Irfan scratches his head and smiles nervously. Devi holds up three bigger coins.', [['Customer', 'All this for 60 cents?', '8%', '5%', '54%', '55%'], ['Irfan', 'It was right before!', '46%', '18%', '50%', '40%']]);
 });
 $('again').addEventListener('click', reset);
-$('hint').addEventListener('click', () => { const h = HINT[phase]; tell($('say'), h[hints++ % h.length]); });
+$('hint').addEventListener('click', () => { const h = HINT[phase]; tell($('say'), h[hints++ % h.length]); if (hints >= h.length) how.ready(); });
+const how = guide({
+  game: 'game', hint: 'hint', say: 'say', done: 'One example is enough, and the rule is broken. When it is your turn, can you find another amount that breaks it?',
+  begin: reset, end() { amount = 30; reset(); },
+  *steps() {
+    const add = v => [...$('give').children][LEFT.indexOf(v)].click();
+    yield 'Do not test amounts by luck. Ask when the rule could make a mistake. Irfan must take a 50 whenever he can. So look for an amount that is better without a 50.';
+    pick(40); yield 'With 20-cent coins alone, you can pay 20, 40, 60 and 80 cents. For 20 and 40 cents, Irfan cannot take a 50, so he uses the 20s too. No mistake there.';
+    pick(60); yield '60 cents is different. Irfan can take a 50, so he must. Then 10 cents are left, and he has no 5s or 10s.';
+    $('test').click(); yield 'Test it. He gives one 50 and ten 1-cent coins. That is 11 coins.';
+    add(20); add(20); add(20); yield 'Now pay the same amount without the 50: 20 + 20 + 20.';
+    $('pay').click(); return 'Three coins instead of 11.';
+  }
+});
 
 /* Part 2: the swap shop. The six swaps are the smallest handfuls that can be paid with fewer coins. A handful with none of them inside is always the one
    that "biggest coin first" gives */
 const SWAP = [[1, 1, 1, 1, 1], [5, 5], [10, 10], [20, 20, 10], [20, 20, 20], [50, 50]], HEAPS = [[20, 20, 20, 20, 20, 10, 5, 1, 1, 1, 1, 1], [50, 20, 20, 20, 10, 10, 5, 5, 1, 1, 1, 1, 1, 1], [50, 50, 20, 20, 20, 10, 5, 5, 5, 1, 1, 1]], TICKETS = 14;
 const HELP = ['Devi: "Begin with the small ones. How many 1-cent coins make a coin that he has?"', 'Devi: "Two of a kind is often enough. Try the fives, the tens and the fifties."', 'Devi: "The 20-cent coins are strange. Two of them do not make a coin. What about two of them and something else?"', 'Devi: "Pick up three 20-cent coins. Can he give you 60 cents with only two coins?"'];
-let heap, up, used, found, done, over, turn, help;
+let heap, up, used, found, done, over, turn, help, asked = 0;
 const count = (l, v) => l.filter(x => x === v).length, inside = (s, l) => ALL.every(v => count(s, v) <= count(l, v)), total = l => l.reduce((a, v) => a + v, 0);
-function restart() { clearFail(); turn = 0; used = 0; found = new Set(); done = false; over = ''; help = 0; fact('fact2', 6); tip(); tell($('say2'), 'Tap the coins that you want to pick up. Then ask Mr Lau to swap them for fewer coins.'); }
+function restart() { clearFail(); how2.off(false); turn = 0; used = 0; found = new Set(); done = false; over = ''; help = 0; fact('fact2', 6); tip(); tell($('say2'), 'Tap the coins that you want to pick up. Then ask Mr Lau to swap them for fewer coins.'); }
 function tip() { heap = HEAPS[turn % HEAPS.length].slice(); up = new Set(); drawHeap(); }
 function drawHeap(focus) {
   $('heap').replaceChildren(...heap.map((v, i) => { const b = coin(v, 'button'); b.setAttribute('aria-pressed', up.has(i)); b.setAttribute('aria-label', cents(v)); b.addEventListener('click', () => { if (over) return; up[up.has(i) ? 'delete' : 'add'](i); drawHeap(i); }); return b; }));
@@ -120,18 +133,34 @@ $('swap').addEventListener('click', () => {
   if (end) { drawHeap(); tell($('say2'), `${t} Now no swap is left, and this is exactly what Irfan's rule gives for ${cents(total(heap))}. ${6 - found.size === 1 ? 'One kind of swap is' : `${6 - found.size} kinds of swap are`} still missing, so tip out another heap.`, 'yes', 'The heap is finished'); return; }
   drawHeap(); tell($('say2'), found.size === 6 ? `${t} You have all six kinds. Now finish this heap.` : t);
 });
-function lose() { over = 'lost'; drawHeap(); tell($('say2'), `You found ${found.size} of the 6 kinds. Start again. Nothing changes, so you can use what you know.`, 'no', 'Out of tickets'); }
+function lose() { over = 'lost'; how2.lost(); drawHeap(); tell($('say2'), `You found ${found.size} of the 6 kinds. Start again. Nothing changes, so you can use what you know.`, 'no', 'Out of tickets'); }
 function won() {
-  if (!S.solved || S.solved.skipped) S.solved = { swaps: 1 }; save(); reveal();
+  if (!S.solved || S.solved.skipped) S.solved = { swaps: 1 }; save(); reveal(); how2.off(true);
   tell($('say2'), `These six are all the swaps there are. Take any heap of coins, and swap until nothing is left to swap. The coins never get more, and you always end with exactly the coins that "biggest coin first" gives. So no heap can beat the rule. Read on.`, 'yes', 'That is a proof');
 }
 $('more').addEventListener('click', () => { clearFail(); turn++; tip(); tell($('say2'), `A new heap of ${cents(total(heap))}. The swaps that you found stay on the list.`); });
 $('again2').addEventListener('click', restart);
-$('hint2').addEventListener('click', () => { const miss = [0, 1, 2, 4, 3, 5].find(i => !found.has(i)); tell($('say2'), HELP[miss === 0 ? 0 : miss === 3 ? 2 : miss === 4 ? 3 : miss == null ? help++ % 4 : 1]); });
-$('skip').addEventListener('click', () => { S.hand = 1; S.solved = S.solved || { skipped: 1 }; save(); $('part2').hidden = false; reveal(); $('found').scrollIntoView(); });
+$('hint2').addEventListener('click', () => { const miss = [0, 1, 2, 4, 3, 5].find(i => !found.has(i)); tell($('say2'), HELP[miss === 0 ? 0 : miss === 3 ? 2 : miss === 4 ? 3 : miss == null ? help++ % 4 : 1]); if (++asked > 3) how2.ready(); });
+const how2 = guide({
+  game: 'game2', hint: 'hint2', say: 'say2', done: 'You have seen all six swaps, and nothing is left to swap in this heap.', begin: restart, end: restart,
+  *steps() {
+    const swap = l => { l.forEach(v => up.add(heap.findIndex((x, i) => x === v && !up.has(i)))); drawHeap(); $('swap').click(); };
+    yield 'Look for the smallest handful that fewer coins can pay. Begin with the small coins, because each swap makes a bigger coin that you can use in the next one.';
+    swap([1, 1, 1, 1, 1]); yield 'Five 1-cent coins become one 5. Four of them would not work, because there is no coin for 2, 3 or 4 cents.';
+    swap([5, 5]); yield 'Two 5s become one 10.';
+    swap([10, 10]); yield 'Two 10s become one 20.';
+    swap([20, 20, 20]); yield 'Now there are six 20s. Two of them make 40 cents, and there is no coin for that. But three of them make 60 cents, and that is 50 + 10.';
+    swap([20, 20, 10]); yield 'Two 20s do work together with a 10. They become one 50.';
+    swap([50, 50]); return 'Two 50s become $1. Now the heap is $1 and one 20, and that is exactly what "biggest coin first" gives for $1.20.';
+  }
+});
+$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
+function part2() { if (showing()) return; if (!S.hand) { S.hand = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 const POWER = [['Halve', '../', 'After I look in the middle, which half can I throw away?'], ['Stack Up', '../bottom-box/', 'Is there anything under this that I need sooner?'], ['Line Up', '../taller/', 'Which question cuts the possible places into two equal parts?'], ['Pigeonhole', '../holes/', 'How much empty space will I pay for, to save time?'], ['Explore', '../hippo/', 'Have I finished everything that is nearer?'], ['Box in a Box', '../merlion/', 'What is the smaller copy, and when do I stop?'], ['Write It Down', '../first-train/', 'Will I need this answer again?'], ['Prove It', '', 'Can I find one case that breaks it?']];
 function reveal() {
-  $('rest').hidden = false; $('skiprow').hidden = true;
+  if (showing()) return;
+  $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true;
   $('eight').replaceChildren(...POWER.map(([p, to, q], i) => { const l = el('li', null, i === 7 || window.KIT.read('wrongdsa-' + (i + 1)).solved ? 'on' : ''), a = el(to ? 'a' : 'b', p); if (to) a.href = to; l.append(a, el('span', q)); return l; }));
 }
 
@@ -242,7 +271,13 @@ function design() {
 }
 design();
 
+lockHints([
+  ['One example breaks a rule if the first part is true for it and the second part is false.', 'Test every example. For the shape, look at the corners. For the sum, try adding 0.', 'The bird that breaks the rule lives on ice and swims. For the numbers that end in 3, look for one that you can divide by 3.'],
+  ['After Irfan has taken all the coins of one kind, only the rest of the amount is left. Which sign in Python gives the rest?', 'The rule is broken when it needs more coins than the fewest.', 'If the loop ends and nothing was found, the text above tells you what the program must return.'],
+  ['A proof has to work for every amount. Which reasons only say that it looks good?', 'In the swap shop, a swap showed that a handful was not the best. Is there a swap for these coins too?'],
+  ['Do one rule on one day. Write down the games that you take, and cross out the games that clash. Then look for a better plan for the same day.', 'On Day 1, one long game starts before all the others. On Day 2, a short game lies across two others.', 'For the last rule, try all three days. You may not find one that breaks it.']]);
 reset(); restart();
-if (S.hand) $('part2').hidden = false;
-if (S.solved) { reveal(); tell($('say2'), 'You have already proved it. You can do it again with other swaps.'); }
+if (S.hand) part2();
+if (S.solved) reveal();
+if (S.solved && !S.solved.skipped) { tell($('say2'), 'You have already proved it. You can do it again with other swaps.'); }
 })();

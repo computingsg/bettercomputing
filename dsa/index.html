@@ -25,7 +25,7 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="../img/icon/home.svg">
 <link rel="apple-touch-icon" href="../img/icon/home-180.png">
 <!-- /share -->
-<link rel="stylesheet" href="episode.css?v=149">
+<link rel="stylesheet" href="episode.css?v=150">
 </head>
 <body>
 <header class="cover"><div class="wrap">
@@ -33,7 +33,7 @@
     <h1>Wrong<br>DSA</h1>
     <p>A comical adventure in Data Structures and Algorithms. It is not about Direct School Admission. Irfan's mother found this out after paying.</p>
     <p class="meta">Episode 1: The Year Without Cats</p>
-    <a class="go" href="#p1">Start reading</a>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="go white" href="#episodes">All eight episodes</a></div>
   </div>
   <div class="pic"><img src="img/cover.jpg" width="1280" height="853" alt="Devi and Irfan ride a flying ribbon of tickets over Singapore. Irfan holds on to his red binder, and a ginger cat floats just out of reach."></div>
 </div></header>
@@ -98,7 +98,7 @@
     <p class="left" id="left"></p>
     <div class="years" id="years" role="group" aria-label="Choose a year"></div>
   </div>
-  <p id="skiprow"><button class="plain" id="skip">Teachers: show the rest without playing</button></p>
+  <p id="skiprow"><button class="plain" id="skip">Skip this puzzle for now</button></p>
 </div></section>
 
 <div id="rest" hidden>
@@ -190,10 +190,25 @@
   <div class="soon"><h2>Next: Why Is It Always at the Bottom?</h2><p>The box they need is under five others, and the crane can only lift the top one. One question runs through the whole comic: who is choping time?</p><p><a class="go" href="bottom-box/">Read Episode 2</a></p></div>
 </div></section>
 </div>
+<section class="band teal" id="episodes"><div class="wrap">
+  <h2>All eight episodes</h2>
+  <p>If this is your first time, read them from 1 to 8. You can also start with any topic that you need, because each episode explains its own idea from the beginning. There is only one rule: <strong>do Episode 6 before Episode 7</strong>.</p>
+  <p>The story of the missing seats goes from 1 to 8, and Episode 8 gives away part of the ending.</p>
+  <ol class="eps" id="eps">
+    <li><a href="#p1"><img src="img/1-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>1</span>The Year Without Cats</b></a><p>Find one year among 63</p><p class="topic">Binary search</p></li>
+    <li><a href="bottom-box/"><img src="img/2-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>2</span>Why Is It Always at the Bottom?</b></a><p>Get a box out from under five others</p><p class="topic">Stacks</p></li>
+    <li><a href="taller/"><img src="img/3-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>3</span>Are You Taller Than Me?</b></a><p>Put people in order with few questions</p><p class="topic">Sorting</p></li>
+    <li><a href="holes/"><img src="img/4-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>4</span>You've Got Mail. Somewhere.</b></a><p>Go straight to one letter in a big heap</p><p class="topic">Hashing</p></li>
+    <li><a href="hippo/"><img src="img/5-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>5</span>Have You Seen This Hippo?</b></a><p>Find the shortest way home</p><p class="topic">Breadth-first search</p></li>
+    <li><a href="merlion/"><img src="img/6-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>6</span>There's Another Me in This Box!</b></a><p>Solve a problem with a smaller copy inside</p><p class="topic">Recursion</p></li>
+    <li><a href="first-train/"><img src="img/7-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>7</span>Haven't We Done This Already?</b></a><p>Never work out the same thing twice</p><p class="topic">Dynamic programming</p><p class="first">Do Episode 6 first</p></li>
+    <li><a href="coins/"><img src="img/8-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>8</span>But It Always Works!</b></a><p>Find the case that breaks a rule</p><p class="topic">Counterexamples and proof</p></li>
+  </ol>
+</div></section>
 </main>
 <footer><div class="wrap">The people, the centre and the missing cats are invented. The events in each year are real. Your progress stays in this browser. <a href="../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
-<script src="kit.js?v=149"></script>
-<script src="years.js?v=149"></script>
-<script src="episode.js?v=149"></script>
+<script src="kit.js?v=150"></script>
+<script src="years.js?v=150"></script>
+<script src="episode.js?v=150"></script>
 </body>
 </html>

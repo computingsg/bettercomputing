@@ -1,7 +1,7 @@
 /* Wrong DSA, episode 3: sorting. Each new person finds a place in a line that is already in order, so Halve works again.
    The sergeant answers in the way that leaves the most places open, so luck never helps. */
 (() => {
-const { $, el, tell, failPic, clearFail, quiz } = window.KIT;
+const { $, el, tell, failPic, clearFail, quiz, guide, showing, lockHints } = window.KIT;
 const [S, save] = window.KIT.store('wrongdsa-3');
 const wrong = window.KIT.wall([
   ['mixed', '../img/3-mixed.jpg', 'You asked everybody, one by one. The parade left without you.', 'Run out of tickets on the field.'],
@@ -41,7 +41,7 @@ const HINTS = [
   'Sergeant Lim: "If the new person is taller than Siti, then the new person is also taller than everyone on Siti\'s left. That is one ticket for many answers."',
   'Sergeant Lim: "Ask the person in the middle of the places that are left. It is your first power. Halve."'];
 function start() {
-  row = [0]; now = 1; lo = 0; hi = 1; used = 0; spent = [0]; over = false; pair = null; clearFail();
+  row = [0]; now = 1; lo = 0; hi = 1; used = 0; spent = [0]; over = false; pair = null; clearFail(); how.off(false);
   best = 0; for (let k = 1; k < size; k++) best += need(k);
   limit = best + 1;
   fact(0); tell($('say'), 'Siti is first in the line. Boon is next. Tap Siti to stand them back to back.'); draw();
@@ -85,7 +85,7 @@ function ask(i) {
   const f = $('line').children[Math.min(Math.floor((lo + hi) / 2), row.length - 1)]; if (f) f.focus({ preventScroll: true });
 }
 function lose(text) {
-  over = true; wrong('mixed'); draw();
+  over = true; wrong('mixed'); how.lost(); draw();
   const n = size - now;
   const most = spent.reduce((m, v, p) => p && v - need(p) > m[0] ? [v - need(p), p] : m, [0, 0])[1];
   tell($('say'), `${text} ${n === 1 ? 'One person is' : n + ' people are'} still not in the line.` + (most ? ` ${FOLK[most][0]} used ${tickets(spent[most])}, and ${need(most)} would have been enough.` : ''), 'no', 'Out of tickets');
@@ -95,14 +95,35 @@ function lose(text) {
 function win() {
   over = true; pair = null;
   if (!free) { S.solved = { spent, used }; save(); }
-  free = true; draw(); reveal();
+  free = true; draw(); reveal(); how.off(true);
   tell($('say'), (used === best ? `You used ${used} tickets, and nobody can be sure of doing it with fewer in this way.` : `You used ${used} tickets. It can be done with ${best}.`) + ' Read on, or try a longer line.', 'yes', 'Everybody is in line');
 }
 $('again').addEventListener('click', () => { if (over && free) size = 8; start(); });
-$('hint').addEventListener('click', () => tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]));
+$('hint').addEventListener('click', () => { tell($('say'), HINTS[Math.min(hints++, HINTS.length - 1)]); if (hints >= HINTS.length) how.ready(); });
+let wasFree;
+const how = guide({
+  game: 'game', hint: 'hint', say: 'say', done: 'Everybody is in the line. Each new person needed only a few tickets, because the line was always in order.',
+  begin() { wasFree = free; start(); }, end() { free = wasFree; start(); },
+  *steps() {
+    yield 'The people in the line are always in order, so one answer tells you about many people. The plan: count the places that are still possible, and ask the person in the middle.';
+    while (!over) {
+      const k = now, me = FOLK[k][0], asked = [];
+      while (!over && now === k) {
+        const a = lo, b = hi, i = (a + b) >> 1, him = FOLK[row[i]][0], places = b - a + 1; ask(i); asked.push(him);
+        if (over && now >= size) return `${asked.length === 1 ? `Ask ${him}` : `Ask ${asked.slice(0, -1).join(', ')} and then ${him}`}, and ${me} has a place too. That was ${tickets(used)} for the whole line.`;
+        if (k > 3) continue;
+        const left = now === k ? hi - lo + 1 : 1;
+        yield `${me} has ${places} possible places, and ${him} is in the middle of them. The answer leaves ${left === 1 ? `only 1 place, so ${me} steps into the line` : `${left} places`}.`;
+      }
+      if (k > 3) yield `${me} had ${k + 1} possible places. It is the same plan: ask ${asked.length === 1 ? asked[0] : asked.slice(0, -1).join(', ') + ' and then ' + asked[asked.length - 1]}. That is ${tickets(asked.length)} for a line of ${k} people.`;
+    }
+    return 'Everybody is in the line.';
+  }
+});
 $('skip').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
 
 function reveal() {
+  if (showing()) return;
   $('rest').hidden = false; $('skiprow').hidden = true;
   const s = S.solved, mine = s && s.spent ? s.spent : [0, 1, 2, 2, 3, 3], sum = mine.reduce((a, b) => a + b, 0);
   $('bars').replaceChildren(...mine.slice(1).map((n, i) => {
@@ -278,6 +299,11 @@ function blow(how) {
 $('aswords').addEventListener('click', () => blow('words'));
 $('asnumbers').addEventListener('click', () => blow('numbers'));
 
+lockHints([
+  ['Look at two friends who sit side by side. If the bigger number is on the left, they are in the wrong order.', 'Only swap two friends who are in the wrong order. Then no swap is wasted.', 'Friend 1 can move to the front with one swap. Then bring friend 2 forward, and then friend 3.'],
+  ['The first person has nobody on the left. What must the program check before it looks at line[j - 1]?', 'Taller people move to the right. So the loop goes on while the person on the left is taller.', 'j moves one place to the left each time. At the end, place j is the empty one.'],
+  ['Count two things: how many different lines are possible, and how many different sets of answers 6 tickets can give.', 'One ticket has 2 possible answers, two tickets have 4, and three have 8. How many do six have? Is that enough for all the lines of five people?'],
+  ['Do not use the same person again too early. Compare two people, and then two others.', 'Next, compare the taller one of each pair. Now you have three people in order, and one who is shorter than one of them.', 'Place the fifth person among the three in order. Ask the middle one first. Two tickets are enough. Then do the same with the last person.']]);
 start(); mix(); cinema(); five();
-if (S.solved) { free = true; reveal(); tell($('say'), 'You have lined these people up before. Do it again, or finish it to get a longer line.'); }
+if (S.solved && S.solved.skipped) reveal(); else if (S.solved) { free = true; reveal(); tell($('say'), 'You have lined these people up before. Do it again, or finish it to get a longer line.'); }
 })();

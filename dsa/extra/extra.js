@@ -150,8 +150,186 @@ function bestRule() {
     show: `Write down that digit for every house, and look for digits that come back. ${name[good]} is different for all eight houses.`
   };
 }
-const DRILL = [['Halve', '../', [middle, whatLeft, howMany]], ['Stack Up', '../bottom-box/', [trace, never, brackets]], ['Line Up', '../taller/', [cards, halfway, swaps]], ['Pigeonhole', '../holes/', [remainder, fullest, bestRule]]];
-const tabs = [1, 2, 3, 4].map(i => $('w' + i)), nth = [0, 0, 0, 0]; let power = 0, run = 0, now, clean;
+/* Graphs. A map has seven places at fixed spots, and none of the possible paths cross */
+const SPOT = [[30, 110], [112, 34], [112, 186], [180, 110], [250, 34], [250, 186], [330, 110]], PATHS = [[0, 1], [0, 2], [0, 3], [1, 3], [2, 3], [1, 4], [2, 5], [3, 4], [3, 5], [3, 6], [4, 6], [5, 6]];
+/* How far every place is from the first one, and the order in which a search ring by ring visits them */
+function rings(next, from) {
+  const far = { [from]: 0 }, order = [from];
+  for (const here of order) next[here].forEach(n => { if (!(n in far)) { far[n] = far[here] + 1; order.push(n); } });
+  return { far, order };
+}
+const link = (names, pairs) => { const next = {}; names.forEach(n => { next[n] = []; }); pairs.forEach(([a, b]) => { next[a].push(b); next[b].push(a); }); names.forEach(n => next[n].sort()); return next; };
+const ring = (far, d) => Object.keys(far).filter(n => far[n] === d).sort();
+function map() {
+  let pairs, next, r; const names = ['A', ...mix(['B', 'C', 'D', 'E', 'F', 'G'])];
+  do { pairs = mix(PATHS).slice(0, rnd(7, 9)).map(p => p.map(i => names[i])); next = link(names, pairs); r = rings(next, 'A'); } while (r.order.length < 7);
+  return { names, pairs, next, ...r };
+}
+function picture({ names, pairs }, end) {
+  const make = (tag, at, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); if (text) e.textContent = text; return e; };
+  const s = make('svg', { viewBox: '0 0 360 220', class: 'map', role: 'img', 'aria-label': `A map with the places A to G. There are paths between ${list(pairs.map(p => p.slice().sort().join(' and ')).sort()).replace(/ and ([A-G] and [A-G])$/, ', and between $1')}.` });
+  pairs.forEach(p => { const [a, b] = p.map(n => SPOT[names.indexOf(n)]); s.append(make('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1] })); });
+  names.forEach((n, i) => s.append(make('circle', { cx: SPOT[i][0], cy: SPOT[i][1], r: 20, class: n === 'A' ? 'from' : n === end ? 'to' : '' }), make('text', { x: SPOT[i][0], y: SPOT[i][1] + 7 }, n)));
+  return s;
+}
+function fewest() {
+  let m, end; do { m = map(); end = m.order[6]; } while (m.far[end] < 3);
+  const d = m.far[end], steps = Array.from({ length: d }, (_, i) => `${count(i + 1, 'path')} away: ${list(ring(m.far, i + 1))}.`).join(' ');
+  return {
+    what: `This map is a graph. What is the smallest number of paths that takes you from A to ${end}?`, art: picture(m, end), labels: ['Paths'],
+    judge: ([v]) => v === d ? [1, steps] : v < 1 ? [0, `You are at A, and you want to be at ${end}.`] : v < d ? [0, `With ${count(v, 'path')} you can get as far as ${list(ring(m.far, v))}, but not to ${end}.`] : [0, `There is a shorter way. First find every place that is 1 path away from A, then every place that is 2 paths away.`],
+    show: `Search ring by ring. ${steps} So you need ${d} paths.`
+  };
+}
+/* The first place in this order that is visited too early */
+const early = (order, far) => { for (let j = 1; j < order.length; j++) for (let i = 1; i < j; i++) if (far[order[i]] > far[order[j]]) return [order[i], order[j]]; };
+const tooEarly = ([x, y], far) => `${x} comes before ${y} here. But ${x} is ${count(far[x], 'path')} away from A, and ${y} is only ${count(far[y], 'path')} away.`;
+function inWhichOrder() {
+  let m, deep, abc;
+  do { m = map(); deep = []; const go = n => { deep.push(n); m.next[n].forEach(x => { if (!deep.includes(x)) go(x); }); }; go('A'); abc = m.names.slice().sort(); } while (!early(deep, m.far) || !early(abc, m.far) || deep.join() === abc.join());
+  return {
+    what: 'A program searches this graph ring by ring. It starts at A. When it finishes a place, the new places beside it join the end of the queue, in the order of the alphabet. In which order does it visit the places?', art: picture(m),
+    opts: mix([[m.order.join(', '), `First come the places that are 1 path away: ${list(ring(m.far, 1))}. After them come the places that are 2 paths away: ${list(ring(m.far, 2))}.`, 1],
+      [deep.join(', '), `This walk runs ahead as deep as it can. ${tooEarly(early(deep, m.far), m.far)}`], [abc.join(', '), `This is only the alphabet. ${tooEarly(early(abc, m.far), m.far)}`]]),
+    show: `Start with A. Take the front place from the queue, and add the new places beside it at the end. This gives ${m.order.join(', ')}.`
+  };
+}
+const day = n => count(n, 'day');
+function news() {
+  const all = ['Ana', 'Ben', 'Chloe', 'Dev', 'Eli', 'Farah', 'Goh', 'Hana']; let who, next, r, last;
+  do {
+    who = mix(all).slice(0, 6); const pairs = who.slice(1).map((n, i) => [n, who[rnd(Math.max(0, i - 1), i)]]);
+    for (let k = rnd(1, 2); k; k--) { const p = mix(who).slice(0, 2); if (!pairs.some(q => q.includes(p[0]) && q.includes(p[1]))) pairs.push(p); }
+    next = link(who, pairs); r = rings(next, who[0]); last = Math.max(...Object.values(r.far));
+  } while (last < 2 || last > 4);
+  const steps = Array.from({ length: last }, (_, i) => `Day ${i + 1}: ${list(ring(r.far, i + 1))}.`).join(' ');
+  return {
+    what: `This graph has no picture, only a list of friends. ${who[0]} has some news today. Every day, everybody who has already heard it tells all their friends. ${who[0]} starts tomorrow, on day 1. On which day does the last person hear it?`,
+    art: tiles(who.slice().sort().map(n => `${n}: ${next[n].join(', ')}`), t => t.startsWith(who[0] + ':') ? 'first' : ''), labels: ['Day'],
+    judge: ([v]) => v === last ? [1, steps] : v < 1 ? [0, `On day 1, ${list(next[who[0]])} ${next[who[0]].length > 1 ? 'hear' : 'hears'} the news from ${who[0]}.`] : v < last ? [0, `After ${day(v)}, ${list(ring(r.far, v + 1))} ${ring(r.far, v + 1).length > 1 ? 'have' : 'has'} not heard it yet.`]
+      : v === 5 ? [0, 'It would take 5 days if only one new person heard it each day. But everybody tells all their friends at once.'] : [0, 'Everybody knows it before that. Write down who hears it on day 1, and then on day 2.'],
+    show: `${steps} So the last person hears it on day ${last}.`
+  };
+}
+/* Recursion */
+function oneMore() {
+  const n = rnd(3, 8), k = 2 ** n - 1, a = 2 * k + 1;
+  return {
+    what: `Devi needs ${num(k)} lifts to move a stack of ${n} boxes, one box at a time. There are three places for the boxes, and a bigger box may never stand on a smaller one. How many lifts does she need for ${n + 1} boxes?`, labels: ['Lifts'],
+    judge: ([v]) => v === a ? [1, `The ${n} smaller boxes move out of the way (${num(k)}), the biggest box moves once, and the ${n} boxes move back on top of it (${num(k)}).`]
+      : v === 2 * k ? [0, `You have moved the ${n} smaller boxes twice. Who moves the biggest box?`] : v === k + 1 ? [0, `The ${n} smaller boxes are now out of the way, and the biggest box has moved. The job is not finished yet.`]
+        : v < a ? [0, `That is not enough. Before the biggest box can move, all ${n} boxes above it must go somewhere else.`] : [0, 'She can do it with fewer lifts. The biggest box moves only once.'],
+    show: `Move the ${n} smaller boxes away: ${num(k)} lifts. Move the biggest box: 1 lift. Move the ${n} boxes back on top: ${num(k)} lifts. ${num(k)} + 1 + ${num(k)} = ${num(a)}.`
+  };
+}
+function card() {
+  const p = rnd(2, 6), [says, f] = one([[`Add ${p} to her answer.`, x => x + p], ['Double her answer.', x => 2 * x], ['Double her answer, and add 1.', x => 2 * x + 1], ['Multiply her answer by 3.', x => 3 * x]]), n = rnd(4, 6), v = [0, rnd(2, 5)];
+  for (let i = 2; i <= n + 1; i++) v.push(f(v[i - 1]));
+  const chain = v.slice(1, n + 1).map((x, i) => `${i + 1} gives ${num(x)}`).join(', ');
+  return {
+    what: `Devi gets the number ${n} and this card. What is her answer?`, art: tiles([`If the number is 1, the answer is ${v[1]}.`, `If it is bigger, give the number minus 1 to a smaller Devi, with the same card. ${says}`]), labels: ['Answer'],
+    judge: ([x]) => x === v[n] ? [1, `Begin with the smallest Devi: ${chain}.`] : x === v[n - 1] ? [0, `That is the answer of the Devi with the number ${n - 1}. The first Devi still has to do her own part.`]
+      : x === v[n + 1] ? [0, `That is one step too many. It is the answer for the number ${n + 1}.`] : x === f(n) ? [0, `You have used Devi's number, ${n}. The card says to use the answer of the smaller Devi.`]
+        : x === v[1] ? [0, 'That is the answer of the smallest Devi. Every bigger Devi still has to do her part.'] : [0, `Begin with the smallest Devi. She has the number 1, and she says ${v[1]}. What does the Devi with the number 2 say?`],
+    show: `Begin with the smallest Devi, and go back up: ${chain}.`
+  };
+}
+function stops() {
+  const good = (n, s, e) => (n - e) % s === 0, walk = (n, s, e) => { const a = []; for (let x = n; x >= (good(n, s, e) ? e : e - 2 * s); x -= s) a.push(x); return a.map(x => x < 0 ? `minus ${-x}` : x); };
+  const every = [1, 2, 3, 4].flatMap(s => [0, 1, 2].map(e => [s, e])); let n, bad, fine;
+  do { n = rnd(7, 12); bad = every.filter(([s, e]) => !good(n, s, e)); fine = every.filter(([s, e]) => good(n, s, e) && s > 1); } while (fine.length < 2);
+  const b = one(bad), text = ([s, e]) => `Stop at ${e}. If you are not there yet, take away ${s}.`, why = `The numbers are ${walk(n, ...b).join(', ')}, and so on. They jump over ${b[1]}, so no Devi ever stops.`;
+  return {
+    what: `Devi gets the number ${n}. If she cannot stop, she gives a smaller number to a smaller Devi, who uses the same card. With which card does this never end?`,
+    opts: mix([[text(b), why, 1], ...mix(fine).slice(0, 2).map(c => [text(c), `The numbers are ${walk(n, ...c).join(', ')}. The last Devi has ${c[1]}, so she stops.`])]),
+    show: `Write down the numbers for each card. For "${text(b)}" they go wrong. ${why}`
+  };
+}
+/* Dynamic programming */
+function stairs() {
+  const [size, says] = one([[[1, 2], '1 step or 2 steps'], [[1, 3], '1 step or 3 steps'], [[1, 2, 3], '1, 2 or 3 steps']]), n = size.length > 2 ? rnd(4, 6) : size[1] > 2 ? rnd(5, 8) : rnd(4, 7), w = [1], u = Array(n + 1).fill(0); u[0] = 1;
+  for (let i = 1; i <= n + 1; i++) w.push(size.reduce((t, s) => t + (i >= s ? w[i - s] : 0), 0));
+  size.forEach(s => { for (let i = s; i <= n; i++) u[i] += u[i - s]; });
+  const notes = w.slice(1, n + 1).map((x, i) => `step ${i + 1}: ${x}`).join(', '), from = list(size.map(s => `${s}`)).replace(' and ', ' or ');
+  return {
+    what: `You can go up ${says} at a time. How many different ways are there to get from the ground to step ${n}?`, labels: ['Ways'],
+    judge: ([v]) => v === w[n] ? [1, `These are the notes: ${notes}.`] : v === u[n] ? [0, `Did you count 1 + ${size[1]} and ${size[1]} + 1 as the same way? They are different ways.`] : v === w[n - 1] ? [0, `That is the number for step ${n - 1}. Go one step further.`] : v === w[n + 1] ? [0, `That is the number for step ${n + 1}, one step too far.`]
+      : [0, `${v < w[n] ? 'There are more ways' : 'There are not so many ways'}. Write a number beside each step, and begin with step 1. To get the next number, add notes that you already have.`],
+    show: `The last jump to a step comes from ${from} below it. So add those notes, and count 1 for the ground. ${notes[0].toUpperCase() + notes.slice(1)}.`
+  };
+}
+function stickers() {
+  const R = 3, C = 4; let g, best, greedy, path;
+  do {
+    g = Array.from({ length: R }, () => Array.from({ length: C }, () => rnd(1, 9))); best = g.map(r => r.slice());
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (r || c) best[r][c] += Math.max(r ? best[r - 1][c] : 0, c ? best[r][c - 1] : 0);
+    let r = 0, c = 0; greedy = g[0][0]; while (r < R - 1 || c < C - 1) { if (c === C - 1 || (r < R - 1 && g[r + 1][c] > g[r][c + 1])) r++; else c++; greedy += g[r][c]; }
+    path = []; for (r = R - 1, c = C - 1; ;) { path.unshift(g[r][c]); if (!r && !c) break; if (!c || (r && best[r - 1][c] > best[r][c - 1])) r--; else c--; }
+  } while (greedy === best[R - 1][C - 1]);
+  const top = best[R - 1][C - 1], art = el('div', null, 'grid'); art.append(...g.flat().map(x => el('b', x)));
+  return {
+    what: 'Every square has some stickers. You walk from the top left to the bottom right, and you can only go right or down. You take all the stickers on your way. What is the largest number that you can get?', art, labels: ['Stickers'],
+    judge: ([v]) => v === top ? [1, `One of the best walks is ${path.join(' + ')} = ${top}.`] : v === greedy ? [0, `You get ${greedy} if you always go to the bigger of the next two squares. There is a better walk.`]
+      : v < top ? [0, 'There is a better walk. In every square, write the largest number that you can have when you get there.'] : [0, 'No walk gets that many. You can only go right or down, and you take 6 squares in all.'],
+    show: `In every square, write the largest number that you can have there. The rows of notes are ${best.map(r => r.join(', ')).join('; then ')}. The last note is ${top}.`
+  };
+}
+function askedAgain() {
+  const n = rnd(6, 8), k = rnd(2, n - 2), c = { [n]: 1, [n - 1]: 1 }; for (let i = n - 2; i >= 2; i--) c[i] = c[i + 1] + c[i + 2];
+  const chain = []; for (let i = n; i >= k; i--) chain.push(`step ${i}: ${c[i]}`);
+  return {
+    what: `A program counts the ways up the stairs, but it writes nothing down. The question about step ${n} asks about steps ${n - 1} and ${n - 2}. The question about step ${n - 1} asks about steps ${n - 2} and ${n - 3}, and so on. Only steps 1 and 2 know their answers at once. How many times does the program ask about step ${k}?`, labels: ['Times'],
+    judge: ([v]) => v === c[k] ? [1, `Count from the top: ${chain.join(', ')}. With notes, it works out every step only once.`] : v === 1 ? [0, 'Once would be enough with notes. But this program writes nothing down, so it asks again.']
+      : v === 2 ? [0, `Steps ${k + 1} and ${k + 2} both ask about step ${k}. But the program asks about those two more than once in all.`] : [0, `Begin at the top. The program asks about step ${n} once and about step ${n - 1} once. Who asks about step ${n - 2}?`],
+    show: `Only the two steps above ask about a step, so add their numbers. From the top: ${chain.join(', ')}.`
+  };
+}
+/* Counterexamples */
+const biggest = (n, coins) => { const a = []; coins.slice().sort((x, y) => y - x).forEach(c => { while (n >= c) { a.push(c); n -= c; } }); return a; };
+const least = (n, coins) => { const b = [[]]; for (let i = 1; i <= n; i++) b.push(coins.filter(c => c <= i).map(c => [c, ...b[i - c]]).sort((x, y) => x.length - y.length)[0]); return b[n].sort((x, y) => y - x); };
+function coins() {
+  let set, amounts, bad, fine;
+  do {
+    set = [1, ...some(2, 3, 12).sort((x, y) => x - y)]; amounts = []; for (let i = set[2] + 1; i <= 30; i++) amounts.push(i);
+    amounts = amounts.map(n => [n, biggest(n, set), least(n, set)]).filter(([, g]) => g.length > 1 && g.length < 8);
+    bad = amounts.filter(([, g, b]) => b.length < g.length); fine = amounts.filter(([, g, b]) => b.length === g.length);
+  } while (!bad.length || fine.length < 2);
+  const [n, g, b] = one(bad), why = `The rule gives ${g.join(' + ')}, which is ${g.length} coins. But ${b.join(' + ')} is only ${b.length}.`;
+  return {
+    what: `A country has only coins of ${list(set)} cents. Irfan says: "Always take the biggest coin that fits, and you use the fewest coins." Which amount breaks his rule?`,
+    opts: mix([[`${n} cents`, why, 1], ...mix(fine).slice(0, 2).map(([m, r]) => [`${m} cents`, `The rule gives ${r.join(' + ')}. That is ${r.length} coins, and nobody can do it with fewer.`])]),
+    show: `${n} cents breaks the rule. ${why}`
+  };
+}
+function always() {
+  const [a, b] = one([[2, 4], [2, 6], [3, 6], [3, 9], [4, 8], [5, 10], [6, 12], [4, 12]]), pick = ok => { let n; do n = rnd(b + 1, 60); while (!ok(n)); return n; };
+  const c = pick(n => n % a === 0 && n % b), yes = pick(n => n % b === 0), other = pick(n => n % a), why = `You can divide ${c} by ${a}, but not by ${b}. One number like this is enough to break the rule.`;
+  return {
+    what: `Irfan says: "If you can divide a number by ${a} with no remainder, you can always divide it by ${b} as well." Which number proves that he is wrong?`, small: 1,
+    opts: mix([[`${c}`, why, 1], [`${yes}`, `You can divide ${yes} by ${a} and also by ${b}. This number agrees with him.`], [`${other}`, `You cannot divide ${other} by ${a}. Irfan says nothing about such numbers, so it cannot prove him wrong.`]]),
+    show: `Look for a number that you can divide by ${a}, but not by ${b}. ${why}`
+  };
+}
+const clash = (x, y) => x[0] < y[1] && y[0] < x[1], hours = g => `${g[0]} to ${g[1]}`;
+const byRule = (games, key) => { const a = []; games.slice().sort((x, y) => key(x) - key(y)).forEach(g => { if (!a.some(x => clash(x, g))) a.push(g); }); return a.sort((x, y) => x[0] - y[0]); };
+function court() {
+  const [says, key] = one([['Take the game that starts first', g => g[0]], ['Take the shortest game', g => g[1] - g[0]]]), days = [];
+  for (let need = 1; need >= 0;) {
+    const g = Array.from({ length: 3 }, () => { const s = rnd(1, 8); return [s, rnd(s + 1, Math.min(10, s + 5))]; }).sort((x, y) => x[0] - y[0] || x[1] - y[1]), t = g.map(hours).join(', ');
+    if (new Set(g.map(key)).size < 3 || days.some(d => d.t === t) || !g.some((x, i) => g.slice(i + 1).some(y => clash(x, y)))) continue;
+    const r = byRule(g, key), b = byRule(g, x => x[1]); if (b.length < 2 || (b.length > r.length) !== !!need) continue;
+    days.push({ t, r, b }); if (need || days.length === 3) need--;
+  }
+  const d = days[0], why = `The rule takes ${list(d.r.map(hours))}, and then nothing else fits. But ${list(d.b.map(hours))} fit together.`;
+  return {
+    what: `There is one badminton court, and you want to fit in as many games as you can. Irfan says: "${says}. Cross out the games that clash with it, and go on." On which day does his rule go wrong?`,
+    opts: mix(days.map((x, i) => i ? [x.t, `The rule takes ${list(x.r.map(hours))}. Nobody can fit in more games on this day.`] : [x.t, why, 1])),
+    show: `It goes wrong on the day with ${d.t}. ${why}`
+  };
+}
+const DRILL = [['Halve', '../', [middle, whatLeft, howMany]], ['Stack Up', '../bottom-box/', [trace, never, brackets]], ['Line Up', '../taller/', [cards, halfway, swaps]], ['Pigeonhole', '../holes/', [remainder, fullest, bestRule]],
+  ['Explore', '../hippo/', [fewest, inWhichOrder, news]], ['Box in a Box', '../merlion/', [oneMore, card, stops]], ['Write It Down', '../first-train/', [stairs, stickers, askedAgain]], ['Prove It', '../coins/', [coins, always, court]]];
+const tabs = DRILL.map((_, i) => $('w' + (i + 1))), nth = DRILL.map(() => 0); let power = 0, run = 0, now, clean;
 function solved() {
   S.last[power] = Date.now(); save(); $('showme').hidden = true; if (clean) run++;
   $('enough').hidden = run < 3; $('again').className = 'go';
@@ -198,11 +376,11 @@ const pickTab = i => {
   const days = Math.floor((Date.now() - S.last[i]) / 864e5); $('since').hidden = !(days >= 7); $('since').textContent = $('since').hidden ? '' : `You last practised this ${days} days ago. Try it once before you read the episode again.`;
   ask();
 };
-tabs.forEach((t, i) => { t.addEventListener('click', () => pickTab(i)); t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: 3 }[e.key]; if (d) { const j = (i + d) % 4; pickTab(j); tabs[j].focus(); } }); });
+tabs.forEach((t, i) => { t.addEventListener('click', () => pickTab(i)); t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: 7 }[e.key]; if (d) { const j = (i + d) % 8; pickTab(j); tabs[j].focus(); } }); });
 $('again').addEventListener('click', ask);
 $('showme').addEventListener('click', () => { clean = false; run = 0; if (now.next) now.next(); else { tell($('dsay'), now.show); now.stop(); $('showme').hidden = true; $('again').className = 'go'; } });
-/* An episode links to its own warm-up with #w1 to #w4 */
-const byLink = () => { const m = /^#w([1-4])$/.exec(location.hash); if (m) { pickTab(m[1] - 1); $('warm').scrollIntoView({ behavior: 'instant' }); } return m; };
+/* An episode links to its own warm-up with #w1 to #w8 */
+const byLink = () => { const m = /^#w([1-8])$/.exec(location.hash); if (m) { pickTab(m[1] - 1); $('warm').scrollIntoView({ behavior: 'instant' }); } return m; };
 window.addEventListener('hashchange', byLink); if (!byLink()) pickTab(0);
 
 /* ---------- The mixed bag ----------

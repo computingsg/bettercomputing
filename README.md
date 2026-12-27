@@ -67,7 +67,7 @@ Then open http://localhost:8000. Python labs run on the copy of [Pyodide](https:
 
 ## The page for students
 
-`students.html` lists contests, programmes and courses for students. No page links to it yet, and it asks search engines to leave it out (`noindex`). To open it up, remove that line, add the links, and give it a share picture in `tools/pages.py`.
+`students.html` lists contests, programmes and courses for students. The front page links to it twice: from a slide in the spotlight, and from the banner under "Which course is for me?".
 
 It has no list of its own. It shows the entries in `js/pd-list.js` that have an `s`, so a contest is corrected once for both pages. `js/students.js` fills each section by its id, so sections can be moved in `students.html`.
 

@@ -28,6 +28,7 @@ SHARE = {
     'tasks': ('Independent tasks', 'One task for each level, done alone, with real files and a marking guide for teachers.', 'Kaya works alone at a library table in the late afternoon'),
     'python': ('Python from zero', 'Learn Python from the very beginning, one small idea at a time.', 'Kaya and three friends build a train track at sunrise'),
     'pd': ('Supporting Computing Bosses', 'Professional development for Computing teachers, with courses, events, resources and people from here and around the world.', 'A kopitiam boss pours coffee while Kaya and Otah watch'),
+    'students': ('Computing beyond class', 'Contests, programmes and courses run by others. Start with one that suits you.', 'Kavin shows two friends an app on a phone beside the school field'),
     'dsa': ('A Comical Adventure to DSA', 'Every cat in the world has vanished, and you have 8 tickets to find out when.', 'Devi and Irfan ride a flying ribbon of tickets over Singapore, with a ginger cat just out of reach'),
     'dsa/bottom-box': ('Why Is It Always at the Bottom?', 'Every shoe has vanished. The clue is in the bottom box, the crane can only lift the top one, and you have 5 tickets.', 'Devi rides a container high above a harbour, Irfan hangs on to the edge, and a ginger cat looks bored'),
     'dsa/taller': ('Are You Taller Than Me?', 'Nothing in the world is in order. Line up the first National Day Parade with 12 tickets, two people at a time.', 'Devi stretches to look as tall as a very tall marcher, and a ginger cat measures them with its tail'),
@@ -78,10 +79,10 @@ def guard(key):
 
 def share(key):
     title, line, alt = SHARE[key]
-    icon = 'home' if key in ('tasks', 'python', 'pd', 'dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'dsa/extra') else key  # these have no icons of their own
+    icon = 'home' if key in ('tasks', 'python', 'pd', 'students', 'dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'dsa/extra') else key  # these have no icons of their own
     art = 'home' if key == 'python' else key.replace('/', '-')
-    up = '' if key in ('home', 'pd') else '../' * (key.count('/') + 1)
-    url = SITE + {'home': '', 'pd': 'pd.html'}.get(key, key + '/')
+    up = '' if key in ('home', 'pd', 'students') else '../' * (key.count('/') + 1)
+    url = SITE + {'home': '', 'pd': 'pd.html', 'students': 'students.html'}.get(key, key + '/')
     tags = [('og:type', 'website'), ('og:site_name', 'Better Computing'), ('og:title', title), ('og:description', line), ('og:url', url),
             ('og:image', f'{SITE}img/share-{art}.jpg'), ('og:image:type', 'image/jpeg'), ('og:image:width', '1200'), ('og:image:height', '630'), ('og:image:alt', alt)]
     return '\n'.join([

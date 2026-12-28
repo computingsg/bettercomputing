@@ -25,8 +25,9 @@ function draw(focus) {
   R.forEach(r => { const [x, y] = mid(r[0], r[1]), g = mk('g', { class: known(r) ? 'len known' : 'len' }); g.append(mk('rect', { x: x - 16, y: y - 14, width: 32, height: 28, rx: 7 }), mk('text', { x, y: y + 6 }, known(r) ? r[2] : '?')); out.push(g); });
   P.forEach(([n, x, y], i) => {
     const st = i === HOME ? 'home' : best[i] === Infinity ? '' : asked[i] === best[i] ? 'done' : asked[i] !== null ? 'stale' : 'ready', g = mk('g', { class: `place ${st}` }), t = best[i] === Infinity ? '?' : best[i];
-    g.append(mk('circle', { cx: x, cy: y, r: 25 }), mk('text', { x, y: y + 7 }, t), mk('text', { x, y: y + 43, class: 'lb' }, n)); if (st === 'stale') g.append(mk('text', { x, y: y - 31, class: 'lb re' }, 'ask again'));
-    if (state === 'play' && i !== HOME) press(g, () => ask(i), `${n}, ${t === '?' ? 'no way known yet' : `best time ${mins(t)}`}${{ done: ', asked', stale: ', ask again', ready: ', not asked yet' }[st] || ''}`); out.push(g);
+    /* The name comes first, then the number, and the label starts with the same words in the same order, so that a person who speaks to the computer can say what is on the screen. */
+    g.append(mk('circle', { cx: x, cy: y, r: 25 }), mk('text', { x, y: y + 43, class: 'lb' }, n), ' ', mk('text', { x, y: y + 7 }, t)); if (st === 'stale') g.append(' ', mk('text', { x, y: y - 31, class: 'lb re' }, 'ask again'));
+    if (state === 'play' && i !== HOME) press(g, () => ask(i), t === '?' ? `${n}: no way known yet` : `${n}: ${t}${st === 'stale' ? ', ask again' : ''}. Best time ${mins(t)}${{ done: ', asked', ready: ', not asked yet' }[st] || ''}`); out.push(g);
   });
   $('town').replaceChildren(...out); if (focus !== undefined) { const g = $('town').children[R.length * 2 + focus]; if (g.hasAttribute('tabindex')) g.focus({ preventScroll: true }); }
   /* The same places as a list, for small screens and screen readers. It is in the order of the map, because the best order is for the reader to find */

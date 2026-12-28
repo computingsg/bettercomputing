@@ -83,7 +83,7 @@ function drawCal() {
     h('div', { class: 'pd-months', role: 'group', 'aria-label': 'Month' }, ...months.map((m) => {
       const here = list.filter((x) => during(x, m));
       return h('button', { type: 'button', 'data-m': m, disabled: !here.length, 'aria-pressed': String(m === month), 'aria-label': `${day(m)}, ${count(here.length, 'event')}`, onclick: () => again(() => { month = month === m ? '' : m; }, `[data-m="${m}"]`) },
-        h('span', { class: 'pd-stack', style: `--most:${most}` }, ...here.map((x) => h('i', { class: x.w === 'sg' ? 'sg' : x.how === 'online' ? 'net' : '' }))), h('span', {}, MONTHS[+m.slice(5) - 1]), m.endsWith('-01') || m === months[0] ? h('small', {}, m.slice(0, 4)) : null);
+        h('span', { class: 'pd-stack', style: `--most:${most}` }, ...here.map((x) => h('i', { class: x.w === 'sg' ? 'sg' : x.how === 'online' ? 'net' : '' }))), h('span', {}, MONTHS[+m.slice(5) - 1]), ' ', m.endsWith('-01') || m === months[0] ? h('small', {}, m.slice(0, 4)) : null);
     })),
     h('p', { class: 'pd-key small' }, h('span', {}, h('i', { class: 'sg' }), 'In Singapore'), h('span', {}, h('i', { class: 'net' }), 'Online'), h('span', {}, h('i', {}), 'Overseas'), 'Choose a month to see only that one.'),
     h('ul', { class: 'pd-dates' }, ...seen.map((x) => {

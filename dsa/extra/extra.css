@@ -43,7 +43,7 @@ input[type=text]{width:100%;min-height:46px;padding:6px 12px;font:inherit;color:
 /* The contest jobs */
 .match{list-style:none;margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .match li,.five>li{border:3px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--paper)}
-.match h4,.five h4{margin:0;font:400 23px/1.2 var(--disp)}.match p,.five p{margin:8px 0 0}.match .from{font-weight:700;font-size:15.5px}
+.match h3,.five h3{margin:0;font:400 23px/1.2 var(--disp)}.match p,.five p{margin:8px 0 0}.match .from{font-weight:700;font-size:15.5px}
 .match .accepted{margin-top:12px!important}.five{list-style:none;margin:18px 0;padding:0;display:grid;gap:16px}.five details{margin-top:12px}.five summary{font-weight:700;cursor:pointer;min-height:32px}.five .row{margin-top:12px}
 .signs{width:100%;border-collapse:collapse;margin-top:14px}.signs th,.signs td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:2px solid currentColor}
 a{color:light-dark(#17489e,#a9c8ff)}.teal a:not(.go),.red a:not(.go){color:#fff}.mango a:not(.go){color:#17181c}

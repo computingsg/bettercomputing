@@ -137,7 +137,7 @@ USE.probe = (root, d, done) => {
     pic.innerHTML = `<svg viewBox="0 0 640 400" role="group" aria-label="The open computer case"><rect class="box" x="8" y="8" width="624" height="384" rx="22"/><path class="wire" d="M430 96H390M430 254H372V200"/>${fixed ? '<ellipse class="rb" cx="524" cy="252" rx="106" ry="28"/>' : ''}</svg>`;
     for (const [id, name, x, y, w, hh, job] of d.parts) {
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      g.innerHTML = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="10"/>${name.split('|').map((t, i, L) => `<text x="${x + w / 2}" y="${(id === 'board' ? y + hh - 22 : y + hh / 2 + 8 - (L.length - 1) * 13) + i * 26}" text-anchor="middle">${t}</text>`).join('')}`;
+      g.innerHTML = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="10"/>${name.split('|').map((t, i, L) => `<text x="${x + w / 2}" y="${(id === 'board' ? y + hh - 22 : y + hh / 2 + 8 - (L.length - 1) * 13) + i * 26}" text-anchor="middle">${t}</text>`).join(' ')}`;
       g.setAttribute('class', `pt pt-${id}${on === id ? ' on' : ''}`);
       g.setAttribute('role', 'button');
       g.setAttribute('tabindex', '0');

@@ -33,8 +33,8 @@ function stage(box, pegs, up, tap) {
   box.style.setProperty('--k', Math.max(4, pegs.flat().length));
   box.replaceChildren(...pegs.map((peg, i) => {
     const p = el(tap ? 'button' : 'div', null, 'place' + (up === i ? ' held' : ''));
-    p.append(el('span', ['Old park', 'Bridge', 'New park'][i], 'sign'), ...peg.map((n, j) => { const b = el('span', n, `mb m${n}` + (up === i && j === peg.length - 1 ? ' up' : '')); b.style.setProperty('--n', n); return b; }));
-    if (tap) { p.setAttribute('aria-label', `${['Old park', 'Bridge', 'New park'][i]}: ${peg.length ? 'boxes from the bottom ' + peg.join(', ') : 'empty'}`); p.addEventListener('click', () => { tap(i); box.children[i].focus({ preventScroll: true }); }); }
+    p.append(el('span', ['Old park', 'Bridge', 'New park'][i], 'sign'), ...peg.flatMap((n, j) => { const b = el('span', n, `mb m${n}` + (up === i && j === peg.length - 1 ? ' up' : '')); b.style.setProperty('--n', n); return [' ', b]; }));
+    if (tap) { p.setAttribute('aria-label', `${['Old park', 'Bridge', 'New park'][i]}: ${peg.length ? peg.join(', ') + ' from the bottom' : 'empty'}`); p.addEventListener('click', () => { tap(i); box.children[i].focus({ preventScroll: true }); }); }
     return p;
   }));
 }

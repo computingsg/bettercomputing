@@ -28,7 +28,7 @@ const leaving = m => { const out = [], inv = []; m.forEach((c, s) => { inv[c] = 
 function draw() {
   const act = document.activeElement, key = act && act.dataset ? act.dataset.k : null;
   $('students').replaceChildren(...ST.map((name, s) => { const d = el('div', null, 'who' + (pair && pair[0] === s ? ' off' : '')), ol = el('ol');
-    ol.append(...SL[s].map((c, i) => { const l = el('li'), b = el('button', SC[c]); b.dataset.k = `${s}-${c}`; b.setAttribute('aria-pressed', got[s] === c); b.setAttribute('aria-label', `${name} to ${SC[c]}, ${WISH[i + 1]} wish`); b.disabled = won; b.append(el('small', i + 1)); b.addEventListener('click', () => put(s, c)); l.append(b); return l; })); d.append(el('h3', name), ol); return d; }));
+    ol.append(...SL[s].map((c, i) => { const l = el('li'), b = el('button', SC[c]); b.dataset.k = `${s}-${c}`; b.setAttribute('aria-pressed', got[s] === c); b.setAttribute('aria-label', `${name} to ${SC[c]}, ${i + 1} on ${name}’s list`); b.disabled = won; b.append(' ', el('small', i + 1)); b.addEventListener('click', () => put(s, c)); l.append(b); return l; })); d.append(el('h3', name), ol); return d; }));
   $('schools').replaceChildren(...CL.map((list, c) => { const d = el('div', null, 'who sc' + (pair && pair[1] === c ? ' off' : '')), ol = el('ol');
     ol.append(...list.map((s, i) => { const l = el('li', ST[s], got[s] === c ? 'here' : ''); l.append(el('small', got[s] === c ? 'here' : i + 1)); return l; })); d.append(el('h3', SC[c]), ol); return d; }));
   if (key) { const b = $('students').querySelector(`[data-k="${key}"]`); if (b) b.focus({ preventScroll: true }); }

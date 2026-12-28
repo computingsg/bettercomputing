@@ -403,7 +403,7 @@ USE.bits = (root, d, done) => {
   const out = h('div', { class: 'numbers four' });
   const fb = feedback();
   const draw = () => {
-    row.replaceChildren(...[128, 64, 32, 16, 8, 4, 2, 1].map((p, k) => h('button', { type: 'button', 'aria-pressed': n & p ? 'true' : 'false', 'aria-label': `Bit worth ${p}: ${n & p ? 1 : 0}`, onclick: () => { n ^= p; draw(); row.children[k].focus(); check(); } }, h('small', {}, p), h('b', {}, n & p ? 1 : 0))));
+    row.replaceChildren(...[128, 64, 32, 16, 8, 4, 2, 1].map((p, k) => h('button', { type: 'button', 'aria-pressed': n & p ? 'true' : 'false', 'aria-label': `Bit worth ${p}: ${n & p ? 1 : 0}`, onclick: () => { n ^= p; draw(); row.children[k].focus(); check(); } }, h('small', {}, p), ' ', h('b', {}, n & p ? 1 : 0))));
     const ch = n > 32 && n < 127 ? String.fromCharCode(n) : 'none here';
     out.replaceChildren(...[['Unsigned number', n], ['Two\'s complement', n > 127 ? '−' + (256 - n) : n], ['Hexadecimal', n.toString(16).toUpperCase().padStart(2, '0')], ['ASCII character', ch]].map(([a, b]) => h('div', {}, h('b', { class: b === 'none here' ? 'dim' : '' }, b), h('span', {}, a))));
   };
@@ -1165,7 +1165,7 @@ function block(b, t) {
   if (b.key) return h('p', { class: 'keypt', html: '<b>Key point.</b> ' + rich(b.key) });
   if (b.table) {
     const [heads, ...rows] = b.table;
-    return h('div', { class: 'scroll' }, h('table', { class: b.plain ? 'plain' : 'stack ref' }, h('thead', {}, h('tr', {}, ...heads.map((x) => h('th', { scope: 'col' }, x)))),
+    return h('div', { class: 'scroll' }, h('table', { class: b.plain ? 'plain' : 'stack ref' }, h('thead', {}, h('tr', {}, ...heads.map((x) => (x === '' ? h('td', {}) : h('th', { scope: 'col' }, x))))), // a blank corner is a plain cell, not a heading with no words
       h('tbody', {}, ...rows.map((r) => h('tr', {}, ...r.map((c, i) => h('td', { 'data-l': heads[i] || '' }, h('span', { html: rich(c) }))))))));
   }
   if (b.ex) return h('div', { class: 'worked' }, h('p', { class: 'wh' }, 'Worked example'), para(b.ex.q), h('details', {}, h('summary', {}, 'Try it, then show the steps'), h('ol', {}, ...b.ex.steps.map((s) => h('li', { html: rich(s) }))), para('**Answer:** ' + b.ex.a)));
@@ -1291,8 +1291,8 @@ const classicPages = {
   syllabus() {
     return [band('guide', h('h1', {}, 'Teaching with the Classic edition'), h('p', {}, h('a', { href: '../tasks/#g3-guide' }, 'An independent task for this level, with files and a marking guide')), h('p', {}, h('a', { href: '../pd.html' }, 'Courses, events and resources for Computing teachers')), para('The Classic edition follows the usual order of a Computing syllabus. Each topic can be taught on its own. It covers the same discipline as the Story edition with different examples, so a class can use one for teaching and the other for a fresh look or revision.'),
       h('div', { class: 'cols' },
-        h('div', {}, h('h3', {}, 'One topic, three lessons'), h('ul', {}, ...['Lesson 1: the case and its question, then notes with the interactives.', 'Lesson 2: worked examples, practice questions and the quick check.', 'Lesson 3: the Python task in pairs, then structured questions with peer marking.'].map((x) => h('li', {}, x)))),
-        h('div', {}, h('h3', {}, 'Notes on assessment'), h('ul', {}, ...['Structured questions are marked by the learner. The mark schemes were written for this site and are not from an exam board.', 'Discussion questions accept other well-reasoned points.', 'Practice questions change every time, so they suit starters and homework.'].map((x) => h('li', {}, x)))))),
+        h('div', {}, h('h2', {}, 'One topic, three lessons'), h('ul', {}, ...['Lesson 1: the case and its question, then notes with the interactives.', 'Lesson 2: worked examples, practice questions and the quick check.', 'Lesson 3: the Python task in pairs, then structured questions with peer marking.'].map((x) => h('li', {}, x)))),
+        h('div', {}, h('h2', {}, 'Notes on assessment'), h('ul', {}, ...['Structured questions are marked by the learner. The mark schemes were written for this site and are not from an exam board.', 'Discussion questions accept other well-reasoned points.', 'Practice questions change every time, so they suit starters and homework.'].map((x) => h('li', {}, x)))))),
     band('guide', h('h2', {}, 'Syllabus match'), para('G3 numbers follow the module numbers in the MOE Computing syllabus, examined as K349 from 2027. IB codes are from the course first assessed in 2027. The match is ours, for planning, and has not been endorsed by any exam board.'),
       h('table', { class: 'stack' }, h('thead', {}, h('tr', {}, ...['Topic', 'G3 Computing', 'IB', 'Story edition'].map((x) => h('th', { scope: 'col' }, x)))), h('tbody', {}, ...TOPICS.map((t, i) => h('tr', {}, h('td', { 'data-l': 'Topic' }, h('a', { href: '#topic-' + t.id }, `${i + 1}. ${t.title}`)), h('td', { 'data-l': 'G3 Computing' }, t.ref), h('td', { 'data-l': 'IB' }, t.ib), h('td', { 'data-l': 'Story edition' }, h('a', { href: '#' + t.story }, byId(t.story).place)))))),
       h('h2', { class: 'gap' }, 'Not covered yet'), h('ul', { class: 'pts-list' }, ...GAPS.map((g) => h('li', {}, g))))];

@@ -292,6 +292,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0}
 .passes b{font:400 20px/1.2 var(--disp)}
 .deep{--ink:#fff;--bg:#07433e}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 56px}
+/* Column titles that come straight after the page title are second-level headings, drawn at the smaller size. */
+.cols>div>h2{font-size:22px}
 .cols ul{padding-left:1.2em;margin:.4em 0}.cols li{margin-bottom:7px}
 
 /* Tablets */

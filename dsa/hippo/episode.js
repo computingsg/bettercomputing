@@ -81,7 +81,7 @@ function draw() {
     if (!show(p)) return null;
     const start = ROUNDS[round].includes(p), been = seen.includes(p), b = el('button', null, 'spot5' + (start ? ' start' : been ? ' been' : '') + (p === hippo ? ' hippo' : '') + (path.includes(p) ? ' way' : ''));
     const n = p === hippo && over === 'lost' ? best[p] : over ? best[p] : dist[p];
-    b.append(el('b', start ? '' : n), el('span', pl[0])); b.style.left = pl[1] + '%'; b.style.top = pl[2] + '%'; b.disabled = been || !!over;
+    b.append(el('span', pl[0]), ' ', el('b', start ? '' : n)); b.style.left = pl[1] + '%'; b.style.top = pl[2] + '%'; b.disabled = been || !!over;
     b.setAttribute('aria-label', `${pl[0]}, ${start ? 'a keeper starts here' : plural(n, 'path') + (been ? ', you have looked here' : '')}${p === hippo ? ', the hippo is here' : ''}`);
     b.addEventListener('click', () => { visit(p); }); return b;
   }).filter(Boolean));

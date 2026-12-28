@@ -6,7 +6,7 @@
 .forest svg,.friends svg{position:absolute;inset:0;width:100%;height:100%}.forest line,.friends line{stroke:#17181c;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .forest line{stroke:#8a5a2b;stroke-width:7}.forest line.way{stroke:#ffc42e;stroke-width:12}.forest line.dim{opacity:.35}.lake{fill:#5dbcf2;stroke:#17181c;stroke-width:3;vector-effect:non-scaling-stroke}
 .spot5{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:1px;width:19%;padding:0;border:0;background:none;color:#17181c;animation:pop .25s ease-out backwards}.spot5:disabled{cursor:default}
-.spot5 b{display:grid;place-items:center;width:46px;height:46px;border:3px solid #17181c;border-radius:50%;background:#fff;font:400 23px/1 var(--disp)}.spot5:not(:disabled):hover b{background:#ffe2a0}
+.spot5 b{order:-1;display:grid;place-items:center;width:46px;height:46px;border:3px solid #17181c;border-radius:50%;background:#fff;font:400 23px/1 var(--disp)}.spot5:not(:disabled):hover b{background:#ffe2a0}
 .spot5 span{padding:0 5px;border-radius:4px;background:#fffffff0;font-size:12.5px;font-weight:700;line-height:1.3;text-align:center}
 .spot5.been b{height:34px;margin:6px 0;border-radius:5px;background:linear-gradient(#fff 0 32%,#3d84c9 32%);color:#fff;font-size:18px;padding-top:9px}
 .spot5.start b{border-radius:8px;background:#cf2233}.spot5.start b::before{content:"";width:18px;height:22px;border:3px solid #fff;border-bottom:0;border-radius:10px 10px 0 0}

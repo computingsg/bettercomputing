@@ -49,8 +49,9 @@ const box = (n, cls) => { const b = el('span', null, `cbox c${n}${cls ? ' ' + cl
 function draw() {
   $('spots').replaceChildren(...piles.map((p, i) => {
     const b = el('button', null, 'spot' + (held === i ? ' held' : held !== null ? ' free' : ''));
-    b.setAttribute('aria-label', `Spot ${SPOTS[i]}: ${p.length ? 'from the top, ' + p.slice().reverse().map(n => `${n} ${COLOUR[n]}`).join(', ') : 'empty'}${held === i ? '. The top box is on the hook' : ''}`);
-    b.append(...p.map((n, j) => box(n, held === i && j === p.length - 1 ? 'up' : '')), el('i', SPOTS[i], 'mark'));
+    /* The label holds the words on the button in the same order (letter, then boxes from the bottom), so that a person who speaks to the computer can say what is on the screen. The spaces between the parts keep them apart as words. */
+    b.setAttribute('aria-label', `Spot ${SPOTS[i]}: ${p.length ? p.join(', ') + ' from the bottom. On top: ' + p[p.length - 1] + ' ' + COLOUR[p[p.length - 1]] : 'empty'}${held === i ? '. The top box is on the hook' : ''}`);
+    b.append(el('i', SPOTS[i], 'mark'), ...p.flatMap((n, j) => [' ', box(n, held === i && j === p.length - 1 ? 'up' : '')]));
     b.addEventListener('click', () => tap(i)); return b;
   }));
   const l = $('lorry'), done = next > 6; l.className = 'lorry l' + next; l.hidden = done;

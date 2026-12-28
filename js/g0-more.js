@@ -78,7 +78,7 @@ USE.shade = (root, d, done) => {
   const box = h('div', { class: 'shade' });
   const t = tasks(root, d.goals.map((g) => ({ ...g, ok: () => g.ok(n) })), done, 'Two people read out any eight bits. Predict the shade before you make it.');
   const draw = () => {
-    row.replaceChildren(...[128, 64, 32, 16, 8, 4, 2, 1].map((p, k) => h('button', { type: 'button', 'aria-pressed': n & p ? 'true' : 'false', 'aria-label': `Bit worth ${p}: ${n & p ? 1 : 0}`, onclick: () => { n ^= p; t.fb.clear(); draw(); row.children[k].focus(); } }, h('small', {}, p), h('b', {}, n & p ? 1 : 0))));
+    row.replaceChildren(...[128, 64, 32, 16, 8, 4, 2, 1].map((p, k) => h('button', { type: 'button', 'aria-pressed': n & p ? 'true' : 'false', 'aria-label': `Bit worth ${p}: ${n & p ? 1 : 0}`, onclick: () => { n ^= p; t.fb.clear(); draw(); row.children[k].focus(); } }, h('small', {}, p), ' ', h('b', {}, n & p ? 1 : 0))));
     box.replaceChildren(h('i', { style: `background:rgb(${n},${n},${n})` }), h('b', {}, String(n)), h('span', {}, n.toString(2).padStart(8, '0')));
   };
   draw();

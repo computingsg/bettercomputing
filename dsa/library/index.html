@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; base-uri 'none'; form-action 'none'; worker-src blob:">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where Does This Book Go? Wrong DSA, Season 3, Episode 3</title>
+<meta name="description" content="A playable comic episode about binary search trees. New books arrive in the old National Library every day, and each one must be easy to find at once. Readers unpack three boxes in a good order, repair the hall when a book is borrowed, and see what happens when a box arrives already in order. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Where Does This Book Go?">
+<meta property="og:description" content="New books arrive in the old National Library every day, and each one must be easy to find. Unpack three boxes in a good order, before a book ends up on the road.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/library/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-library.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Irfan pushes one book into a very long library shelf, and at the other end a row of books falls down into the arms of Devi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=171">
+<link rel="stylesheet" href="../serving.css?v=171">
+<link rel="stylesheet" href="../editor.css?v=171">
+<link rel="stylesheet" href="library.css?v=171">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Where Does This Book Go?</h1>
+    <p>The next piece of the letter is in a new book, in a library that gets new books every day. Irfan has put one of them on the shelf, and 800 others have moved.</p>
+    <p class="meta">Season 3, Episode 3</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../#episodes">New here? See all episodes</a></div>
+  </div>
+  <div class="pic"><img src="../img/s3-3-cover.jpg" width="1280" height="853" alt="In the reading hall of an old red-brick library, Irfan pushes a book into a very long shelf. At the other end, a row of books falls down like a waterfall, and Devi catches them with both arms. Mrs Pereira, the librarian, holds one finger to her lips. Kopi runs along the top of the books."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The second piece says that the next one is in the red-brick library, in a book that is not on a shelf yet. It is October 1965, and new books arrive there every day.</p>
+    <div class="art"><img src="../img/s3-3-a.jpg" width="980" height="980" alt="The front desk of an old library. The older Irfan speaks with wide open arms, and every reader at the tables looks up. Mrs Pereira, the librarian, holds one finger to her lips. Devi pulls at the sleeve of the older Irfan. Kopi hides behind a box of books.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:42%;--t:70%"><b>Old Irfan</b>WE NEED A NEW BOOK!</li><li style="--x:68%;--y:3%;--w:24%;--t:50%"><b>Mrs Pereira</b>Shh.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">The library keeps its books in order, on one long shelf. Irfan helps with just one new book, near the beginning.</p>
+    <div class="art"><img src="../img/s3-3-b.jpg" width="980" height="980" alt="Irfan pushes one book into the left end of a very long, full shelf with his shoulder. At the right end, books fall down one after the other, and Devi catches them in her arms. Kopi jumps out of the way.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:42%;--t:50%"><b>Irfan</b>It is only one book!</li><li style="--x:56%;--y:3%;--w:41%;--t:60%"><b>Devi</b>And all the others!</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Mrs Pereira has had enough of moving books. She has put up empty bookstands in the big hall, and she has one rule.</p>
+    <div class="art flat"><img src="../img/s3-3-w.jpg" width="1280" height="853" alt="A big library hall with empty wooden bookstands. Mrs Pereira, a librarian with a grey bun, round glasses and a green dress, stands beside the first one and points to the left with one hand and to the right with the other. Devi and Irfan carry three boxes. Far behind them, the older Irfan already sits in an armchair and reads a book.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:47%;--t:30%"><b>Mrs Pereira</b>Smaller goes left. Bigger goes right.</li><li style="--x:63%;--y:2%;--w:35%;--t:72%"><b>Irfan</b>And after that?</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play"><div class="wrap">
+  <h2>Unpack three boxes</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Every book has a number. A new book goes to the first stand and compares the numbers. It goes left if it is smaller, and right if it is bigger. It does this at each stand, until it finds an empty place. Readers look for a book in the same way.</p>
+    <p><b class="h">Your job</b>Find a stand for all 13 books. You choose the order in which you take them out of the box.</p>
+    <p><b class="h">The rules</b>The hall has <strong>only four rows</strong>, and a book cannot move any more when it has a stand. A new box arrives each day, but you may read all the labels now.</p>
+  </div>
+  <div class="box" id="game">
+    <div class="boxes" id="boxes"></div>
+    <p class="lbl" id="left"></p>
+    <div class="hallwrap"><div class="hall" id="hall"></div><p class="road">The wall. Behind it is Stamford Road.</p></div>
+    <div class="trip under">
+      <div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Mrs Pereira</button></div></div>
+      <div class="fact" id="fact"></div>
+    </div>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Skip this puzzle for now</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">All 13 books have a stand, but there is no letter in any of them. Then the doors open, and the first readers come in. They want to take the books home.</p>
+    <div class="art flat"><img src="../img/s3-3-t.jpg" width="1280" height="853" loading="lazy" alt="The doors of the library are open, and a queue of readers comes in: a girl in a school uniform, a man with a wet umbrella, a teacher and a very small boy. The girl happily carries away the book from the first bookstand. Irfan reaches after it with both hands. Mrs Pereira smiles.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:42%;--t:45%"><b>Irfan</b>We have just put that there!</li><li style="--x:57%;--y:2%;--w:41%;--t:70%"><b>Mrs Pereira</b>And now somebody will read it.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play2"><div class="wrap">
+  <h2>One stand is empty</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>When a book leaves, its stand has no number any more. So nobody knows whether to go left or right there.</p>
+    <p><b class="h">Your job</b>Move <strong>one other book</strong> to the empty stand. After that, every reader must still find every book with the same rule.</p>
+    <p><b class="h">The rules</b>If the book that you move had one branch below it, that branch moves up by one row. If it had two branches, nobody can close the new gap.</p>
+  </div>
+  <div class="box" id="game2">
+    <p class="lbl" id="turns"></p>
+    <p class="big" id="wish" aria-live="polite"></p>
+    <div class="hall" id="hall2"></div>
+    <p class="say" id="say2" aria-live="polite"></p>
+    <div class="row"><button class="go" id="back" hidden>Put it back</button><button class="plain" id="hint2">Ask Devi</button></div>
+    <div id="ask2" hidden><p><strong>Which book can always take the empty stand?</strong></p><div class="opts" id="takeq"></div><p class="reply" aria-live="polite"></p></div>
+  </div>
+  <p id="skiprow2"><button class="plain" id="skip2">Skip this puzzle for now</button></p>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">At closing time, Mrs Pereira counts again. Her list says 14 books, but only 13 came out of the boxes. In the corner, somebody is still reading.</p>
+    <div class="art"><img src="../img/s3-3-h.jpg" width="980" height="980" loading="lazy" alt="The library in the evening. The older Irfan sits in a big armchair with his feet on a box and reads a red book. A small torn piece of paper sticks out of the book. Devi points at it, and Irfan has both hands on his head. Kopi sleeps on the back of the chair.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:43%;--t:40%"><b>Devi</b>What is your bookmark?</li><li style="--x:52%;--y:3%;--w:45%;--t:55%"><b>Old Irfan</b>Shh. This is the best part.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">The third piece has two words: "a seat." Now they can read a whole sentence: "Irfan, save me a seat."</p>
+    <div class="art"><img src="../img/s3-3-c.jpg" width="980" height="980" loading="lazy" alt="Devi has put three small torn pieces of paper side by side on a library table and looks up with raised eyebrows. Irfan puts a wooden stage sword away. The older Irfan has taken off his reading glasses and looks at the paper quietly, with one hand on his heart.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:44%;--t:45%"><b>Irfan</b>That was the emergency?</li><li style="--x:60%;--y:3%;--w:37%;--t:65%"><b>Old Irfan</b>I did save one.</li></ul></div>
+  </article>
+  <p class="wide free">Nobody pushed 800 books. Each new book looked at no more than three others, and then it had its place.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>The box that is already in order</h2>
+  <p>On Thursday, a complete set of 1,000 books arrives. The publisher has packed it very carefully: book 1 is at the top, then 2, then 3, up to 1,000. The hall is empty again, and this time, it can have as many rows as you like. You unpack the box from the top. Then a reader comes and wants the book 1,000. How many books must this reader look at?</p>
+  <div class="box"><div class="opts" id="guess"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" id="grows" hidden><label class="one">A box with <b id="mv"></b> books<input type="range" id="many" min="5" max="2000" value="1000"></label>
+  <p class="lbl">Rows in the hall, for three ways to unpack the same box</p>
+  <div class="ways" id="ways"></div><div class="row"><button class="plain" id="shuffle">Shuffle again</button></div><p class="big" id="growsay" aria-live="polite"></p>
+  <details class="grown"><summary>What programmers call this</summary><p>To find a book or to add one, you look at one book in each row. That is <strong>O(h)</strong>, where h is the number of rows. In a shuffled order, h is usually a small number of times log n, so we say <strong>O(log n)</strong> on average. In the worst case, the tree is one long line, and it is <strong>O(n)</strong>. On a long sorted shelf, finding is always O(log n), but adding is O(n), because the books behind the new one must move. Some programs repair their tree after each new book, so that it never becomes a line. These are <strong>balanced trees</strong>. <a href="../clues/#grow">See how fast work grows</a>.</p></details></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g stroke="#17181c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="none" d="M100 30 52 66M100 30l48 36M52 66l-22 36M52 66l22 36M148 66l-22 36M148 66l22 36"/><g fill="#fff"><path d="M36 54h32v24H36zM132 54h32v24h-32zM16 92h28v24H16zM60 92h28v24H60zM112 92h28v24h-28zM156 92h28v24h-28z"/></g><path fill="#ffc94d" d="M80 12h40v32H80z"/></g></svg><b>Left or Right</b>Season 3, power 3 of 7</div>
+  <div><h2>Your new power</h2>
+  <p>Give everything one place in a tree: smaller goes left, and bigger goes right. Finding something and adding something is the same walk, and nothing else has to move.</p>
+  <p>This tree is a <strong>binary search tree</strong>. In Halve, the list had to be complete and in order before you began. Here, the order grows with every new book.</p>
+  <p>If you walk through it <strong>in-order</strong>, as in the last episode, you read all the numbers from small to big. But the tree is only fast while it is low, and that depends on the order in which things arrive.</p>
+  <p><strong>The question to ask yourself:</strong> do I need things in order while new ones keep arriving?</p>
+  <ul class="powers" aria-label="The powers of Season 3"><li>Hand to Hand</li><li>Branch by Branch</li><li class="on">Left or Right</li><li>?</li><li>?</li><li>?</li><li>?</li></ul></div>
+</div></section>
+
+<section class="band teal" id="when"><div class="wrap">
+  <h2>Is this a job for Left or Right?</h2>
+  <p>For each job, decide whether it needs an order that keeps growing, or whether something else is better.</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>A search tree is good at two things together:</strong> it keeps an order, and it accepts new things all the time. If you need only one of the two, there is often something simpler.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>Which way did the reader go?</h3>
+    <p>Four readers looked for the book 551, each in a different hall. They wrote down every number that they saw on the way. <strong>Which lists can be true?</strong></p>
+    <div class="asks seq" id="lockq"></div>
+    <div class="row"><button class="go" id="lockgo">Check all four</button></div><p class="say" aria-live="polite" id="locksay"></p></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>One walk, two commands</h3>
+    <p>Two dictionaries remember the hall. <code>left</code> knows which book is on the left of each book, and <code>right</code> knows which one is on its right. Fill the gaps, so that <code>add</code> finds a stand for a new book, and <code>looks</code> counts how many books a reader looks at.</p>
+    <div id="code2"></div>
+    <p class="note">Are dictionaries new to you? <a href="../python/#p4">Tell It to Q</a> has an easier task with one.</p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>Same books, different hall</h3>
+    <p>Devi and Irfan each get a box with the same seven books. Each number is there only once. They unpack them in different orders, and the two halls do not look the same. <strong>What is still the same in both halls, whatever the order was?</strong></p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>How many ways to unpack?</h3>
+    <p>This hall was built from one box with seven books. In how many different orders can you take the seven books out of the box and get <strong>exactly this hall</strong>?</p>
+    <div class="hall mini" id="seven"></div>
+    <div class="row"><input type="number" id="orders" min="0" max="9999" inputmode="numeric" aria-label="Number of orders"><button class="go" id="waysgo">Check</button></div><p class="say" aria-live="polite" id="orderssay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap">
+  <h2>Q is very sure</h2>
+  <div class="box"><p>Q says: "I can check any hall quickly. I compare each book only with the one directly above it. If a left book is smaller and a right book is bigger, everywhere, then every reader finds every book."</p>
+  <div class="four"><figure><figcaption>Hall A</figcaption><div class="hall mini" id="hA"></div></figure><figure><figcaption>Hall B</figcaption><div class="hall mini" id="hB"></div></figure><figure><figcaption>Hall C</figcaption><div class="hall mini" id="hC"></div></figure><figure><figcaption>Hall D</figcaption><div class="hall mini" id="hD"></div></figure></div>
+  <p><strong>In which hall does Q find nothing wrong, although a reader cannot find one of the books?</strong></p><div class="opts" id="sureq"></div><p class="reply" aria-live="polite"></p></div>
+  <h2 class="gap2">You got a library</h2>
+  <div class="box"><p>Touch the picture anywhere. Small numbers are on the left, and big ones are on the right. Each book finds its own row. Can you put in 15 books and use only four rows?</p>
+  <canvas id="own" width="900" height="460" role="img" aria-label="A hall that grows with every book that you put in"></canvas>
+  <div class="row"><button class="plain" id="chance">Add 50 books by chance</button><button class="plain" id="inorder">Add 20 books in order</button><button class="plain" id="empty">Empty the hall</button></div><p class="big" id="ownsay" aria-live="polite"></p></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">Old Irfan wants to know how the book ends, so he borrows it. Mrs Pereira stamps the date on which it must be back. He will be a little late.</p>
+    <div class="art flat"><img src="../img/s3-3-n.jpg" width="1280" height="853" loading="lazy" alt="At the front desk of the library in the evening. Mrs Pereira stamps a card in a red book with a big wooden stamp. The older Irfan holds out his hand for the book like a child. Irfan counts on his fingers and looks worried. Devi laughs behind her hand, and Kopi sits on the desk with one paw on the stamp pad.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:43%;--t:30%"><b>Mrs Pereira</b>Three weeks. Not one day more.</li><li style="--x:55%;--y:2%;--w:43%;--t:38%"><b>Irfan</b>How much is the fine for 102 years?</li></ul></div>
+  </article>
+  <div class="ad"><p>Three pieces are found, and it is not an emergency at all. But why would anybody tear up a message about a seat?</p><b>The message</b><ol class="torn"><li>Irfan,</li><li>save me</li><li>a seat.</li><li>?</li><li>?</li><li>?</li><li>?</li></ol></div>
+  <div class="soon"><h2>Next: a canteen full of erasers</h2><p>The back of the third piece says: "The next one is in a school canteen, under the best eraser." Hundreds of erasers lie on the tables, and nobody has put them in order. Which one do you pick first?</p><p class="note">Episode 4 is being made. Until then, you can play <a href="../#episodes">any other episode</a>, or see which power fits in <a href="../review/#r4">a short review</a>.</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">The facts about the National Library beside the first game are real. Mrs Pereira, her bookstands and the titles of the books are invented. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=171"></script>
+<script src="../../js/python.js?v=171"></script>
+<script src="../editor.js?v=171"></script>
+<script src="episode.js?v=171"></script>
+</body>
+</html>

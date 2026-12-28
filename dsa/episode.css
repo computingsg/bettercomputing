@@ -165,3 +165,5 @@ footer{padding:28px 0 44px;font-size:15px;color:var(--mute)}
 @media(max-width:480px){.eps{grid-template-columns:minmax(0,1fr)}}
 /* The list of Season 2 */
 #season2{margin-top:52px}.teal p a{color:#fff}
+/* The Big-O note at the end of some sections, closed at first */
+.grown{margin-top:24px;border:2.5px solid currentColor;border-radius:10px;padding:0 18px;max-width:760px}.grown summary{min-height:46px;display:list-item;padding:11px 0;font-weight:700;cursor:pointer}.grown p{margin:2px 0 16px}.grown a{color:inherit;font-weight:700}

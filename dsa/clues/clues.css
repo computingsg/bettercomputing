@@ -1,0 +1,19 @@
+/* Listen for the Clue. It uses episode.css too */
+.cover .pic img{aspect-ratio:1;object-fit:cover}
+.pickset .plain[aria-pressed=true]{background:var(--mango);color:#17181c}.pickset .note{margin:0 0 0 auto;font-weight:700}
+.tell3{display:grid;gap:10px;margin:18px 0 0}
+.tell3 button{text-align:left;padding:14px 18px;border:3px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:clamp(18px,2vw,21px);line-height:1.4;font-weight:600}
+.tell3 button:hover:not(:disabled,.no){background:var(--soft)}.tell3 .yes,.tell3 .no{color:#fff;border-color:transparent;padding-right:56px;background:var(--sign) right 16px center/26px no-repeat var(--yes)}.tell3 .no{background-color:var(--no)}
+.ask{margin:22px 0 0;font:400 25px/1.2 var(--disp)}#powers .opts{grid-template-columns:repeat(3,minmax(0,1fr))}#nextjob{margin-top:18px}
+#cards h3{margin-top:34px}
+.clues{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+@media(min-width:760px){.clues:has(li:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.clues li{display:flex;flex-direction:column;border:4px solid #17181c;border-radius:10px;overflow:hidden;background:#fff;color:#17181c}
+.clues p{margin:0;max-width:none}.clues .hear{padding:14px 16px;font-size:19px;line-height:1.4;font-weight:600}
+.clues mark{background:var(--mango);color:inherit;padding:0 .12em;border-radius:3px}
+.clues .think{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;justify-content:space-between;padding:9px 16px;background:#17181c;color:#fff}.clues .think a{font:400 24px/1.2 var(--disp);color:#fff}.clues .think small{font-size:14.5px}
+.clues .check{padding:12px 16px;font-size:16.5px;line-height:1.45}.clues .big{margin-top:auto;padding:9px 16px;border-top:2px dashed #17181c;font-size:15.5px;font-weight:700}
+.grow{width:100%;border-collapse:collapse;margin-top:20px}.grow th,.grow td{text-align:left;padding:10px 12px 10px 0;border-top:2px solid var(--line);vertical-align:top}.grow thead th{border-top:0;font-size:15px}.grow tbody th{white-space:nowrap}.grow td{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.grow .slow td:nth-child(3){color:var(--bad);font-weight:700}
+#grow label{font-weight:700}#n{font:400 34px/1 var(--disp);margin-left:.3em}
+@media(max-width:700px){#powers .opts{grid-template-columns:minmax(0,1fr)}.grow thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.grow tr{display:grid;grid-template-columns:104px minmax(0,1fr);border-top:2px solid var(--line);padding:9px 0}.grow tbody th{grid-row:1/4;padding:0;border:0}.grow td{border:0;padding:0 0 2px}.grow td:nth-child(4){font-size:15px;color:var(--mute)}}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listen for the Clue: how to choose a power</title>
+<meta name="description" content="How to choose the right data structure or algorithm. Find the clue in 16 short jobs, look up what each clue means, and see how fast each kind of work grows.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Listen for the Clue">
+<meta property="og:description" content="Real jobs do not tell you which algorithm to use. Find the sentence that does, in 16 short jobs.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/clues/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-clues.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devi, Irfan, a man with grey hair and a ginger cat sit on a kerb with big maps while a helpful crowd points in every direction">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=165">
+<link rel="stylesheet" href="clues.css?v=165">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Listen for the Clue</h1>
+    <p>Real jobs do not come with a label that says "use a stack". Somebody tells you what is wrong, and one small part of it tells you what to do.</p>
+    <p>This page gives away the names of the powers, so play the episodes first. Season 1 is enough to begin.</p>
+    <div class="row"><a class="go" href="#listen">Find the clue</a><a class="go white" href="#cards">See all the clues</a></div>
+  </div>
+  <div class="pic"><img src="../img/s2-8-ask.jpg" width="980" height="980" alt="Devi, Irfan, a man with grey hair and Kopi sit on a kerb with large maps. A crowd of helpful people stands behind them, and everybody points in a different direction."></div>
+</div></header>
+
+<main>
+<section class="band" id="listen"><div class="wrap">
+  <h2>Which part is the clue?</h2>
+  <p>Each job has three sentences. Tap the one that tells you which power to use. Then choose the power.</p>
+  <div class="box" id="jobbox">
+    <div class="row pickset" role="group" aria-label="Which powers"><button class="plain" id="set1" aria-pressed="true">Season 1 only</button><button class="plain" id="set2" aria-pressed="false">Both seasons</button><span class="note" id="count"></span></div>
+    <div class="tell3" id="story"></div>
+    <p class="reply" aria-live="polite"></p>
+    <div id="powers" hidden><p class="ask">Which power fits?</p><div class="opts" id="opts"></div><p class="reply" aria-live="polite"></p></div>
+    <button class="go" id="nextjob" hidden>Next job</button>
+  </div>
+  <noscript><p>This game needs JavaScript. The list of clues below works without it.</p></noscript>
+</div></section>
+
+<section class="band mango" id="cards"><div class="wrap">
+  <h2>All sixteen clues</h2>
+  <p>A clue only gives you a first idea. Read "But check" before you trust it. The last line of each card is its Big-O, for H2 and contests.</p>
+  <h3>Looking for something</h3>
+  <ul class="clues">
+    <li><p class="hear">The list is <mark>already in order</mark>.</p><p class="think"><a href="../cats/">Halve</a><small>Season 1</small></p><p class="check"><b>But check:</b> Is it really in order? One thing in the wrong place can send you the wrong way.</p><p class="big">O(log n)</p></li>
+    <li><p class="hear">Find <mark>exactly this</mark> name or number.</p><p class="think"><a href="../holes/">Pigeonhole</a><small>Season 1</small></p><p class="check"><b>But check:</b> It only works for an exact match. It cannot tell you which name comes next.</p><p class="big">O(1) on average</p></li>
+  </ul>
+  <h3>Putting things in order</h3>
+  <ul class="clues">
+    <li><p class="hear">The <mark>newest</mark> one must come off first.</p><p class="think"><a href="../bottom-box/">Stack Up</a><small>Season 1</small></p><p class="check"><b>But check:</b> If the oldest one goes first, like people at a counter, you need a queue instead.</p><p class="big">O(1) for each</p></li>
+    <li><p class="hear">Show them <mark>from the smallest to the biggest</mark>.</p><p class="think"><a href="../taller/">Line Up</a><small>Season 1</small></p><p class="check"><b>But check:</b> If you only want the biggest one, look through the list once. You do not need to sort it.</p><p class="big">O(n log n) with Python's <code>sort</code></p></li>
+    <li><p class="hear">Always the <mark>most urgent</mark> one next, and <mark>more keep coming</mark>.</p><p class="think"><a href="../clinic/">Most Urgent First</a><small>Season 2</small></p><p class="check"><b>But check:</b> If nothing new comes in, sort once and you are done.</p><p class="big">O(log n) for each</p></li>
+    <li><p class="hear">This must be done <mark>before</mark> that.</p><p class="think"><a href="../forms/">What Comes First?</a><small>Season 2</small></p><p class="check"><b>But check:</b> Two jobs that wait for each other can never start. Look for a circle.</p><p class="big">O(n + m), for n jobs and m rules</p></li>
+  </ul>
+  <h3>Places, people and links</h3>
+  <ul class="clues">
+    <li><p class="hear">The <mark>fewest</mark> stops, steps or people in between.</p><p class="think"><a href="../hippo/">Explore</a><small>Season 1</small></p><p class="check"><b>But check:</b> Every step must count the same. If some roads are slower, you need Cheapest Way.</p><p class="big">O(n + m), for n places and m paths</p></li>
+    <li><p class="hear">Every road has <mark>its own time or price</mark>.</p><p class="think"><a href="../way/">Cheapest Way</a><small>Season 2</small></p><p class="check"><b>But check:</b> No road may cost less than zero.</p><p class="big">O((n + m) log n)</p></li>
+    <li><p class="hear">Things keep joining. Are these two <mark>in the same group now</mark>?</p><p class="think"><a href="../chat/">Same Group?</a><small>Season 2</small></p><p class="check"><b>But check:</b> Links may only be added. It cannot cut a link again.</p><p class="big">Almost O(1) for each</p></li>
+  </ul>
+  <h3>A total, or a run of things side by side</h3>
+  <ul class="clues">
+    <li><p class="hear">The <mark>total from here to there</mark>, asked again and again.</p><p class="think"><a href="../rain/">Running Total</a><small>Season 2</small></p><p class="check"><b>But check:</b> The numbers must not change. If one changes, every total after it is wrong.</p><p class="big">O(n) once, then O(1) for each question</p></li>
+    <li><p class="hear">The longest or shortest <mark>run, side by side</mark>.</p><p class="think"><a href="../ice/">Two Fingers</a><small>Season 2</small></p><p class="check"><b>But check:</b> When the run gets longer, its total must never go down. Numbers below zero break this.</p><p class="big">O(n)</p></li>
+  </ul>
+  <h3>Choosing</h3>
+  <ul class="clues">
+    <li><p class="hear">Fit in <mark>as many as possible</mark>.</p><p class="think"><a href="../hall/">Best for Now</a><small>Season 2</small></p><p class="check"><b>But check:</b> Prove that the first choice never hurts. Irfan's biggest coin looked right too.</p><p class="big">O(n log n), mostly for the sorting</p></li>
+    <li><p class="hear"><mark>How many ways</mark>, or the best plan, when <mark>the same smaller question</mark> keeps coming back.</p><p class="think"><a href="../first-train/">Write It Down</a><small>Season 1</small></p><p class="check"><b>But check:</b> Count how many different smaller questions there are. That is how many notes you need.</p><p class="big">The number of notes, times the work for each</p></li>
+    <li><p class="hear">Any plan is fine, but <mark>some things cannot go together</mark>.</p><p class="think"><a href="../wedding/">Try and Take Back</a><small>Season 2</small></p><p class="check"><b>But check:</b> It can take very long when there are many things. Give up on a bad start as early as you can.</p><p class="big">Often O(2ⁿ) or worse</p></li>
+  </ul>
+  <h3>Thinking about the problem itself</h3>
+  <ul class="clues">
+    <li><p class="hear">A thing has <mark>smaller things of the same kind inside</mark>.</p><p class="think"><a href="../merlion/">Box in a Box</a><small>Season 1</small></p><p class="check"><b>But check:</b> There must be a smallest box that you can answer at once. Without it, you never stop.</p><p class="big">It depends on the job</p></li>
+    <li><p class="hear">"It <mark>always</mark> works."</p><p class="think"><a href="../coins/">Prove It</a><small>Season 1</small></p><p class="check"><b>But check:</b> Try nothing, one thing, two equal things and the biggest size. One bad case is enough.</p><p class="big">Not a kind of work that grows</p></li>
+  </ul>
+</div></section>
+
+<section class="band" id="grow"><div class="wrap">
+  <h2>What if there are twice as many?</h2>
+  <p>Two ways can both be right, and one of them can still be useless when the job gets big. <strong>Big-O</strong> is a short way to say how the work grows. The letter <strong>n</strong> is the number of things.</p>
+  <div class="box">
+    <label for="size">How many things? <output id="n" for="size"></output></label>
+    <input type="range" id="size" min="0" max="17" step="1" value="1">
+    <div class="row"><button class="go" id="twice">Twice as many</button><button class="plain" id="small">Start again with 8</button></div>
+    <table class="grow"><thead><tr><th scope="col">Big-O</th><th scope="col">Steps</th><th scope="col">Time</th><th scope="col">For example</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="reply" id="growsay" aria-live="polite"></p>
+  </div>
+  <p class="note">The times pretend that a computer does 100 million simple steps in a second. Real programs are faster or slower than this, and Python is often much slower. The order of the rows stays the same for big jobs.</p>
+  <p>Big-O leaves out the details. For a small job, a simple way that you understand is often the best one.</p>
+</div></section>
+
+<section class="band teal"><div class="wrap">
+  <h2>Now try it without the list</h2>
+  <p>In Extra Tickets, the mixed bag has more jobs that do not tell you which power to use. It also asks what happens when one fact changes.</p>
+  <div class="row"><a class="go" href="../extra/#bag">Open the mixed bag</a><a class="go white" href="../#episodes">All episodes</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">The jobs on this page are invented. Nothing that you do here is saved. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a></div></footer>
+<script src="../kit.js?v=165"></script>
+<script src="clues.js?v=165"></script>
+</body>
+</html>

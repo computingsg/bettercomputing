@@ -1,0 +1,115 @@
+/* Listen for the Clue: find the sentence that matters, choose the power, and see how work grows. Uses kit.js */
+(() => {
+const { $, el, num, tell, quiz } = window.KIT;
+/* season, the three sentences, which of them count as the clue, why, the power, why it fits, and two other powers with the reason against each */
+const JOBS = [
+  [1, ['A bakery has 4,000 cake orders in one long list.', 'The list is in the order in which the orders came in.', 'Find the first order after 3 pm.'], [1],
+    'The list is already in order, so one look can rule out half of it.', 'Halve', 'About 12 looks are enough for 4,000 orders.',
+    ['Pigeonhole', 'Holes find one exact name or number. Maybe no order came in at exactly 3 pm, and then there is no hole to look in.'], ['Line Up', 'The orders are in line already. Sorting them again is wasted work.']],
+  [1, ['You are drawing on a tablet.', 'You have made 40 changes to the picture.', 'Undo must take away the newest change first.'], [2],
+    'The newest one comes off first.', 'Stack Up', 'Put every change on top of the last one, and take the top one off.',
+    ['Line Up', 'The changes are already in the order in which you made them.'], ['Pigeonhole', 'Undo does not ask for a change by its name. It wants the newest one.']],
+  [1, ['A shop sells 300 pairs of shoes.', 'Customers want to see them from the cheapest to the dearest.', 'New shoes arrive every Monday.'], [1],
+    '"From the cheapest to the dearest" is an order, and the shoes are not in it yet.', 'Line Up', 'Once they are in line, new shoes can go straight to their place.',
+    ['Halve', 'Halving needs a list that is in order. That is still missing.'], ['Pigeonhole', 'Holes find one exact price quickly. They do not show all the shoes in order.']],
+  [1, ['A car park has 900 cars in it, in no order.', 'A driver has forgotten where the car is.', 'The machine must find exactly the car number that the driver types.'], [2],
+    'It is one exact number, and the machine should go straight to it.', 'Pigeonhole', 'A rule turns the car number into a hole, and the hole says where the car is.',
+    ['Halve', 'These cars are in no order, so one look rules out only one car.'], ['Explore', 'Nothing here says which car is next to which.']],
+  [1, ['Devi wants to meet a famous footballer.', 'She has a list of who knows whom.', 'Who can introduce her, with the fewest people in between?'], [2],
+    'It asks for the fewest steps along links between people.', 'Explore', 'First ask everybody she knows, then everybody they know, one ring at a time.',
+    ['Stack Up', 'A stack follows one friend as far as it can. It may find the footballer, but not with the fewest people.'], ['Halve', 'Friends are not in an order, so you cannot throw half of them away.']],
+  [1, ['Your laptop is almost full.', 'A folder can hold files, and also more folders that hold folders.', 'How big is everything in the folder called School?'], [1],
+    'A folder can have smaller things of the same kind inside.', 'Box in a Box', 'Ask each folder inside for its size, and add them up. A folder with only files can answer at once.',
+    ['Line Up', 'Sorting the files does not open the folders inside.'], ['Halve', 'Every file counts here, so you cannot throw half of them away.']],
+  [1, ['A staircase has 30 steps.', 'You may climb one or two steps at a time.', 'In how many different ways can you reach the top?'], [2],
+    '"How many ways" is the clue, because many of the ways share the same smaller staircase.', 'Write It Down', 'Write down the answer for each step. You need only 30 notes for more than a million ways.',
+    ['Explore', 'That finds the way with the fewest moves. This job counts all the ways.'], ['Stack Up', 'Nothing here has to come off in the opposite order.']],
+  [1, ['A friend knows a short cut to school.', 'It was faster on Monday, Tuesday and Wednesday.', 'She says that it is always the fastest way.'], [2],
+    '"Always" is a very big word. Three good days are not enough for it.', 'Prove It', 'Look for one day that breaks it, such as a day with a flood or a closed gate.',
+    ['Explore', 'That could find a good way on one day. She is talking about every day.'], ['Line Up', 'Sorting three times does not tell you about the fourth day.']],
+  [2, ['A canteen writes down how many bowls of noodles it sells each day.', 'The numbers of past days never change.', 'The principal asks for the total between two dates, again and again.'], [2],
+    'It is a total from here to there, and somebody asks many times.', 'Running Total', 'Write down the total since the first day. Then every answer is one take-away sum.',
+    ['Two Fingers', 'Two fingers look for one best run of days. Here the principal chooses the dates.'], ['Most Urgent First', 'Nobody asks for the biggest day. They ask for totals.']],
+  [2, ['Your playlist must stay in its order.', 'The bus ride takes 40 minutes.', 'What is the longest run of songs that fits into the ride?'], [2],
+    'It asks for the longest run, with the songs side by side.', 'Two Fingers', 'One finger adds a song at the end. When the run is too long, the other finger takes one off the front.',
+    ['Running Total', 'It gives you the time of one run quickly, but there are still very many runs to try.'], ['Best for Now', 'Taking the shortest songs first breaks the order of the playlist.']],
+  [2, ['Ten cousins line up for a family photo.', 'Some of them have quarrelled and will not stand side by side.', 'Find any order that everybody accepts.'], [1],
+    'Some things cannot go together, and you need only one plan that works.', 'Try and Take Back', 'Place one cousin at a time. When nobody fits, take back the last one and try another.',
+    ['What Comes First?', 'That is for "A must come before B". The cousins only mind who is beside them.'], ['Best for Now', 'A choice that looks good now can leave two angry cousins for the end.']],
+  [2, ['A home baker has one small oven.', 'Every cake has a time when it must go in and a time when it is done.', 'Bake as many of the cakes as possible today.'], [2],
+    '"As many as possible" with one thing to share is the clue.', 'Best for Now', 'Always take the cake that is done first. It leaves the most time for the others.',
+    ['Try and Take Back', 'It would find the answer too, but it tries many plans that nobody needs.'], ['What Comes First?', 'No cake has to wait for another cake. They only share the oven.']],
+  [2, ['A technician repairs lifts.', 'New calls come in all day.', 'The most dangerous lift must always be next.'], [1, 2],
+    'There are two parts to this clue. The most dangerous one goes next, and new ones keep coming.', 'Most Urgent First', 'It keeps only the front of the line right, so a new call takes very little work.',
+    ['What Comes First?', 'No repair has to wait for another repair to finish. Some are just more urgent.'], ['Stack Up', 'A stack gives you the newest call, and that is not always the most dangerous one.']],
+  [2, ['You are cooking laksa for the first time.', 'You must blend the paste before you fry it, and heat the soup before you add the noodles.', 'Write down all the jobs in an order that works.'], [1],
+    'One thing must be done before another.', 'What Comes First?', 'Start with a job that waits for nothing, cross it off, and look again.',
+    ['Line Up', 'There is no size to sort by. You only know that some jobs come before some others.'], ['Most Urgent First', 'No job is more urgent. Some jobs simply cannot start yet.']],
+  [2, ['A country has 50 small islands.', 'Workers finish one more bridge every month.', 'After each bridge, people ask if they can now drive from their island to another one.'], [1, 2],
+    'Things keep joining, and people ask if two of them are together now.', 'Same Group?', 'Each group has one leader. Two islands are together if they have the same leader.',
+    ['Explore', 'That gives a right answer, but it searches the whole map again for every question.'], ['Cheapest Way', 'Nobody asks how long the drive takes. They only ask if they can get there.']],
+  [2, ['You want to go from Bedok to Jurong.', 'There are many roads and crossings between them.', 'Every road takes a different number of minutes.'], [2],
+    'Every road has its own time.', 'Cheapest Way', 'Always go on from the place that you can reach soonest.',
+    ['Explore', 'It finds the way with the fewest roads. That is not always the fewest minutes.'], ['Best for Now', 'The quickest road at each crossing can lead you away from Jurong.']]];
+
+const mix = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const story = $('story'), said = story.nextElementSibling, opts = $('opts');
+let list, at;
+function job() {
+  const [, text, clue, why, power, fits, ...others] = list[at];
+  $('count').textContent = `Job ${at + 1} of ${list.length}`;
+  $('powers').hidden = $('nextjob').hidden = true; tell(said, ''); tell(opts.nextElementSibling, '');
+  $('nextjob').textContent = at + 1 < list.length ? 'Next job' : 'Start again';
+  story.replaceChildren(...text.map((t, i) => {
+    const b = el('button', t);
+    b.addEventListener('click', () => {
+      const ok = clue.includes(i); b.classList.add(ok ? 'yes' : 'no');
+      if (!ok) { tell(said, 'This is part of the story, but it does not tell you which power to use. Try another sentence.', 'no', 'Not this one'); return; }
+      clue.forEach(c => story.children[c].classList.add('yes')); [...story.children].forEach(x => { x.disabled = true; });
+      tell(said, why, 'yes', 'That is the clue'); $('powers').hidden = false;
+    });
+    return b;
+  }));
+  quiz(opts, mix([[power, fits, 1], ...others]), () => { $('nextjob').hidden = false; });
+}
+function begin(both) {
+  $('set1').setAttribute('aria-pressed', !both); $('set2').setAttribute('aria-pressed', both);
+  list = mix(JOBS.filter(j => both || j[0] === 1)); at = 0; job();
+}
+$('set1').addEventListener('click', () => begin(false)); $('set2').addEventListener('click', () => begin(true));
+$('nextjob').addEventListener('click', () => { if (++at === list.length) at = 0; job(); story.children[0].focus({ preventScroll: true }); $('jobbox').scrollIntoView({ block: 'nearest' }); });
+begin(false);
+
+/* How the work grows. k is the power of two, so log n is exactly k */
+const PER = 1e8, YEAR = 31557600;
+const time = s => {
+  if (s < 1) return 'Less than a second';
+  if (s > 1e6 * YEAR) return 'Millions of years or more';
+  for (const [size, name] of [[60, 'second'], [3600, 'minute'], [86400, 'hour'], [YEAR, 'day'], [Infinity, 'year']]) {
+    if (s < size) { const u = { second: 1, minute: 60, hour: 3600, day: 86400, year: YEAR }[name], v = Math.round(s / u); return `About ${num(v)} ${name}${v === 1 ? '' : 's'}`; }
+  }
+};
+const KINDS = [
+  ['O(1)', () => 1, 'Go straight to one pigeonhole'],
+  ['O(log n)', (n, k) => k, 'Halve a list that is in order'],
+  ['O(n)', n => n, 'Look at everything once'],
+  ['O(n log n)', (n, k) => n * k, "Python's own sort"],
+  ['O(n²)', n => n * n, 'Compare everybody with everybody'],
+  ['O(2ⁿ)', n => 2 ** n, 'Move a stack of n boxes like the Merlion']];
+const size = $('size');
+function grow(asked) {
+  const k = +size.value + 3, n = 2 ** k; $('n').textContent = num(n); size.setAttribute('aria-valuetext', `${num(n)} things`);
+  $('rows').replaceChildren(...KINDS.map(([name, f, eg]) => {
+    const v = f(n, k), big = !(v < 1e15), r = el('tr'), h = el('th', name); h.scope = 'row';
+    r.append(h, el('td', big ? `A number with ${num(Math.floor(n * Math.log10(2)) + 1)} digits` : num(v)), el('td', time(v / PER)), el('td', eg));
+    if (v / PER > 60) r.className = 'slow';
+    return r;
+  }));
+  $('twice').disabled = +size.value === +size.max;
+  $('growsay').textContent = asked ? `Twice as many things. O(log n) needs one more step, O(n) needs twice the work, O(n²) needs four times the work, and O(2ⁿ) needs the old number of steps times itself.` : '';
+}
+size.addEventListener('input', () => grow(false));
+$('twice').addEventListener('click', () => { size.value = +size.value + 1; grow(true); });
+$('small').addEventListener('click', () => { size.value = 0; grow(false); });
+grow(false);
+})();

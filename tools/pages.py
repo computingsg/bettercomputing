@@ -54,6 +54,7 @@ SHARE = {
     'dsa/library': ('Where Does This Book Go?', 'New books arrive in the old National Library every day, and each one must be easy to find. Unpack three boxes in a good order, before a book ends up on the road.', 'Irfan pushes one book into a very long library shelf, and at the other end a row of books falls down into the arms of Devi'),
     'dsa/canteen': ('Pick One, Any One!', 'The next piece of the letter is under the best eraser in the school canteen. Pick one out of ten, and find out why the boy with the big smile always wins.', 'Irfan flicks an eraser across a long canteen table, Devi ducks behind a tray, and a ginger cat jumps after the eraser'),
     'dsa/hawker': ('Can We Eat at All Twelve?', 'Twelve hawker centres, one small ice lorry and almost 480 million ways to go. Find a trip that is good enough before the ice melts.', 'A small turquoise ice lorry races past food stalls with Irfan and Devi on the back, and a ginger cat slides over the ice'),
+    'dsa/uncle': ('Uncle Never Loses', 'An old uncle at the void deck has not lost his tissue packet game for forty years, and he always lets you start. Find his secret, and beat him.', 'An old uncle sits behind a mountain of tissue packets, Irfan shakes his fists, and Devi looks closely at the packets'),
     'dsa/extra': ('Extra Tickets', 'Short questions, mixed jobs, one real mess to fix and contest problems. Use one, use ten, or leave them all.', 'Devi is wrapped in a long ribbon of tickets that flies out of a red ticket machine'),
     'dsa/hippo': ('Have You Seen This Hippo?', 'In 1974 a hippo escaped from the zoo. Search the forest and find the shortest way to bring him home.', 'Devi holds up a drawing of a hippo, and the hippo stands right behind her'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
@@ -82,10 +83,10 @@ PYTHON = {
 
 # Wrong DSA, the comic: overview, Season 1, Extra Tickets, Season 2, Season 3. A new episode also needs a line in SHARE
 DSA = ('dsa', 'dsa/cats', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'dsa/extra', 'dsa/clues', 'dsa/review', 'dsa/python',
-       'dsa/rain', 'dsa/ice', 'dsa/wedding', 'dsa/hall', 'dsa/clinic', 'dsa/forms', 'dsa/chat', 'dsa/way', 'dsa/parade', 'dsa/stage', 'dsa/library', 'dsa/canteen', 'dsa/hawker')
+       'dsa/rain', 'dsa/ice', 'dsa/wedding', 'dsa/hall', 'dsa/clinic', 'dsa/forms', 'dsa/chat', 'dsa/way', 'dsa/parade', 'dsa/stage', 'dsa/library', 'dsa/canteen', 'dsa/hawker', 'dsa/uncle')
 
 # Pages of the comic that run Python in the browser
-PYDSA = ('dsa/python', 'dsa/parade', 'dsa/stage', 'dsa/library', 'dsa/canteen', 'dsa/hawker')
+PYDSA = ('dsa/python', 'dsa/parade', 'dsa/stage', 'dsa/library', 'dsa/canteen', 'dsa/hawker', 'dsa/uncle')
 
 
 def guard(key):

@@ -43,6 +43,7 @@ SHARE = {
     'dsa/clinic': ('But I Was Here First!', 'The clinic is full, and more people keep coming. Seat them so that the most urgent person is always in front.', 'A nurse on a chair tries to keep order in a very full clinic, and a boy has a cooking pot stuck on his head'),
     'dsa/forms': ('You Need Form A First!', 'Twelve forms for one cat, and each one needs another one first. Find the order, and then find out why there is none.', 'A storm of blank forms blows through an office, and a ginger cat with a tie sits on a red stool'),
     'dsa/chat': ('Who Added Me?', 'The class chat has fallen into many small groups. Join them, and find out at once who belongs together.', 'A whirlwind of phones spins through a school canteen, and a ginger cat sits calmly in the middle'),
+    'dsa/way': ('The Long Way Is Faster!', 'The big road looks like the shortest way home, and it is the slowest one. Ask your way through town, and be sure.', 'Four friends fly over an evening city on a huge paper map, with a ginger cat in front as the pilot'),
     'dsa/extra': ('Extra Tickets', 'Short questions, mixed jobs, one real mess to fix and contest problems. Use one, use ten, or leave them all.', 'Devi is wrapped in a long ribbon of tickets that flies out of a red ticket machine'),
     'dsa/hippo': ('Have You Seen This Hippo?', 'In 1974 a hippo escaped from the zoo. Search the forest and find the shortest way to bring him home.', 'Devi holds up a drawing of a hippo, and the hippo stands right behind her'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
@@ -71,7 +72,7 @@ PYTHON = {
 
 # Wrong DSA, the comic: Season 1, Extra Tickets, Season 2. A new episode also needs a line in SHARE
 DSA = ('dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'dsa/extra',
-       'dsa/rain', 'dsa/ice', 'dsa/wedding', 'dsa/hall', 'dsa/clinic', 'dsa/forms', 'dsa/chat')
+       'dsa/rain', 'dsa/ice', 'dsa/wedding', 'dsa/hall', 'dsa/clinic', 'dsa/forms', 'dsa/chat', 'dsa/way')
 
 
 def guard(key):

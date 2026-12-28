@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; base-uri 'none'; form-action 'none'; worker-src blob:">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can We Eat at All Twelve? Wrong DSA, Season 3, Episode 5</title>
+<meta name="description" content="A playable comic episode about problems that are too big to solve perfectly. An old ice lorry must visit twelve hawker centres, and there are 480 million possible orders. Readers find a route that is good enough, repair it, and prove how far it can be from the best one. Interactive comic, travelling salesman problem, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Can We Eat at All Twelve?">
+<meta property="og:description" content="Twelve hawker centres, one small ice lorry and almost 480 million ways to go. Find a trip that is good enough before the ice melts.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/hawker/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-hawker.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small turquoise ice lorry races past food stalls with Irfan and Devi on the back, and a ginger cat slides over the ice">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=174">
+<link rel="stylesheet" href="../serving.css?v=174">
+<link rel="stylesheet" href="../editor.css?v=174">
+<link rel="stylesheet" href="hawker.css?v=174">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Can We Eat at All Twelve?</h1>
+    <p>One day, one small lorry and twelve hawker centres. There are almost 480 million ways to do this, and the ice is melting.</p>
+    <p class="meta">Season 3, Episode 5</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../#episodes">New here? See all episodes</a></div>
+  </div>
+  <div class="pic"><img src="../img/s3-5-cover.jpg" width="1280" height="853" alt="A small open lorry full of ice blocks races past the colourful stalls of a hawker centre. Uncle Siva laughs at the wheel. Irfan holds on to an ice block with a satay stick in his mouth, and Devi holds a very long map in the wind. Kopi slides over the ice."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">It is 1986. The last street hawkers in Singapore are moving into hawker centres. The next piece of the letter is in one of them. Old Irfan remembers which one it was. Almost.</p>
+    <div class="art"><img src="../img/s3-5-a.jpg" width="980" height="980" alt="The entrance of a busy hawker centre with colourful stalls. The older Irfan holds a very long paper list that rolls over the ground and smiles as if he was dreaming. Devi and Irfan look at the end of the list. Kopi sniffs at it.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:38%;--t:55%"><b>Devi</b>Which one is it?</li><li style="--x:52%;--y:3%;--w:45%;--t:55%"><b>Old Irfan</b>I forgot. But the food was very good.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">So they must try all twelve. Uncle Siva brings ice from the factory to the same twelve places today, and he has room at the back.</p>
+    <div class="art"><img src="../img/s3-5-b.jpg" width="980" height="980" alt="A small open lorry with big clear blocks of ice. Uncle Siva, a cheerful man with a moustache and a towel around his neck, points at the back with his thumb. Irfan already sits on an ice block, with wide eyes and stiff arms. Devi climbs up.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:42%;--t:50%"><b>Uncle Siva</b>Sit on the ice. It is free.</li><li style="--x:50%;--y:3%;--w:34%;--t:14%"><b>Irfan</b>It is also ice.</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">The lorry starts at the ice factory, goes to each hawker centre once, and comes back. The petrol is enough for 100 km. In which order should they go?</p>
+    <div class="art flat"><img src="../img/s3-5-w.jpg" width="1280" height="853" alt="Uncle Siva, Irfan and Devi stand around the front of the small lorry, where a big map without writing is spread out. Irfan points at the map with great confidence. Uncle Siva raises one eyebrow. Water drips from the ice.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:37%;--t:45%"><b>Irfan</b>Always drive to the nearest one!</li><li style="--x:61%;--y:2%;--w:37%;--t:55%"><b>Uncle Siva</b>And who drives to the last one?</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play"><div class="wrap">
+  <h2>Twelve places and one lorry</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>The lorry must visit twelve hawker centres and come back to the ice factory. The numbers on the roads are kilometres.</p>
+    <p><b class="h">Your job</b>Tap the places in the order in which you want to visit them. The trip should not be longer than <strong>100 km</strong>.</p>
+    <p><b class="h">The rules</b>If your trip is too long, you do not have to start again. Choose two of its roads, and we take them away. The part between them is then driven the other way round.</p>
+  </div>
+  <div class="box" id="game">
+    <div class="trail">
+      <div class="map" id="map"></div>
+      <div><p class="lbl" id="left"></p><div class="meter"><i id="bar"></i></div>
+        <p class="lbl" id="roadlbl" hidden>The roads of your trip</p><div class="chips" id="roads" hidden></div>
+        <p class="say" id="say" aria-live="polite"></p>
+        <div class="row"><button class="plain" id="back">Go back one place</button><button class="plain" id="again">Start again</button><button class="plain" id="askq">Let Q try every order</button><button class="plain" id="hint">Ask Uncle Siva</button></div>
+        <div class="fact" id="fact"></div></div>
+    </div>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Skip this puzzle for now</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">Eleven hawker centres later, the ice is almost gone, and so is everybody's appetite. Uncle Siva has a question. His boss will ask it too.</p>
+    <div class="art flat"><img src="../img/s3-5-t.jpg" width="1280" height="853" loading="lazy" alt="At a table full of empty plates and bowls. Irfan lies back on his stool and holds his stomach. Devi still has a pencil and a paper in her hands. Uncle Siva leans on the table and looks at the map. Behind them stands the lorry with one last small piece of ice.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:40%;--t:45%"><b>Uncle Siva</b>Is this really the shortest way?</li><li style="--x:55%;--y:2%;--w:43%;--t:55%"><b>Devi</b>We cannot know. But we can prove something.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play2"><div class="wrap">
+  <h2>The shortest net</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Nobody can try all 480 million orders today. But if we know that no trip can be shorter than some number, we also know how good our trip is.</p>
+    <p><b class="h">Your job</b>Forget the lorry for a moment. Build roads until all thirteen places are joined, with <strong>as few kilometres as possible</strong>.</p>
+    <p><b class="h">The rules</b>Tap two places to build a road between them. Tap a road to remove it. The net does not have to come back to its start, and it may have many ends.</p>
+  </div>
+  <div class="box" id="game2">
+    <div class="trail">
+      <div class="map" id="netmap"></div>
+      <div><p class="big" id="netkm"></p>
+        <p class="say" id="say2" aria-live="polite"></p>
+        <div class="row"><button class="plain" id="again2">Start again</button><button class="plain" id="hint2">Ask Devi</button></div>
+        <div id="ask2" hidden><p><strong id="askline"></strong></p><div class="opts" id="netq"></div><p class="reply" aria-live="polite"></p></div></div>
+    </div>
+  </div>
+  <p id="skiprow2"><button class="plain" id="skip2">Skip this puzzle for now</button></p>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">At the twelfth hawker centre, an auntie looks at Old Irfan for a long time. Then she takes a small piece of paper from under her noodle pot. Somebody ordered noodles a long time ago and never came back for them.</p>
+    <div class="art"><img src="../img/s3-5-h.jpg" width="980" height="980" loading="lazy" alt="A noodle stall with steam. The auntie, with a pink apron and curly grey hair, holds out a small folded piece of old paper with a strict face. The older Irfan scratches his neck and smiles guiltily. Devi reaches for the paper. Irfan leans on the stall with a green face.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:40%;--t:45%"><b>Auntie</b>Your noodles are cold.</li><li style="--x:66%;--y:3%;--w:30%;--t:40%"><b>Old Irfan</b>I was full.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">The fifth piece has only one word on it, and the word is "only".</p>
+    <div class="art"><img src="../img/s3-5-c.jpg" width="980" height="980" loading="lazy" alt="Devi puts five small torn pieces of old paper in a row on a table, their blank backs towards us, and turns her head to one side. Irfan looks over her arm. The older Irfan looks away and stirs his cup of coffee.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:33%;--t:40%"><b>Irfan</b>Only what?</li><li style="--x:52%;--y:3%;--w:45%;--t:45%"><b>Devi</b>These pieces are getting shorter.</li></ul></div>
+  </article>
+  <p class="wide free">Nobody found the best trip, and nobody needed it. They found one that was short enough. And with the net, they could prove how short it was.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>Why not simply try them all?</h2>
+  <div class="box"><p>There are 12 hawker centres that can be first. For each of them, 11 can be second, then 10 can be third, and so on. That makes 12 × 11 × 10 × … × 1 = <strong>479,001,600</strong> orders. Q tries one million orders in each second, and needs about 8 minutes.</p>
+  <p><strong>Tomorrow, one more hawker centre opens. How long does Q need for 13 of them?</strong></p><div class="opts" id="guess"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" id="grows" hidden><label class="one">Visit <b id="mv"></b> hawker centres<input type="range" id="many" min="5" max="30" value="20"></label>
+  <div class="ways" id="ways"></div><p class="big" id="growsay" aria-live="polite"></p>
+  <details class="grown"><summary>What programmers call this</summary><p>This is the <strong>travelling salesman problem</strong>. Trying every order costs <strong>O(n!)</strong>. It belongs to a group of problems called <strong>NP-hard</strong>. For none of them does anybody know a program that is quick and perfect for every big case. Nobody has proved that it is impossible either. There is a prize of one million US dollars for the answer.</p><p>A simple plan that usually gives a good result is called a <strong>heuristic</strong>. <a href="../clues/#grow">See how fast work grows</a>.</p></details></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g stroke="#17181c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="none" stroke-width="7" d="M34 104 28 40 84 18l44 28 46-22-8 66-50 24-32-30z"/><g fill="#fff"><circle cx="34" cy="104" r="11"/><circle cx="28" cy="40" r="11"/><circle cx="84" cy="18" r="11"/><circle cx="128" cy="46" r="11"/><circle cx="174" cy="24" r="11"/><circle cx="166" cy="90" r="11"/><circle cx="116" cy="114" r="11"/></g><circle cx="84" cy="84" r="11" fill="#ff8f7a"/></g></svg><b>Good Enough</b>Season 3, power 5 of 7</div>
+  <div><h2>Your new power</h2>
+  <p>Some problems have so many possible answers that no computer can look at them all. Then do not wait for the perfect answer. Find one that is good enough.</p>
+  <p>Begin with a simple plan that gives any answer. Then <strong>repair</strong> it, one small change at a time, and keep only the changes that help. Stop when no small change helps any more.</p>
+  <p>Then ask how good it is. Look for an easier problem whose answer can never be longer, such as the shortest net. This is called a <strong>lower bound</strong>. The best answer lies between the two.</p>
+  <p><strong>The question to ask yourself:</strong> how many answers would I have to try, and who really needs the perfect one?</p>
+  <ul class="powers" aria-label="The powers of Season 3"><li>Hand to Hand</li><li>Branch by Branch</li><li>Left or Right</li><li>Split and Sort</li><li class="on">Good Enough</li><li>?</li><li>?</li></ul></div>
+</div></section>
+
+<section class="band teal" id="when"><div class="wrap">
+  <h2>Is this a job for Good Enough?</h2>
+  <p>For each job, decide whether a good answer is enough, or whether you can quickly get the perfect one.</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>First check whether the problem is really that big.</strong> For small ones, try every answer. And for many problems, such as the quickest way to one place, you already have a power that is quick and perfect.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>Ice in boxes</h3>
+    <p>Uncle Siva has pieces of ice that weigh <strong>2, 2, 3, 4, 5, 5, 6, 6 and 7 kg</strong>. One box holds 10 kg. You cannot cut the ice. <strong>What is the smallest number of boxes that is enough?</strong></p>
+    <div class="row"><input type="number" id="boxn" min="0" max="99" inputmode="numeric" aria-label="Number of boxes"><button class="go" id="boxgo">Check</button></div><p class="say" aria-live="polite" id="boxsay"></p></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>The repair shop</h3>
+    <p><code>length</code> measures a round trip. <code>repair</code> does what you did in the first game: it turns a part of the route round and keeps the change if the trip gets shorter. Fill the gaps.</p>
+    <div id="code2"></div>
+    <p class="note">In Python, <code>part[::-1]</code> is the same list from the back to the front.</p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>A promise for every map</h3>
+    <p>Uncle Siva has a new plan. He takes the shortest net and drives along <strong>every road of it, there and back</strong>. If he has already visited a place, he leaves it out and goes straight to the next new one. All roads are straight. He says: "My trip is never longer than <strong>twice the shortest one</strong>." Why is he right?</p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>Five places, one table</h3>
+    <p>The table shows the kilometres between the factory (F) and four places. A trip starts at the factory, visits A, B, C and D once, and comes back. <strong>How long is the shortest trip?</strong></p>
+    <table class="dist"><tr><th scope="col"><span class="sr">Place</span></th><th scope="col">F</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr><tr><th scope="row">F</th><td></td><td>13</td><td>7</td><td>6</td><td>11</td></tr><tr><th scope="row">A</th><td>13</td><td></td><td>11</td><td>7</td><td>6</td></tr><tr><th scope="row">B</th><td>7</td><td>11</td><td></td><td>8</td><td>5</td></tr><tr><th scope="row">C</th><td>6</td><td>7</td><td>8</td><td></td><td>5</td></tr><tr><th scope="row">D</th><td>11</td><td>6</td><td>5</td><td>5</td><td></td></tr></table>
+    <div class="row"><input type="number" id="trip" min="0" max="999" inputmode="numeric" aria-label="Length of the trip in kilometres"><button class="go" id="tripgo">Check</button></div><p class="say" aria-live="polite" id="tripsay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap">
+  <h2>Q is very sure</h2>
+  <div class="box"><p>Q says: "I found out how to see the best trip without any counting. If a round trip does not cross itself, it is the shortest one."</p>
+  <p><strong>For which stops can Q be wrong?</strong></p><div class="opts" id="sureq"></div><p class="reply" aria-live="polite"></p></div>
+  <h2 class="gap2">You got a map maker</h2>
+  <div class="box"><p>Tap the map to add stops, up to 40. The trip visits them in the order in which you add them. Then let the lorry use the nearest-first plan, or repair the trip step by step. Which start gives the shorter trip in the end?</p>
+  <canvas id="own" width="900" height="420" role="img" aria-label="A map with your stops and the round trip between them"></canvas>
+  <div class="row"><button class="go" id="uncross">Repair the trip</button><button class="go" id="nearest">Always the nearest</button><button class="plain" id="more">Add 10 stops</button><button class="plain" id="clear">Clear the map</button></div><p class="big" id="ownsay" aria-live="off"></p></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">Evening. The petrol is empty, the ice is gone, and Irfan does not want to hear the word "satay" for a while. But the piece of paper has something on the back.</p>
+    <div class="art flat"><img src="../img/s3-5-n.jpg" width="1280" height="853" loading="lazy" alt="A void deck in warm evening light. Uncle Siva and Devi push Irfan, who sits on a flat trolley with a very round stomach. The older Irfan walks behind them and still eats a satay stick. In the background, an old uncle with thick glasses and a white singlet sits at a stone table with a row of tissue packets and waves them closer.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:32%;--t:55%"><b>Devi</b>One more stop.</li><li style="--x:36%;--y:2%;--w:32%;--t:45%"><b>Irfan</b>Leave me here.</li></ul></div>
+  </article>
+  <div class="ad"><p>Five pieces are found. "Irfan, save me a seat. I am only" is a strange thing to write, and Old Irfan becomes very quiet.</p><b>The message</b><ol class="torn"><li>Irfan,</li><li>save me</li><li>a seat.</li><li>I am</li><li>only</li><li>?</li><li>?</li></ol></div>
+  <div class="soon"><h2>Next: an uncle who has never lost</h2><p>The back of the fifth piece says: "The next one belongs to an uncle at the void deck. You have to win it from him." He has a row of tissue packets, a friendly smile, and forty years without losing a game. How does he do it?</p><p class="note">Episode 6 is being made. Until then, you can play <a href="../#episodes">any other episode</a>, or see which power fits in <a href="../review/#r5">a short review</a>.</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">The facts beside the first game are real. The map, its distances, Uncle Siva and the auntie are invented. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=174"></script>
+<script src="../../js/python.js?v=174"></script>
+<script src="../editor.js?v=174"></script>
+<script src="episode.js?v=174"></script>
+</body>
+</html>

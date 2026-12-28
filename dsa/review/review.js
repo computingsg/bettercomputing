@@ -69,7 +69,7 @@ const REVIEWS = [
   turn: ['An airline now pays you $50 to take a flight that nobody wants. So this flight costs less than nothing. What happens to Cheapest Way?', [
     ['It works as before, and only the total gets smaller.', 'It thinks that a city is finished once it has the lowest price. Can that price still go down now?'], ['Its answer may be wrong now.', 'A city that looked finished can become cheaper later. The power needs costs that are never below zero.', 1], ['It can no longer find any way to Iceland.', 'It still finds a way. You just cannot trust that it is the cheapest one.']]] },
 
-{ title: 'Season 3, Episodes 1 to 4', back: ['../canteen/', 'Back to Episode 4'], next: ['../#season3', 'See all episodes'],
+{ title: 'Season 3, Episodes 1 to 4', back: ['../canteen/', 'Back to Episode 4'], next: ['../hawker/', 'Go on to Episode 5'],
   say: [['Do I often put things in or take them out at a place where I already am?', 'Hand to Hand', 'Change one or two cards. Nothing else has to move.'], ['Does each part belong to only one other part, and must its branches come before it or after it?', 'Branch by Branch', 'Finish one whole branch before you begin the next one.'], ['Do I need things in order while new ones keep arriving?', 'Left or Right', 'Smaller goes left, and bigger goes right.'], ['Can I do two small jobs and put the results together?', 'Split and Sort', 'One thing alone is always in order.']],
   jobs: [
     ['Twelve students pass a story around. Each one knows only who is next. A new student sits down beside Mei and wants to join right after her.', [

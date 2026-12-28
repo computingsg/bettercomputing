@@ -175,7 +175,7 @@ After any change to CSS or JavaScript, run `python3 tools/pages.py <number>` wit
 
 Many students open the site on a phone or on shared school Wi-Fi.
 
-- Give every `<script src>` the word `defer`, except `js/forward.js`. A browser does not read ahead on a page that has its security policy in a `<meta>` tag. Without `defer`, it fetched the 39 scripts of G0 one after another.
+- Give every `<script src>` the word `defer`. A browser does not read ahead on a page that has its security policy in a `<meta>` tag. Without `defer`, it fetched the 39 scripts of G0 one after another.
 - Save new pictures as JPEG at quality 80 with mozjpeg, no wider than they are shown (1280 for a wide one, 980 for a comic panel). For example: `sharp(file).jpeg({ mozjpeg: true, quality: 80 })`. Most should be under 300 KB.
 - Give the first picture of a page `fetchpriority="high"`, and every later one `loading="lazy"`. Always write its width and height, so that nothing jumps.
 

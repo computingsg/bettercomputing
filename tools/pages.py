@@ -10,6 +10,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# Scripts carry "defer", so that the browser fetches them all at once. Without it, it fetched them one after another, because a page
+# with a security policy in a meta tag is not read ahead: G0 has 39 scripts, and a phone waited 7 seconds.
 LEVELS = [('g0', 'G0'), ('g1', 'G1'), ('g2', 'G2'), ('g3', 'G3'), ('h2', 'H2 (A-Level)')]
 COURSES = {
     'g1': ('G1', 'Computers, documents, spreadsheets, media and games, one clear step at a time.', ['blocks', 'media']),
@@ -91,9 +93,9 @@ PYDSA = ('dsa/python', 'dsa/parade', 'dsa/stage', 'dsa/library', 'dsa/canteen', 
 
 
 def guard(key):
-    up = '' if key in ('home', 'pd', 'students', 'olympiads') else '../' * (key.count('/') + 1)
+    up = '/bettercomputing/' if key == '404' else '' if key in ('home', 'pd', 'students', 'olympiads') else '../' * (key.count('/') + 1)
     rules = dict(POLICY)
-    if key not in ('home', 'tasks', *DSA, 'pd', 'pd-old', 'students', 'olympiads') or key in PYDSA:
+    if key not in ('home', '404', 'tasks', *DSA, 'pd', 'pd-old', 'students', 'olympiads') or key in PYDSA:
         for k, v in PYTHON.items():
             rules[k] = rules.get(k, '') + v
     policy = '; '.join(f'{k} {v}' for k, v in rules.items())
@@ -122,6 +124,18 @@ def share(key):
         '<!-- /share -->'])
 
 
+# The line at the bottom of every page of the comic. The other pages have their own copy of it
+MADE = ('<p class="made"><span>Made with <span role="img" aria-label="love">❤️</span> by humans steering AI. Spot a hallucination? <span aria-hidden="true">✉️</span> '
+        '<a href="mailto:hello@computing.sg">hello@computing.sg</a></span><a class="by" href="https://computing.sg/"><img src="{up}img/computingsg.svg" alt="ComputingSG" width="198" height="28" loading="lazy"></a></p>')
+
+
+def comic_foot(path, key):
+    s = path.read_text()
+    s = re.sub(r'<p class="made">.*?</p>(?=</div></footer>)', '', s, flags=re.S)
+    s = s.replace('</div></footer>', MADE.replace('{up}', '../' * (key.count('/') + 1)) + '</div></footer>')
+    path.write_text(s)
+
+
 def bar(here):
     links = ''.join(f'<a href="../{k}/"' + (' aria-current="true"' if k == here else '') + f'>{n}</a>' for k, n in LEVELS)
     return f'<nav class="levels" aria-label="Courses"><a href="../" title="All courses">All</a>{links}</nav>'
@@ -139,9 +153,9 @@ def stamp(path, version, here=None, bars=True):
 
 def course(key, version):
     name, line, extra = COURSES[key]
-    extras = ''.join(f'<script src="../js/{x}.js?v={version}"></script>\n' for x in extra)
+    extras = ''.join(f'<script defer src="../js/{x}.js?v={version}"></script>\n' for x in extra)
     return f'''<!DOCTYPE html>
-<html lang="en-SG" data-edition="classic">
+<html lang="en-SG" data-edition="classic" data-level="{key}">
 <head>
 <meta charset="utf-8">
 {guard(key)}
@@ -170,18 +184,18 @@ def course(key, version):
   <a class="by" href="https://computing.sg/"><img src="../img/computingsg.svg" alt="ComputingSG" width="198" height="28"></a>
 </footer>
 <div id="live" class="sr" aria-live="polite"></div>
-<script src="level.js?v={version}"></script>
-<script src="../js/core.js?v={version}"></script>
-<script src="../js/widgets.js?v={version}"></script>
-<script src="../js/python.js?v={version}"></script>
-<script src="topics.js?v={version}"></script>
-<script src="../js/classic.js?v={version}"></script>
-<script src="paper.js?v={version}"></script>
-<script src="../js/classic-more.js?v={version}"></script>
-{extras}<script src="../js/exam.js?v={version}"></script>
-<script src="story.js?v={version}"></script>
-<script src="../js/saga.js?v={version}"></script>
-<script src="../js/sub.js?v={version}"></script>
+<script defer src="level.js?v={version}"></script>
+<script defer src="../js/core.js?v={version}"></script>
+<script defer src="../js/widgets.js?v={version}"></script>
+<script defer src="../js/python.js?v={version}"></script>
+<script defer src="topics.js?v={version}"></script>
+<script defer src="../js/classic.js?v={version}"></script>
+<script defer src="paper.js?v={version}"></script>
+<script defer src="../js/classic-more.js?v={version}"></script>
+{extras}<script defer src="../js/exam.js?v={version}"></script>
+<script defer src="story.js?v={version}"></script>
+<script defer src="../js/saga.js?v={version}"></script>
+<script defer src="../js/sub.js?v={version}"></script>
 </body>
 </html>
 '''
@@ -200,7 +214,9 @@ if __name__ == '__main__':
         stamp(ROOT / k / 'index.html', V, k)
     for k in DSA:
         stamp(ROOT / k / 'index.html', V, k, bars=False)
+        comic_foot(ROOT / k / 'index.html', k)
     stamp(ROOT / 'index.html', V)
+    stamp(ROOT / '404.html', V, '404', bars=False)
     stamp(ROOT / 'pd.html', V, 'pd', bars=False)  # it sits beside the front page, so its level bar has the front page's links
     stamp(ROOT / 'students.html', V, 'students', bars=False)
     stamp(ROOT / 'olympiads.html', V, 'olympiads', bars=False)

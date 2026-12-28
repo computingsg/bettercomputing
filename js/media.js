@@ -51,6 +51,7 @@ USE.sheet = (root, d, done, id) => {
 /* ---------- Conditional formatting and data validation. d: { mode, label, items, goals: [{ q, want, why, hint }] } ---------- */
 const RULES = { 'greater than': (v, a) => v > a, 'less than': (v, a) => v < a, 'equal to': (v, a) => v === a, 'between': (v, a, b) => v >= a && v <= b, 'not between': (v, a, b) => v < a || v > b };
 USE.rule = (root, d, done, id) => {
+  id += '-' + (d.mode || 'mark'); // one topic can have both kinds
   const valid = d.mode === 'valid';
   const op = h('select', { id: `ru-${id}`, onchange: () => { two.hidden = !op.value.includes('between'); } }, ...Object.keys(RULES).map((k) => h('option', { value: k }, k)));
   const a = h('input', { type: 'number', 'aria-label': 'Value' });

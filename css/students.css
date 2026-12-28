@@ -78,3 +78,5 @@
  .sp-loop button:nth-child(-n+6){grid-column:1}.sp-loop button:nth-child(7){grid-column:2;grid-row:6}.sp-loop button:nth-child(8){grid-column:2;grid-row:5}.sp-loop button:nth-child(9){grid-column:2;grid-row:4}.sp-loop button:nth-child(10){grid-column:2;grid-row:3}.sp-loop button:nth-child(11){grid-column:2;grid-row:2}.sp-loop button:nth-child(12){grid-column:2;grid-row:1}
  .sp-steps{grid-template-columns:minmax(0,1fr)}#main .sp-steps button{flex-direction:row;align-items:center;gap:14px;min-height:66px;padding:0}.sp-steps button:not(:last-child)::after{left:21px;right:auto;width:6px;top:50px;height:36px}.sp-stop{border-left-width:5px;padding-left:16px}}
 .sp-hero p{text-wrap:balance}
+/* js/students.js fills this section a moment later. Its room is kept, so that nothing jumps */
+#start{min-height:100vh}

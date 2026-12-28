@@ -132,7 +132,7 @@ USE.probe = (root, d, done) => {
   const fb = feedback();
   const pic = h('div', { class: 'stage case-pic' });
   const about = h('p', { class: 'mark', role: 'status' }, 'Tap a part to see its job.');
-  const log = h('ul', { class: 'testlog', role: 'status' });
+  const log = h('ul', { class: 'testlog', 'aria-live': 'polite' });
   const draw = () => {
     pic.innerHTML = `<svg viewBox="0 0 640 400" role="group" aria-label="The open computer case"><rect class="box" x="8" y="8" width="624" height="384" rx="22"/><path class="wire" d="M430 96H390M430 254H372V200"/>${fixed ? '<ellipse class="rb" cx="524" cy="252" rx="106" ry="28"/>' : ''}</svg>`;
     for (const [id, name, x, y, w, hh, job] of d.parts) {

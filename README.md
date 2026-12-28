@@ -63,6 +63,7 @@ Then open http://localhost:8000. Python labs run on the copy of [Pyodide](https:
 | `img/share-<level>.jpg`, `img/icon/` | Link preview pictures (1200 by 630, under 300 KB, with the subject inside the middle square), and the Otah icons. `-nap` is Otah asleep, shown while the tab is hidden |
 | `pd.html`, `js/pd-list.js`, `js/pd-news.js`, `js/pd-share.js`, `js/pd.js`, `css/pd.css`, `pd/` | The professional development page for teachers. Every entry is in `js/pd-list.js`, and the notes at the top of that file explain how to write one |
 | `img/` | Illustrations made for this site in Canva, Google Flow and ChatGPT |
+| `404.html` | What GitHub Pages shows for an address that does not exist, at any depth. All its links begin with `/bettercomputing/` |
 | `img/computingsg.svg` | The ComputingSG logo from computing.sg in white and mango, for the dark footer. Every page's footer has it and the "Made with ❤️ by humans steering AI" line; G1, G2 and H2 get them from `tools/pages.py`, and the monthly copies from `tools/pd-archive.js` |
 
 ## The page for students
@@ -169,6 +170,14 @@ Multiple-choice options, at every level, must not give the answer away:
 ## Raise the version
 
 After any change to CSS or JavaScript, run `python3 tools/pages.py <number>` with the next number. It raises `?v=` on every page, so that browsers fetch the new files. Edit the G1, G2 and H2 `index.html` files in that script, because it writes them again each time.
+
+## Keep it fast
+
+Many students open the site on a phone or on shared school Wi-Fi.
+
+- Give every `<script src>` the word `defer`, except `js/forward.js`. A browser does not read ahead on a page that has its security policy in a `<meta>` tag. Without `defer`, it fetched the 39 scripts of G0 one after another.
+- Save new pictures as JPEG at quality 80 with mozjpeg, no wider than they are shown (1280 for a wide one, 980 for a comic panel). For example: `sharp(file).jpeg({ mozjpeg: true, quality: 80 })`. Most should be under 300 KB.
+- Give the first picture of a page `fetchpriority="high"`, and every later one `loading="lazy"`. Always write its width and height, so that nothing jumps.
 
 ## Privacy
 

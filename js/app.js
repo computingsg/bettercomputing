@@ -32,7 +32,7 @@ const pages = {
       h('section', { class: 'hero' },
         h('div', {}, h('h1', {}, 'How ah?'), h('p', {}, 'Everything around you is running on an idea. Kaya cannot rest until she has opened it up and seen how it works.'),
           h('p', { class: 'row' }, h('a', { class: 'go', href: '#' + started.id }, fresh ? 'Start with breakfast' : 'Continue: ' + started.place))),
-        h('img', { src: '../img/hero.jpg', alt: 'Kaya and Otah the otter on a hill, looking at a miniature Singapore lifted open to show trains, pipes and glowing cables underneath', width: 1800, height: 1012 })),
+        h('img', { fetchpriority: 'high', src: '../img/hero.jpg', alt: 'Kaya and Otah the otter on a hill, looking at a miniature Singapore lifted open to show trains, pipes and glowing cables underneath', width: 1800, height: 1012 })),
       h('section', { class: 'band', id: 'map' }, h('div', { class: 'wrap' }, h('h2', {}, 'Ten places. Ten secrets.'),
         para('Ride in order, or get off wherever you are curious. Where two lines cross, two big ideas meet.'), ...mapView())),
       band('mango', h('div', { class: 'meet' }, h('img', { src: '../img/kaya.webp', alt: 'Kaya, a girl in a teal jacket and yellow backpack, holding up a magnifying glass' }),

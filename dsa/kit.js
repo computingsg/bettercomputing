@@ -131,5 +131,7 @@ function lines(box, list, start) {
   const move = (i, by) => { [now[i], now[i + by]] = [now[i + by], now[i]]; draw(i + by, by < 0); };
   draw(); return () => now.slice();
 }
+/* On a phone, long programs and wide maps scroll sideways. This lets the keyboard scroll them too */
+document.querySelectorAll('pre, .wide-map').forEach(x => { if (!x.closest('.ed')) x.tabIndex = 0; });
 return { $, el, num, tell, read, store, wall, failPic, clearFail, quiz, sorter, tin, gap, lines, guide, lockHints, showing: () => !!showing };
 })();

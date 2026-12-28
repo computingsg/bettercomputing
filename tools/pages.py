@@ -39,6 +39,7 @@ SHARE = {
     'dsa/rain': ('Did It Rain on My Laundry?', 'Makcik Ros must pay for every millimetre of rain on 31 days of washing. Answer the whole queue with 14 tickets.', 'Devi leans out of a window in heavy rain and grabs at flying washing, and a ginger cat floats past in a basket'),
     'dsa/ice': ('Sell Before It Melts!', 'Uncle Hock has 30 blocks of ice. Find the longest run of days that he can open, with two fingers and no going back.', 'A rainbow hill of ice kachang slides off its plate, and a ginger cat surfs down on a spoon'),
     'dsa/wedding': ('Not Beside That Auntie!', 'Seven aunties, one round table and at least ten old fights. Seat them one by one, and take the last one back when you are stuck.', 'Aunties in bright dresses turn their backs on each other around a wedding table, and a ginger cat sleeps in the middle'),
+    'dsa/hall': ('Everybody Wants the Hall!', 'One hall, one Saturday and eleven bookings. Make as many groups happy as you can, and then write a rule that never fails.', 'A lion dance lion, a karaoke singer, a yoga teacher and a child with balloons are stuck in one narrow door'),
     'dsa/extra': ('Extra Tickets', 'Short questions, mixed jobs, one real mess to fix and contest problems. Use one, use ten, or leave them all.', 'Devi is wrapped in a long ribbon of tickets that flies out of a red ticket machine'),
     'dsa/hippo': ('Have You Seen This Hippo?', 'In 1974 a hippo escaped from the zoo. Search the forest and find the shortest way to bring him home.', 'Devi holds up a drawing of a hippo, and the hippo stands right behind her'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
@@ -67,7 +68,7 @@ PYTHON = {
 
 # Wrong DSA, the comic: Season 1, Extra Tickets, Season 2. A new episode also needs a line in SHARE
 DSA = ('dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'dsa/extra',
-       'dsa/rain', 'dsa/ice', 'dsa/wedding')
+       'dsa/rain', 'dsa/ice', 'dsa/wedding', 'dsa/hall')
 
 
 def guard(key):

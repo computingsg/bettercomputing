@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="../css/fonts/fonts.css">
 <!-- /guard -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wrong DSA, Episode 1</title>
-<meta name="description" content="A playable comic episode that teaches binary search. Two teenagers in Singapore sign up for the wrong DSA class and must find the year when every cat disappeared, with only eight tickets. Readers play the search, see their own steps, and open a tin with four levels of puzzle. Interactive comic, algorithms lesson, educational game.">
+<title>A Comical Adventure to DSA</title>
+<meta name="description" content="A free comic that you play, about data structures and algorithms, for beginners in Singapore. It says what DSA is, why it is useful for school, work and clear thinking, and why it often feels hard. It has two seasons with sixteen episodes, and a list of what to try next.">
 <!-- share: written by tools/pages.py -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Better Computing">
 <meta property="og:title" content="A Comical Adventure to DSA">
-<meta property="og:description" content="Every cat in the world has vanished, and you have 8 tickets to find out when.">
+<meta property="og:description" content="Sixteen comic episodes that you play. One wrong class, one ticket machine and one cat.">
 <meta property="og:url" content="https://computing.sg/bettercomputing/dsa/">
 <meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -25,177 +25,70 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="../img/icon/home.svg">
 <link rel="apple-touch-icon" href="../img/icon/home-180.png">
 <!-- /share -->
-<link rel="stylesheet" href="episode.css?v=162">
+<link rel="stylesheet" href="episode.css?v=163">
+<link rel="stylesheet" href="overview.css?v=163">
 </head>
 <body>
-<header class="cover"><div class="wrap">
+<header class="cover over"><div class="wrap">
   <div>
-    <h1>Wrong<br>DSA</h1>
-    <p>A comical adventure in Data Structures and Algorithms. It is not about Direct School Admission. Irfan's mother found this out after paying.</p>
-    <p class="meta">Episode 1: The Year Without Cats</p>
-    <div class="row"><a class="go" href="#p1">Start reading</a><a class="go white" href="#episodes">All episodes</a></div>
+    <h1>A Comical Adventure to DSA</h1>
+    <p class="meta">But first, what is DSA?</p>
+    <div class="opts" id="ask"></div><p class="reply" aria-live="polite"></p>
+    <div class="row"><a class="go" href="cats/">Start with Episode 1</a><a class="go white" href="#episodes">All episodes</a></div>
   </div>
   <div class="pic"><img src="img/cover.jpg" width="1280" height="853" alt="Devi and Irfan ride a flying ribbon of tickets over Singapore. Irfan holds on to his red binder, and a ginger cat floats just out of reach."></div>
 </div></header>
 
 <main>
-<section class="band" id="p1"><div class="wrap page">
-  <article class="panel">
-    <p class="cap">Saturday. Irfan's mother has paid $888 for DSA Fast Track. No refund.</p>
-    <div class="art"><img src="img/p1.jpg" width="980" height="980" alt="Irfan, hugging a huge red binder, is marched by his mother towards a door under an old sign that says DSA CENTRE. Devi leans out of the lift, holding an empty cup.">
-    <ul class="says"><li style="--x:4%;--y:4%;--w:46%;--t:84%"><b>Irfan</b>Ma, why is nobody else here?</li><li style="--x:46%;--y:21%;--w:29%;--t:52%"><b>Irfan's mother</b>Good. Less competition.</li></ul></div>
-  </article>
-  <article class="panel">
-    <p class="cap">His binder does not survive the counter.</p>
-    <div class="art"><img src="img/p2.jpg" width="980" height="980" loading="lazy" alt="Irfan's binder bursts, and certificates and medals pour over the counter. Mdm Oh lifts her mug above the flood. Kopi the cat sleeps through it.">
-    <ul class="says"><li style="--x:4%;--y:4%;--w:56%;--t:30%"><b>Irfan</b>Violin, chess, and a certificate for attending a talk about certificates.</li><li style="--x:50%;--y:28%;--w:46%;--t:10%"><b>Mdm Oh</b>214 pages. Find me the violin one.</li></ul></div>
-  </article>
-  <article class="panel">
-    <p class="cap">Mdm Oh has run this centre since 1987.</p>
-    <div class="art"><img src="img/p3.jpg" width="980" height="980" loading="lazy" alt="Mdm Oh points a ruler at a chalkboard with a stack of boxes, a tree and linked dots. Irfan is shocked.">
-    <ul class="says"><li style="--x:4%;--y:4%;--w:52%;--t:40%"><b>Mdm Oh</b>DSA. Data Structures and Algorithms.</li><li style="--x:50%;--y:22%;--w:46%;--t:60%"><b>Irfan</b>Not Direct School Admission?</li></ul></div>
-  </article>
-  <article class="panel">
-    <p class="cap">Devi only came up by mistake. She was looking for bubble tea.</p>
-    <div class="art"><img src="img/p4.jpg" width="980" height="980" loading="lazy" alt="Devi is about to press the big green button on Q, a red ticket machine. Kopi, a ginger cat, sits on a stool beside it. Mdm Oh reaches out to stop her.">
-    <ul class="says"><li style="--x:3%;--y:5%;--w:38%;--t:52%"><b>Devi</b>What does the big green button do?</li><li style="--x:37%;--y:25%;--w:59%;--t:8%"><b>Mdm Oh</b>That is Q. It prints tickets to other years. Do not press the...</li></ul></div>
-  </article>
-  <article class="panel">
-    <p class="cap">Click.</p>
-    <div class="art"><img src="img/p5.jpg" width="980" height="980" loading="lazy" alt="Kopi has vanished. A few ginger hairs float down to the empty cushion. Devi, Irfan and Mdm Oh stare at it.">
-    <ul class="says"><li style="--x:54%;--y:4%;--w:42%;--t:52%"><b>Irfan</b>Where is the cat?</li><li style="--x:4%;--y:18%;--w:58%;--t:58%"><b>Mdm Oh</b>Choped. Somebody has put tissue on Kopi's old seat, in another year.</li></ul></div>
-  </article>
-  <article class="panel">
-    <p class="cap">It is worse than that.</p>
-    <div class="art"><img src="img/p6.jpg" width="980" height="980" loading="lazy" alt="Devi and Irfan stare at a phone. In every photo there is an empty hole in the shape of a cat.">
-    <ul class="says"><li style="--x:4%;--y:4%;--w:56%;--t:40%"><b>Devi</b>Not only Kopi. My whole phone is empty.</li><li style="--x:44%;--y:22%;--w:52%;--t:56%"><b>Irfan</b>There are no cats left. Anywhere.</li></ul></div>
-  </article>
-</div></section>
-
-<section class="band red" id="jam"><div class="wrap">
-  <div class="lead">
-    <div class="panel"><div class="art"><img src="img/p7.jpg" width="980" height="980" loading="lazy" alt="Q shoots out a long ribbon of paper tickets. It whips round Devi, who laughs, and Irfan, who screams, and lifts them off the floor.">
-    <ul class="says"><li style="--x:4%;--y:4%;--w:52%;--t:40%"><b>Devi</b>This is the best tuition ever!</li><li style="--x:52%;--y:20%;--w:44%;--t:60%"><b>Irfan</b>Which year are we going to?</li></ul></div></div>
-    <div>
-      <h2>Find the year when the cats stopped</h2>
-      <p><b class="h">The problem</b>Somebody put a packet of tissues on Kopi's seat, in one year between 1965 and 2027. Before that year, there are cats. After it, there are none.</p>
-      <p><b class="h">Your job</b>Choose a year, go there and look at the seat.</p>
-      <ul class="key"><li><img src="img/cat.webp" alt="" width="60" height="60">A cat? The packet comes in a later year.</li><li><svg viewBox="0 0 46 42" width="46" height="42" aria-hidden="true"><g stroke="#17181c" stroke-width="2" stroke-linejoin="round"><path d="M9 14h28l5 26h-6l-4-17H14l-4 17H4z" fill="#e63b2e"/><ellipse cx="23" cy="10" rx="17" ry="6.5" fill="#8db33a"/></g></svg>An empty seat? The packet came in an earlier year.</li><li><img src="img/packet.webp" alt="" width="60" height="40">A packet of tissues? You have found it.</li></ul>
-      <p>Each trip uses one ticket. You have 8.</p>
-      <p class="note">To chope is to save a seat, usually with tissues. Take as long as you like, because there is no timer in this comic.</p>
-    </div>
+<section class="band" id="what"><div class="wrap two">
+  <div class="panel"><div class="art"><img src="img/p3.jpg" width="980" height="980" alt="Mdm Oh points a ruler at a chalkboard with a stack of boxes, a tree and linked dots. Irfan is shocked.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:52%;--t:40%"><b>Mdm Oh</b>DSA. Data Structures and Algorithms.</li><li style="--x:50%;--y:22%;--w:46%;--t:60%"><b>Irfan</b>Not Direct School Admission?</li></ul></div></div>
+  <div>
+    <h2>Not that DSA</h2>
+    <p>In Singapore, most people hear "DSA" and think of getting into a school with a sport or a talent. In Computing, DSA means something else.</p>
+    <p>A <strong>data structure</strong> is a way to keep things, so that they are easy to find and use. An <strong>algorithm</strong> is a list of clear steps that gets a job done.</p>
+    <p>You already use both:</p>
+    <ul class="use"><li><b>Your phone keeps your contacts in order.</b>That is a data structure.</li><li><b>You jump close to the right name, and then look nearby.</b>That is an algorithm.</li><li><b>You keep your notes in one big pile.</b>That is also a data structure. It is just not a good one.</li></ul>
   </div>
-  <div class="box" id="game">
-    <div class="trip">
-      <div class="scene" id="scene"><img class="bg" id="bg" alt=""><img class="on" id="on" alt=""><img class="who" id="who" alt=""><b class="stamp" id="stamp"></b><p class="talk" id="talk"></p></div>
-      <div class="desk">
-        <div class="fact" id="fact"><b id="factyear"></b><p id="factsay"></p></div>
-        <p class="say" id="say" aria-live="polite"></p>
-        <div class="row"><button class="go" id="ask"></button><button class="plain" id="hint">Ask Mdm Oh for help</button></div>
-        <ul class="stubs" id="stubs" aria-label="Your tickets"></ul>
-      </div>
-    </div>
-    <p class="left" id="left"></p>
-    <div class="years" id="years" role="group" aria-label="Choose a year"></div>
+</div></section>
+
+<section class="band mango" id="why"><div class="wrap">
+  <h2>Why learn it?</h2>
+  <div class="why">
+    <div><h3>For school</h3><p>In G3 Computing, you break a big problem into smaller parts, and solve a small version first. In <a href="https://www.seab.gov.sg/files/A%20Level%20Syllabus%20Sch%20Cddts/2027/9569_y27_sy.pdf" rel="noopener" target="_blank">H2 Computing</a>, data structures and algorithms are a large topic, with stacks, trees, hash tables, sorting and searching.</p></div>
+    <div><h3>For work</h3><p>Apps that search, book seats or plan a trip are built on these ideas. Some software companies also ask about them in job interviews. You do not need to want that job to enjoy the comic.</p></div>
   </div>
-  <p id="skiprow"><button class="plain" id="skip">Skip this puzzle for now</button></p>
+  <div class="main"><h3>Most of all, for thinking</h3>
+  <p>You may never write a program for a crane or a clinic. But you will often have a messy problem and no idea where to start. These four questions help, and each one has its own episode.</p>
+  <ul class="eps">
+    <li><a href="cats/"><img src="img/1-small.jpg" width="560" height="373" loading="lazy" alt=""><b>What do I know for sure?</b></a><p>After every clue, cross out everything that can no longer be true.</p><p class="topic">Season 1, Episode 1</p></li>
+    <li><a href="merlion/"><img src="img/6-small.jpg" width="560" height="373" loading="lazy" alt=""><b>Can I solve a smaller one first?</b></a><p>If the problem is too big, make it smaller, and then build on the answer.</p><p class="topic">Season 1, Episode 6</p></li>
+    <li><a href="first-train/"><img src="img/7-small.jpg" width="560" height="373" loading="lazy" alt=""><b>Have I done this already?</b></a><p>When the same work comes back, use the answer that you wrote down.</p><p class="topic">Season 1, Episode 7</p></li>
+    <li><a href="coins/"><img src="img/8-small.jpg" width="560" height="373" loading="lazy" alt=""><b>When does my idea fail?</b></a><p>Try to break your own rule before somebody else does.</p><p class="topic">Season 1, Episode 8</p></li>
+  </ul>
+  <p>Does it help outside Computing? <a href="https://nifu.brage.unit.no/nifu-xmlui/handle/11250/2639856" rel="noopener" target="_blank">A review of 105 studies</a> found that learning to program can improve other kinds of thinking too. The gain was small when the other students had also been taught something new. So do not wait for it to happen by itself. Try the four questions on your next project, or on a fight about whose turn it is to wash the dishes.</p></div>
 </div></section>
 
-<div id="rest" hidden>
-<section class="band" id="found"><div class="wrap page">
-  <article class="panel">
-    <p class="cap" id="foundcap">There it is.</p>
-    <div class="art"><img src="img/h.jpg" width="980" height="980" loading="lazy" alt="Devi lifts a packet of tissues off a red stool, and cats come pouring back from every side. Kopi lands on Irfan's head.">
-    <ul class="says"><li style="--x:4%;--y:4%;--w:54%;--t:36%"><b>Devi</b>Somebody choped every cat in the world. With tissue.</li><li style="--x:48%;--y:25%;--w:48%;--t:30%"><b>Irfan</b>At least they did not use an umbrella.</li></ul></div>
-  </article>
-  <article class="panel"><p class="cap">Q finally admits something.</p>
-    <div class="art"><img src="img/q.jpg" width="980" height="980" loading="lazy" alt="Irfan points at Q, the red ticket machine, which leans back as if caught. Kopi sits between them and glares at Q.">
-    <ul class="says"><li style="--x:4%;--y:4%;--w:62%;--t:32%"><b>Q</b>I never fixed the year. After every trip, I moved the packet to the side with more years.</li><li style="--x:52%;--y:29%;--w:44%;--t:42%"><b>Irfan</b>So we could never be lucky?</li></ul></div>
-  </article>
-  <p class="wide free">Q never broke a clue that you had seen. It only chose the unluckiest year that was left. If your plan beats Q, it beats every other hiding place too. Planning for the unluckiest case has a name: the <strong>worst case</strong>.</p>
-  <p class="wide free"><strong>You have time to spare now.</strong> All 63 years are open. Go back up and tap any of them to see what happened that year. <span id="cats"></span></p>
+<section class="band red" id="hard"><div class="wrap">
+  <h2>Why it often feels hard</h2>
+  <p>If you have tried DSA before and gave up, you are not the only one. It is often taught in a way that is hard for beginners. Here is what we do differently.</p>
+  <ul class="swap">
+    <li><p>New words come first.</p><p>You play first. An idea gets its proper name only after you have used it.</p></li>
+    <li><p>You learn the idea and the code at the same time.</p><p>The main game never needs code. Python waits behind its own lock, and you can leave that lock closed.</p></li>
+    <li><p>You watch somebody else solve it.</p><p>You make every move, and your mistakes go on the Wall of Wrong. One <a href="https://scispace.com/papers/a-meta-study-of-algorithm-visualization-effectiveness-2rfogtzhbq" rel="noopener" target="_blank">review of 24 experiments</a> found that what students do with a picture of an algorithm matters more than what the picture shows.</p></li>
+    <li><p>The examples are rows of numbers.</p><p>The examples are wet laundry, a runaway hippo and seven aunties who hold grudges.</p></li>
+    <li><p>You get stuck, and you stop.</p><p>Ask for a hint, press "Show me how", or skip the puzzle for now. There is no timer and no score.</p></li>
+    <li><p>You know the method, but not when to use it.</p><p>Most episodes ask which jobs the new power is good for, and which jobs it is not. A <a href="https://arxiv.org/html/2405.00832v1" rel="noopener" target="_blank">review of 94 papers</a> on teaching algorithms reports that this choice is hard even for university students.</p></li>
+  </ul>
+  <p>We hope that this gives you an easier start. It is only a start, because you get good at DSA by solving many problems yourself. The comic is new, and we are still learning from the students who try it.</p>
 </div></section>
 
-<section class="band mango" id="pattern"><div class="wrap">
-  <h2>Look at what you did</h2>
-  <p>Each bar shows how many years were still possible after a ticket.</p>
-  <div class="box"><div class="bars" id="bars"></div><p id="barsay"></p></div>
-</div></section>
-
-<section class="band" id="power"><div class="wrap card">
-  <div class="power"><svg viewBox="0 0 200 110" aria-hidden="true"><g stroke="#17181c" stroke-width="5"><rect x="6" y="20" width="188" height="70" rx="6" fill="#fff"/><rect x="6" y="20" width="94" height="70" rx="6" fill="#17181c"/><path d="M100 4v102" stroke="#cf2233" stroke-width="7"/><path d="M118 55h54m-16-16 18 16-18 16" fill="none" stroke-width="7"/></g></svg><b>Halve</b>Power 1 of 8</div>
-  <div><h2>Your first power</h2>
-  <p>Ask about the middle. Throw away the half that cannot be right. Do it again with what is left.</p>
-  <p>Programmers call this <strong>binary search</strong>. "Binary" means two: every question splits what is left into two parts, and you keep one.</p>
-  <p>It finds one year in 63 with at most 6 tickets, however hard Q tries.</p></div>
-</div></section>
-
-<section class="band teal" id="twice"><div class="wrap">
-  <h2>"And if there are twice as many?"</h2>
-  <p>Mdm Oh asks this about everything, including dumplings. Halving needs 6 tickets for 63 years. How many does it need for 126?</p>
-  <div class="box"><div class="opts" id="dbl"></div><p class="reply" aria-live="polite"></p>
-    <div id="rolls" hidden><label for="size"><strong id="sizesay"></strong></label><input type="range" id="size" min="1" max="9" step="1" value="3"><div class="roll" id="roll"></div></div></div>
-</div></section>
-
-<section class="band" id="when"><div class="wrap">
-  <h2>When will Halve let you down?</h2>
-  <p>A power is only useful if you know when to leave it alone. For each job, decide whether Halve would work.</p>
-  <div class="sort" id="sort"></div>
-  <p id="sortend" hidden><strong>The question to ask yourself:</strong> after I look in the middle, do I know which half to throw away?</p>
-</div></section>
-
-<section class="band red" id="tin"><div class="wrap">
-  <h2>The biscuit tin</h2>
-  <p>Every episode ends with a tin and four locks. Open one to continue. You can come back for the others next month, or next year.</p>
-  <div class="locks" role="tablist" id="locks">
-    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
-    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
-    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
-    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
-  </div>
-  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>The sign goes dark</h3>
-    <p>Mdm Oh's sign has 64 bulbs on one wire. Power enters at bulb 1. One bulb is broken, so that bulb and every bulb after it are dark.</p>
-    <p>The sign is covered up. Opening a cover shows whether that bulb is lit or dark. Find the broken bulb by opening at most 7 covers.</p>
-    <div class="bulbs" id="bulbs"></div><p class="say" aria-live="polite" id="bulbsay"></p><button class="plain" id="bulbagain">Start again</button></div>
-  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>Teach Q to do it alone</h3>
-    <p><code>look(year)</code> uses a ticket to visit a year, and tells you what is on the seat: "tissue", "cat" or "nothing". Fill in the three gaps.</p>
-    <pre id="code"></pre>
-    <div class="row"><button class="go" id="run">Run it on every year</button></div>
-    <p class="say" aria-live="polite" id="runsay">Q will hide the packet in each of the 63 years in turn, and will also try hiding no packet at all.</p><ul class="trace" id="trace"></ul></div>
-  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>Why must it stop?</h3>
-    <p>Look at the finished program. <code>low</code> becomes <code>middle + 1</code>, or <code>high</code> becomes <code>middle - 1</code>. Irfan wants proof that it can never run for ever, with or without a packet. Which reason is a proof?</p>
-    <div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
-  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>Three folders</h3>
-    <p>Irfan's binder is dead. He must move eight sections into 3 folders, and keep them in order. The sections have 8, 3, 9, 5, 4, 7, 6 and 2 pages. He wants the thickest folder to be as thin as possible.</p>
-    <p>You set a page limit. Irfan fills a folder until the next section would break the limit, and then starts a new one. Find the smallest limit that needs no more than 3 folders. You have 7 tickets.</p>
-    <div class="ask"><label for="lim" id="limlab"></label><input type="range" id="lim" min="9" max="44" value="44"><div class="row"><button class="go" id="try">Try this limit</button><button class="plain" id="limagain">Start again</button></div></div>
-    <div class="folders" id="folders"></div><p class="say" aria-live="polite" id="limsay"></p></div>
-</div></section>
-
-<section class="band" id="open" hidden><div class="wrap page">
-  <article class="panel"><p class="cap">The tin opens.</p>
-    <div class="art"><img src="img/i.jpg" width="980" height="980" loading="lazy" alt="An open round biscuit tin full of sewing things. Under the thread, a brass lever glows. Devi, Irfan and Kopi lean in.">
-    <ul class="says"><li style="--x:4%;--y:4%;--w:54%;--t:36%"><b>Devi</b>It is a sewing kit. It is always a sewing kit.</li><li style="--x:52%;--y:21%;--w:44%;--t:60%"><b>Irfan</b>Look under the buttons.</li></ul></div></article>
-  <div class="panel"><p class="cap">You got the Halve lever.</p><div class="in"><p>Q can now halve by itself in every episode. Hide a packet in any year, and pull the lever.</p>
-    <label for="hide"><strong>Hide it in the year</strong></label><div class="row"><input type="number" id="hide" min="1965" max="2027" value="2009"><button class="go" id="pull">Pull</button></div><p class="say" id="pulled" aria-live="polite"></p></div></div>
-</div></section>
-
-<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
-
-<section class="band" id="next" hidden><div class="wrap page">
-  <article class="panel wide"><p class="cap">June 1972, Tanjong Pagar. The cats are back, but Singapore&#39;s first container ship cannot unload.</p>
-    <div class="art flat"><img src="img/j.jpg" width="1280" height="853" loading="lazy" alt="Devi and Irfan land on a quay in 1972 beside a tall stack of shipping containers. A ship is arriving. A corner of a tissue packet sticks out from the lowest box.">
-    <ul class="says"><li style="--x:41%;--y:4%;--w:28%;--t:24%"><b>Devi</b>Which box?</li><li style="--x:4%;--y:13%;--w:34%;--t:68%"><b>Irfan</b>The bottom one. Always.</li></ul></div></article>
-  <div class="ad"><p>Kopi finds this list under the stool. Whoever is choping the years must have dropped it.</p><b>Things to chope</b><ol><li><s>The cats</s></li><li>The container ship, June 1972</li><li>More tissue</li></ol></div>
-  <div class="soon"><h2>Next: Why Is It Always at the Bottom?</h2><p>The box they need is under five others, and the crane can only lift the top one. One question runs through the whole comic: who is choping time?</p><p><a class="go" href="bottom-box/">Read Episode 2</a></p><p class="note">Do you want more practice with this power? <a href="extra/#w1">Extra Tickets</a> has some. You can also skip it.</p></div>
-</div></section>
-</div>
 <section class="band teal" id="episodes"><div class="wrap">
-  <h2>Season 1: Take a Number</h2>
+  <h2 id="season1">Season 1: Take a Number</h2>
   <p>If this is your first time, read them from 1 to 8. You can also start with any topic that you need, because each episode explains its own idea from the beginning. There is only one rule: <strong>do Episode 6 before Episode 7</strong>.</p>
-  <p>The story of the missing seats goes from 1 to 8, and Episode 8 gives away part of the ending. If you want more practice, <a href="extra/">Extra Tickets</a> has short questions, mixed jobs and contest problems. You do not need them for the story.</p>
+  <p>The story of the missing seats goes from 1 to 8, and Episode 8 gives away part of the ending.</p>
   <ol class="eps" id="eps">
-    <li><a href="#p1"><img src="img/1-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>1</span>The Year Without Cats</b></a><p>Find one year among 63</p><p class="topic">Binary search</p></li>
+    <li><a href="cats/"><img src="img/1-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>1</span>The Year Without Cats</b></a><p>Find one year among 63</p><p class="topic">Binary search</p></li>
     <li><a href="bottom-box/"><img src="img/2-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>2</span>Why Is It Always at the Bottom?</b></a><p>Get a box out from under five others</p><p class="topic">Stacks</p></li>
     <li><a href="taller/"><img src="img/3-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>3</span>Are You Taller Than Me?</b></a><p>Put people in order with few questions</p><p class="topic">Sorting</p></li>
     <li><a href="holes/"><img src="img/4-small.jpg" width="560" height="373" loading="lazy" alt=""><b><span>4</span>You've Got Mail. Somewhere.</b></a><p>Go straight to one letter in a big heap</p><p class="topic">Hashing</p></li>
@@ -219,10 +112,33 @@
   </ol>
   <!-- /season 2 -->
 </div></section>
+
+<section class="band" id="after"><div class="wrap">
+  <h2>After the comic</h2>
+  <p>You do not need all of these. Choose one that looks fun, and come back for another one later.</p>
+  <h3>Watch</h3>
+  <ul class="after">
+    <li><a href="https://youtu.be/qec07Rm04oc" rel="noopener" target="_blank">Data Structures was HARD until I Learned these 8 Patterns</a><p>Maddy Zhang, a software engineer who has worked at Google, goes through the main data structures quickly. It is made for job interviews, so watch it after Season 1. It also shows sets, linked lists and search trees, which this comic does not teach yet.</p><p class="kind">Video, 8 minutes</p></li>
+    <li><a href="https://visualgo.net/" rel="noopener" target="_blank">VisuAlgo</a><p>Press play and watch an algorithm move, step by step, with your own numbers. It was started at the National University of Singapore.</p><p class="kind">Free, no account needed</p></li>
+    <li><a href="https://cs50.harvard.edu/x/weeks/3" rel="noopener" target="_blank">CS50, Week 3: Algorithms</a><p>A Harvard lecture on searching, sorting and recursion.</p><p class="kind">Free video and notes</p></li>
+  </ul>
+  <h3>Try and read</h3>
+  <ul class="after">
+    <li><a href="https://classic.csunplugged.org/activities/" rel="noopener" target="_blank">CS Unplugged</a><p>Learn searching, sorting and networks with cards, string and people. It works well with a class or a few friends.</p><p class="kind">No computer needed</p></li>
+    <li><a href="https://www.manning.com/books/grokking-algorithms-second-edition" rel="noopener" target="_blank">Grokking Algorithms, second edition</a><p>A friendly book by Aditya Bhargava, full of drawings, with programs in Python.</p><p class="kind">Not free, so try your library first</p></li>
+    <li><a href="../python/">Python from zero</a><p>If you want to write your own programs, start here. It has 23 short lessons, one idea at a time.</p><p class="kind">Free, on this site</p></li>
+  </ul>
+  <h3>Practise</h3>
+  <ul class="after">
+    <li><a href="extra/">Extra Tickets</a><p>Short questions for the powers of Season 1, mixed jobs that do not tell you which power to use, and one real job to do at home.</p><p class="kind">Free, on this site</p></li>
+    <li><a href="https://cses.fi/problemset/" rel="noopener" target="_blank">CSES Problem Set</a><p>Write a program, and a judge tells you whether it is right. Extra Tickets shows you which problems to try first.</p><p class="kind">Free, needs programming</p></li>
+    <li><a href="https://usaco.guide/" rel="noopener" target="_blank">USACO Guide</a><p>A path through contest topics, from Bronze to Platinum. Try it when you want to prepare for contests such as the NOI.</p><p class="kind">Free, needs programming</p></li>
+  </ul>
+  <p class="note">Most of these links open other websites, which have their own rules about accounts and ads.</p>
+</div></section>
 </main>
-<footer><div class="wrap">The people, the centre and the missing cats are invented. The events in each year are real. Your progress stays in this browser. <a href="../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
-<script src="kit.js?v=162"></script>
-<script src="years.js?v=162"></script>
-<script src="episode.js?v=162"></script>
+<footer><div class="wrap">Devi, Irfan and their adventures are invented. Your progress in the episodes stays in this browser. <a href="../">Better Computing</a></div></footer>
+<script src="kit.js?v=163"></script>
+<script src="overview.js?v=163"></script>
 </body>
 </html>

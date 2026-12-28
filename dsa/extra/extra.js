@@ -327,7 +327,7 @@ function court() {
     show: `It goes wrong on the day with ${d.t}. ${why}`
   };
 }
-const DRILL = [['Halve', '../', [middle, whatLeft, howMany]], ['Stack Up', '../bottom-box/', [trace, never, brackets]], ['Line Up', '../taller/', [cards, halfway, swaps]], ['Pigeonhole', '../holes/', [remainder, fullest, bestRule]],
+const DRILL = [['Halve', '../cats/', [middle, whatLeft, howMany]], ['Stack Up', '../bottom-box/', [trace, never, brackets]], ['Line Up', '../taller/', [cards, halfway, swaps]], ['Pigeonhole', '../holes/', [remainder, fullest, bestRule]],
   ['Explore', '../hippo/', [fewest, inWhichOrder, news]], ['Box in a Box', '../merlion/', [oneMore, card, stops]], ['Write It Down', '../first-train/', [stairs, stickers, askedAgain]], ['Prove It', '../coins/', [coins, always, court]]];
 const tabs = DRILL.map((_, i) => $('w' + (i + 1))), nth = DRILL.map(() => 0); let power = 0, run = 0, now, clean;
 function solved() {

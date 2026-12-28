@@ -29,7 +29,8 @@ SHARE = {
     'python': ('Python from zero', 'Learn Python from the very beginning, one small idea at a time.', 'Kaya and three friends build a train track at sunrise'),
     'pd': ('Supporting Computing Bosses', 'Professional development for Computing teachers, with courses, events, resources and people from here and around the world.', 'A kopitiam boss pours coffee while Kaya and Otah watch'),
     'students': ('Computing beyond class', 'Contests, programmes and courses run by others. Start with one that suits you.', 'Kavin shows two friends an app on a phone beside the school field'),
-    'dsa': ('A Comical Adventure to DSA', 'Every cat in the world has vanished, and you have 8 tickets to find out when.', 'Devi and Irfan ride a flying ribbon of tickets over Singapore, with a ginger cat just out of reach'),
+    'dsa': ('A Comical Adventure to DSA', 'Sixteen comic episodes that you play. One wrong class, one ticket machine and one cat.', 'Devi and Irfan ride a flying ribbon of tickets over Singapore, with a ginger cat just out of reach'),
+    'dsa/cats': ('Wrong DSA', 'Every cat in the world has vanished, and you have 8 tickets to find out when.', 'Devi and Irfan ride a flying ribbon of tickets over Singapore, with a ginger cat just out of reach'),
     'dsa/bottom-box': ('Why Is It Always at the Bottom?', 'Every shoe has vanished. The clue is in the bottom box, the crane can only lift the top one, and you have 5 tickets.', 'Devi rides a container high above a harbour, Irfan hangs on to the edge, and a ginger cat looks bored'),
     'dsa/taller': ('Are You Taller Than Me?', 'Nothing in the world is in order. Line up the first National Day Parade with 12 tickets, two people at a time.', 'Devi stretches to look as tall as a very tall marcher, and a ginger cat measures them with its tail'),
     'dsa/holes': ("You've Got Mail. Somewhere.", 'Ten thousand letters are in one heap. Find a rule that tells you which hole to look in, and serve the queue.', 'Devi bursts out of a hill of letters and holds one up, while a ginger cat sleeps in a pigeonhole'),
@@ -70,8 +71,8 @@ PYTHON = {
     'worker-src': 'blob:',
 }
 
-# Wrong DSA, the comic: Season 1, Extra Tickets, Season 2. A new episode also needs a line in SHARE
-DSA = ('dsa', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'dsa/extra',
+# Wrong DSA, the comic: overview, Season 1, Extra Tickets, Season 2. A new episode also needs a line in SHARE
+DSA = ('dsa', 'dsa/cats', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'dsa/extra',
        'dsa/rain', 'dsa/ice', 'dsa/wedding', 'dsa/hall', 'dsa/clinic', 'dsa/forms', 'dsa/chat', 'dsa/way')
 
 

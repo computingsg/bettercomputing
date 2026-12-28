@@ -3,9 +3,9 @@
 const { $, el, num, tell, failPic, clearFail, quiz, guide, showing, lockHints } = window.KIT;
 const [S, save] = window.KIT.store('wrongdsa-1');
 const wrong = window.KIT.wall([
-  ['slow', 'img/e.jpg', 'One at a time. It works in the end, but the tickets run out first.', 'Run out of tickets in the search for the year.'],
-  ['forever', 'img/k.jpg', 'The range stops shrinking, so Q goes back to the same year for ever.', 'Hiding in Lock 2.'],
-  ['past', 'img/l.jpg', 'The program stops too early, with the last year still unchecked.', 'Also hiding in Lock 2.']], S, save);
+  ['slow', '../img/e.jpg', 'One at a time. It works in the end, but the tickets run out first.', 'Run out of tickets in the search for the year.'],
+  ['forever', '../img/k.jpg', 'The range stops shrinking, so Q goes back to the same year for ever.', 'Hiding in Lock 2.'],
+  ['past', '../img/l.jpg', 'The program stops too early, with the last year still unchecked.', 'Also hiding in Lock 2.']], S, save);
 
 /* The search for the year. seat: where the stool stands in each picture, as [left, bottom, width] in % */
 const LO = 1965, HI = 2027, STUBS = 8, YEARS = window.YEARS;
@@ -22,17 +22,17 @@ const TALK = {
 };
 function start() {
   lo = LO; hi = HI; log = []; over = false; at = null; $('stubs').hidden = false;
-  scene(2027, null); $('stamp').textContent = 'Today'; $('talk').textContent = 'Pick a year. Any year.'; $('who').src = 'img/devi.webp'; $('who').className = 'who';
+  scene(2027, null); $('stamp').textContent = 'Today'; $('talk').textContent = 'Pick a year. Any year.'; $('who').src = '../img/devi.webp'; $('who').className = 'who';
   $('factyear').textContent = '63 years, 8 tickets'; $('factsay').textContent = 'Every trip also shows you one true thing about that year.';
   tell($('say'), 'Tap a year below to choose it.');
   draw();
 }
 function scene(y, what) {
-  const era = ERAS.filter(e => e[0] <= y).pop(), src = `img/${era[1]}.jpg`, on = $('on');
+  const era = ERAS.filter(e => e[0] <= y).pop(), src = `../img/${era[1]}.jpg`, on = $('on');
   if ($('bg').getAttribute('src') !== src) $('bg').src = src;
   $('bg').alt = `Kopi's seat in the ${Math.floor(y / 10) * 10}s`;
   on.hidden = !what || what === 'none';
-  if (!on.hidden) { on.src = `img/${what}.webp`; on.alt = what === 'cat' ? 'A cat sits on the seat' : 'A packet of tissues lies on the seat'; on.className = 'on ' + what; }
+  if (!on.hidden) { on.src = `../img/${what}.webp`; on.alt = what === 'cat' ? 'A cat sits on the seat' : 'A packet of tissues lies on the seat'; on.className = 'on ' + what; }
 }
 function fact(y) { $('factyear').textContent = y; $('factsay').textContent = YEARS[y][0]; $('fact').classList.toggle('cats', !!YEARS[y][1]); S.seen[y] = 1; save(); cats(); }
 function cats() { const all = Object.keys(YEARS).filter(y => YEARS[y][1]), n = all.filter(y => S.seen[y]).length; $('cats').textContent = `Twelve of the years have a cat in them. You have found ${n === 12 ? 'all twelve' : n}.`; }
@@ -53,7 +53,7 @@ function draw() {
   $('hint').hidden = over || free; how.off(free);
 }
 function choose(y) {
-  if (free) { at = y; const packet = S.solved && S.solved.y === y; scene(y, packet ? 'packet' : 'cat'); $('stamp').textContent = y; $('talk').textContent = packet ? 'This is where we found it.' : 'The cats are back.'; $('who').src = 'img/devi.webp'; fact(y); draw(); focus(y); return; }
+  if (free) { at = y; const packet = S.solved && S.solved.y === y; scene(y, packet ? 'packet' : 'cat'); $('stamp').textContent = y; $('talk').textContent = packet ? 'This is where we found it.' : 'The cats are back.'; $('who').src = '../img/devi.webp'; fact(y); draw(); focus(y); return; }
   if (over) return;
   if (y < lo || y > hi) { tell($('say'), `You have already ruled out ${y}. No ticket used.`); return; }
   at = y; draw(); focus(y); tell($('say'), `One ticket will take you to ${y}.`);
@@ -68,7 +68,7 @@ function ask() {
   const n = what === 'packet' ? 0 : hi - lo + 1;
   log.push({ y, n, what }); scene(y, what); $('stamp').textContent = y; fact(y);
   $('talk').textContent = TALK[what][(log.length - 1) % TALK[what].length];
-  $('who').src = what === 'none' ? 'img/irfan.webp' : 'img/devi.webp';
+  $('who').src = what === 'none' ? '../img/irfan.webp' : '../img/devi.webp';
   $('scene').classList.remove('land'); void $('scene').offsetWidth; $('scene').classList.add('land');
   at = null;
   const left = STUBS - log.length;
@@ -81,7 +81,7 @@ function ask() {
   clearFail(); draw();
   tell($('say'), `${what === 'cat' ? 'There are cats' : 'There are no cats'} in ${y}, so the packet came ${what === 'cat' ? 'later' : 'earlier'}. ${left} ${left === 1 ? 'ticket' : 'tickets'} left.`);
 }
-const showFail = n => failPic($('game'), 'img/e.jpg', 'Devi and Irfan are buried up to their necks in used tickets. Kopi sleeps on top of the pile.',
+const showFail = n => failPic($('game'), '../img/e.jpg', 'Devi and Irfan are buried up to their necks in used tickets. Kopi sleeps on top of the pile.',
   [['Devi', `Only ${n} more to try!`, '4%', '5%', '40%', '40%'], ['Irfan', 'We need a better year, not more tickets.', '48%', '8%', '48%', '62%']]);
 function win(y) {
   over = true; clearFail(); S.solved = { y, log: log.map(g => [g.y, g.n]) }; save(); free = true; draw(); reveal();
@@ -251,10 +251,6 @@ lockHints([
   ['The search goes on while at least one year is left. When low and high are the same, how many years are left?', 'You have just visited the middle year. Should it stay between low and high?', 'low must move to the year after the middle, and high must move to the year before it.'],
   ['Three of the reasons are about something else: how close you are, where the packet is, or how long it takes. Which one is about stopping?', 'Look for something that gets smaller with every ticket, and can never go below zero.'],
   ['If a limit of 20 is enough, then 21 is enough too. So one try tells you about many limits.', 'The answer is from 9 to 44. Which limit is in the middle?', 'Try 26 first. If it is enough, the answer is 26 or less. If it is not, the answer is 27 or more. Then take the middle again.']]);
-/* The list of episodes: which ones are finished */
-[...$('eps').children].forEach((l, i) => { const s = window.KIT.read('wrongdsa-' + (i + 1)).solved; if (s && !s.skipped) l.append(el('p', 'Finished', 'done')); });
-[...$('eps2').children].forEach((l, i) => { const s = window.KIT.read('wrongdsa-s2-' + (i + 1)).solved; if (s && !s.skipped) l.append(el('p', 'Finished', 'done')); });
-
 start(); bulbs(); folders();
 if (S.solved && S.solved.skipped) reveal(); else if (S.solved) { free = true; at = null; draw(); reveal(); tell($('say'), 'You have solved this one. Tap any year to visit it.'); over = true; draw(); }
 })();

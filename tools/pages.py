@@ -52,6 +52,7 @@ SHARE = {
     'dsa/parade': ("Don't Let Go!", 'The first Chingay parade is about to begin, and each group knows only who walks behind it. Change the line without losing anybody.', 'Devi is stretched between a dancer and a red lion in a street parade, and a ginger cat rides on the lion'),
     'dsa/stage': ('Not That Pole!', 'A wooden stage must come down tonight, and one pole holds up all the others. Take it apart branch by branch, and leave that pole for last.', 'Irfan pulls at the biggest pole of a wooden opera stage at night while Devi holds two leaning poles, and a ginger cat sits on top'),
     'dsa/library': ('Where Does This Book Go?', 'New books arrive in the old National Library every day, and each one must be easy to find. Unpack three boxes in a good order, before a book ends up on the road.', 'Irfan pushes one book into a very long library shelf, and at the other end a row of books falls down into the arms of Devi'),
+    'dsa/canteen': ('Pick One, Any One!', 'The next piece of the letter is under the best eraser in the school canteen. Pick one out of ten, and find out why the boy with the big smile always wins.', 'Irfan flicks an eraser across a long canteen table, Devi ducks behind a tray, and a ginger cat jumps after the eraser'),
     'dsa/extra': ('Extra Tickets', 'Short questions, mixed jobs, one real mess to fix and contest problems. Use one, use ten, or leave them all.', 'Devi is wrapped in a long ribbon of tickets that flies out of a red ticket machine'),
     'dsa/hippo': ('Have You Seen This Hippo?', 'In 1974 a hippo escaped from the zoo. Search the forest and find the shortest way to bring him home.', 'Devi holds up a drawing of a hippo, and the hippo stands right behind her'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
@@ -80,10 +81,10 @@ PYTHON = {
 
 # Wrong DSA, the comic: overview, Season 1, Extra Tickets, Season 2, Season 3. A new episode also needs a line in SHARE
 DSA = ('dsa', 'dsa/cats', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'dsa/extra', 'dsa/clues', 'dsa/review', 'dsa/python',
-       'dsa/rain', 'dsa/ice', 'dsa/wedding', 'dsa/hall', 'dsa/clinic', 'dsa/forms', 'dsa/chat', 'dsa/way', 'dsa/parade', 'dsa/stage', 'dsa/library')
+       'dsa/rain', 'dsa/ice', 'dsa/wedding', 'dsa/hall', 'dsa/clinic', 'dsa/forms', 'dsa/chat', 'dsa/way', 'dsa/parade', 'dsa/stage', 'dsa/library', 'dsa/canteen')
 
 # Pages of the comic that run Python in the browser
-PYDSA = ('dsa/python', 'dsa/parade', 'dsa/stage', 'dsa/library')
+PYDSA = ('dsa/python', 'dsa/parade', 'dsa/stage', 'dsa/library', 'dsa/canteen')
 
 
 def guard(key):

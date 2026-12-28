@@ -1,6 +1,6 @@
 /* Which Power Was That? It uses episode.css too */
 .cover .pic img{aspect-ratio:3/2;object-fit:cover}
-.pickr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 0}
+.pickr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 0}
 .pickr button{min-height:64px;padding:8px 14px;border:3px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:800;text-align:left}.pickr small{display:block;font-size:14.5px;font-weight:600}
 .pickr button[aria-selected=true]{background:var(--mango);color:#17181c}
 #what{margin-top:34px}#what+h3{margin-top:14px}

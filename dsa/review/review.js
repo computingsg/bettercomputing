@@ -1,4 +1,4 @@
-/* Which Power Was That? A short review after every four episodes. Nothing here is new. Uses kit.js */
+/* Which Power Was That? A short review for every half of a season. Nothing here is new. Uses kit.js */
 (() => {
 const { $, el, tell, quiz } = window.KIT;
 const NONE = 'None of them. Just look once';
@@ -67,10 +67,26 @@ const REVIEWS = [
     ['A film has many advertisements in it. What is the longest part that you can watch with at most three of them?', [
       ['Two Fingers', 'Let the part grow. When there is a fourth one, move the start forward. This is a power from Episode 2.', 1], ['Most Urgent First', 'Nothing here is more urgent than anything else.'], ['What Comes First?', 'The order of the film is fixed. You are looking for a part of it.'], ['Cheapest Way', 'There is only one way through a film, from the beginning to the end.']]]],
   turn: ['An airline now pays you $50 to take a flight that nobody wants. So this flight costs less than nothing. What happens to Cheapest Way?', [
-    ['It works as before, and only the total gets smaller.', 'It thinks that a city is finished once it has the lowest price. Can that price still go down now?'], ['Its answer may be wrong now.', 'A city that looked finished can become cheaper later. The power needs costs that are never below zero.', 1], ['It can no longer find any way to Iceland.', 'It still finds a way. You just cannot trust that it is the cheapest one.']]] }];
+    ['It works as before, and only the total gets smaller.', 'It thinks that a city is finished once it has the lowest price. Can that price still go down now?'], ['Its answer may be wrong now.', 'A city that looked finished can become cheaper later. The power needs costs that are never below zero.', 1], ['It can no longer find any way to Iceland.', 'It still finds a way. You just cannot trust that it is the cheapest one.']]] },
+
+{ title: 'Season 3, Episodes 1 to 4', back: ['../canteen/', 'Back to Episode 4'], next: ['../#season3', 'See all episodes'],
+  say: [['Do I often put things in or take them out at a place where I already am?', 'Hand to Hand', 'Change one or two cards. Nothing else has to move.'], ['Does each part belong to only one other part, and must its branches come before it or after it?', 'Branch by Branch', 'Finish one whole branch before you begin the next one.'], ['Do I need things in order while new ones keep arriving?', 'Left or Right', 'Smaller goes left, and bigger goes right.'], ['Can I do two small jobs and put the results together?', 'Split and Sort', 'One thing alone is always in order.']],
+  jobs: [
+    ['Twelve students pass a story around. Each one knows only who is next. A new student sits down beside Mei and wants to join right after her.', [
+      ['Hand to Hand', 'Mei now names the new student, and the new student names the one who was next before. Nobody else notices.', 1], ['Left or Right', 'The students stand in no order of size, and the place is already known.'], ['Split and Sort', 'Nothing has to be sorted. One person wants to join.'], ['Pigeonhole', 'It could find Mei quickly, but you are already beside her. The question is how to join.']]],
+    ['A phone must delete a big folder with many folders inside, which have folders inside too. It can only delete a folder that is empty.', [
+      ['Explore', 'It begins with the outer folders, but these are the ones that must wait longest.'], ['Hand to Hand', 'A card names only one next thing. A folder can have many folders inside.'], ['Branch by Branch', 'First everything inside, and then the folder itself, just as you took down the stage.', 1], ['Left or Right', 'Nobody is looking for one folder, and their order does not matter.']]],
+    ['All week, athletes throw a ball, and every throw is measured. Again and again, the coach asks for all the throws from 30 to 40 metres so far, in order.', [
+      ['Split and Sort', 'It is very good at sorting once. But here a new throw comes every minute, and you would have to begin again.'], ['Left or Right', 'Each new throw finds its place in a few steps, and a part of the order is easy to read out.', 1], ['Pigeonhole', 'It finds one exact number. "From 30 to 40 metres" is not one exact number.'], ['Most Urgent First', 'It keeps only the longest throw in front. The coach wants a whole part of the order.']]],
+    ['A website has 2 million names in no order. It must print all of them from A to Z, once.', [
+      ['Halve', 'It needs a list that is in order, and that is what is still missing.'], ['Line Up', 'Finding a place for one name at a time gets there in the end, but with 2 million names it takes far too long.'], ['Branch by Branch', 'The names have no branches. No name belongs to another one.'], ['Split and Sort', 'Make small piles, sort them, and join them again.', 1]]],
+    ['A program checks a long formula. Every closing bracket must fit the newest bracket that is still open.', [
+      ['Stack Up', 'The newest open bracket must close first, so it is always on top. This is a power from Season 1.', 1], ['Branch by Branch', 'A formula can become a tree. But first you must know that the brackets fit.'], ['Hand to Hand', 'You can build a stack from cards. But the idea that you need is "the newest one first".'], ['Split and Sort', 'Sorting the brackets would destroy the formula.']]]],
+  turn: ['The athletes get better every day, and every throw is a little longer than the one before. What happens to Left or Right?', [
+    ['Nothing, because the tree keeps the numbers in order by itself.', 'The order is still right. But where does each new number go, and what does the tree look like then?'], ['The tree becomes one long line, and finding a throw gets slow.', 'Every new number goes to the right. A search tree is only fast while it is low.', 1], ['After some time, new throws no longer find a place in the tree.', 'There is always a place. It is only farther and farther away.']]] }];
 
 const mix = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const tabs = [1, 2, 3, 4].map(i => $('v' + i));
+const tabs = REVIEWS.map((_, i) => $('v' + (i + 1)));
 const ask = (text, opts, done) => { const d = el('div', null, 'job'), o = el('div', null, 'opts'), r = el('p', '', 'reply'); r.setAttribute('aria-live', 'polite'); d.append(el('p', text, 'story'), o, r); quiz(o, opts, done); return d; };
 function show(i) {
   const v = REVIEWS[i];
@@ -81,7 +97,7 @@ function show(i) {
   $('turn').replaceChildren(ask(v.turn[0], mix(v.turn[1])));
   [['back', v.back], ['on', v.next]].forEach(([id, [href, text]]) => { $(id).href = href; $(id).textContent = text; });
 }
-tabs.forEach((t, i) => { t.addEventListener('click', () => { history.replaceState(null, '', '#r' + (i + 1)); show(i); }); t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: 3 }[e.key]; if (d) { const j = (i + d) % 4; tabs[j].focus(); tabs[j].click(); } }); });
-const from = () => { const m = /^#r([1-4])$/.exec(location.hash); show(m ? m[1] - 1 : 0); };
+tabs.forEach((t, i) => { t.addEventListener('click', () => { history.replaceState(null, '', '#r' + (i + 1)); show(i); }); t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: tabs.length - 1 }[e.key]; if (d) { const j = (i + d) % tabs.length; tabs[j].focus(); tabs[j].click(); } }); });
+const from = () => { const m = /^#r([1-9])$/.exec(location.hash); show(m && REVIEWS[m[1] - 1] ? m[1] - 1 : 0); };
 window.addEventListener('hashchange', from); from();
 })();

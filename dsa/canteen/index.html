@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; base-uri 'none'; form-action 'none'; worker-src blob:">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick One, Any One! Wrong DSA, Season 3, Episode 4</title>
+<meta name="description" content="A playable comic episode about quicksort, merge sort and the power of chance. In a noisy school canteen, somebody makes every pick the worst pick, until readers let a die decide. Then they join two sorted rows with as few battles as possible. Interactive comic, sorting algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Pick One, Any One!">
+<meta property="og:description" content="The next piece of the letter is under the best eraser in the school canteen. Pick one out of ten, and find out why the boy with the big smile always wins.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/canteen/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-canteen.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Irfan flicks an eraser across a long canteen table, Devi ducks behind a tray, and a ginger cat jumps after the eraser">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=172">
+<link rel="stylesheet" href="../serving.css?v=172">
+<link rel="stylesheet" href="../editor.css?v=172">
+<link rel="stylesheet" href="canteen.css?v=172">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Pick One, Any One!</h1>
+    <p>The next piece of the letter is under the best eraser in the school. A boy with a big smile says: "Pick one. Any one." That smile is the problem.</p>
+    <p class="meta">Season 3, Episode 4</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../#episodes">New here? See all episodes</a></div>
+  </div>
+  <div class="pic"><img src="../img/s3-4-cover.jpg" width="1280" height="853" alt="A noisy school canteen in recess. Irfan leans over a long table and flicks an eraser through the air, and Devi peeks out from behind a tray. Marcus, a boy with spiky hair, folds his arms and smiles. Kopi jumps after the eraser. Five more erasers lie on the table."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The third piece leads to a primary school in 2003. Recess has just begun, and the whole canteen is fighting with erasers. Which one is the best?</p>
+    <div class="art"><img src="../img/s3-4-a.jpg" width="980" height="980" alt="A school canteen full of pupils in white and green uniforms. At every table, somebody holds up an eraser proudly. Devi, in front, asks a question with one finger up. The older Irfan holds a tray and tries to get through.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:43%;--t:40%"><b>Devi</b>Whose eraser is the best?</li><li style="--x:66%;--y:3%;--w:24%;--t:40%"><b>Everybody</b>MINE!</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">The only way to know is a battle. Two players flick their erasers, and the one that lands on top wins. Irfan shows how it is done.</p>
+    <div class="art"><img src="../img/s3-4-b.jpg" width="980" height="980" alt="Irfan has just flicked an eraser with a proud face. The eraser lands in a bowl of soup, and the soup splashes into the face of Ravi, a small boy with a whistle around his neck. Kopi licks his lips.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:43%;--t:40%"><b>Irfan</b>That was only practice.</li><li style="--x:54%;--y:3%;--w:42%;--t:65%"><b>Ravi</b>That was only my soup.</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Marcus from Primary 6 has ten erasers. Nobody knows which one is the best. He lets Devi and Irfan find out, and Ravi is the referee.</p>
+    <div class="art flat"><img src="../img/s3-4-w.jpg" width="1280" height="853" alt="Marcus, a boy with spiky hair, sits behind a row of ten colourful erasers, points at the first one and smiles much too kindly. Devi folds her arms and looks at him with narrow eyes. Irfan already stretches out his finger. Ravi sits between them with a whistle in his mouth.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:37%;--t:30%"><b>Marcus</b>Pick one. Any one.</li><li style="--x:61%;--y:2%;--w:36%;--t:65%"><b>Devi</b>Why is he smiling?</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play"><div class="wrap">
+  <h2>Ten erasers, one order</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>You pick one eraser, and it fights all the others in its pile. The weaker ones go to its left, and the stronger ones go to its right. So the eraser that you picked has found its place, and there are two smaller piles.</p>
+    <p><b class="h">Your job</b>Do this in every pile, until all ten erasers are in order from the weakest to the strongest.</p>
+    <p><b class="h">The rules</b>A stronger eraser <strong>always</strong> beats a weaker one. Ravi allows <strong>30 battles</strong>, and then he needs a break.</p>
+  </div>
+  <div class="box" id="game">
+    <p class="lbl" id="left"></p>
+    <div class="meter"><i id="bar"></i></div>
+    <div class="ends"><span>weakest</span><span>strongest</span></div>
+    <ol class="piles" id="piles"></ol>
+    <div class="trip under">
+      <div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Devi</button></div></div>
+      <div class="fact" id="fact"></div>
+    </div>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Skip this puzzle for now</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">Under the best of the ten, there is only a packet of tissues. Then two girls come with a tray each. Primary 3 and Primary 4 have already put their own erasers in order this morning.</p>
+    <div class="art flat"><img src="../img/s3-4-t.jpg" width="1280" height="853" loading="lazy" alt="Marcus holds his head with both hands. Devi has a big die in one hand and a red eraser in the other, and Irfan looks at the eraser. A box of tissues is on the table. From the right, two small girls each carry a canteen tray with a neat row of four erasers.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:32%;--t:45%"><b>Marcus</b>You used a DIE?</li><li style="--x:58%;--y:2%;--w:40%;--t:55%"><b>Girl</b>Ours are in order already.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play2"><div class="wrap">
+  <h2>Two rows become one</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Each class has a row of four erasers, from the weakest to the strongest. Nobody knows how the two rows fit together.</p>
+    <p><b class="h">Your job</b>Find the place of all eight erasers, from 1 for the weakest to 8 for the strongest.</p>
+    <p><b class="h">The rules</b>Tap one eraser in each row to let them fight. Ravi is tired, and he allows only <strong>seven battles</strong>. If two results are possible, you always get the one that helps you less.</p>
+  </div>
+  <div class="box" id="game2">
+    <div class="two" id="rows"></div>
+    <p class="lbl">The joined row, from the weakest to the strongest</p>
+    <ol class="joined" id="joined"></ol>
+    <p class="lbl" id="fights"></p>
+    <p class="say" id="say2" aria-live="polite"></p>
+    <div class="row"><button class="plain" id="again2">Start again</button><button class="plain" id="hint2">Ask Ravi</button></div>
+    <div id="ask2" hidden><p><strong>Why are seven battles always enough?</strong></p><div class="opts" id="joinq"></div><p class="reply" aria-live="polite"></p></div>
+  </div>
+  <p id="skiprow2"><button class="plain" id="skip2">Skip this puzzle for now</button></p>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">All the classes have joined their rows, and the letter is still missing. Then the table of Old Irfan stops moving. One of its legs is too short, so somebody has put a very old eraser under it.</p>
+    <div class="art"><img src="../img/s3-4-h.jpg" width="980" height="980" loading="lazy" alt="The older Irfan sits happily at a canteen table and eats a chicken wing. Devi kneels on the floor and points at one leg of the table, which stands on an old grey eraser with a piece of folded paper below it. Irfan lies flat on the floor and looks at it with one eye closed. Kopi reaches for the chicken wing.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:43%;--t:35%"><b>Devi</b>This one has never lost.</li><li style="--x:53%;--y:3%;--w:43%;--t:65%"><b>Old Irfan</b>It has never had to play.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">The fourth piece says "I am". Now the letter is: "Irfan, save me a seat. I am". Somebody has torn it in a very bad place.</p>
+    <div class="art"><img src="../img/s3-4-c.jpg" width="980" height="980" loading="lazy" alt="Devi holds four small torn pieces of old paper like playing cards, their blank backs towards us, and frowns. Irfan leans over her shoulder. The older Irfan holds the table with both hands, because it moves again, and a bowl slides towards the edge.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:34%;--t:45%"><b>Irfan</b>You are what?</li><li style="--x:57%;--y:3%;--w:39%;--t:45%"><b>Devi</b>I never wrote this!</li></ul></div>
+  </article>
+  <p class="wide free">The die is not clever. It only makes a choice that nobody can prepare for. And the two classes did not need any luck at all, because their rows were in order before they met.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>Where do the sorted rows come from?</h2>
+  <p>Primary 3 did not sort four erasers at once. They joined two rows of two. And each row of two came from two single erasers, because one eraser alone is always in order. So you can sort everything only by joining.</p>
+  <div class="box"><div class="levels" id="levels" role="img" aria-label="A row of 8 is split into two rows of 4, then four rows of 2, then eight single erasers"></div>
+  <p><strong>The whole school has 1,000 erasers. You split them in the middle again and again, until each one is alone. Then you join the rows again. How many battles does this cost at most?</strong></p><div class="opts" id="guess"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" id="grows" hidden><label class="one">Sort <b id="mv"></b> erasers<input type="range" id="many" min="4" max="2000" value="1000"></label>
+  <div class="ways" id="ways"></div><div class="row"><button class="plain" id="rollagain">Let the die pick again</button></div><p class="big" id="growsay" aria-live="polite"></p>
+  <details class="grown"><summary>What programmers call this</summary><p>Splitting in the middle and joining costs <strong>O(n log n)</strong>, always. But a program that joins two lists usually needs a second list of the same size to write into. Picking one and making two piles is <strong>O(n log n)</strong> on average, and <strong>O(n²)</strong> if every pick is the worst one. It can work inside one list. If a program can only compare two things at a time, no way of sorting is faster than O(n log n) in the worst case. <a href="../clues/#grow">See how fast work grows</a>.</p></details></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g stroke="#17181c" stroke-width="5" stroke-linejoin="round"><path fill="#fff" d="M20 8h160v26H20zM14 52h72v26H14zM114 52h72v26h-72zM10 96h34v26H10zM56 96h34v26H56zM110 96h34v26h-34zM156 96h34v26h-34z"/><path fill="#ff8f7a" d="M80 8h40v26H80z"/><path fill="none" stroke-linecap="round" d="M70 38 56 48M130 38l14 10M38 82l-8 10M62 82l8 10M138 82l-8 10M162 82l8 10"/></g></svg><b>Split and Sort</b>Season 3, power 4 of 7</div>
+  <div><h2>Your new power</h2>
+  <p>Make one big sorting job into two smaller ones, and do the same with each of them. When only one thing is left in a pile, it is in order already.</p>
+  <p>There are two ways. In <strong>quicksort</strong>, you do the work before you split: you pick one, the <strong>pivot</strong>, and compare it with all the others. In <strong>merge sort</strong>, you do the work after you split: you <strong>merge</strong> two sorted rows into one.</p>
+  <p>Quicksort needs good pivots. If a program always picks the same place in the list, somebody can prepare a list that makes it slow. If it picks <strong>by chance</strong>, no list is bad every time.</p>
+  <p><strong>The question to ask yourself:</strong> can I do two small jobs and put the results together, and would that be less work than one big job?</p>
+  <ul class="powers" aria-label="The powers of Season 3"><li>Hand to Hand</li><li>Branch by Branch</li><li>Left or Right</li><li class="on">Split and Sort</li><li>?</li><li>?</li><li>?</li></ul></div>
+</div></section>
+
+<section class="band teal" id="when"><div class="wrap">
+  <h2>Is this a job for Split and Sort?</h2>
+  <p>For each job, decide whether you should split it and put it in order, or whether something else is better.</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>Sort when you need the whole order.</strong> If you only need the best one, or if one new thing arrives at a time, sorting everything is too much work.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>Four rows, three joins</h3>
+    <p>Four classes have rows with <strong>10, 3, 5 and 2</strong> erasers. Each row is in order. You join two rows at a time, until there is only one. Joining rows of a and b erasers costs at most a + b − 1 battles. <strong>What is the smallest total, if every join costs as much as it can?</strong></p>
+    <div class="row"><input type="number" id="cost" min="0" max="999" inputmode="numeric" aria-label="Number of battles"><button class="go" id="costgo">Check</button></div><p class="say" aria-live="polite" id="costsay"></p></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>Join, and then join again</h3>
+    <p>Fill the gaps in <code>join</code> first. It does the same as you did with the two rows. Then <code>split_and_sort</code> uses it for everything.</p>
+    <div id="code2"></div>
+    <p class="note">Is a command that uses itself new to you? <a href="../python/#p6">Tell It to Q</a> begins with an easier one.</p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>The unlucky program</h3>
+    <p>A program makes two piles, as you did, but it has no die. It <strong>always picks the first number</strong> of the pile. All the numbers are different. For which list does it need the most time?</p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>Who stands in the way?</h3>
+    <p>Eight pupils stand in a row for a photo, and nobody has sorted them. From the front to the back, their heights are</p><p class="big">6, 3, 8, 1, 7, 2, 5, 4</p><p>A pair of pupils is a problem if the taller one stands somewhere in front of the shorter one. <strong>How many pairs are a problem?</strong> Can you see how to count them quickly for 100,000 pupils?</p>
+    <div class="row"><input type="number" id="inv" min="0" max="99" inputmode="numeric" aria-label="Number of pairs"><button class="go" id="invgo">Check</button></div><p class="say" aria-live="polite" id="invsay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap">
+  <h2>Q is very sure</h2>
+  <div class="box"><p>Q says: "I can join two rows of the same length with half the battles. The first ones fight, then the second ones, then the third ones, and so on. After each battle, I write down the weaker one, and then the stronger one. The new row is always in order."</p>
+  <p><strong>With which two rows does Q go wrong?</strong></p><div class="opts" id="sureq"></div><p class="reply" aria-live="polite"></p></div>
+  <h2 class="gap2">You got a sorting wall</h2>
+  <div class="box"><p>Each stripe is a number. Mix them, choose a way to sort them, and watch how it works. Then try the first way with a wall that is already in order.</p>
+  <canvas id="wallpic" width="900" height="300" role="img" aria-label="Sixty coloured stripes that are sorted step by step"></canvas>
+  <div class="row"><button class="plain" id="mixup">Mix them up</button><button class="plain" id="ordered">Put them in order</button></div>
+  <div class="row"><button class="go" data-way="first">Always pick the first</button><button class="go" data-way="chance">Pick by chance</button><button class="go" data-way="join">Split and join</button></div><p class="big" id="wallsay" aria-live="off"></p></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">The door opens, and a teacher comes in. In one second, 300 erasers disappear, and everybody is reading a book. One eraser was too slow.</p>
+    <div class="art flat"><img src="../img/s3-4-n.jpg" width="1280" height="853" loading="lazy" alt="A teacher with glasses stands in the door of the canteen. All the pupils sit up very straight and hide behind their books. Irfan stands in the middle with a red eraser on his forehead and smiles politely. Devi hides her face behind a tray. Marcus looks at the ceiling.">
+    <ul class="says"><li style="--x:11%;--y:2%;--w:41%;--t:8%"><b>Teacher</b>What is that on your head?</li><li style="--x:56%;--y:2%;--w:34%;--t:12%"><b>Irfan</b>Homework, Cher.</li></ul></div>
+  </article>
+  <div class="ad"><p>Four pieces are found. The letter stops in the middle of a sentence, and Devi does not remember writing it.</p><b>The message</b><ol class="torn"><li>Irfan,</li><li>save me</li><li>a seat.</li><li>I am</li><li>?</li><li>?</li><li>?</li></ol></div>
+  <div class="soon"><h2>Next: twelve hawker centres, one stomach</h2><p>The back of the fourth piece says: "The next one is in a hawker centre. There are twelve on the list. Come hungry." They have one day and very tired feet. In which order should they go?</p><p class="note">Episode 5 is being made. Until then, you can play <a href="../#episodes">any other episode</a>, or see which power fits in <a href="../review/#r5">a short review</a>.</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">The facts about eraser battles and old games beside the first game are real. Marcus, Ravi and the school are invented. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=172"></script>
+<script src="../../js/python.js?v=172"></script>
+<script src="../editor.js?v=172"></script>
+<script src="episode.js?v=172"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who Added Me? Wrong DSA, Season 2, Episode 7</title>
+<meta name="description" content="A playable comic episode about union-find, also called disjoint sets, and minimum spanning trees. A class chat has fallen into many small groups. Readers join them again, find out at once who belongs together, and connect eight classes with as few signatures as possible. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Who Added Me?">
+<meta property="og:description" content="The class chat has fallen into many small groups. Join them, and find out at once who belongs together.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/chat/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-chat.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A whirlwind of phones spins through a school canteen, and a ginger cat sits calmly in the middle">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=161">
+<link rel="stylesheet" href="../serving.css?v=161">
+<link rel="stylesheet" href="chat.css?v=161">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Who Added Me?</h1>
+    <p>One person left the class chat, and it broke into forty pieces. Now nobody knows who is in a group with whom.</p>
+    <p class="meta">Season 2, Episode 7</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../#episodes">New here? See all episodes</a></div>
+  </div>
+  <div class="pic"><img src="../img/s2-7-cover.jpg" width="1280" height="853" alt="A whirlwind of buzzing phones with blank glowing screens spins through a school canteen. Devi hangs on to a phone and flies with it, Irfan is wrapped in charging cables, and Kopi sits calmly in the middle of the whirlwind on the biggest phone."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Number 7 is a class chat. The stranger left it one day without a word, and he had been the first person in it.</p>
+    <div class="art"><img src="../img/s2-7-p1.jpg" width="980" height="980" alt="In a school canteen, the stranger holds out an old phone with a cracked screen. Devi and Irfan look at it. Xin Yi, a girl with short black hair and round glasses in a white school blouse, has put her hands on her hips and looks angry.">
+    <ul class="says"><li style="--x:4%;--y:3%;--w:44%;--t:35%"><b>Stranger</b>I left without saying goodbye.</li><li style="--x:54%;--y:3%;--w:42%;--t:68%"><b>Xin Yi</b>And everything fell apart!</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Since then, there have been forty small groups. Everybody asks the same question in all of them.</p>
+    <div class="art"><img src="../img/s2-7-p2.jpg" width="980" height="980" alt="The canteen is full of pupils in white school uniforms who stand in small groups, look at their phones and shrug. Irfan reads over a boy&#x27;s shoulder. Kopi sits on a table and taps on a phone.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:40%;--t:33%"><b>Pupil</b>Is Ben in here?</li><li style="--x:52%;--y:4%;--w:44%;--t:64%"><b>Another pupil</b>Which Ben? Who are you?</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Xin Yi wants to join the groups again. In each group, somebody wants to be the boss.</p>
+    <div class="art flat"><img src="../img/s2-7-w.jpg" width="1280" height="853" alt="Xin Yi stands on a canteen table and holds a paper crown above her head. A very small boy with a huge smile jumps as high as he can for it, and other pupils stretch out their hands too. Devi laughs and points at the small boy, and Irfan draws arrows on a sheet of paper.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:40%;--t:50%"><b>Small boy</b>I will be the captain! I will!</li><li style="--x:62%;--y:2%;--w:36%;--t:36%"><b>Devi</b>You are a group of one.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play"><div class="wrap">
+  <h2>Join the groups</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Everybody follows one person, and a captain follows nobody. Two people are in the same group if you get to the same captain from both of them.</p>
+    <p><b class="h">Your job</b>When two groups join, decide which captain follows the other one. In between, pupils ask whether they are in the same group. Find the captain of each.</p>
+    <p><b class="h">The rules</b>Joining is free. For each question, every step from a person up to the captain costs one ticket. You have 20.</p>
+  </div>
+  <div class="box" id="game">
+    <p class="ask7" id="ask" aria-live="polite"></p><div class="row" id="pick"></div>
+    <div class="class12" id="people"></div>
+    <div class="trip under">
+      <div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Irfan</button></div></div>
+      <div class="fact"><b>Questions so far</b><ul id="log"></ul></div>
+    </div>
+    <p class="left" id="left"></p><ul class="stubs few" id="stubs" aria-hidden="true"></ul>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Skip this puzzle for now</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">Now the principal wants one chat for eight classes. Each link between two classes needs signatures from teachers, and Mr Goh counts them.</p>
+    <div class="art flat"><img src="../img/s2-7-t.jpg" width="1280" height="853" loading="lazy" alt="The principal, a cheerful woman in a green suit, shows a big board with eight plain coloured cards that are connected with many strings. Mr Goh sits happily on a pile of paper with a pen behind each ear. Devi holds the end of a string, and Xin Yi looks tired.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:42%;--t:20%"><b>Principal</b>All eight classes in one chat!</li><li style="--x:60%;--y:2%;--w:38%;--t:65%"><b>Mr Goh</b>So many signatures!</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play2"><div class="wrap">
+  <h2>Eight classes, one chat</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>The number on a line says how many signatures this link needs. A message can go on from class to class, so not every two classes need their own link.</p>
+    <p><b class="h">Your job</b>Choose links, so that a message from any class can reach all the others.</p>
+    <p><b class="h">The rules</b>Use as few signatures as possible. You can change your mind as often as you like.</p>
+  </div>
+  <div class="box" id="game2">
+    <div class="wide-map net"><svg id="net" viewBox="0 0 640 380" role="group" aria-label="Eight classes and the possible links between them"></svg></div>
+    <p class="big" id="sum" aria-live="polite"></p>
+    <div class="row"><button class="go" id="check">Ask Mr Goh to sign</button><button class="plain" id="clear">Take all links away</button><button class="plain" id="hint2">Ask Devi</button></div>
+    <p class="say" id="say2" aria-live="polite"></p>
+    <div id="ask2" hidden><p><strong>A school has 5,000 possible links. What is a good plan for a program?</strong></p><div class="opts" id="planq"></div><p class="reply" aria-live="polite"></p></div>
+  </div>
+  <p id="skiprow2"><button class="plain" id="skip2">Skip this puzzle for now</button></p>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The class chat is whole again. The first message is a photo of a cat.</p>
+    <div class="art"><img src="../img/s2-7-h.jpg" width="980" height="980" loading="lazy" alt="The canteen is full of cheering pupils. Xin Yi wears the paper crown and hugs Devi. Irfan takes a photo of Kopi, who poses on a table like a film star.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:42%;--t:45%"><b>Xin Yi</b>One group! One captain!</li><li style="--x:54%;--y:4%;--w:42%;--t:74%"><b>Irfan</b>And 300 photos of Kopi.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Devi adds Irfan to the chat. At the other end of the canteen, a second phone rings.</p>
+    <div class="art"><img src="../img/s2-7-c.jpg" width="980" height="980" loading="lazy" alt="Irfan holds up his phone, which glows and shakes. Devi still has her finger on her own phone and looks confused. Behind them, the stranger searches his coat in a panic, because an old phone in his pocket glows and shakes in exactly the same way.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:50%;--t:75%"><b>Devi</b>I only added Irfan. Why do two phones ring?</li><li style="--x:60%;--y:4%;--w:36%;--t:25%"><b>Irfan</b>He has my number?</li></ul></div>
+  </article>
+  <p class="wide free">Nobody had to know the whole group. It was enough to know one person to follow.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>A short cut for everybody</h2>
+  <p>Ten people made one long line of followers, because the small group was always the captain. Tap a person to ask for the captain. On the way back, everybody whom you have passed gets the captain's name.</p>
+  <div class="box"><svg id="line" class="follow" viewBox="0 0 640 210" role="group" aria-label="Ten people and whom they follow"></svg><p class="big" id="linesay" aria-live="polite"></p>
+  <div class="row"><button class="plain" id="lineagain">Make the long line again</button></div>
+  <label class="one">People in the group <b id="fv"></b><input type="range" id="many" min="1" max="20" value="3"></label><div class="ways" id="ways" role="img"></div></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g stroke="#17181c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="none" d="M34 88l20-30M78 88L62 58M126 92l14-32M174 92l-14-32M70 40q40-26 74-4"/><g fill="#fff"><circle cx="28" cy="98" r="14"/><circle cx="84" cy="98" r="14"/><circle cx="120" cy="102" r="14"/><circle cx="178" cy="102" r="14"/></g><circle cx="58" cy="44" r="16" fill="#cf2233"/><circle cx="150" cy="46" r="16" fill="#cf2233"/></g></svg><b>Same Group?</b>Season 2, power 7 of 8</div>
+  <div><h2>Your new power</h2>
+  <p>Give each group one captain. To ask whether two people belong together, follow the names from both and compare the two captains. To join two groups, let one captain follow the other. The smaller group follows the bigger one.</p>
+  <p>Programmers call this <strong>union-find</strong>, or a <strong>disjoint-set</strong> structure. Classes and links are a <strong>graph</strong> again: the classes are nodes, and the links are edges. The cheapest set of links that connects everything is a <strong>minimum spanning tree</strong>. To take the cheapest useful link again and again is <strong>Kruskal's algorithm</strong>.</p>
+  <p><strong>The question to ask yourself:</strong> do groups only ever grow together, and do I only need to know who belongs together?</p>
+  <ul class="powers" aria-label="The powers of Season 2"><li>Running Total</li><li>Two Fingers</li><li>Try and Take Back</li><li>Best for Now</li><li>Most Urgent First</li><li>What Comes First?</li><li class="on">Same Group?</li><li>?</li></ul></div>
+</div></section>
+
+<section class="band teal" id="when"><div class="wrap">
+  <h2>Is this a job for Same Group?</h2>
+  <p>For each job, decide whether captains are enough.</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>Captains know who belongs together, but not how.</strong> They cannot show you the way from one person to another, and they cannot take a group apart.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>Ten people, some captains</h3>
+    <p>Ten people have numbers. The table shows whom each one follows. A person who follows themselves is a captain.</p>
+    <div class="wide-map"><table class="tab7"><tbody id="tab"></tbody></table></div>
+    <div class="asks" id="tabq"></div>
+    <div class="row"><button class="go" id="tabgo">Check</button></div><p class="say" aria-live="polite" id="tabsay"></p></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>Put join in order</h3>
+    <p><code>follows</code> and <code>size</code> are dictionaries. At the beginning, everybody follows themselves, and every size is 1.</p>
+    <pre>def captain(p):
+    while follows[p] != p:
+        p = follows[p]
+    return p
+
+def join(a, b):</pre><ol class="lines" id="lines"></ol>
+    <div class="row"><button class="go" id="run">Run it on three classes</button></div><p class="say" aria-live="polite" id="runsay"></p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>Why the cheapest?</h3>
+    <p>Take the cheapest link that joins two different groups, again and again. Why is this never a mistake?</p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>Links that disappear</h3>
+    <p>Eight people A to H are connected by twelve links. Every evening, one link is deleted, in this order:</p>
+    <ol class="dels" id="dels"></ol>
+    <p>After how many evenings are there <strong>four</strong> separate groups for the first time? A person alone is a group too.</p>
+    <div class="row"><input type="number" id="eve" min="0" max="12" inputmode="numeric" aria-label="Number of evenings"><button class="go" id="evego">Check</button></div><p class="say" aria-live="polite" id="evesay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap">
+  <h2>You got a leaking roof</h2>
+  <div class="box"><p>Rain falls on the roof at the top. Tap tiles to take them away. When there is a way through the holes from the top to the bottom, Kopi gets wet.</p>
+  <div class="leak"><div class="roof" id="roof" role="group" aria-label="A wall of 144 tiles"></div><div><p class="big" id="roofsay" aria-live="polite"></p><div class="row"><button class="go" id="ten">Take away 10 at random</button><button class="plain" id="newroof">New roof</button></div><p>Try it a few times with random tiles only. How many holes does it usually take?</p></div></div></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">One line is left on the list. The way home. The stranger does not say whose home it is.</p>
+    <div class="art flat"><img src="../img/s2-7-n.jpg" width="1280" height="853" loading="lazy" alt="Evening light in the empty food court. The stranger stands alone in front of a big map of a town with many winding roads and a few glowing dots, and holds his old red binder. Mdm Oh watches him with folded arms and a soft face. Devi, Irfan and Kopi watch from a table.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:42%;--t:25%"><b>Mdm Oh</b>Where do YOU live?</li><li style="--x:52%;--y:2%;--w:42%;--t:43%"><b>Stranger</b>I forgot the way.</li></ul></div>
+  </article>
+  <div class="ad"><p>Seven are done. The last line is in smaller writing.</p><b>Things to give back</b><ol><li><s>Makcik Ros's dry days</s></li><li><s>Ice for Uncle Hock's stall</s></li><li><s>A seat for every auntie</s></li><li><s>The function hall</s></li><li><s>A fair turn at the clinic</s></li><li><s>Form B</s></li><li><s>The class chat</s></li><li>The way home</li></ol></div>
+  <div class="soon"><h2>Next: the last line on the list</h2><p>The shortest way is not always the quickest one. And one of the roads gives you time back.</p><p class="note">Episode 8 is being drawn. Do you want more practice until then? <a href="../extra/">Extra Tickets</a> has some for the powers of Season 1.</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">Xin Yi, her class and the principal are invented. No real pupil is in this chat. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=161"></script>
+<script src="episode.js?v=161"></script>
+</body>
+</html>

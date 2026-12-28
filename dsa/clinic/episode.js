@@ -103,9 +103,10 @@ quiz($('waitq'), [
   ['Call her now, and then go on with the same rule as before.', 'That helps her today. But the next person with a small number will wait for ever again.'],
   ['Give everybody in the room one more point for every ten minutes that they wait.', 'After some hours, even a tiny plaster gets to the front. New people begin at their own number, so a real emergency still goes first.', 1],
   ['Take away the numbers, and go back to first come, first served.', 'Then the boy with the pot has to wait behind everybody who came before him.']], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { clinic: 1 }; save(); reveal(); });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* Three ways to run a clinic */
@@ -175,6 +176,6 @@ lockHints([
   ['heapq always gives the smallest thing first. Which number makes the boy with the pot the smallest?', 'Look at what room.pop() does. Does it know anything about the heap?', 'The ticket number and the name on the band are already right.'],
   ['How many people does one swap jump over?', 'The rows have 1, 2, 4, 8 and so on. How many rows do you need for 1,000 chairs?'],
   ['A piece that you join early is paid for again in every later step.', 'So begin with the two shortest pieces. What are the two shortest ones after that?', 'Look at the new pieces too. Begin with 2 and 3, and then join 4 and 5.']]);
-reset(); if (S.half) part2();
+reset(); if (S.half) part2(1);
 if (S.solved) reveal();
 })();

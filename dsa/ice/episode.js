@@ -86,9 +86,10 @@ $('weigh').addEventListener('click', () => {
 });
 $('again2').addEventListener('click', reset2);
 $('hint2').addEventListener('click', () => tell($('say2'), ['Irfan: "Begin with the lightest one and the heaviest one."', 'Irfan: "Say that 1 and 12 are too heavy. Then 12 is too heavy with every other block too. So put 12 away."', 'Irfan: "If they are too light, put the lighter one away. If they are too heavy, put the heavier one away. Then weigh the two at the ends again."'][h2++ % 3]));
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* How far can he go from each day? */
@@ -162,6 +163,6 @@ lockHints([
   ['Go through the program with a pencil. After each number, write down total, left and right.', 'The first finger lets go of the number that it is standing on.', 'From 4 to 7 there are 4 days, but 7 − 4 is only 3.'],
   ['Forget the loops for a moment. How often can left += 1 run in the whole program?', 'left begins at 0, it never gets smaller, and it cannot pass the end of the list.'],
   ['Take one last day after the other. For the last day 1 there is only one run.', 'For the last day 3, the run 3 to 3 needs 5 and the run 2 to 3 needs 8. The run 1 to 3 needs 12.', 'The six numbers begin with 1, 2 and 2. Add all six.']]);
-reset(); reset2(); if (S.half) part2();
+reset(); reset2(); if (S.half) part2(1);
 if (S.solved) reveal();
 })();

@@ -110,9 +110,10 @@ quiz($('who'), [
   ['The schools, because then the best school will come to me by itself.', 'Look at the table. If the schools ask, four of the five students get a later wish, and nobody gets a better one.'],
   ['It makes no difference, because in both answers nobody wants to leave.', 'Both answers hold, but they are not the same. Hana gets her second wish in one and her third wish in the other.'],
   ['The students, because then each one gets the best school that is possible.', 'If the students ask, each student gets the best school that is possible in any answer that holds. For the schools, it is the other way round: they get their best result if they ask.', 1]], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { way: 1 }; save(); reveal(); });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* All the ways against the questions of the rule */
@@ -145,6 +146,12 @@ $('code2').append(window.PYEDIT.editor({
   code: `def match(students, schools):
     # students["Mei"] is the list of Mei, with the best school first.
     # schools["Lion"] is the list of Lion, with the best student first.
+    # place["Lion"]["Mei"] is the place of Mei on the list of Lion. 0 is the best one.
+    place = {}
+    for school in schools:
+        place[school] = {}
+        for i in range(len(schools[school])):
+            place[school][schools[school][i]] = i
     # keeps[school] is the student that the school keeps for now.
     keeps = {}
     asked = {}
@@ -155,10 +162,9 @@ $('code2').append(window.PYEDIT.editor({
         student = waiting.pop()
         school = students[student][asked[student]]
         asked[student] = ____
-        wishes = schools[school]
         if school not in keeps:
             keeps[school] = student
-        elif wishes.index(student) < wishes.index(____):
+        elif place[school][student] < place[school][____]:
             waiting.append(keeps[school])
             keeps[school] = student
         else:
@@ -199,7 +205,7 @@ for _n in [1, 2, 3, 3, 4, 5, 5, 6, 8]:
     for _y in _q:
         assert _got.get(_y) == _want[_y], "With " + str(_n) + " students, " + _y + " should keep " + _want[_y] + ", but your command gives " + str(_got.get(_y)) + "."`,
   hints: ['After a student has asked a school, the next question goes to the next place on the list. How does the number change?', 'The school compares two students: the one who asks now, and the one that it keeps for now.', 'If the school does not want the new student, who is waiting again?'],
-  way: ['____', 'asked[student] + 1', 'keeps[school]', 'student'], win: 'The program works like the hall. As long as somebody is waiting, somebody asks. It does not matter whether waiting is a stack or a queue, because the answer is always the same.' }, S.code2, v => { S.code2 = v || undefined; save(); }, () => unlock(2)));
+  way: ['____', 'asked[student] + 1', 'keeps[school]', 'student'], win: 'The program works like the hall. As long as somebody is waiting, somebody asks. It does not matter whether waiting is a stack or a queue, because the answer is always the same.' }, S.prog2, v => { S.prog2 = v || undefined; save(); }, () => unlock(2)));
 quiz($('why'), [
   ['Kumar has never asked Hornbill, so Hornbill does not know that he wants to come.', 'Kumar asks from the top of his list. If he would rather be at Hornbill, he asked there before he asked at Mynah.'],
   ['Hornbill sent Kumar away for somebody better, and it has only changed to better ones since.', 'A school lets somebody go only for a student who is higher on its list. So at the end, Hornbill has somebody that it likes more than Kumar. This is true for every student and every school.', 1],
@@ -207,7 +213,7 @@ quiz($('why'), [
   ['Mynah is a better school than Hornbill, so in the end Kumar will be happy there.', 'There is no better or worse school here. There are only lists, and Kumar has put Hornbill higher.']], () => unlock(3));
 $('mostgo').addEventListener('click', () => {
   const v = $('most').value; if (v === '') { tell($('mostsay'), 'Type a number first.'); return; }
-  if (+v === 21) { tell($('mostsay'), 'The rule ends when the last free school is asked for the first time. So this school is asked only once. The other 4 schools can each be asked by all 5 students, but only once by each. That makes 4 × 5 + 1 = 21.', 'yes'); unlock(4); return; }
+  if (+v === 21) { tell($('mostsay'), 'The rule ends when the last free school is asked for the first time. So this school is asked only once. The other 4 schools can each be asked by all 5 students, but only once by each. That makes 4 × 5 + 1 = 21, and with some lists it really takes all 21.', 'yes'); unlock(4); return; }
   tell($('mostsay'), +v === 25 ? 'All 5 students would have to ask all 5 schools. But what happens when the last free school is asked for the first time?' : +v === 20 ? 'Very close. You have counted 4 schools and 5 students. What about the last school?' : +v > 25 ? 'No student asks the same school twice. So it cannot be more than 5 × 5.' : +v < 5 ? 'Every student must ask at least once.' : 'It can be more. Try 2 students and 2 schools first, and then 3 and 3. There, the most is 3 and 7.', 'no');
 });
 quiz($('sureq'), [
@@ -239,5 +245,5 @@ lockHints([
   [],
   ['In which order does Kumar ask? Where was he before he came to Mynah?', 'Hornbill said no to Kumar, at once or later. When does a school say no?'],
   ['Can a student ask the same school twice?', 'Think about the school that is asked last. When it is asked for the first time, is anybody else still waiting?', 'So one school is asked only once. How often can each of the other four be asked?']]);
-reset(); reset2(); bars(); if (S.half) part2(); if (S.solved) reveal();
+reset(); reset2(); bars(); if (S.half) part2(1); if (S.solved) reveal();
 })();

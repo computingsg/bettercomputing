@@ -93,9 +93,10 @@ quiz($('next21'), [
   ['We start and take 4, because then only 17 packets are left.', 'From 17, he takes 1 and leaves 16. In the table, 16 says lose, and it would be our turn.'],
   ['We start and take 1, because then the number of packets is even.', 'From 20, he takes 4 and leaves 16. With this rule, even and odd do not decide who wins.'],
   ['He starts, because every number that he can leave is good for us.', 'He can leave 20, 18 or 17, and all of them say win. The table repeats after 7 numbers, and 21 is in the same place as 0, 7 and 14.', 1]], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { way: 1 }; save(); reveal(); });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* All the games against one table */
@@ -126,7 +127,7 @@ $('lastgo').addEventListener('click', () => {
 });
 $('code2').append(window.PYEDIT.editor({
   code: `def best_move(packets, moves):
-    # Whoever takes the last packet wins.
+    # Whoever takes the last packet wins. Whoever cannot move loses.
     # Give back a winning move, or 0 if there is none.
     # good[n] is True if the player whose turn it is can win with n packets.
     good = [False]
@@ -191,5 +192,5 @@ lockHints([
   [],
   ['He never said that he always takes the same number. What does he look at before he takes his packets?', 'If the first player takes 1, how many does Uncle Lim take? And if the first player takes 3?'],
   ['With two equal rows, the second player can copy every move and wins. So never leave two equal rows and one more row that he can take away.', 'Try to leave 1, 4 and 5. What can he do, and what would you answer?']]);
-draw2(); tell($('say2'), 'With 0 packets, the other player has just taken the last one. So 0 says lose.'); g1.reset(); if (S.half) part2(); if (S.solved) reveal();
+draw2(); tell($('say2'), 'With 0 packets, the other player has just taken the last one. So 0 says lose.'); g1.reset(); if (S.half) part2(1); if (S.solved) reveal();
 })();

@@ -25,10 +25,10 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
 <link rel="apple-touch-icon" href="../../img/icon/home-180.png">
 <!-- /share -->
-<link rel="stylesheet" href="../episode.css?v=177">
-<link rel="stylesheet" href="../serving.css?v=177">
-<link rel="stylesheet" href="../editor.css?v=177">
-<link rel="stylesheet" href="hawker.css?v=177">
+<link rel="stylesheet" href="../episode.css?v=178">
+<link rel="stylesheet" href="../serving.css?v=178">
+<link rel="stylesheet" href="../editor.css?v=178">
+<link rel="stylesheet" href="hawker.css?v=178">
 </head>
 <body>
 <header class="cover own"><div class="wrap">
@@ -130,7 +130,7 @@
   <p><strong>Tomorrow, one more hawker centre opens. How long does Q need for 13 of them?</strong></p><div class="opts" id="guess"></div><p class="reply" aria-live="polite"></p></div>
   <div class="box" id="grows" hidden><label class="one">Visit <b id="mv"></b> hawker centres<input type="range" id="many" min="5" max="30" value="20"></label>
   <div class="ways" id="ways"></div><p class="big" id="growsay" aria-live="polite"></p>
-  <details class="grown"><summary>What programmers call this</summary><p>This is the <strong>travelling salesman problem</strong>. Trying every order costs <strong>O(n!)</strong>. It belongs to a group of problems called <strong>NP-hard</strong>. For none of them does anybody know a program that is quick and perfect for every big case. Nobody has proved that it is impossible either. There is a prize of one million US dollars for the answer.</p><p>A simple plan that usually gives a good result is called a <strong>heuristic</strong>. <a href="../clues/#grow">See how fast work grows</a>.</p></details></div>
+  <details class="grown"><summary>What programmers call this</summary><p>This is the <strong>travelling salesman problem</strong>. Trying every order costs <strong>O(n!)</strong>. It belongs to a group of problems called <strong>NP-hard</strong>. For none of them does anybody know a program that is quick and perfect for every big case. Nobody has proved that it is impossible either. This open question is called <strong>P versus NP</strong>, and there is a prize of one million US dollars for the answer.</p><p>A simple plan that usually gives a good result is called a <strong>heuristic</strong>. <a href="../clues/#grow">See how fast work grows</a>.</p></details></div>
 </div></section>
 
 <section class="band" id="power"><div class="wrap card">
@@ -167,7 +167,7 @@
     <div id="code2"></div>
     <p class="note">In Python, <code>part[::-1]</code> is the same list from the back to the front.</p></div>
   <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>A promise for every map</h3>
-    <p>Uncle Siva has a new plan. He takes the shortest net and drives along <strong>every road of it, there and back</strong>. If he has already visited a place, he leaves it out and goes straight to the next new one. All roads are straight. He says: "My trip is never longer than <strong>twice the shortest one</strong>." Why is he right?</p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+    <p>Uncle Siva has a new plan. He takes the shortest net and drives along <strong>every road of it, there and back</strong>. If he has already visited a place, he leaves it out and goes straight to the next new one. All roads are straight, and you measure them exactly. (The map in the first game rounds every road to whole kilometres, so there a way round can look 1 km shorter than the straight road.) He says: "My trip is never longer than <strong>twice the shortest one</strong>." Why is he right?</p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
   <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>Five places, one table</h3>
     <p>The table shows the kilometres between the factory (F) and four places. A trip starts at the factory, visits A, B, C and D once, and comes back. <strong>How long is the shortest trip?</strong></p>
     <table class="dist"><tr><th scope="col"><span class="sr">Place</span></th><th scope="col">F</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr><tr><th scope="row">F</th><td></td><td>13</td><td>7</td><td>6</td><td>11</td></tr><tr><th scope="row">A</th><td>13</td><td></td><td>11</td><td>7</td><td>6</td></tr><tr><th scope="row">B</th><td>7</td><td>11</td><td></td><td>8</td><td>5</td></tr><tr><th scope="row">C</th><td>6</td><td>7</td><td>8</td><td></td><td>5</td></tr><tr><th scope="row">D</th><td>11</td><td>6</td><td>5</td><td>5</td><td></td></tr></table>
@@ -198,9 +198,9 @@
 </div>
 </main>
 <footer><div class="wrap">The facts beside the first game are real. The map, its distances, Uncle Siva and the auntie are invented. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
-<script src="../kit.js?v=177"></script>
-<script src="../../js/python.js?v=177"></script>
-<script src="../editor.js?v=177"></script>
-<script src="episode.js?v=177"></script>
+<script src="../kit.js?v=178"></script>
+<script src="../../js/python.js?v=178"></script>
+<script src="../editor.js?v=178"></script>
+<script src="episode.js?v=178"></script>
 </body>
 </html>

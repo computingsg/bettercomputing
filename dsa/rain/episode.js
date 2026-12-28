@@ -115,9 +115,10 @@ quiz($('catq'), [
   ['All the rain since day 1. It is the fastest way to answer.', 'It answers fast, but every morning you must correct up to 31 notes. That is a lot of work for a single question.'],
   ['The rain of each day. One correction changes one note, and one question is not much work.', 'Running totals are good when there are many questions and few changes. Here it is the other way round.', 1],
   ['Only the total of the whole month. It is the only one that anybody asks for.', 'It would work for the last day. But if Makcik Ros corrects day 5 twice, you no longer know what day 5 was before.']], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { cat: 1 }; save(); reveal(); });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* The two bars */
@@ -193,6 +194,6 @@ lockHints([
   ['Count the work of writing the notes, and the work of answering, one after the other.', 'Day by day, one long question can need 100,000 steps. How many questions are there?'],
   ['A stretch can be a single day, and it can also contain a day with 0 mm.', 'Write down the running totals, beginning with 0 before day 1. Two totals that are 20 apart make one stretch.', 'The totals are 0, 5, 20, 20, 40, 50, 60, 65. The number 20 is there twice, so count both.']]);
 reset(); cat(); tell($('say2'), S.cat ? 'You have found them all: day 12 to day 31.' : 'These are the running totals that Devi wrote. Tap the first one that is wrong.'); $('ask2').hidden = !S.cat; $('hint2').hidden = !!S.cat;
-if (S.half) part2();
+if (S.half) part2(1);
 if (S.solved) reveal();
 })();

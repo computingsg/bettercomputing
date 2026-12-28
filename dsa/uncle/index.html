@@ -25,10 +25,10 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
 <link rel="apple-touch-icon" href="../../img/icon/home-180.png">
 <!-- /share -->
-<link rel="stylesheet" href="../episode.css?v=177">
-<link rel="stylesheet" href="../serving.css?v=177">
-<link rel="stylesheet" href="../editor.css?v=177">
-<link rel="stylesheet" href="uncle.css?v=177">
+<link rel="stylesheet" href="../episode.css?v=178">
+<link rel="stylesheet" href="../serving.css?v=178">
+<link rel="stylesheet" href="../editor.css?v=178">
+<link rel="stylesheet" href="uncle.css?v=178">
 </head>
 <body>
 <header class="cover own"><div class="wrap">
@@ -159,7 +159,7 @@
     <p>Uncle Lim turns the rule round. You may take 1, 2 or 3 packets again, but now the player who takes the <strong>last</strong> packet <strong>loses</strong>. There are <strong>23</strong> packets, and it is your turn. <strong>How many do you take, if you want to be sure to win?</strong></p>
     <div class="row"><input type="number" id="last" min="0" max="99" inputmode="numeric" aria-label="Number of packets"><button class="go" id="lastgo">Check</button></div><p class="say" aria-live="polite" id="lastsay"></p></div>
   <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>A program that never loses</h3>
-    <p>The command <code>best_move</code> gets the number of packets and the list of allowed moves, such as [1, 3, 4]. Fill the gaps, and it can play against Uncle Lim with every rule.</p>
+    <p>The command <code>best_move</code> gets the number of packets and the list of allowed moves, such as [1, 3, 4]. Fill the gaps, and it can play against Uncle Lim with every rule. Here, whoever takes the last packet wins again. A player who cannot take any packets loses.</p>
     <div id="code2"></div></div>
   <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>Why nobody could beat him</h3>
     <p>You have seen that the player who starts with 20 packets loses, if one may take 1, 2 or 3. But could a very clever player still find a way? <strong>Why can the second player always win?</strong></p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
@@ -192,9 +192,9 @@
 </div>
 </main>
 <footer><div class="wrap">The facts beside the first game are real. Uncle Lim and his neighbours are invented. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
-<script src="../kit.js?v=177"></script>
-<script src="../../js/python.js?v=177"></script>
-<script src="../editor.js?v=177"></script>
-<script src="episode.js?v=177"></script>
+<script src="../kit.js?v=178"></script>
+<script src="../../js/python.js?v=178"></script>
+<script src="../editor.js?v=178"></script>
+<script src="episode.js?v=178"></script>
 </body>
 </html>

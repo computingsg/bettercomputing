@@ -121,9 +121,10 @@ quiz($('noteq'), [
   ['It can stay as it is, because the Bull is still a part of the parade.', 'Begin at the Bull and read its card: nobody is behind it. So the parade would have only one group.'],
   ['The group in Irfan\'s hand, because he is always one step ahead.', 'At the end, nobody is behind the last group. So Irfan\'s hand is empty.'],
   ['The group in Devi\'s hand, because that is the last one that was turned.', 'She holds the Dragon, and from there you get to everybody. If you forget this note, all the cards are right, and still nobody finds the parade.', 1]], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { way: 1 }; save(); reveal(); });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* Numbers or cards */
@@ -233,6 +234,6 @@ lockHints([
   [],
   ['Stand at a group in the middle. Which names can you read now that you could not read before?', 'Bring in the Lion again. How many cards change, if everybody has two?'],
   ['They can only meet in the circle. When does Devi get there?', 'After each minute, Irfan is one more group ahead of her. How far ahead must he be, so that he is at the same group?']]);
-reset(); if (S.half) part2(); if (S.turned) { $('ask2').hidden = false; tell($('say2'), 'You have turned the parade around.', 'yes'); }
+reset(); if (S.half) part2(1); if (S.turned) { $('ask2').hidden = false; tell($('say2'), 'You have turned the parade around.', 'yes'); }
 if (S.solved) reveal();
 })();

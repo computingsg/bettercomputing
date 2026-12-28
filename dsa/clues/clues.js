@@ -15,29 +15,29 @@ const JOBS = [
   [1, ['A car park has 900 cars in it, in no order.', 'A driver has forgotten where the car is.', 'The machine must find exactly the car number that the driver types.'], [2],
     'It is one exact number, and the machine should go straight to it.', 'Pigeonhole', 'A rule turns the car number into a hole, and the hole says where the car is.',
     ['Halve', 'These cars are in no order, so one look rules out only one car.'], ['Explore', 'Nothing here says which car is next to which.']],
-  [1, ['Devi wants to meet a famous footballer.', 'She has a list of who knows whom.', 'Who can introduce her, with the fewest people in between?'], [2],
-    'It asks for the fewest steps along links between people.', 'Explore', 'First ask everybody she knows, then everybody they know, one ring at a time.',
+  [1, ['Devi wants to meet a famous footballer.', 'She has a list of who knows whom.', 'Who can introduce her, with the fewest people in between?'], [1, 2],
+    'There are two parts to this clue. The list links people to each other, and she wants the fewest steps along these links.', 'Explore', 'First ask everybody she knows, then everybody they know, one ring at a time.',
     ['Stack Up', 'A stack follows one friend as far as it can. It may find the footballer, but not with the fewest people.'], ['Halve', 'Friends are not in an order, so you cannot throw half of them away.']],
   [1, ['Your laptop is almost full.', 'A folder can hold files, and also more folders that hold folders.', 'How big is everything in the folder called School?'], [1],
     'A folder can have smaller things of the same kind inside.', 'Box in a Box', 'Ask each folder inside for its size, and add them up. A folder with only files can answer at once.',
     ['Line Up', 'Sorting the files does not open the folders inside.'], ['Halve', 'Every file counts here, so you cannot throw half of them away.']],
-  [1, ['A staircase has 30 steps.', 'You may climb one or two steps at a time.', 'In how many different ways can you reach the top?'], [2],
-    '"How many ways" is the clue, because many of the ways share the same smaller staircase.', 'Write It Down', 'Write down the answer for each step. You need only 30 notes for more than a million ways.',
+  [1, ['A staircase has 30 steps.', 'You may climb one or two steps at a time.', 'In how many different ways can you reach the top?'], [1, 2],
+    'There are two parts to this clue. The question is "how many ways", and small moves bring you to the same step in many different ways.', 'Write It Down', 'Write down the answer for each step. You need only 30 notes for more than a million ways.',
     ['Explore', 'That finds the way with the fewest moves. This job counts all the ways.'], ['Stack Up', 'Nothing here has to come off in the opposite order.']],
   [1, ['A friend knows a short cut to school.', 'It was faster on Monday, Tuesday and Wednesday.', 'She says that it is always the fastest way.'], [2],
     '"Always" is a very big word. Three good days are not enough for it.', 'Prove It', 'Look for one day that breaks it, such as a day with a flood or a closed gate.',
     ['Explore', 'That could find a good way on one day. She is talking about every day.'], ['Line Up', 'Sorting three times does not tell you about the fourth day.']],
-  [2, ['A canteen writes down how many bowls of noodles it sells each day.', 'The numbers of past days never change.', 'The principal asks for the total between two dates, again and again.'], [2],
-    'It is a total from here to there, and somebody asks many times.', 'Running Total', 'Write down the total since the first day. Then every answer is one take-away sum.',
+  [2, ['A canteen writes down how many bowls of noodles it sells each day.', 'The numbers of past days never change.', 'The principal asks for the total between two dates, again and again.'], [1, 2],
+    'There are two parts to this clue. Somebody asks many times for a total from here to there, and the numbers stay the same.', 'Running Total', 'Write down the total since the first day. Then every answer is one take-away sum.',
     ['Two Fingers', 'Two fingers look for one best run of days. Here the principal chooses the dates.'], ['Most Urgent First', 'Nobody asks for the biggest day. They ask for totals.']],
-  [2, ['Your playlist must stay in its order.', 'The bus ride takes 40 minutes.', 'What is the longest run of songs that fits into the ride?'], [2],
-    'It asks for the longest run, with the songs side by side.', 'Two Fingers', 'One finger adds a song at the end. When the run is too long, the other finger takes one off the front.',
+  [2, ['Your playlist must stay in its order.', 'The bus ride takes 40 minutes.', 'What is the longest run of songs that fits into the ride?'], [0, 2],
+    'There are two parts to this clue. It asks for the longest run, and the songs must stay side by side.', 'Two Fingers', 'One finger adds a song at the end. When the run is too long, the other finger takes one off the front.',
     ['Running Total', 'It gives you the time of one run quickly, but there are still very many runs to try.'], ['Best for Now', 'Taking the shortest songs first breaks the order of the playlist.']],
   [2, ['Ten cousins line up for a family photo.', 'Some of them have quarrelled and will not stand side by side.', 'Find any order that everybody accepts.'], [1],
     'Some things cannot go together, and you need only one plan that works.', 'Try and Take Back', 'Place one cousin at a time. When nobody fits, take back the last one and try another.',
     ['What Comes First?', 'That is for "A must come before B". The cousins only mind who is beside them.'], ['Best for Now', 'A choice that looks good now can leave two angry cousins for the end.']],
-  [2, ['A home baker has one small oven.', 'Every cake has a time when it must go in and a time when it is done.', 'Bake as many of the cakes as possible today.'], [2],
-    '"As many as possible" with one thing to share is the clue.', 'Best for Now', 'Always take the cake that is done first. It leaves the most time for the others.',
+  [2, ['A home baker has one small oven.', 'Every cake has a time when it must go in and a time when it is done.', 'Bake as many of the cakes as possible today.'], [1, 2],
+    'There are two parts to this clue. You want as many as possible, and each one needs the oven from one time to another.', 'Best for Now', 'Always take the cake that is done first. It leaves the most time for the others.',
     ['Try and Take Back', 'It would find the answer too, but it tries many plans that nobody needs.'], ['What Comes First?', 'No cake has to wait for another cake. They only share the oven.']],
   [2, ['A technician repairs lifts.', 'New calls come in all day.', 'The most dangerous lift must always be next.'], [1, 2],
     'There are two parts to this clue. The most dangerous one goes next, and new ones keep coming.', 'Most Urgent First', 'It keeps only the front of the line right, so a new call takes very little work.',
@@ -51,23 +51,23 @@ const JOBS = [
   [2, ['You want to go from Bedok to Jurong.', 'There are many roads and crossings between them.', 'Every road takes a different number of minutes.'], [2],
     'Every road has its own time.', 'Cheapest Way', 'Always go on from the place that you can reach soonest.',
     ['Explore', 'It finds the way with the fewest roads. That is not always the fewest minutes.'], ['Best for Now', 'The quickest road at each crossing can lead you away from Jurong.']],
-  [3, ['On a screen, you add and take out beads at the place where your finger already is.', 'The necklace has 5,000 beads.', 'It is a birthday present for your grandmother.'], [0],
+  [3, ['On a screen, you add and take out beads right behind the bead where your finger is.', 'The necklace has 5,000 beads.', 'It is a birthday present for your grandmother.'], [0],
     'Things go in and out at a place where you already are.', 'Hand to Hand', 'Each bead knows only which one comes next. You change one or two cards, and no other bead has to move.',
     ['Halve', 'Halving finds a place in a list that is in order. Your finger is at the place already.'], ['Pigeonhole', 'Holes find one exact name quickly. They do not remember which bead comes next.']],
-  [3, ['A company has 600 workers.', 'Everybody except the director has exactly one boss.', 'A boss can write a report only when the reports of all the people below are finished.'], [1, 2],
+  [3, ['A company has 600 workers.', 'The director is above everybody, and all the others have exactly one boss.', 'A boss can write a report only when the reports of all the people below are finished.'], [1, 2],
     'There are two parts to this clue. Everybody has only one boss, so it is a tree, and the people below come first.', 'Branch by Branch', 'Finish everybody below a boss, and then the boss. The wayang stage came down in the same order.',
     ['Left or Right', 'That tree puts smaller things on the left and bigger ones on the right. This tree shows who works for whom.'], ['Explore', 'It goes ring by ring from the director, so every boss would write too early.']],
   [3, ['A cat show lasts all day.', 'New cats arrive in a mixed order, and each one is weighed and added to the list.', 'In between, the judges ask which cat is the next heavier one after Kopi.'], [1, 2],
     'There are two parts to this clue. The cats must be in order of weight, and new ones keep coming.', 'Left or Right', 'Every cat gets one place in the tree. Finding a cat and adding a cat are the same short walk.',
     ['Pigeonhole', 'It finds Kopi at once, but it cannot tell you which cat is the next heavier one.'], ['Most Urgent First', 'It keeps only the front right. It knows the heaviest cat, but not the one after Kopi.']],
-  [3, ['A teacher has 800 exam scripts, and eight helpers who can each sort a part of them.', 'The scripts are in a big box in the staff room.', 'Tonight, there must be one pile in order of the names.'], [0],
-    'The big job can be cut into smaller ones, and two sorted piles are easy to join.', 'Split and Sort', 'To join two piles, look only at the top script of each and take the one that comes first.',
+  [3, ['A teacher has 800 exam scripts, and eight helpers who can each sort a part of them.', 'The scripts are in a big box in the staff room.', 'Tonight, there must be one pile in order of the names.'], [0, 2],
+    'There are two parts to this clue. The big job can be cut into smaller ones, and two sorted piles are easy to join into one.', 'Split and Sort', 'To join two piles, look only at the top script of each and take the one that comes first.',
     ['Halve', 'Halving finds one script in a pile that is in order. These scripts are in no order yet.'], ['Good Enough', 'This job is big, but it is not too hard. A perfect order needs only a little work.']],
-  [3, ['A van is full of parcels for 60 houses.', 'The driver may visit the houses in any order and wants a short trip.', 'The van must leave in five minutes.'], [1, 2],
+  [3, ['It is the last day before the holidays.', 'A driver must visit 60 houses, in any order, and wants a short trip.', 'The van must leave in five minutes.'], [1, 2],
     'There are two parts to this clue. There are far too many orders to try, and nobody can wait for the perfect one.', 'Good Enough', 'Begin with any trip. Then change a small part again and again, and keep each change that makes it shorter.',
     ['Cheapest Way', 'It finds the quickest way from one place to another. It does not choose the order of 60 houses.'], ['Try and Take Back', 'It would try so many orders that the van would never leave.']],
-  [3, ['A counter stands at the start of a row of 50 squares.', 'You may move it one, four or six squares, and then it is your friend\'s turn.', 'Whoever reaches the last square wins. Can the first player always do it?'], [1, 2],
-    'There are two parts to this clue. Two players take turns, and the last square is easy to judge.', 'From the End', 'Begin at the last square and go back. Mark each square as good or bad for the player who must move from it.',
+  [3, ['A counter stands on square 1 of a row of 50 squares.', 'You may move it one, four or six squares forward, and then it is your friend\'s turn.', 'Whoever lands exactly on square 50 wins. Can the player who starts be sure to win?'], [1, 2],
+    'There are two parts to this clue. Two players take turns, and the last square is easy to judge.', 'From the End', 'Begin at the last square and go back. Mark each square as good or bad for the player who must move from it. Here, the player who starts can win, with a first move of 4.',
     ['Best for Now', 'The biggest move looks good now, but it may put the counter where your friend can win.'], ['Explore', 'It finds the fewest moves to the last square. It forgets that your friend wants to win, too.']],
   [3, ['Ten families visit an animal shelter with ten cats.', 'Every family has a list of favourite cats, and every cat has a list of favourite families.', 'Afterwards, no family and cat should both wish that they had each other.'], [1, 2],
     'There are two parts to this clue. Both sides have wishes, and nobody should want to swap afterwards.', 'Only for Now', 'The families ask, and each cat keeps the best one only for now. When no family is waiting, it is settled.',
@@ -87,7 +87,7 @@ function job() {
       const ok = clue.includes(i); b.classList.add(ok ? 'yes' : 'no');
       if (!ok) { tell(said, 'This is part of the story, but it does not tell you which power to use. Try another sentence.', 'no', 'Not this one'); return; }
       clue.forEach(c => story.children[c].classList.add('yes')); [...story.children].forEach(x => { x.disabled = true; });
-      tell(said, why, 'yes', 'That is the clue'); $('powers').hidden = false;
+      tell(said, why, 'yes', 'That is the clue'); $('powers').hidden = false; $('fits').focus({ preventScroll: true });
     });
     return b;
   }));
@@ -98,7 +98,7 @@ function begin(seasons) {
   list = mix(JOBS.filter(j => j[0] <= seasons)); at = 0; job();
 }
 [1, 2, 3].forEach(n => $('set' + n).addEventListener('click', () => begin(n)));
-$('nextjob').addEventListener('click', () => { if (++at === list.length) at = 0; job(); story.children[0].focus({ preventScroll: true }); $('jobbox').scrollIntoView({ block: 'nearest' }); });
+$('nextjob').addEventListener('click', () => { if (++at === list.length) { list = mix(list); at = 0; } job(); story.children[0].focus({ preventScroll: true }); $('jobbox').scrollIntoView({ block: 'nearest' }); });
 begin(1);
 
 /* How the work grows. k is the power of two, so log n is exactly k */
@@ -131,7 +131,7 @@ function grow(asked) {
     return r;
   }));
   $('twice').disabled = +size.value === +size.max;
-  $('growsay').textContent = asked ? `Twice as many things. O(log n) needs one more step, O(n) needs twice the work, O(n²) needs four times the work, and O(2ⁿ) needs the old number of steps times itself. O(n!) grows even faster than that.` : '';
+  $('growsay').textContent = asked ? `Twice as many things. In this table, O(log n) needs one more step, O(n) needs twice the work, O(n²) needs four times the work, and O(2ⁿ) needs the old number of steps times itself. O(n!) grows even faster than that.` : '';
 }
 size.addEventListener('input', () => grow(false));
 $('twice').addEventListener('click', () => { size.value = +size.value + 1; grow(true); });

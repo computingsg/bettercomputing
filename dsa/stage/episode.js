@@ -106,9 +106,10 @@ quiz($('cardq'), [
   ['Which branch is done first, the left one or the right one.', 'For building and for taking down, you may swap the two branches, and it still works. Try it. So this is not what makes the difference.'],
   ['When the part itself gets its turn: before, between or after its branches.', 'The two lines about the branches can stay in the same order all the time. Only one line moves.', 1],
   ['How many people get a card, because building needs more hands.', 'In all three jobs, every part gets exactly one card.']], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { way: 1 }; save(); reveal(); });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* How many cards wait at the same time */
@@ -139,13 +140,11 @@ $('lockgo').addEventListener('click', () => {
   tell($('locksay'), 'Pictures is 19, Computing is 22, Maths is 13, and School is 37. Each folder waited for the folders inside it. And after a change, only the folders on one way down to School need a new number.', 'yes'); unlock(1);
 });
 $('code2').append(window.PYEDIT.editor({
-  code: `def take_down(stage, part):
-    # Give back a list. Every part comes after the parts that rest on it.
-    done = []
+  code: `def take_down(stage, part, done):
+    # Write the names into the list done. Every part comes after the parts that rest on it.
     for top in stage[part]:
-        done = done + ____
+        ____
     done.append(____)
-    return done
 
 def levels(stage, part):
     # How many levels are there, if you count from this part upwards?
@@ -155,19 +154,28 @@ def levels(stage, part):
     return ____
 
 stage = {"Big Pole": ["Floor", "Wall"], "Floor": ["Drum"], "Wall": [], "Drum": []}
-print(take_down(stage, "Big Pole"))
+done = []
+take_down(stage, "Big Pole", done)
+print(done)
 print(levels(stage, "Big Pole"))`,
-  check: `_a = {"A": []}
+  check: `def _t(_s, _p):
+    _d = []
+    take_down(_s, _p, _d)
+    return _d
+_a = {"A": []}
 _b = {"A": ["B", "C"], "B": ["D", "E"], "C": [], "D": [], "E": ["F"], "F": []}
-assert take_down(_a, "A") == ["A"], "take_down: a stage with only the part A should give ['A'], but it gives " + str(take_down(_a, "A")) + "."
-_r = take_down(_b, "A")
+assert _t(_a, "A") == ["A"], "take_down: a stage with only the part A should give ['A'], but it gives " + str(_t(_a, "A")) + "."
+_r = _t(_b, "A")
 assert sorted(map(str, _r)) == list("ABCDEF"), "take_down: every part should be in the list once. A test with the parts A to F gives " + str(_r) + "."
 assert _r == list("DFEBCA"), "take_down: a test should give D, F, E, B, C, A, but it gives " + ", ".join(_r) + "."
 assert levels(_a, "A") == 1, "levels: a stage with only one part has 1 level, but your command says " + str(levels(_a, "A")) + "."
 assert levels(_b, "A") == 4, "levels: a test with 4 levels gives " + str(levels(_b, "A")) + ". Which branch is the highest one, and does the part itself count too?"
-assert levels({"A": ["B", "C"], "B": [], "C": ["D"], "D": []}, "A") == 3, "levels: the highest branch can also be the last one."`,
-  hints: ['A command can use itself. In the first gap, give the same card to somebody for the branch top.', 'take_down(stage, top) gives the list for one branch. After all the branches, the part itself comes to the end of the list.', 'levels(stage, top) says how high one branch is. The part itself adds one level to the highest branch.'],
-  way: ['____', 'take_down(stage, top)', 'part', 'levels(stage, top)', 'highest + 1'], win: 'You did not write how to do the whole stage. You wrote what to do at one part, and the command uses itself for the branches. It works for any number of branches, not only for two.' }, S.code2, v => { S.code2 = v || undefined; save(); }, () => unlock(2)));
+assert levels({"A": ["B", "C"], "B": [], "C": ["D"], "D": []}, "A") == 3, "levels: the highest branch can also be the last one."
+_c = {"A": ["B", "C", "D"], "B": [], "C": [], "D": ["E"], "E": []}
+assert _t(_c, "A") == list("BCEDA"), "take_down: here, three parts rest on A. The list should be B, C, E, D, A, but it is " + ", ".join(map(str, _t(_c, "A"))) + "."
+assert levels(_c, "A") == 3, "levels: a test with three branches should give 3, but it gives " + str(levels(_c, "A")) + "."`,
+  hints: ['A command can use itself. In the first gap, give the same card to somebody for the branch top.', 'take_down(stage, top, done) writes the names of one branch into the list. After all the branches, the part itself comes to the end.', 'levels(stage, top) says how high one branch is. The part itself adds one level to the highest branch.'],
+  way: ['____', 'take_down(stage, top, done)', 'part', 'levels(stage, top)', 'highest + 1'], win: 'You did not write how to do the whole stage. You wrote what to do at one part, and the command uses itself for the branches. It works for any number of branches, not only for two.' }, S.prog2, v => { S.prog2 = v || undefined; save(); }, () => unlock(2)));
 quiz($('why'), [
   ['The building list and the taking-down list, because one of them begins with the Big Pole and the other one ends with it.', 'Take a stage with two parts: the Drum rests on the Floor. Both lists are the same, whether the Drum is on the left or on the right. So you cannot tell.'],
   ['The building list alone, because every part comes after the part that it stands on.', 'Floor, Drum, Gong. Does the Gong rest on the Drum or on the Floor? This list fits both.'],
@@ -213,5 +221,5 @@ lockHints([
   [],
   ['Try each answer with the smallest stages that you can think of: two parts, and three parts.', 'Which list tells you that a part is on the left side and not on the right side?'],
   ['How high are the two highest branches at the bottom joint? Add them, and remember the sum.', 'Now do the same at the joint on the left, one pole above the bottom.']]);
-reset(); marks(); if (S.half) part2(); if (S.solved) reveal();
+reset(); marks(); if (S.half) part2(1); if (S.solved) reveal();
 })();

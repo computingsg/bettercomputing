@@ -139,9 +139,10 @@ quiz($('takeq'), [
   ['The book right below the empty stand, because it has the shortest way.', 'In the first hall, 428 was right below 636. On the first stand, it would have 551 and 599 on its left, and both are bigger.'],
   ['The nearest smaller number, or the nearest bigger number.', 'Nothing lies between it and the book that is gone. So all the others are still on the right side of it.', 1],
   ['Any book from the last row, because nothing hangs below it.', 'In the first hall, 912 was in the last row. On the first stand, everything on its right would be smaller than 912, so nobody would find those books.']], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { way: 1 }; save(); reveal(); });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* The box that is already in order */
@@ -270,5 +271,5 @@ lockHints([
   [],
   ['Try it with three books: 152, 428 and 636. Unpack them in two different orders, and draw both halls.', 'What did the card from Episode 2 give you when the part itself came between its branches?'],
   ['The 428 must come first. The 152 must come before the 133 and the 398. What about the 133 and the 398: does their order matter?', 'Each side has 2 orders. Now you have three books from the left and three from the right. In how many ways can you mix them, if each side keeps its own order?', 'Choose which 3 of the 6 places belong to the left side. There are 20 ways. Now put everything together.']]);
-start2(); draw2(); tell($('say2'), 'The number in the empty stand is gone. Everybody must still find all the other books with the same rule.'); reset(); if (S.half) part2(); if (S.solved) reveal();
+start2(); draw2(); tell($('say2'), 'The number in the empty stand is gone. Everybody must still find all the other books with the same rule.'); reset(); if (S.half) part2(1); if (S.solved) reveal();
 })();

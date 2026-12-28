@@ -118,9 +118,10 @@ quiz($('joinq'), [
   ['Every eraser of one row has to fight every eraser of the other row.', 'That would be 4 × 4 = 16 battles. Many of them are not needed, because the rows are already in order.'],
   ['The two at the front fight, and the loser gets the next place. The last one gets its place for free.', 'So each battle gives at least one eraser its place, and eight erasers never need more than seven battles.', 1],
   ['The two strongest erasers never have to fight, and that saves one battle.', 'Sometimes they do have to fight. If they did not, how would you know which one is the best of all?']], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { way: 1 }; save(); reveal(); });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* Where the two rows come from, and what it costs */
@@ -184,7 +185,7 @@ for _l in [[], [7], [2, 1], [3, 1, 2], [5, 5, 1, 5], list(range(30, 0, -1)), [(7
     _r = split_and_sort(list(_l))
     assert _r == sorted(_l), "split_and_sort: the list " + str(_l) + " should give " + str(sorted(_l)) + ", but your command gives " + str(_r) + "."`,
   hints: ['The erasers at the front are a[i] and b[j]. If b[j] is smaller, it goes into the row, and j moves on by one.', 'When one list is empty, the rest of the other one is already in order. a[i:] is the rest of a. What is the rest of b?', 'numbers[:middle] is everything before the middle. numbers[middle:] is everything from the middle on.'],
-  way: ['____', 'b[j]', 'j + 1', 'b[j:]', 'numbers[middle:]'], win: 'split_and_sort never compares two numbers. All the comparing happens in join, and only at the front of two rows. A list with one number needs no work at all, because it is already in order.' }, S.code2, v => { S.code2 = v || undefined; save(); }, () => unlock(2)));
+  way: ['____', 'b[j]', 'j + 1', 'b[j:]', 'numbers[middle:]'], win: 'All your lists come out in the right order. Look at the program with the gaps once more: split_and_sort never compares two numbers. All the comparing happens in join, and only at the front of two rows. A list with one number needs no work at all, because it is already in order.' }, S.code2, v => { S.code2 = v || undefined; save(); }, () => unlock(2)));
 quiz($('why'), [
   ['A list that somebody has shuffled well.', 'Then the first number is as good as any other. On average, the piles become small quickly.'],
   ['A list that is already in order.', 'The first number is always the smallest one, so the pile only gets one smaller each time. Lists that are already in order are common, so programs should not always pick the first one.', 1],
@@ -218,5 +219,5 @@ lockHints([
   [],
   ['Try it with 1, 2, 3, 4, 5. The program picks the 1. How many numbers are in the next pile?', 'The worst case is the one in which each pick is the smallest or the biggest one, as with Marcus.'],
   ['The first pupil is 6. Behind it, 3, 1, 2, 5 and 4 are shorter. That makes 5 pairs.', 'Do the same for the 3, the 8, the 1, the 7, the 2 and the 5. Then add up.']]);
-start2(); tell($('say2'), 'Pick an eraser from each row.'); reset(); if (S.half) part2(); if (S.solved) reveal();
+start2(); tell($('say2'), 'Pick an eraser from each row.'); reset(); if (S.half) part2(1); if (S.solved) reveal();
 })();

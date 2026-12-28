@@ -17,8 +17,10 @@ box.replaceChildren(...ASK.map(([text, kind, title, why]) => {
 }));
 
 [['eps', 'wrongdsa-'], ['eps2', 'wrongdsa-s2-'], ['eps3', 'wrongdsa-s3-']].forEach(([id, key]) => [...$(id).children].forEach((l, i) => {
-  const { solved: s, locks = {} } = read(key + (i + 1)), n = Object.keys(locks).length; if (!s) return;
-  const won = !s.skipped, text = won && n ? 'Finished' : won ? 'Game solved, the ending is still locked' : n ? 'Ending open, game skipped' : 'Game skipped';
+  const { solved: s, locks = {}, first } = read(key + (i + 1)), n = Object.keys(locks).length; if (!s) return;
+  /* Most episodes have two games, and a reader can skip only one of them */
+  const half = first === 'skipped' && !s.skipped ? 'First game skipped, second game solved' : first === 'played' && s.skipped ? 'First game solved, second game skipped' : '';
+  const won = !s.skipped && !half, text = half ? half + (n ? ', ending open' : ', the ending is still locked') : won && n ? 'Finished' : won ? 'Game solved, the ending is still locked' : n ? 'Ending open, game skipped' : 'Game skipped';
   l.append(el('p', n ? `${text}, ${n} of 4 locks` : text, won && n ? 'done' : 'part'));
 }));
 })();

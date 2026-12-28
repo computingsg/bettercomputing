@@ -25,10 +25,10 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
 <link rel="apple-touch-icon" href="../../img/icon/home-180.png">
 <!-- /share -->
-<link rel="stylesheet" href="../episode.css?v=177">
-<link rel="stylesheet" href="../serving.css?v=177">
-<link rel="stylesheet" href="../editor.css?v=177">
-<link rel="stylesheet" href="schools.css?v=177">
+<link rel="stylesheet" href="../episode.css?v=178">
+<link rel="stylesheet" href="../serving.css?v=178">
+<link rel="stylesheet" href="../editor.css?v=178">
+<link rel="stylesheet" href="schools.css?v=178">
 </head>
 <body>
 <header class="cover own"><div class="wrap">
@@ -129,7 +129,7 @@
   <p><strong>In how many ways can you give every student a school?</strong></p><div class="opts" id="guess"></div><p class="reply" aria-live="polite"></p></div>
   <div class="box" id="grows" hidden><label class="one"><b id="mv"></b> students and as many schools<input type="range" id="many" min="2" max="500" value="10"></label>
   <div class="ways" id="ways"></div><p class="big" id="growsay" aria-live="polite"></p>
-  <details class="grown"><summary>What programmers call this</summary><p>A match that no two people would rather leave is a <strong>stable matching</strong>. The rule "ask, and keep only for now" is the <strong>Gale-Shapley algorithm</strong>. David Gale and Lloyd Shapley proved in 1962 that it always ends and always finds a stable matching.</p><p>With n students and n schools, a student never asks the same school twice. So there are at most n × n questions, and the cost is <strong>O(n²)</strong>. Trying every way would cost <strong>O(n!)</strong>. <a href="../clues/#grow">See how fast work grows</a>.</p></details></div>
+  <details class="grown"><summary>What programmers call this</summary><p>A match that no two people would rather leave is a <strong>stable matching</strong>. The rule "ask, and keep only for now" is the <strong>Gale-Shapley algorithm</strong>. David Gale and Lloyd Shapley proved in 1962 that it always ends and always finds a stable matching.</p><p>With n students and n schools, a student never asks the same school twice. So there are at most n × n questions, and the cost is <strong>O(n²)</strong>. This is true if a school can see at once which of two students it likes more, so the program first makes a table of all the places. If it searched through the list each time, the cost could be O(n³). Trying every way would cost <strong>O(n!)</strong>. <a href="../clues/#grow">See how fast work grows</a>.</p></details></div>
 </div></section>
 
 <section class="band" id="power"><div class="wrap card">
@@ -137,7 +137,7 @@
   <div><h2>Your new power</h2>
   <p>When two sides choose each other, do not promise anything too early. Let one side ask, and let the other side keep the best one <strong>only for now</strong>.</p>
   <p>Everybody who is sent away asks the next one on the list. When nobody is waiting any more, every "for now" becomes a yes.</p>
-  <p>At the end, no two of them would both rather leave together. But the side that asks gets the better result, so choosing who asks is a decision about people and not about programs.</p>
+  <p>At the end, no two of them would both rather leave together. Each one on the side that asks gets the best partner that is possible in any such match. Sometimes both ways give the same match, as in the first game, and sometimes they do not. So choosing who asks is a decision about people and not about programs.</p>
   <p><strong>The question to ask yourself:</strong> what can still change, and who would be sorry if I decided now?</p>
   <ul class="powers" aria-label="The powers of Season 3"><li>Hand to Hand</li><li>Branch by Branch</li><li>Left or Right</li><li>Split and Sort</li><li>Good Enough</li><li>From the End</li><li class="on">Only for Now</li></ul></div>
 </div></section>
@@ -164,7 +164,7 @@
     <table class="lists"><tr><th scope="col">School</th><th scope="col">Best</th><th scope="col">Then</th><th scope="col">Last</th></tr><tr><th scope="row">Lion</th><td>Nadia</td><td>Omar</td><td>Mei</td></tr><tr><th scope="row">Tiger</th><td>Omar</td><td>Mei</td><td>Nadia</td></tr><tr><th scope="row">Bear</th><td>Mei</td><td>Nadia</td><td>Omar</td></tr></table></div>
     <div class="row"><input type="number" id="holds" min="0" max="6" inputmode="numeric" aria-label="Number of ways"><button class="go" id="holdsgo">Check</button></div><p class="say" aria-live="polite" id="holdssay"></p></div>
   <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>A program that keeps only for now</h3>
-    <p>Each student has a list of schools, and each school has a list of students, with the best one first. There are as many schools as students, and nobody is missing from a list. Fill the gaps. In a list, <code>index</code> tells you the place of a name, and a smaller number is better.</p>
+    <p>Each student has a list of schools, and each school has a list of students, with the best one first. There are as many schools as students, and nobody is missing from a list. The program first writes down the place of every student on the list of every school. A smaller number is better. Fill the gaps.</p>
     <div id="code2"></div></div>
   <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>Why nobody leaves</h3>
     <p>The rule has ended. Kumar is at Mynah, but he would rather be at Hornbill. <strong>Why can Kumar and Hornbill not leave together?</strong></p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
@@ -203,9 +203,9 @@
 </div>
 </main>
 <footer><div class="wrap">The facts beside the first game are real. The schools, their lists, the students and Mdm Rose are invented. This episode shows a rule from mathematics. It does not describe how places are given out in Singapore. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
-<script src="../kit.js?v=177"></script>
-<script src="../../js/python.js?v=177"></script>
-<script src="../editor.js?v=177"></script>
-<script src="episode.js?v=177"></script>
+<script src="../kit.js?v=178"></script>
+<script src="../../js/python.js?v=178"></script>
+<script src="../editor.js?v=178"></script>
+<script src="episode.js?v=178"></script>
 </body>
 </html>

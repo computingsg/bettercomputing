@@ -90,9 +90,10 @@ $('send').addEventListener('click', () => {
   failPic($('game2'), IMG + 'round.jpg', 'A dizzy waiter runs around a round table in a circle and has worn a deep track into the carpet. The same auntie is offered the same chair again and rolls her eyes.', [['Waiter', 'Please sit down. Please sit down.', '4%', '4%', '48%', '40%'], ['Auntie', 'You asked me already.', '56%', '4%', '40%', '50%']]);
 });
 $('hint2').addEventListener('click', () => tell($('say2'), ['Irfan: "If the first two are already fighting, do you need to know who sits in seat 7?"', 'Irfan: "When a seat has nobody left to try, the mistake was made one seat earlier. The other seats may still be right."', 'Irfan: "He must not try the same auntie twice in the same place. But he must not leave one out."'][h2++ % 3]));
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* The tree of four guests */
@@ -185,6 +186,6 @@ lockHints([
   ['When nobody is waiting, everybody has a seat. Is that good news or bad news?', 'After a try that did not work, the table must look exactly as it did before the try.', 'The last line runs only when the loop has tried everybody and nothing worked.'],
   ['What does the waiter know about every seating in a branch that he cuts?', '16 guests can sit in 20,922,789,888,000 different orders. What happens if the fights show up only at the last seat?'],
   ['Put one photographer in each row, one row after the other.', 'If the first one stands in the corner, no answer exists. Move the first one to the next column.', 'In one answer, the photographer of row 1 stands in column 2, and the one of row 2 stands in column 4.']]);
-reset(); if (S.half) part2();
+reset(); if (S.half) part2(1);
 if (S.solved) reveal();
 })();

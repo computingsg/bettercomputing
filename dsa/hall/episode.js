@@ -79,9 +79,10 @@ quiz($('rentq'), [
   ['Yes. More groups always bring more money, whatever each of them pays.', 'Imagine that the wedding pays $900, and three small groups pay $50 each. Who should get the hall?'],
   ['No. It is better to begin with the group that pays the most.', 'That fails too. One group may pay $100 for the whole day, while six others would pay $90 each.'],
   ['No. Now a long booking can be worth more than three short ones, so the old reason is gone.', 'The rule was right because every group counted the same. With prices, you can use Write It Down from Season 1: the best money until each hour.', 1]], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { hall: 1 }; save(); reveal(); });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* Exchange one group after the other */
@@ -154,6 +155,6 @@ lockHints([
   ['Boon\'s rule needs a certain order. Is the list in that order?', 'When one group leaves at 12, may the next one start at 12?', 'The hall is free again when a group leaves, and that box is already right.'],
   ['Can an example prove a rule? What did you see in the second game?', 'Look again at the picture in which one plan turns into the other.'],
   ['Go through the day from left to right. At which moment are the most groups there?', 'At 1 in the afternoon there are the karaoke club, the chess club and the birthday party.']]);
-reset(); if (S.half) part2();
+reset(); if (S.half) part2(1);
 if (S.solved) reveal();
 })();

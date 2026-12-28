@@ -154,9 +154,10 @@ const how2 = guide({
     swap([50, 50]); return 'Two 50s become $1. Now the heap is $1 and one 20, and that is exactly what "biggest coin first" gives for $1.20.';
   }
 });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.hand) { S.hand = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.hand || !skip && S.first !== 'played') { S.hand = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 const POWER = [['Halve', '../', 'After I look in the middle, which half can I throw away?'], ['Stack Up', '../bottom-box/', 'Is there anything under this that I need sooner?'], ['Line Up', '../taller/', 'Which question cuts the possible places into two equal parts?'], ['Pigeonhole', '../holes/', 'How much empty space will I pay for, to save time?'], ['Explore', '../hippo/', 'Have I finished everything that is nearer?'], ['Box in a Box', '../merlion/', 'What is the smaller copy, and when do I stop?'], ['Write It Down', '../first-train/', 'Will I need this answer again?'], ['Prove It', '', 'Can I find one case that breaks it?']];
 function reveal() {
   if (showing()) return;
@@ -285,7 +286,7 @@ lockHints([
   ['A proof has to work for every amount. Which reasons only say that it looks good?', 'In the swap shop, a swap showed that a handful was not the best. Is there a swap for these coins too?'],
   ['Do one rule on one day. Write down the games that you take, and cross out the games that clash. Then look for a better plan for the same day.', 'On Day 1, one long game starts before all the others. On Day 2, a short game lies across two others.', 'For the last rule, try all three days. You may not find one that breaks it.']]);
 reset(); restart();
-if (S.hand) part2();
+if (S.hand) part2(1);
 if (S.solved) reveal();
 if (S.solved && !S.solved.skipped) { tell($('say2'), 'You have already proved it. You can do it again with other swaps.'); }
 })();

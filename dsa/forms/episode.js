@@ -66,9 +66,10 @@ quiz($('crossq'), [
   ['The Stool inspection needs the Stamp.', 'This arrow is not in the circle. The three forms would still wait for each other.'],
   ['The Signature needs the Proof of address.', 'Now the Signature can come first. Then the Stool inspection has all that it needs, and then the Proof of address. Any arrow of the circle would do.', 1],
   ['Form B needs Form A.', 'Form B waits for the circle, but it is not part of it. Without this line, it would still wait.']], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { forms: 1 }; save(); reveal(); });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* The map: all forms with a 0 go on the same day */
@@ -146,6 +147,6 @@ lockHints([
   ['When a form is done, whose number of missing papers gets smaller: its own, or that of the others?', 'A form is ready when nothing is missing any more. How much is nothing?', 'The first box and the last box are already right.'],
   ['If there were an order, which form would be the first one? What would it need?', 'Start at any form and always go to one that it needs. Can you go on for ever without seeing a form twice?'],
   ['E needs C and D, so E is always the last one. Now you only have to order four letters.', 'If B comes first, then A, C and D are left, and only A before C is important.', 'With B first there are 3 orders. How many are there with A first?']]);
-reset(); draw2(); if (S.loop) { tell($('say2'), 'You have found the circle: Proof of address, Stool inspection and Signature.'); $('ask2').hidden = false; $('loop').disabled = true; $('hint2').hidden = true; } if (S.half) part2();
+reset(); draw2(); if (S.loop) { tell($('say2'), 'You have found the circle: Proof of address, Stool inspection and Signature.'); $('ask2').hidden = false; $('loop').disabled = true; $('hint2').hidden = true; } if (S.half) part2(1);
 if (S.solved) reveal();
 })();

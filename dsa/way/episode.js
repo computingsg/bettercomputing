@@ -98,9 +98,10 @@ quiz($('planq'), [
   ['Add 6 to every lane, so that no lane is below zero. Then always go on from the nearest place.', 'A way with four lanes would get 24 more minutes, and a way with one lane only 6. So another way might win than before.'],
   ['Go through all the lanes again and again, until no time gets better. If that never ends, there is a round like this one.', 'With six places, five times through all the lanes are enough. If something still gets better in the sixth, there is a round that gives time back.', 1],
   ['Always go on from the nearest place, as before. A place that is finished stays finished.', 'With a lane that gives time back, a way past a place that is farther away can be quicker after all. So nothing is ever safely finished.']], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { way: 1 }; save(); reveal(); });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* Water in all the roads */
@@ -186,6 +187,6 @@ lockHints([
   ['The first thing in the loop is to take something from the heap.', 'The test with "continue" needs a time and a place, but it must come before you look at the roads.', 'A new time must be worked out before you can compare it, and compared before you store it.'],
   ['Imagine a secret quicker way. It has to leave the finished places somewhere. How far away is that point?', 'What would happen to this argument if a road had −10 minutes?'],
   ['Without the ride, the best way takes 23 minutes. Do not start from that way.', 'Try the ride on each long road. How far is it to its beginning, and from its end to G?', 'A is near C, and F is near G.']]);
-reset(); if (S.ring) { trip = [...RING, RING[0]]; closed = true; $('ask2').hidden = false; tell($('say2'), 'You have found the round that gives one minute back.', 'yes'); } lanes(); if (S.half) part2();
+reset(); if (S.ring) { trip = [...RING, RING[0]]; closed = true; $('ask2').hidden = false; tell($('say2'), 'You have found the round that gives one minute back.', 'yes'); } lanes(); if (S.half) part2(1);
 if (S.solved) reveal();
 })();

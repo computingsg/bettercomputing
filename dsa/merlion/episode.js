@@ -190,9 +190,10 @@ const how2 = guide({
     $('go').click(); $('auto').scrollIntoView({ block: 'start', behavior: 'instant' }); return 'Now Q runs the card with all five boxes. Every Devi follows the same three lines, with one box less each time.';
   }
 });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.hand) { S.hand = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.hand || !skip && S.first !== 'played') { S.hand = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() {
   if (showing()) return;
   $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true;
@@ -313,7 +314,7 @@ lockHints([
   ['Trying more numbers is never enough, because there is always a bigger number.', 'Look for a reason with two parts: a place to begin, and a step from any number to the next one.'],
   ['With 10 boxes, box 10 moves exactly in the middle. There are 511 lifts before it and 511 after it.', 'The 511 lifts before it are the same job with 9 boxes, and so are the 511 after it. Box 9 is in the middle of each of those.', 'For lift 1,000, take away 512, and you have lift 488 of the job with 9 boxes. Its middle is 256, so take that away too, and go on. Stop when you are exactly in the middle.']]);
 reset(); still(5); fact('fact2', 9); tell($('say2'), 'Fill in the card, and run it. Q always looks for a number of boxes that breaks it.');
-if (S.hand) part2();
+if (S.hand) part2(1);
 if (S.solved) reveal();
 if (S.solved && !S.solved.skipped) { tell($('say2'), 'You have already moved the Merlion. You can write the card again.'); }
 })();

@@ -80,9 +80,10 @@ quiz($('planq'), [
   ['Start at one class, and always go on to the nearest class that has no link yet, from the place where you are now.', 'This makes one long path. At the end, you may have to use a very expensive link, only because you are standing in the wrong place.'],
   ['Sort the links from cheap to expensive. Take a link if the two classes have different captains, and skip it if not.', 'For each link, you only need two captains, and that is quick. So sorting takes most of the time.', 1],
   ['Try all the ways to choose links, and keep the cheapest one that connects everything.', 'For 14 possible links, that is 16,384 ways. For 5,000 links, no computer in the world can finish.']], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { chat: 1 }; save(); reveal(); });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* The short cut: a long line of followers gets flat when somebody asks */
@@ -162,6 +163,6 @@ lockHints([
   ['The function gets two people, but only the captains matter. So what has to happen first?', 'If both have the same captain, nothing may change. So this test must come before the changes.', 'The swap makes a the smaller group. It has to happen before a follows b.'],
   ['Think of a perfect answer that does not use the cheapest link. What happens when you add it?', 'A circle appears. Which other link in this circle could you take out?'],
   ['Read the list from the bottom to the top. At the bottom, nobody is connected.', 'Every link that joins two different groups makes one group fewer. Begin with 8 groups.', 'AH, CE and EH come first. How many groups are left after them, and after the next one?']]);
-reset(); net(); if (S.net) { tell($('say2'), `Signed: ${BEST} signatures for 7 links.`, 'yes'); $('ask2').hidden = false; } if (S.half) part2();
+reset(); net(); if (S.net) { tell($('say2'), `Signed: ${BEST} signatures for 7 links.`, 'yes'); $('ask2').hidden = false; } if (S.half) part2(1);
 if (S.solved) reveal();
 })();

@@ -124,9 +124,10 @@ function ask() {
     [`No round trip can be shorter than ${NET} km, so ours is at most ${km - NET} km too long.`, `Take one road out of any round trip, and all the places are still joined. So every round trip is longer than the shortest net. ${km === BEST ? `Q has just finished: the best one is ${BEST} km. You found it, but only Q can prove it.` : `Q has just finished: the best one is ${BEST} km. We were only ${km - BEST} km away.`}`, 1],
     [`There must be a round trip between ${NET} km and ${km - 1} km, and we should look for it.`, 'Perhaps there is one, and perhaps there is not. The net only tells us where we can stop looking.']], () => { S.solved = S.solved && !S.solved.skipped ? S.solved : { way: 1 }; save(); reveal(); });
 }
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.half) { S.half = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.half || !skip && S.first !== 'played') { S.half = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() { if (showing()) return; $('part2').hidden = $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true; }
 
 /* How long it takes to try every order, one million in each second */
@@ -137,7 +138,7 @@ quiz($('guess'), [
 function time(s) { const y = s / 31557600; if (s < 1) return 'less than a second'; if (s < 90) return `${num(Math.round(s))} seconds`; if (s < 5400) return `${Math.round(s / 60)} minutes`; if (s < 36000) { const h = Math.floor(s / 3600); return `${h} ${h === 1 ? 'hour' : 'hours'} and ${Math.round(s / 60) % 60} minutes`; } if (s < 172800) return `${Math.round(s / 3600)} hours`; if (y < 2) return `${Math.round(s / 86400)} days`; return y < 1e9 ? `${num(+y.toPrecision(2))} years` : `${num(+(y / 1e9).toPrecision(2))} billion years`; }
 function grow() {
   const n = +$('many').value; let f = 1; for (let i = 2; i <= n; i++) f *= i; const t = f / 1e6;
-  $('mv').textContent = n; $('ways').replaceChildren(...[['Try every order', time(t), 'bad'], ['Always the nearest one, and then repair it', time(n * n * n / 1e6), '']].map(([a, b, c]) => { const d = el('p', null, c); d.append(el('span', a), el('strong', b)); return d; }));
+  $('mv').textContent = n; $('ways').replaceChildren(...[['Try every order', time(t), 'bad'], ['Always the nearest one, and then one round of repairs', time(n * n * n / 1e6), '']].map(([a, b, c]) => { const d = el('p', null, c); d.append(el('span', a), el('strong', b)); return d; }));
   $('growsay').textContent = n < 9 ? 'So few? Just try them all, and you have the best one.' : n < 13 ? 'You can still wait for the best one.' : t < 31557600 ? 'Lunch is over.' : t / 31557600 < 1.38e10 ? 'The noodles are cold by then.' : 'That is longer than the universe has existed.';
 }
 $('many').addEventListener('input', grow);
@@ -238,5 +239,5 @@ lockHints([
   [],
   ['He drives along each road of the net there and back. How long is that, compared with the net?', 'From the second game, you know which is longer: the shortest net or the shortest round trip.'],
   ['The road between the factory and A has 13 km, and it is the longest one. Can you do without it?', 'If A is not next to the factory, then A lies between two of B, C and D. Try the short roads of A: 7 to C and 6 to D.']]);
-start2(); tell($('say2'), 'Tap two places to build a road between them.'); reset(); if (S.half) part2(); if (S.solved) reveal();
+start2(); tell($('say2'), 'Tap two places to build a road between them.'); reset(); if (S.half) part2(1); if (S.solved) reveal();
 })();

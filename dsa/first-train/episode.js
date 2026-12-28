@@ -188,9 +188,10 @@ const how2 = guide({
     return 'That is the whole walk.';
   }
 });
-$('skip').addEventListener('click', () => { part2(); $('part2').scrollIntoView(); });
+$('skip').addEventListener('click', () => { part2(1); $('part2').scrollIntoView(); });
 $('skip2').addEventListener('click', () => { S.solved = S.solved || { skipped: 1 }; save(); reveal(); $('found').scrollIntoView(); });
-function part2() { if (showing()) return; if (!S.hand) { S.hand = 1; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
+/* S.first says how the first game ended: 'played' or 'skipped' */
+function part2(skip) { if (showing()) return; if (!S.hand || !skip && S.first !== 'played') { S.hand = 1; S.first = skip ? 'skipped' : 'played'; save(); } $('part2').hidden = false; $('skiprow').hidden = true; }
 function reveal() {
   if (showing()) return;
   $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true;
@@ -323,7 +324,7 @@ lockHints([
   ['Compare two walks that arrive at the same seat with different notes. What can they do after that seat?', 'From that seat on, both have exactly the same choices. So which of the two can never win?'],
   ['Write one number for each crate: the least energy to get there. Crate 1 needs 0.', 'Kopi can come from the crate before, or from the one before that. Add the energy of the jump to the note of each, and keep the smaller total.', 'The heights begin with 1, 3, 8. Crate 2 needs 2. Crate 3 needs 7, whichever way he goes. Now do crate 4.']]);
 reset(); restart();
-if (S.hand) part2();
+if (S.hand) part2(1);
 if (S.solved) reveal();
 if (S.solved && !S.solved.skipped) { tell($('say2'), 'You have already found the best walk. You can write the notes again.'); }
 })();

@@ -25,10 +25,10 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
 <link rel="apple-touch-icon" href="../../img/icon/home-180.png">
 <!-- /share -->
-<link rel="stylesheet" href="../episode.css?v=177">
-<link rel="stylesheet" href="../serving.css?v=177">
-<link rel="stylesheet" href="../editor.css?v=177">
-<link rel="stylesheet" href="stage.css?v=177">
+<link rel="stylesheet" href="../episode.css?v=178">
+<link rel="stylesheet" href="../serving.css?v=178">
+<link rel="stylesheet" href="../editor.css?v=178">
+<link rel="stylesheet" href="stage.css?v=178">
 </head>
 <body>
 <header class="cover own"><div class="wrap">
@@ -136,7 +136,7 @@
   <div class="box" id="levels" hidden><label class="one">A stage with <b id="hv"></b> parts<input type="range" id="high" min="2" max="16" value="10"></label>
   <label class="one"><input type="checkbox" id="tall">Put all the parts on top of each other</label>
   <div class="ways" id="ways"></div><p class="big" id="growsay" aria-live="polite"></p>
-  <details class="grown"><summary>What programmers call this</summary><p>The card is done once for each part, so the work is <strong>O(n)</strong>. The computer must remember the open cards, and there are as many of them as the tree has levels. That is <strong>O(h)</strong> memory, where h is the height. In a tree that is full, the height is only about log n. In a tower, it is n. <a href="../clues/#grow">See how fast work grows</a>.</p></details></div>
+  <details class="grown"><summary>What programmers call this</summary><p>The card is done once for each part. If all the names go into one list, the work is <strong>O(n)</strong>. A program that makes a new list at every part must copy the names again and again, and in a tower that costs O(n²). The computer must remember the open cards, and there are as many of them as the tree has levels. That is <strong>O(h)</strong> memory, where h is the height. If every part holds up two others and every level is full, the height is only about log n. In a tower, it is n. <a href="../clues/#grow">See how fast work grows</a>.</p></details></div>
 </div></section>
 
 <section class="band" id="power"><div class="wrap card">
@@ -207,9 +207,9 @@
 </div>
 </main>
 <footer><div class="wrap">The facts about street opera beside the first game are real. Uncle Poh, his stage and the names of its parts are invented. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
-<script src="../kit.js?v=177"></script>
-<script src="../../js/python.js?v=177"></script>
-<script src="../editor.js?v=177"></script>
-<script src="episode.js?v=177"></script>
+<script src="../kit.js?v=178"></script>
+<script src="../../js/python.js?v=178"></script>
+<script src="../editor.js?v=178"></script>
+<script src="episode.js?v=178"></script>
 </body>
 </html>

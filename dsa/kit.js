@@ -113,6 +113,7 @@ function guide(o) {
 /* Hints for the four locks: a list for each. They stay on the page, and the last one says almost everything */
 function lockHints(all) {
   all.forEach((list, i) => {
+    if (!list.length) return; /* a program in the editor brings its own hints */
     const b = el('button', 'Give me a hint', 'plain'), ol = el('ol'), d = el('div', null, 'lockhints'); let n = 0;
     ol.setAttribute('aria-live', 'polite'); d.append(ol, b); $('k' + (i + 1)).append(d);
     b.addEventListener('click', () => { ol.append(el('li', list[n++])); b.textContent = 'Another hint'; b.hidden = n === list.length; });

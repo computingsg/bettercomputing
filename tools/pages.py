@@ -30,7 +30,7 @@ SHARE = {
     'pd': ('Supporting Computing Bosses', 'Professional development for Computing teachers, with courses, events, resources and people from here and around the world.', 'A kopitiam boss pours coffee while Kaya and Otah watch'),
     'students': ('Computing beyond class', 'Contests, programmes and courses run by others. Start with one that suits you.', 'Kavin shows two friends an app on a phone beside the school field'),
     'olympiads': ('Computing olympiads', 'What NOI, NOAI and NCO are, how hard they get, and how to begin from zero. With three small problems to try.', 'Tricia works out a puzzle at night, with a program on a laptop and a diagram on paper'),
-    'dsa': ('A Comical Adventure to DSA', 'Sixteen comic episodes that you play. One wrong class, one ticket machine and one cat.', 'Devi and Irfan ride a flying ribbon of tickets over Singapore, with a ginger cat just out of reach'),
+    'dsa': ('A Comical Adventure to DSA', 'Comic episodes that you play. One wrong class, one ticket machine and one cat.', 'Devi and Irfan ride a flying ribbon of tickets over Singapore, with a ginger cat just out of reach'),
     'dsa/clues': ('Listen for the Clue', 'Real jobs do not tell you which algorithm to use. Find the sentence that does, in 16 short jobs.', 'Devi, Irfan, a man with grey hair and a ginger cat sit on a kerb with big maps while a helpful crowd points in every direction'),
     'dsa/review': ('Which Power Was That?', 'You have finished four episodes. Five short jobs show you what you still remember, with nothing new to learn.', 'Devi and Irfan walk through a void deck, and a ginger cat sits beside a red stool'),
     'dsa/python': ('Tell It to Q', 'Write the eight powers of Season 1 in Python. Read a program, repair one line, and finish one yourself.', 'A red ticket machine wraps Devi in a long ribbon of paper that whirls through an office'),
@@ -49,6 +49,7 @@ SHARE = {
     'dsa/forms': ('You Need Form A First!', 'Twelve forms for one cat, and each one needs another one first. Find the order, and then find out why there is none.', 'A storm of blank forms blows through an office, and a ginger cat with a tie sits on a red stool'),
     'dsa/chat': ('Who Added Me?', 'The class chat has fallen into many small groups. Join them, and find out at once who belongs together.', 'A whirlwind of phones spins through a school canteen, and a ginger cat sits calmly in the middle'),
     'dsa/way': ('The Long Way Is Faster!', 'The big road looks like the shortest way home, and it is the slowest one. Ask your way through town, and be sure.', 'Four friends fly over an evening city on a huge paper map, with a ginger cat in front as the pilot'),
+    'dsa/parade': ("Don't Let Go!", 'The first Chingay parade is about to begin, and each group knows only who walks behind it. Change the line without losing anybody.', 'Devi is stretched between a dancer and a red lion in a street parade, and a ginger cat rides on the lion'),
     'dsa/extra': ('Extra Tickets', 'Short questions, mixed jobs, one real mess to fix and contest problems. Use one, use ten, or leave them all.', 'Devi is wrapped in a long ribbon of tickets that flies out of a red ticket machine'),
     'dsa/hippo': ('Have You Seen This Hippo?', 'In 1974 a hippo escaped from the zoo. Search the forest and find the shortest way to bring him home.', 'Devi holds up a drawing of a hippo, and the hippo stands right behind her'),
     'h2': ('Better H2 Computing', 'Data structures, databases, networks and machine learning, one real problem at a time. For A-Level.', 'Kaya draws a network on a glass board'),
@@ -68,22 +69,25 @@ POLICY = {
     'base-uri': "'none'",
     'form-action': "'none'",
 }
-# Courses and dsa/python also run Python (lib/pyodide), which needs WebAssembly, a worker, and larger packages from this one folder.
+# Courses and the pages in PYDSA also run Python (lib/pyodide), which needs WebAssembly, a worker, and larger packages from this one folder.
 PYTHON = {
     'script-src': " 'wasm-unsafe-eval'",
     'connect-src': ' https://cdn.jsdelivr.net/pyodide/v0.29.5/full/',
     'worker-src': 'blob:',
 }
 
-# Wrong DSA, the comic: overview, Season 1, Extra Tickets, Season 2. A new episode also needs a line in SHARE
+# Wrong DSA, the comic: overview, Season 1, Extra Tickets, Season 2, Season 3. A new episode also needs a line in SHARE
 DSA = ('dsa', 'dsa/cats', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'dsa/extra', 'dsa/clues', 'dsa/review', 'dsa/python',
-       'dsa/rain', 'dsa/ice', 'dsa/wedding', 'dsa/hall', 'dsa/clinic', 'dsa/forms', 'dsa/chat', 'dsa/way')
+       'dsa/rain', 'dsa/ice', 'dsa/wedding', 'dsa/hall', 'dsa/clinic', 'dsa/forms', 'dsa/chat', 'dsa/way', 'dsa/parade')
+
+# Pages of the comic that run Python in the browser
+PYDSA = ('dsa/python', 'dsa/parade')
 
 
 def guard(key):
     up = '' if key in ('home', 'pd', 'students', 'olympiads') else '../' * (key.count('/') + 1)
     rules = dict(POLICY)
-    if key not in ('home', 'tasks', *DSA, 'pd', 'pd-old', 'students', 'olympiads') or key == 'dsa/python':
+    if key not in ('home', 'tasks', *DSA, 'pd', 'pd-old', 'students', 'olympiads') or key in PYDSA:
         for k, v in PYTHON.items():
             rules[k] = rules.get(k, '') + v
     policy = '; '.join(f'{k} {v}' for k, v in rules.items())

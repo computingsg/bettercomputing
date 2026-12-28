@@ -53,7 +53,7 @@ const REVIEWS = [
   turn: ['The counter made a mistake, and the number for hour 500 must be corrected. You have already written all the running totals. Which notes are now wrong?', [
     ['Only the note for hour 500.', 'The note for hour 501 also counts the cars of hour 500.'], ['The notes from hour 500 to the end.', 'All of them have the wrong number inside. This is why the power is best for numbers that do not change.', 1], ['All the notes from the first hour to the end.', 'The notes before hour 500 do not know anything about it, so they are still right.']]] },
 
-{ title: 'Season 2, Episodes 5 to 8', back: ['../way/', 'Back to Episode 8'], next: ['../#after', 'See what comes after the comic'],
+{ title: 'Season 2, Episodes 5 to 8', back: ['../way/', 'Back to Episode 8'], next: ['../parade/', 'Start Season 3'],
   say: [['Is the most urgent one always next, while more keep coming?', 'Most Urgent First', 'Only the front of the line has to be right.'], ['Must some things be done before others?', 'What Comes First?', 'Start with something that waits for nothing.'], ['Do things keep joining, and I ask if two of them belong together?', 'Same Group?', 'Every group has one leader.'], ['Does every path have its own cost?', 'Cheapest Way', 'Go on from the place that you can reach most cheaply.']],
   jobs: [
     ['Many planes want to land. The plane with the least fuel must always land next, and new planes keep arriving.', [

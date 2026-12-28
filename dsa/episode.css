@@ -45,7 +45,7 @@ button{cursor:pointer}
 .says li::after{content:"";position:absolute;left:var(--t);bottom:-.72em;width:1.1em;height:1.1em;background:#fff;border:solid #17181c;border-width:0 .16em .16em 0;transform:rotate(45deg) skew(14deg,14deg);clip-path:polygon(100% -32%,100% 100%,-32% 100%)}
 .says b,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .in{padding:6px 18px 14px}.free{max-width:none;margin:4px 0 0}
-.note{font-size:15px;color:var(--mute)}.red .note,.teal .note{color:#fff}.mango .note{color:#17181c}
+.note{font-size:15px;color:var(--mute)}.red .note,.teal .note{color:#fff}.mango .note{color:#17181c}.box .note{color:var(--mute)}
 
 /* Activity boxes */
 .box{border:4px solid #17181c;border-radius:10px;background:var(--paper);color:var(--ink);padding:clamp(16px,2.6vw,28px);margin-top:22px}

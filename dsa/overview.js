@@ -16,7 +16,7 @@ box.replaceChildren(...ASK.map(([text, kind, title, why]) => {
   return b;
 }));
 
-[['eps', 'wrongdsa-'], ['eps2', 'wrongdsa-s2-']].forEach(([id, key]) => [...$(id).children].forEach((l, i) => {
+[['eps', 'wrongdsa-'], ['eps2', 'wrongdsa-s2-'], ['eps3', 'wrongdsa-s3-']].forEach(([id, key]) => [...$(id).children].forEach((l, i) => {
   const { solved: s, locks = {} } = read(key + (i + 1)), n = Object.keys(locks).length; if (!s) return;
   const won = !s.skipped, text = won && n ? 'Finished' : won ? 'Game solved, the ending is still locked' : n ? 'Ending open, game skipped' : 'Game skipped';
   l.append(el('p', n ? `${text}, ${n} of 4 locks` : text, won && n ? 'done' : 'part'));

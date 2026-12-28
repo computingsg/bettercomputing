@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; base-uri 'none'; form-action 'none'; worker-src blob:">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Don't Let Go! Wrong DSA, Season 3, Episode 1</title>
+<meta name="description" content="A playable comic episode about linked lists, pointers and reversing a list. At the first Chingay parade, each group knows only who walks behind it. Readers bring in a late lion and turn the whole parade around, without losing anybody. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Don't Let Go!">
+<meta property="og:description" content="The first Chingay parade is about to begin, and each group knows only who walks behind it. Change the line without losing anybody.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/parade/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-parade.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devi is stretched between a dancer and a red lion in a street parade, and a ginger cat rides on the lion">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=169">
+<link rel="stylesheet" href="../serving.css?v=169">
+<link rel="stylesheet" href="../editor.css?v=169">
+<link rel="stylesheet" href="parade.css?v=169">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Don't Let Go!</h1>
+    <p>The first Chingay parade is about to begin. Each group knows only who walks behind it. One wrong card, and half of the parade is gone.</p>
+    <p class="meta">Season 3, Episode 1</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../#episodes">New here? See all episodes</a></div>
+  </div>
+  <div class="pic"><img src="../img/s3-1-cover.jpg" width="1280" height="853" alt="A parade runs through a street of old shophouses: a stilt walker, a drummer, a unicyclist, a dancer with a huge round head and a lion. Devi is stretched between the dancer and the lion and holds on to both. Irfan runs beside her, and Kopi rides on the lion."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">One chair in the tiny room is still empty. Old Irfan has kept it for almost forty years, because of a letter. The envelope came without the letter.</p>
+    <div class="art"><img src="../img/s3-1-p1.jpg" width="980" height="980" alt="A tiny room with a small table and two chairs. The older Irfan with grey hair turns an old yellow envelope upside down, and nothing falls out. Devi and Irfan lean in and look, and Kopi looks into it from below.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:44%;--t:50%"><b>Old Irfan</b>It came when I was sixteen.</li><li style="--x:52%;--y:3%;--w:44%;--t:62%"><b>Devi</b>And you never looked on the back?</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">The back of the envelope says: "The first piece is at the first Chingay parade, 4 February 1973." So the letter was torn up, and somebody knows where it is.</p>
+    <div class="art"><img src="../img/s3-1-p2.jpg" width="980" height="980" alt="Devi laughs and presses the big green button on Q, the red ticket machine, and a ribbon of tickets shoots out. Irfan points at the back of the envelope. The older Irfan holds on to his chair.">
+    <ul class="says"><li style="--x:46%;--y:3%;--w:50%;--t:20%"><b>Irfan</b>A place and a date. Q can do that!</li><li style="--x:3%;--y:3%;--w:38%;--t:60%"><b>Devi</b>Hold on to something!</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Miss Chua is the parade marshal. Every group has a card with one name on it, which is the group that walks behind it. Nobody knows more than that.</p>
+    <div class="art flat"><img src="../img/s3-1-w.jpg" width="1280" height="853" alt="A sunny street in 1973 with shophouses and a happy crowd. Miss Chua, in a white cap and a red sash, holds one small card and has a hand on her head. Six performers march in a line behind her, and each looks at a small card. Devi waves, Irfan reads a card, and the older Irfan stands behind them.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:40%;--t:33%"><b>Miss Chua</b>I only know who is first!</li><li style="--x:56%;--y:2%;--w:42%;--t:48%"><b>Irfan</b>And they only know who is next.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play"><div class="wrap">
+  <h2>Three jobs before the parade begins</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>The Lion is late and must walk right behind the Drums. The Float has a flat tyre and must leave. The Big Heads and the Jugglers want to change places.</p>
+    <p><b class="h">Your job</b>Walk along the parade and write new cards until all three jobs are done. The other groups stay in the same order.</p>
+    <p><b class="h">The rules</b>A step costs one ticket, and so does a new card. You have 14. You can hold <strong>one</strong> group by the hand. A group that nobody holds, and that is on nobody's card, walks away, and takes everybody behind it along.</p>
+  </div>
+  <div class="box" id="game">
+    <ul class="jobs3" id="todo"></ul>
+    <p class="lbl">The parade, as far as you know it</p>
+    <ol class="chain" id="chain"></ol>
+    <div class="desk" id="desk"></div>
+    <div class="row"><button class="go" id="step">Go to the group behind</button><button class="plain" id="hold">Hold the group behind</button><button class="plain" id="drop">Let go</button><button class="plain" id="front">Back to the front</button></div>
+    <div class="trip under">
+      <div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Irfan</button></div></div>
+      <div class="fact" id="fact"></div>
+    </div>
+    <p class="left" id="left"></p><ul class="stubs few" id="stubs" aria-hidden="true"></ul>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Skip this puzzle for now</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">Kopi has gone to sleep in the middle of the road, and nobody dares to wake him. The parade must turn around. The last group will be the first one, and now every card is wrong.</p>
+    <div class="art flat"><img src="../img/s3-1-t.jpg" width="1280" height="853" loading="lazy" alt="Kopi sleeps curled up in the middle of the road. The whole parade has stopped in front of him on tiptoe, with fingers on their lips. Miss Chua spreads her arms. Devi and Irfan look at the cat, and Irfan shrugs.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:42%;--t:47%"><b>Miss Chua</b>Shhh! Everybody turn around!</li><li style="--x:54%;--y:2%;--w:43%;--t:70%"><b>Irfan</b>Then every card must be turned around too.</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play2"><div class="wrap">
+  <h2>Turn the parade around</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Each card must now name the group that used to walk <strong>in front</strong>. Devi can hold one group, and Irfan can hold one group.</p>
+    <p><b class="h">Your job</b>Put the four orders in the right order. Miss Chua repeats them for every group, from the first one to the last one.</p>
+    <p><b class="h">The rules</b>There are no tickets here. Try it as often as you like, and read what happens after each round.</p>
+  </div>
+  <div class="box" id="game2">
+    <p>At the beginning, Miss Chua stands at the first group, and nobody holds anybody. For every group:</p>
+    <ol class="lines" id="orders"></ol>
+    <div class="row"><button class="go" id="turn">Try it with five groups</button><button class="plain" id="hint2">Ask Devi</button></div>
+    <p class="say" id="say2" aria-live="polite"></p>
+    <div id="rounds"></div>
+    <div id="ask2" hidden><p><strong>All the cards are right now. But Miss Chua's own note still says that the Bull is first. What must it say?</strong></p><div class="opts" id="noteq"></div><p class="reply" aria-live="polite"></p></div>
+  </div>
+  <p id="skiprow2"><button class="plain" id="skip2">Skip this puzzle for now</button></p>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The parade walks the other way, and Kopi sleeps on. At the last corner, the Lion opens its mouth.</p>
+    <div class="art"><img src="../img/s3-1-h.jpg" width="980" height="980" loading="lazy" alt="The red and gold lion opens its mouth very wide, and a tiny piece of old paper flies out with some confetti. Devi jumps to catch it, and the older Irfan stretches out both hands.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:42%;--t:45%"><b>Devi</b>It has eaten a letter!</li><li style="--x:54%;--y:3%;--w:42%;--t:72%"><b>Old Irfan</b>Careful! It is very old!</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">There is one word on it, in mustard yellow ink: "Irfan,". On the back, it says where the next piece is.</p>
+    <div class="art"><img src="../img/s3-1-c.jpg" width="980" height="980" loading="lazy" alt="Irfan holds a tiny torn piece of paper between two fingers and looks at it with big eyes. The older Irfan looks over his shoulder with wet eyes. Devi scratches her head.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:36%;--t:62%"><b>Devi</b>Who writes in yellow?</li><li style="--x:43%;--y:3%;--w:53%;--t:10%"><b>Irfan</b>It is for me. With a comma!</li></ul></div>
+  </article>
+  <p class="wide free">Two cards were enough to bring in the Lion. Nobody else had to move or learn anything new. Each piece of the letter works in the same way: it tells you only where the next one is.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>Numbers or cards?</h2>
+  <p>Miss Chua could also give every group a number to wear on its back. Then everybody knows at once who is number 50. Before you look at the bars, say what you think. There are 100 groups. Which way is less work?</p>
+  <div class="box"><div class="sort" id="guess"></div></div>
+  <div class="box" id="bars3" hidden><label class="one">A new group becomes number <b id="kv"></b><input type="range" id="place" min="1" max="101" value="51"></label>
+  <div class="ways" id="ways"></div><p class="big" id="waysay" aria-live="polite"></p>
+  <details class="grown"><summary>What programmers call this</summary><p>Work that stays the same, however long the parade is, is <strong>O(1)</strong>. Work that grows with the length is <strong>O(n)</strong>. With numbers, finding is O(1), and bringing in a group is O(n). With cards, it is the other way round, if you already stand at the right place. <a href="../clues/#grow">See how fast work grows</a>.</p></details></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g stroke="#17181c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g fill="#fff"><rect x="10" y="42" width="44" height="46" rx="9"/><rect x="78" y="42" width="44" height="46" rx="9"/><rect x="146" y="42" width="44" height="46" rx="9" fill="#ff8f7a"/></g><path fill="none" d="M44 65h24M58 55l11 10-11 10M112 65h24M126 55l11 10-11 10"/><circle cx="38" cy="65" r="6" fill="#17181c"/><circle cx="106" cy="65" r="6" fill="#17181c"/></g></svg><b>Hand to Hand</b>Season 3, power 1 of 7</div>
+  <div><h2>Your new power</h2>
+  <p>Give each thing a card that says what comes after it. To bring something in, write two cards. To take something out, write one. Hold on to the rest before you change a card.</p>
+  <p>Things that are joined in this way are a <strong>linked list</strong>. A thing together with its card is a <strong>node</strong>, and the card is a <strong>pointer</strong>. Miss Chua's note, which says who is first, is the <strong>head pointer</strong>. The last card says "nobody", and programmers call that a <strong>null pointer</strong>. A list with numbers is an <strong>array</strong>.</p>
+  <p><strong>The question to ask yourself:</strong> do I often put things in or take them out at a place where I already am?</p>
+  <ul class="powers" aria-label="The powers of Season 3"><li class="on">Hand to Hand</li><li>?</li><li>?</li><li>?</li><li>?</li><li>?</li><li>?</li></ul></div>
+</div></section>
+
+<section class="band teal" id="when"><div class="wrap">
+  <h2>Is this a job for Hand to Hand?</h2>
+  <p>For each job, decide whether cards fit, or whether something else is better.</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>Cards are good at changes, and numbers are good at finding.</strong> Look at what you do more often.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>Letters in lockers</h3>
+    <p>A linked list can lie anywhere. Here, each locker holds a thing and the number of the next locker. The first thing is in <strong>locker 5</strong>.</p>
+    <table class="tab7" id="lockers"></table>
+    <div class="asks" id="lockq"></div>
+    <div class="row"><button class="go" id="lockgo">Check all three</button></div><p class="say" aria-live="polite" id="locksay"></p></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>Write two commands</h3>
+    <p>In this dictionary, the name of each group leads to the name of the group behind it. <code>None</code> means that nobody is behind it. Write <code>join</code>, which brings in a new group, and <code>leave</code>, which takes out the group behind.</p>
+    <div id="code2"></div>
+    <p class="note">Are dictionaries new to you? <a href="../python/#p4">Tell It to Q</a> shows how they work.</p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>Two cards for everybody</h3>
+    <p>Now every group gets a second card, which says who walks <strong>in front</strong> of it. This is a <strong>doubly linked list</strong>. What do you gain, and what does it cost?</p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>The parade that never ends</h3>
+    <p>Somebody has written a wrong card. The first 23 groups walk normally. Behind them, 10 groups walk in a circle: the last of the ten has the first of the ten on its card.</p>
+    <svg class="lolly" viewBox="0 0 520 190" role="img" aria-label="A line of 23 groups that leads into a circle of 10 groups"></svg>
+    <p>Devi and Irfan both start at the very first group. Every minute, Devi goes on by one group, and Irfan goes on by two. After how many minutes are they at the same group again, for the first time?</p>
+    <div class="row"><input type="number" id="meet" min="0" max="999" inputmode="numeric" aria-label="Minutes"><button class="go" id="meetgo">Check</button></div><p class="say" aria-live="polite" id="meetsay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap">
+  <h2>Q is very sure</h2>
+  <div class="box"><p>Q says: "I can take out a group, even if I do not know who walks in front of it. I stand at the group. I copy the name and the card of the group behind it. Then I send the group behind home. This works for every group in every parade."</p>
+  <p><strong>For which group does it fail?</strong></p><div class="opts" id="sureq"></div><p class="reply" aria-live="polite"></p></div>
+  <h2 class="gap2">You got a paper dragon</h2>
+  <div class="box"><p>Move your finger or your mouse over the street, and the dragon follows. Only the head knows where you are. Every other piece knows only the piece in front of it.</p>
+  <canvas id="dragon" width="900" height="420" tabindex="0" role="img" aria-label="A paper dragon that follows your pointer or the arrow keys"></canvas>
+  <div class="row"><button class="plain" id="longer">One more piece</button><button class="plain" id="shorter">One piece less</button></div><p class="big" id="dragonsay" aria-live="polite"></p></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">In the evening, everybody eats satay between the confetti. Kopi has slept through the whole parade, but not through this.</p>
+    <div class="art flat"><img src="../img/s3-1-n.jpg" width="1280" height="853" loading="lazy" alt="Warm evening light in a street full of confetti. The older Irfan and Irfan sit on low stools beside a satay cart. Devi holds a satay stick out to the big lion head on the ground, and Miss Chua laughs with her shoes off. Two tired lion dancers rest, and Kopi stares at the satay.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:42%;--t:26%"><b>Old Irfan</b>Six pieces are still missing.</li><li style="--x:56%;--y:2%;--w:42%;--t:85%"><b>Miss Chua</b>Next year, we do this again!</li></ul></div>
+  </article>
+  <div class="ad"><p>One piece is found. It says where the next one is, and nothing more.</p><b>The message</b><ol class="torn"><li>Irfan,</li><li>?</li><li>?</li><li>?</li><li>?</li><li>?</li><li>?</li></ol></div>
+  <div class="soon"><h2>Next: a stage made of wooden poles</h2><p>The back of the first piece says: "The next one is under a stage." The stage must come down tonight, and one of its poles holds up all the others. Which one do you take first?</p><p class="note">Episode 2 is being made. Until then, you can play <a href="../#episodes">any other episode</a>, or see which power fits in <a href="../review/#r4">a short review</a>.</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">The first Chingay parade is real. Miss Chua, her cards, the jobs and the order of the groups are invented. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=169"></script>
+<script src="../../js/python.js?v=169"></script>
+<script src="../editor.js?v=169"></script>
+<script src="episode.js?v=169"></script>
+</body>
+</html>

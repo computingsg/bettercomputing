@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You Need Form A First! Wrong DSA, Season 2, Episode 6</title>
+<meta name="description" content="A playable comic episode about directed graphs and topological sort. Twelve forms need each other before a cat may sit on a stool. Readers find an order in which every form has what it needs, and discover why one new rule can make it impossible. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="You Need Form A First!">
+<meta property="og:description" content="Twelve forms for one cat, and each one needs another one first. Find the order, and then find out why there is none.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/forms/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-forms.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A storm of blank forms blows through an office, and a ginger cat with a tie sits on a red stool">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=160">
+<link rel="stylesheet" href="../serving.css?v=160">
+<link rel="stylesheet" href="forms.css?v=160">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>You Need Form A First!</h1>
+    <p>Kopi wants to sit on his stool, and that needs Form B. Form B needs Form A, and Form A needs a stamp. Where does it all begin?</p>
+    <p class="meta">Season 2, Episode 6</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../#episodes">New here? See all episodes</a></div>
+  </div>
+  <div class="pic"><img src="../img/s2-6-cover.jpg" width="1280" height="853" alt="A storm of blank forms in many colours blows through a huge old office with wooden counters. Devi swims across the floor through the paper, Irfan rides through the air on a giant wooden rubber stamp, and Kopi sits very straight on his red stool and wears a small blue tie, as if for a passport photo."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Number 6 is Form B. The stranger took the last copy, and nobody has been able to get one since then.</p>
+    <div class="art"><img src="../img/s2-6-p1.jpg" width="980" height="980" alt="A huge old office with rows of wooden counters. The stranger lays one single blue sheet of paper on a counter with two fingers. Mr Goh, a very neat, thin man with round glasses, a black bow tie and black sleeve garters, looks at it through a magnifying glass. Devi, Irfan and Kopi watch.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:42%;--t:45%"><b>Stranger</b>One Form B. I am sorry.</li><li style="--x:54%;--y:4%;--w:42%;--t:55%"><b>Mr Goh</b>And where is Form A?</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Kopi needs one too. A cat may only sit on a stool with a permit. That rule is new, and nobody knows who made it.</p>
+    <div class="art"><img src="../img/s2-6-p2.jpg" width="980" height="980" alt="Kopi sits on a red stool on top of a long wooden counter and looks very pleased with himself. Mr Goh leans over the counter and points at him with a pencil. Mdm Oh frowns at Mr Goh and holds on to the stool.">
+    <ul class="says"><li style="--x:3%;--y:2%;--w:40%;--t:55%"><b>Mr Goh</b>Does this cat have a permit?</li><li style="--x:52%;--y:2%;--w:45%;--t:55%"><b>Mdm Oh</b>He has had this seat for years!</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Devi goes from counter to counter. At every counter, somebody asks for one more thing.</p>
+    <div class="art flat"><img src="../img/s2-6-w.jpg" width="1280" height="853" alt="A very long hall with a row of counters. The officers behind them point to one another. Devi runs past them with a trail of flying papers. Irfan sits on the floor with his red binder and draws arrows between small boxes on a big sheet.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:38%;--t:45%"><b>Devi</b>I have been to all of them. Twice!</li><li style="--x:62%;--y:4%;--w:34%;--t:45%"><b>Irfan</b>Stop. Who needs whom?</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play"><div class="wrap">
+  <h2>Twelve forms for one cat</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Kopi needs Form B. Each form says which other papers must be ready before it. All twelve are on your desk, in no order at all.</p>
+    <p><b class="h">Your job</b>Hand them in, one after the other, until Mr Goh accepts Form B.</p>
+    <p><b class="h">The rules</b>Each visit to the counter costs one ticket, also when Mr Goh sends you away. You have 15.</p>
+  </div>
+  <div class="box" id="game">
+    <div class="desk" id="desk"></div>
+    <div class="trip under">
+      <div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Irfan</button></div></div>
+      <div class="fact"><b>Accepted</b><ol id="done"></ol></div>
+    </div>
+    <p class="left" id="left"></p><ul class="stubs few" id="stubs" aria-hidden="true"></ul>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Skip this puzzle for now</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">The boss of Mr Goh has read a book about safety. There is one more rule from today.</p>
+    <div class="art flat"><img src="../img/s2-6-t.jpg" width="1280" height="853" loading="lazy" alt="The boss, an important woman in a dark red suit, walks through the office with a loudspeaker and two worried assistants. Mr Goh writes in a panic. Devi tries to catch her falling pile of accepted forms. Irfan&#x27;s mouth is open, and Kopi holds on to a stool and cries.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:46%;--t:45%"><b>Boss</b>Proof of address now needs a stool inspection!</li><li style="--x:68%;--y:4%;--w:26%;--t:45%"><b>Mr Goh</b>But then...</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play2"><div class="wrap">
+  <h2>The day when nothing worked</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>With the new rule, everybody goes home with nothing. Mr Goh is sure that he only has to work harder.</p>
+    <p><b class="h">Your job</b>Some papers now wait for each other in a circle. Find them, and tap every form in the circle.</p>
+    <p><b class="h">The rules</b>Only the forms that are in the circle count. This one costs no tickets.</p>
+  </div>
+  <div class="box" id="game2">
+    <div class="desk small" id="desk2"></div>
+    <div class="row"><button class="go" id="loop">This is the circle</button><button class="plain" id="hint2">Ask Irfan</button></div>
+    <p class="say" id="say2" aria-live="polite"></p>
+    <div id="ask2" hidden><p><strong>Mr Goh may cross out one line, and only one. Which one helps?</strong></p><div class="opts" id="crossq"></div><p class="reply" aria-live="polite"></p></div>
+  </div>
+  <p id="skiprow2"><button class="plain" id="skip2">Skip this puzzle for now</button></p>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Kopi has his permit. He does not look at it even once.</p>
+    <div class="art"><img src="../img/s2-6-h.jpg" width="980" height="980" loading="lazy" alt="Kopi sits on his red stool with a blue ribbon around his neck and a stamped paper in front of him, and looks bored. Mr Goh shakes his paw very formally. Mdm Oh wipes away a tear of joy. Devi throws forms in the air like confetti, and Irfan cheers.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:40%;--t:25%"><b>Mr Goh</b>Congratulations, sir.</li><li style="--x:56%;--y:3%;--w:41%;--t:78%"><b>Mdm Oh</b>I am so proud of him.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">In the last drawer lies a very old request for a chair. Mr Goh holds it next to the form that Irfan has just signed.</p>
+    <div class="art"><img src="../img/s2-6-c.jpg" width="980" height="980" loading="lazy" alt="Mr Goh holds an old yellow sheet of paper with a curly signature flourish and a fresh white one with exactly the same flourish next to each other. Irfan has a pen in his hand and smiles politely. In the background, the stranger pulls his collar up and walks towards the door. Devi points at him.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:44%;--t:45%"><b>Mr Goh</b>The reason is: for a friend.</li><li style="--x:54%;--y:4%;--w:42%;--t:45%"><b>Devi</b>It is the same signature!</li></ul></div>
+  </article>
+  <p class="wide free">Irfan did not look for the last form. He looked for one that needs nothing, and then for the next one.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>Six days, and not twelve</h2>
+  <p>An arrow means "is needed for". The number in each circle says how many papers are still missing. Every form with a 0 can be handed in on the same day.</p>
+  <div class="box"><div class="wide-map"><svg id="map" viewBox="0 0 700 330" role="img"></svg></div><p class="big" id="mapsay" aria-live="polite"></p>
+  <div class="row"><button class="go" id="day">Next day</button><button class="plain" id="mapagain">Back to the first day</button><label class="check"><input type="checkbox" id="newrule"> With the rule of the boss</label></div></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g stroke="#17181c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="none" d="M52 34h34M52 98h34M118 40l26 18M118 92l26-18M78 27l9 7-9 7M78 91l9 7-9 7M134 45l11 13-15 2M130 72l15 2-11 13"/><path fill="#fff" d="M20 18h30v32H20zM20 82h30v32H20zM88 18h30v32H88zM88 82h30v32H88z"/><path fill="#cf2233" d="M148 48h32v36h-32z"/></g></svg><b>What Comes First?</b>Season 2, power 6 of 8</div>
+  <div><h2>Your new power</h2>
+  <p>Look for something that needs nothing. Do it, and cross it out everywhere. Then look again. If nothing is free, but there is still work, some things wait for each other in a circle.</p>
+  <p>This is a <strong>graph</strong> again, as in Explore from Season 1. But here every edge is an arrow with a direction, so programmers call it a <strong>directed graph</strong>. An order in which every arrow points forward is a <strong>topological order</strong>, and finding one is called <strong>topological sort</strong>. A circle of arrows is a <strong>cycle</strong>.</p>
+  <p><strong>The question to ask yourself:</strong> does something have to be finished before something else can begin?</p>
+  <ul class="powers" aria-label="The powers of Season 2"><li>Running Total</li><li>Two Fingers</li><li>Try and Take Back</li><li>Best for Now</li><li>Most Urgent First</li><li class="on">What Comes First?</li><li>?</li><li>?</li></ul></div>
+</div></section>
+
+<section class="band teal" id="when"><div class="wrap">
+  <h2>Is this a job for What Comes First?</h2>
+  <p>For each job, decide whether an order with arrows helps.</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>Look for the word "before".</strong> If A must be ready before B, draw an arrow from A to B.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>Breakfast for ten</h3>
+    <p>Mdm Oh makes nasi lemak for everybody, and there are enough helpers to do many things at the same time. But some steps have to wait for others.</p>
+    <table class="steps6"><thead><tr><th>Step</th><th>Minutes</th><th>Must wait for</th></tr></thead><tbody id="cook"></tbody></table>
+    <p>They begin at 0 minutes. After how many minutes is breakfast ready, at the earliest?</p>
+    <div class="row"><input type="number" id="mins" min="0" max="999" inputmode="numeric" aria-label="Minutes"><button class="go" id="minsgo">Check</button></div><p class="say" aria-live="polite" id="minssay"></p></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>Repair the office</h3>
+    <p><code>needs</code> is a dictionary. For each form, it holds a list of the forms that must come before it, for example <code>{'shoes': ['socks'], 'socks': []}</code>.</p>
+    <p>Two of the four boxes are wrong. Run the program first, look at what it says, and then repair it.</p>
+    <pre id="code2"></pre><div class="row"><button class="go" id="run">Run it on three desks</button></div><p class="say" aria-live="polite" id="runsay"></p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>A form that needs nothing</h3>
+    <p>An office has 500 forms, and <strong>every</strong> form needs at least one of the other forms. What do you know for certain?</p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>How many orders?</h3>
+    <p>Five forms have these arrows. An arrow from A to C means that A comes before C.</p>
+    <svg class="five" id="five" viewBox="0 0 420 190" role="img" aria-label="Arrows from A to C, from B to C, from B to D, from C to E and from D to E"></svg>
+    <p>In how many different orders can you hand in all five?</p>
+    <div class="row"><input type="number" id="ord" min="0" max="999" inputmode="numeric" aria-label="Number of orders"><button class="go" id="ordgo">Check</button></div><p class="say" aria-live="polite" id="ordsay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap">
+  <h2>You got the form machine</h2>
+  <div class="box"><p>Every form that comes out of this machine needs another form first. How long can your chain get before you give up?</p>
+  <div class="row"><button class="go" id="more">What do I need for that?</button><button class="plain" id="fresh">Begin with a new wish</button></div>
+  <p class="big" id="chainsay" aria-live="polite"></p><ol class="chain" id="chain"></ol></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">Number 7 is a class chat. It is one of forty. Nobody knows any more who is in which one.</p>
+    <div class="art flat"><img src="../img/s2-6-n.jpg" width="1280" height="853" loading="lazy" alt="A school canteen. Xin Yi, a girl with short black hair and round glasses in a white school blouse, sits at a table with a mountain of glowing phones. Devi catches a phone that flies through the air, Irfan covers his ears and laughs, and Kopi walks over the phones.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:36%;--t:18%"><b>Xin Yi</b>Who added me to all of these?</li><li style="--x:61%;--y:3%;--w:35%;--t:40%"><b>Devi</b>Are they the same people?</li></ul></div>
+  </article>
+  <div class="ad"><p>The stranger has filled in a form for each of them.</p><b>Things to give back</b><ol><li><s>Makcik Ros's dry days</s></li><li><s>Ice for Uncle Hock's stall</s></li><li><s>A seat for every auntie</s></li><li><s>The function hall</s></li><li><s>A fair turn at the clinic</s></li><li><s>Form B</s></li><li>The class chat</li></ol></div>
+  <div class="soon"><h2>Next: who is in which group?</h2><p>Groups join other groups all day long. How do you find out at once whether two people are together?</p><p class="note">Episode 7 is being drawn. Do you want more practice until then? <a href="../extra/">Extra Tickets</a> has some for the powers of Season 1.</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">Mr Goh, his office and all the forms are invented. No cat needs a permit to sit on a stool. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=160"></script>
+<script src="episode.js?v=160"></script>
+</body>
+</html>

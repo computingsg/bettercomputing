@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; base-uri 'none'; form-action 'none'; worker-src blob:">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Not That Pole! Wrong DSA, Season 3, Episode 2</title>
+<meta name="description" content="A playable comic episode about trees, recursion and the three ways to walk through a tree. A wooden opera stage must come down, and one pole holds up all the others. Readers take it apart branch by branch, and then write one small card that builds it, lists it and takes it down. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Not That Pole!">
+<meta property="og:description" content="A wooden stage must come down tonight, and one pole holds up all the others. Take it apart branch by branch, and leave that pole for last.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/stage/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-stage.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Irfan pulls at the biggest pole of a wooden opera stage at night while Devi holds two leaning poles, and a ginger cat sits on top">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=170">
+<link rel="stylesheet" href="../serving.css?v=170">
+<link rel="stylesheet" href="../editor.css?v=170">
+<link rel="stylesheet" href="stage.css?v=170">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Not That Pole!</h1>
+    <p>A wooden stage must come down tonight. The next piece of the letter is under the one pole that holds up everything else. Irfan already has both hands on it.</p>
+    <p class="meta">Season 3, Episode 2</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../#episodes">New here? See all episodes</a></div>
+  </div>
+  <div class="pic"><img src="../img/s3-2-cover.jpg" width="1280" height="853" alt="A wooden opera stage at night leans to one side. Irfan pulls at the biggest pole in the middle. Devi pushes two leaning poles apart with her hands, and a drum with a red cloth flies through the air. Kopi sits on top of the pole."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The first piece says that the next one is under a stage. Q takes them to a field in August 1976, where a street opera has just ended.</p>
+    <div class="art"><img src="../img/s3-2-a.jpg" width="980" height="980" alt="A field at night with a wooden opera stage full of lanterns. The older Irfan has bumped into an actor in a general&#x27;s costume with a painted red face, and holds his hands up. Devi looks at the stage with big eyes, and Irfan stands behind her.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:44%;--t:30%"><b>Devi</b>That is a very big stage.</li><li style="--x:53%;--y:3%;--w:44%;--t:78%"><b>Irfan</b>And a very angry general!</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Something white sticks out from under the biggest pole. Irfan has an idea, and it is a bad one.</p>
+    <div class="art"><img src="../img/s3-2-b.jpg" width="980" height="980" alt="Under the wooden stage, Irfan puts both arms around the thickest pole and pulls with one foot against it. Dust falls from above. Devi runs towards him with both hands up. Kopi looks at something white under the pole.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:43%;--t:68%"><b>Irfan</b>One pull, and we have it!</li><li style="--x:60%;--y:3%;--w:37%;--t:62%"><b>Devi</b>Not that pole!</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">Uncle Poh builds stages, and he takes them down again. The lorry is already waiting. He has one rule for his helpers: that pole is the last one.</p>
+    <div class="art flat"><img src="../img/s3-2-w.jpg" width="1280" height="853" alt="Uncle Poh, an old man in a white singlet with a towel around his neck and a pencil behind his ear, holds up one flat hand in front of Irfan. The older Irfan already leans against a crooked pole and holds it up. Devi holds the end of a rope. An empty lorry stands in the lantern light.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:40%;--t:40%"><b>Uncle Poh</b>That one is last. Always.</li><li style="--x:60%;--y:2%;--w:38%;--t:72%"><b>Irfan</b>Then which one is first?</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play"><div class="wrap">
+  <h2>Take the stage down</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Each part stands on the part below it. If you take a part that still carries something, everything on it comes down too.</p>
+    <p><b class="h">Your job</b>Take all 17 parts down, one at a time. The Big Pole is the last one.</p>
+    <p><b class="h">The rules</b>A part that carried two things leans as soon as only one is left. Somebody must hold it until that one is gone too. Devi and Old Irfan can hold <strong>one part each</strong>.</p>
+  </div>
+  <div class="box" id="game">
+    <p class="lbl" id="left"></p>
+    <p class="aslist">On this screen, the stage is a list. A part stands on the part that its line comes from.</p>
+    <ul class="stage" id="stage"></ul>
+    <div class="trip under">
+      <div><ul class="hands" id="hands"></ul><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Uncle Poh</button></div></div>
+      <div class="fact" id="fact"></div>
+    </div>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Skip this puzzle for now</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">Under the Big Pole, there is only a packet of tissues. Somebody has choped the place. Then Uncle Poh reads his paper again. The last show is not today. It is tomorrow.</p>
+    <div class="art flat"><img src="../img/s3-2-t.jpg" width="1280" height="853" loading="lazy" alt="An empty field with one hole in the ground. Irfan kneels beside it and holds up a small white packet of tissues. Uncle Poh holds a blank sheet of paper very close to his eyes and has turned pale. Behind them, the lorry is piled high with poles and boards, and Devi and the older Irfan lie on the grass.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:41%;--t:55%"><b>Uncle Poh</b>Everything up again, please.</li><li style="--x:62%;--y:2%;--w:36%;--t:62%"><b>Irfan</b>All seventeen parts?</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play2"><div class="wrap">
+  <h2>One card for everybody</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Many helpers have come, but nobody can remember a whole stage. So everybody gets the same card with three lines.</p>
+    <p><b class="h">Your job</b>Put the three lines in the right order for each of the three jobs. Every job needs a different order.</p>
+    <p><b class="h">The rules</b>The first helper follows the card for the Big Pole. A branch is finished before the next line begins. If there is no branch on that side, the helper skips the line.</p>
+  </div>
+  <div class="box" id="game2">
+    <p>Try the card with a small stage first. The left branch is on the left side of the picture.</p>
+    <ul class="stage small" id="small"></ul>
+    <p class="lbl">The card</p>
+    <ol class="lines" id="card"></ol>
+    <ul class="jobs3" id="three">
+      <li data-job="build"><b>Build it</b><p>Each part needs something to stand on.</p><button class="go">Build it with this card</button></li>
+      <li data-job="list"><b>List it</b><p>Say the parts from left to right, as you see them in the picture.</p><button class="go">List it with this card</button></li>
+      <li data-job="down"><b>Take it down</b><p>A part must not carry anything when you take it.</p><button class="go">Take it down with this card</button></li>
+    </ul>
+    <ol class="went" id="went"></ol>
+    <p class="say" id="say2" aria-live="polite"></p>
+    <div class="row"><button class="plain" id="hint2">Ask Devi</button></div>
+    <div id="ask2" hidden><p><strong>The same card did three jobs. What makes the difference between them?</strong></p><div class="opts" id="cardq"></div><p class="reply" aria-live="polite"></p></div>
+  </div>
+  <p id="skiprow2"><button class="plain" id="skip2">Skip this puzzle for now</button></p>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The next evening, the opera begins again. In the middle of the saddest song, somebody comes out from under the stage.</p>
+    <div class="art"><img src="../img/s3-2-h.jpg" width="980" height="980" loading="lazy" alt="On the bright stage, an opera singer in a splendid costume and headdress stops singing and looks down. Kopi walks across the stage with his tail up and a small piece of paper in his mouth. In front of the stage, Devi and Irfan jump up from their chairs.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:42%;--t:35%"><b>Devi</b>That is our paper!</li><li style="--x:56%;--y:3%;--w:40%;--t:60%"><b>Irfan</b>That is our cat!</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">There are two words on it, in the same mustard yellow ink: "save me". Together with the first piece, it says: "Irfan, save me".</p>
+    <div class="art"><img src="../img/s3-2-c.jpg" width="980" height="980" loading="lazy" alt="Devi holds two small torn pieces of paper side by side and stares at them. The older Irfan has both hands on his head. Irfan looks around for danger with a wooden stage sword in his hand.">
+    <ul class="says"><li style="--x:3%;--y:3%;--w:43%;--t:40%"><b>Devi</b>Save me? From what?</li><li style="--x:53%;--y:3%;--w:44%;--t:70%"><b>Old Irfan</b>Maybe there are more words.</li></ul></div>
+  </article>
+  <p class="wide free">The Big Pole came down last, and it went up first. The card had the same three lines all the time. Only one of them moved.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>How many cards are open?</h2>
+  <p>Uncle Poh wants a bigger stage. Each part carries two other parts, for ten levels, and that makes 1,023 parts. A helper who waits for a branch keeps the card open. How many cards are open at the same time, at most?</p>
+  <div class="box"><div class="opts" id="guess"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" id="levels" hidden><label class="one">A stage with <b id="hv"></b> parts<input type="range" id="high" min="2" max="16" value="10"></label>
+  <label class="one"><input type="checkbox" id="tall">Put all the parts on top of each other</label>
+  <div class="ways" id="ways"></div><p class="big" id="growsay" aria-live="polite"></p>
+  <details class="grown"><summary>What programmers call this</summary><p>The card is done once for each part, so the work is <strong>O(n)</strong>. The computer must remember the open cards, and there are as many of them as the tree has levels. That is <strong>O(h)</strong> memory, where h is the height. In a tree that is full, the height is only about log n. In a tower, it is n. <a href="../clues/#grow">See how fast work grows</a>.</p></details></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g stroke="#17181c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="none" d="M100 118V84M100 84 52 58M100 84l48-26M52 58 28 28M52 58l24-30M148 58l-24-30M148 58l24-30"/><g fill="#fff"><circle cx="28" cy="24" r="11"/><circle cx="76" cy="24" r="11"/><circle cx="124" cy="24" r="11"/><circle cx="172" cy="24" r="11"/><circle cx="52" cy="58" r="11"/><circle cx="148" cy="58" r="11"/></g><circle cx="100" cy="86" r="14" fill="#ff8f7a"/></g></svg><b>Branch by Branch</b>Season 3, power 2 of 7</div>
+  <div><h2>Your new power</h2>
+  <p>Finish one whole branch before you begin the next one. At every part, do the same: its branches, and the part itself. To change the job, change only the moment when the part itself gets its turn.</p>
+  <p>A shape like the stage is a <strong>tree</strong>. The Big Pole is the <strong>root</strong>, and a part that carries nothing is a <strong>leaf</strong>. A part is the <strong>parent</strong> of the parts on it, and they are its <strong>children</strong>. If every part has at most two, a left one and a right one, it is a <strong>binary tree</strong>. Programmers draw trees upside down, with the root at the top.</p>
+  <p>The three jobs have names too. The part before its branches is <strong>pre-order</strong> (build it). The part between them is <strong>in-order</strong> (list it). The part after them is <strong>post-order</strong> (take it down).</p>
+  <p><strong>The question to ask yourself:</strong> does each part belong to only one other part, and must I do its branches before it or after it?</p>
+  <ul class="powers" aria-label="The powers of Season 3"><li>Hand to Hand</li><li class="on">Branch by Branch</li><li>?</li><li>?</li><li>?</li><li>?</li><li>?</li></ul></div>
+</div></section>
+
+<section class="band teal" id="when"><div class="wrap">
+  <h2>Is this a job for Branch by Branch?</h2>
+  <p>For each job, decide whether it is a tree, or whether something else is better.</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>In a tree, there is only one way from the root to each part.</strong> If you can reach something in two ways, it is a graph, and you must remember where you have been.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>Folders in folders</h3>
+    <p>This is a part of Devi's laptop. It shows the size of each file in MB, but not the size of the folders. A folder is as big as everything inside it.</p>
+    <ul class="files"><li><b>School</b><ul><li>timetable.pdf <i>2</i></li><li><b>Maths</b><ul><li>notes.pdf <i>4</i></li><li>worksheets.pdf <i>9</i></li></ul></li><li><b>Computing</b><ul><li>game.py <i>3</i></li><li><b>Pictures</b><ul><li>cat.jpg <i>12</i></li><li>hippo.jpg <i>7</i></li></ul></li></ul></li></ul></li></ul>
+    <div class="asks" id="lockq"></div>
+    <div class="row"><button class="go" id="lockgo">Check all three</button></div><p class="say" aria-live="polite" id="locksay"></p></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>Commands that use themselves</h3>
+    <p>In this dictionary, the name of each part leads to a list of the parts that rest on it. An empty list means that nothing rests on it. Fill the gaps in <code>take_down</code> and <code>levels</code>. Both use themselves for the branches, as the helpers use the same card.</p>
+    <div id="code2"></div>
+    <p class="note">Is a command that uses itself new to you? <a href="../python/#p6">Tell It to Q</a> begins with an easier one.</p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>The lost drawing</h3>
+    <p>Uncle Poh has lost the drawing of a stage. Every part had a different name and carried at most two others, a left one and a right one. He finds some old lists of the parts. <strong>Which lists are enough to draw the stage again, and to be sure about every part?</strong></p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>One long string of lamps</h3>
+    <p>Uncle Poh wants to hang up the longest string of lamps that he can. It goes along the poles from one joint to another, and it cannot use a pole twice. How many poles does the longest string cover?</p>
+    <svg class="poles" id="poles" role="img" aria-label="A tree of 15 poles between 16 joints. The bottom joint carries two poles. The left one leads to a joint with two high branches: one is five poles high, and the other one is four. The right one leads to a joint with one more pole. Some joints have short side branches."></svg>
+    <div class="row"><input type="number" id="lamps" min="0" max="99" inputmode="numeric" aria-label="Number of poles"><button class="go" id="lampgo">Check</button></div><p class="say" aria-live="polite" id="lampsay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap">
+  <h2>Q is very sure</h2>
+  <div class="box"><p>Q says: "I need only one list. If I read the taking-down list backwards, I get exactly the building list. This is true for every stage."</p>
+  <p><strong>For which stage is it false?</strong></p><div class="opts" id="sureq"></div><p class="reply" aria-live="polite"></p></div>
+  <h2 class="gap2">You got a tree</h2>
+  <div class="box"><p>One card with three lines draws this tree: draw a branch, give the card to somebody for the left side, and give it to somebody for the right side. Move your finger or your mouse over the picture to make some wind.</p>
+  <canvas id="grown" width="900" height="460" role="img" aria-label="A tree that is drawn by one small rule"></canvas>
+  <div class="sliders"><label class="one">Levels<input type="range" id="deep" min="1" max="11" value="8"></label><label class="one">How wide<input type="range" id="wide" min="8" max="110" value="42"></label></div>
+  <div class="row"><button class="plain" id="flip">Draw it like a programmer</button></div><p class="big" id="grownsay" aria-live="polite"></p></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">After the show, the general teaches Old Irfan to sing. Uncle Poh has made a decision about his new helpers.</p>
+    <div class="art flat"><img src="../img/s3-2-n.jpg" width="1280" height="853" loading="lazy" alt="Behind the stage, after the show, in warm lantern light. The older Irfan wears a general&#x27;s headdress and sings with one arm in the air. The general covers his ears. Uncle Poh sits on a costume box, eats noodles and points at Kopi, who has a tiny opera beard. Devi and Irfan laugh.">
+    <ul class="says"><li style="--x:2%;--y:2%;--w:42%;--t:30%"><b>Uncle Poh</b>He can stay. The cat, I mean.</li><li style="--x:64%;--y:2%;--w:34%;--t:85%"><b>Irfan</b>Where is the next piece?</li></ul></div>
+  </article>
+  <div class="ad"><p>Two pieces are found. So far, the letter sounds like an emergency.</p><b>The message</b><ol class="torn"><li>Irfan,</li><li>save me</li><li>?</li><li>?</li><li>?</li><li>?</li><li>?</li></ol></div>
+  <div class="soon"><h2>Next: a library with one book too many</h2><p>The back of the second piece says: "The next one is in the red-brick library, in a book that is not on a shelf yet." New books arrive there every day. Where does each one go, so that you can find it again?</p><p class="note">Episode 3 is being made. Until then, you can play <a href="../#episodes">any other episode</a>, or see which power fits in <a href="../review/#r4">a short review</a>.</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">The facts about street opera beside the first game are real. Uncle Poh, his stage and the names of its parts are invented. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=170"></script>
+<script src="../../js/python.js?v=170"></script>
+<script src="../editor.js?v=170"></script>
+<script src="episode.js?v=170"></script>
+</body>
+</html>

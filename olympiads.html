@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en-SG" data-edition="classic">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="css/fonts/fonts.css">
+<!-- /guard -->
+<title>Computing olympiads for beginners | Better Computing</title>
+<meta name="description" content="A gentle introduction to the olympiads in informatics, AI and cybersecurity for students in Singapore: NOI, NOAI, NCO, IOI, IOAI, IAIO and ICO.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17325c">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Computing olympiads">
+<meta property="og:description" content="What NOI, NOAI and NCO are, how hard they get, and how to begin from zero. With three small problems to try.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/olympiads.html">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-olympiads.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tricia works out a puzzle at night, with a program on a laptop and a diagram on paper">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="img/icon/home.svg">
+<link rel="apple-touch-icon" href="img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="css/style.css?v=167">
+<link rel="stylesheet" href="css/classic.css?v=167">
+<link rel="stylesheet" href="css/blocks.css?v=167">
+<link rel="stylesheet" href="css/pd.css?v=167">
+<link rel="stylesheet" href="css/students.css?v=167">
+<link rel="stylesheet" href="css/olympiads.css?v=167">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="levels" aria-label="Courses"><a href="./" title="All courses">All</a><a href="g0/">G0</a><a href="g1/">G1</a><a href="g2/">G2</a><a href="g3/">G3</a><a href="h2/">H2 (A-Level)</a><a href="https://computing.sg/ibcs/">IB</a></nav>
+<header class="top">
+  <a class="brand" href="./"><img src="img/otah.webp" alt="" width="30" height="50"><b>Better Computing</b></a>
+  <nav aria-label="Main"><a href="#why">Why</a><a href="#try">Try one</a><a href="#hard">How hard?</a><a href="#official">Official sites</a><a href="#start">Start learning</a></nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="pd-hero ol-hero">
+    <div>
+      <h1>Computing olympiads</h1>
+      <p>Contests for students who like hard problems, in programming, AI and cybersecurity. You can begin from zero.</p>
+      <p class="row"><a class="go" href="#try">Try a problem</a><a class="chip" href="#start">Start learning</a></p>
+    </div>
+    <img src="img/sp-tricia.jpg" alt="Tricia works out a puzzle at night, with a program on a laptop and a diagram on paper" width="1200" height="800">
+  </section>
+
+  <section class="band" id="why"><div class="wrap ol-why">
+    <div>
+      <h2>What is an olympiad, and why try one?</h2>
+      <p>An olympiad is a contest in one subject for school students. Each country chooses its team through a national contest, and the teams meet once a year.</p>
+      <p>The problems are new to everyone in the room, so nobody can look up the method. You try an idea, see where it breaks, and try a better one. Some students find that they really enjoy this.</p>
+      <p>You don't have to win, or even enter. Do the three small problems on this page. If one of them makes you want another, keep going.</p>
+    </div>
+    <aside data-until="2027-07-10"><b>4 to 10 July 2027</b><p>The International Olympiad in AI comes to Singapore. AI Singapore and Nanyang Technological University are the hosts.</p><a href="https://ioai-official.org/singapore-2027/">See the host page</a></aside>
+  </div></section>
+
+  <section class="band pd-soft" id="names"><div class="wrap">
+    <h2>Three subjects and seven short names</h2>
+    <p>The names look alike. If the first letter is N, it is the national contest, which you enter in Singapore. The best students from there may go on to the international one.</p>
+    <table class="ol-names">
+      <thead><tr><th scope="col">Subject</th><th scope="col">In Singapore</th><th scope="col">Around the world</th></tr></thead>
+      <tbody>
+        <tr class="inf"><th scope="row"><a href="#informatics">Informatics</a><small>solving problems with programs</small></th><td><b>NOI</b>National Olympiad in Informatics</td><td><b>IOI</b>International Olympiad in Informatics</td></tr>
+        <tr class="ai"><th scope="row"><a href="#ai">AI</a><small>computers that learn from data</small></th><td><b>NOAI</b>National Olympiad in Artificial Intelligence</td><td><b>IOAI</b>International Olympiad in Artificial Intelligence<p><b>IAIO</b>International Artificial Intelligence Olympiad, a separate contest</p></td></tr>
+        <tr class="cyb"><th scope="row"><a href="#cyber">Cybersecurity</a><small>finding weak spots and fixing them</small></th><td><b>NCO</b>National Cybersecurity Olympiad</td><td><b>ICO</b>International Cybersecurity Olympiad</td></tr>
+      </tbody>
+    </table>
+  </div></section>
+
+  <div id="try">
+  <section class="band ol-strand inf" id="informatics"><div class="wrap">
+    <div class="ol-about">
+      <h2>Informatics</h2>
+      <p class="lead">Find a method that always works, and works fast.</p>
+      <p>Informatics is another word for computer science. You read a problem and write a program that solves it. The program must be right for every case, and quick enough for very large ones.</p>
+      <p><b>What you would learn:</b> Python or C++, then ways to search, sort, plan routes and reuse earlier answers. The international syllabus leaves out calculus and statistics, so you don't need advanced maths to begin.</p>
+    </div>
+    <div class="ol-try"><h3>Try it: one microwave, five lunches</h3>
+      <p>Five friends share one microwave, and it heats one lunch at a time. They all start waiting together. Each person stops waiting when their own lunch is ready.</p>
+      <p><b>Your job:</b> choose the order that makes the five waiting times add up to as little as possible.</p>
+      <div id="p-inf"><noscript>Please turn on JavaScript to try this.</noscript></div></div>
+  </div></section>
+
+  <section class="band ol-strand ai pd-soft" id="ai"><div class="wrap">
+    <div class="ol-about">
+      <h2>Artificial intelligence</h2>
+      <p class="lead">Let a computer learn from examples, then check how well it learned.</p>
+      <p>You get some data and build a model, which is a program that finds a pattern in the data and uses it to predict. It is then marked on data that it has never seen. In contests, the data may be pictures, text, sound or tables.</p>
+      <p><b>What you would learn:</b> Python, some maths about data and chance, and how models such as neural networks learn.</p>
+    </div>
+    <div class="ol-try"><h3>Try it: will there be a seat?</h3>
+      <p>You study at the library after 2 pm. For 12 afternoons, you wrote down when you arrived and whether you found a seat.</p>
+      <p><b>Your job:</b> move the line. The model says "seat" for every time before the line, and "no seat" for every time after it. Make it right as often as you can.</p>
+      <div id="p-ai"><noscript>Please turn on JavaScript to try this.</noscript></div></div>
+  </div></section>
+
+  <section class="band ol-strand cyb" id="cyber"><div class="wrap">
+    <div class="ol-about">
+      <h2>Cybersecurity</h2>
+      <p class="lead">Find what is hidden, and learn how to protect it.</p>
+      <p>These contests are called Capture the Flag. You get a file, a web page or a coded message, and somewhere inside is a hidden piece of text called the flag. Find it, and you score.</p>
+      <p><b>What you would learn:</b> secret codes, how websites and programs can be broken into, and how to find clues in files. Knowing how an attack works helps you to stop it.</p>
+      <p class="ol-rule"><b>Touch only what you are given.</b> The organisers give you targets that are meant to be attacked. Getting into anybody else's account, website or computer without permission is a crime in Singapore, even if you change nothing.</p>
+    </div>
+    <div class="ol-try"><h3>Try it: the photo that won't open</h3>
+      <p>A friend sends you a file called <code>holiday.jpg</code>, but no photo app can open it. A name can be wrong. The first few numbers inside a file usually show what kind of file it is.</p>
+      <p>This file begins with <code class="ol-bytes">50 4B 03 04</code></p>
+      <p><b>Your job:</b> find out what kind of file it really is.</p>
+      <div id="p-cyb"><noscript>Please turn on JavaScript to try this.</noscript></div></div>
+  </div></section>
+  </div>
+
+  <section class="band pd-soft" id="gain"><div class="wrap">
+    <h2>What you can get out of it</h2>
+    <ul class="ol-gain">
+      <li><b>You get used to being stuck.</b> You learn to break a problem into parts, test an idea on a small case and find your own mistakes.</li>
+      <li><b>You go beyond the syllabus.</b> You meet algorithms, machine learning and security tools that school lessons may have no time for.</li>
+      <li><b>You meet people like you.</b> Training and contests bring together students who enjoy the same things, from other schools and sometimes other countries.</li>
+      <li><b>A few medals help with university.</b> NUS Computing gives special consideration to some medallists, such as those with a gold at NOI or any medal at IOI. It does not promise a place. <a href="https://www.comp.nus.edu.sg/admissions/special-consideration-scheme/">See which medals count</a></li>
+    </ul>
+    <div class="ol-cost"><h3>What it costs you</h3><p>It costs time. You need regular practice over many months, and you will be stuck for much of it. Your school work and your sleep come first. Few people win medals, so start because you like the problems.</p></div>
+  </div></section>
+
+  <section class="band" id="hard"><div class="wrap">
+    <h2>How hard is it?</h2>
+    <p>The first steps are for anyone. The top is very hard. One way to see this is to look at how much time you get for each question or task.</p>
+    <ul class="ol-time" aria-label="Average time for each question or task">
+      <li class="ai"><span><b>NOAI first round</b>150 questions in 90 minutes</span><i style="--w:.43%"></i><em>36 seconds</em></li>
+      <li class="cyb"><span><b>NCO final, 2026</b>15 challenges in 5 hours</span><i style="--w:14.3%"></i><em>20 minutes</em></li>
+      <li class="inf"><span><b>NOI</b>about 5 tasks in 5 hours</span><i style="--w:42.9%"></i><em>1 hour</em></li>
+      <li class="inf"><span><b>IOI</b>3 tasks in 5 hours, on each of 2 days</span><i style="--w:71.4%"></i><em>1 h 40 min</em></li>
+      <li class="ai"><span><b>IOAI</b>3 tasks in 6 hours, on each of 2 days</span><i style="--w:85.7%"></i><em>2 hours</em></li>
+      <li class="cyb"><span><b>ICO</b>3 tasks in 7 hours, on each of 2 days</span><i style="--w:100%"></i><em>2 h 20 min</em></li>
+    </ul>
+    <p class="small">These are averages. You may spend your time as you like.</p>
+    <h3 class="ol-h">The climb, one step at a time</h3>
+    <ol class="ol-climb">
+      <li><b>Puzzles</b>Problems like the three above. You don't need to program.</li>
+      <li><b>First programs</b>You can write a short Python program with a loop and a decision, without help.</li>
+      <li><b>National first round</b>You take it online. For NOAI and NOI, you do this at your school. It is a good first goal.</li>
+      <li><b>National final</b>Only those with good enough first-round results are invited.</li>
+      <li><b>Team Singapore</b>Four students go to IOI, four to ICO and eight to IOAI, after months of training.</li>
+    </ol>
+    <div class="ol-two">
+      <div><h3>Part of an answer still counts</h3><p>In NOI, IOI and ICO, a task is split into smaller parts, and you score for each part that you solve.</p></div>
+      <div><h3>How Singapore did in 2026</h3><p>IOI: 2 silver and 2 bronze. IOAI: 1 gold, 3 silver and 3 bronze. ICO: 1 gold, 2 silver and 1 bronze.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band pd-soft" id="official"><div class="wrap">
+    <h2>Official sites, and how to take part</h2>
+    <p>We checked these on 28 December 2026. Dates and rules change, so go by the official site.</p>
+    <div class="ol-off">
+      <article class="inf"><h3>NOI</h3><p class="full">National Olympiad in Informatics, run by NUS Computing</p>
+        <dl><dt>Who</dt><dd>Students in secondary schools and JCs. A teacher signs you up. If you are homeschooled, the site says whom to email.</dd>
+        <dt>What</dt><dd>A first round online, supervised by your school, then a final at NUS. You work alone, in C++ or Python. Some tasks accept only C++.</dd>
+        <dt>When</dt><dd>The site gives two tentative dates for 2027. The first round is on Wednesday 24 February and the final on Saturday 20 March. Sign-up opens soon, so ask your teacher in January.</dd></dl>
+        <p class="row"><a class="go" href="https://noisg.comp.nus.edu.sg/">Open the NOI site</a></p>
+        <h4>Then IOI</h4><p>Up to four students from each country. The 2027 one is in Potsdam, Germany, from 12 to 19 September. To play for Singapore, you must be a citizen or permanent resident.</p>
+        <p class="ol-links"><a href="https://ioinformatics.org/">IOI</a><a href="https://ioi2027.de/">IOI 2027</a></p></article>
+      <article class="ai"><h3>NOAI</h3><p class="full">National Olympiad in Artificial Intelligence, run by AI Singapore</p>
+        <dl><dt>Who</dt><dd>Full-time students under 20 in MOE secondary schools, JCs, polytechnics and ITE. It is free. Tell your teacher, because your school signs you up.</dd>
+        <dt>What</dt><dd>A first round of 150 multiple-choice questions. Up to 150 students go on to a final with 20 questions and 3 Python tasks.</dd>
+        <dt>When</dt><dd><strong data-until="2027-01-15">Schools must show interest by 15 January 2027.</strong> The first round is on 19 February 2027.</dd></dl>
+        <p class="row"><a class="go" href="https://noai.aisingapore.org/noai-2027/">Open the NOAI site</a></p>
+        <h4>Then IOAI</h4><p>The best may be invited to a selection test and training at NTU. To play for Singapore, you must be a citizen or permanent resident.</p>
+        <p class="ol-links"><a href="https://ioai-official.org/">IOAI</a><a href="https://www.ioai-singapore.org/">Singapore's IOAI team</a></p>
+        <h4>And IAIO?</h4><p>This is a different contest with a similar name. The 2026 one was in Slovenia. Singapore is not on its list of member countries, and we found no way to enter it from here.</p>
+        <p class="ol-links"><a href="https://iaio-official.org/">IAIO</a></p></article>
+      <article class="cyb"><h3>NCO</h3><p class="full">National Cybersecurity Olympiad, run by NUS Computing</p>
+        <dl><dt>Who</dt><dd>Students in secondary schools and JCs. The 2026 rules said ages 12 to 18. A teacher signs you up.</dd>
+        <dt>What</dt><dd>A Capture the Flag contest that you play alone. In 2026, there was a 4-hour online round and then a 5-hour final at NUS.</dd>
+        <dt>When</dt><dd>We could not find the 2027 dates. In 2026, the online round was on 7 March and the final on 28 March.</dd></dl>
+        <p class="row"><a class="go" href="https://nco.sg/">Open the NCO site</a></p>
+        <h4>Then ICO</h4><p>Up to four students from each country. Italy hosts it in 2027, and the dates are not out yet. Polytechnic students can't enter.</p>
+        <p class="ol-links"><a href="https://ico-official.net/">ICO</a><a href="https://cence.comp.nus.edu.sg/cence/nco/competition.php">How NCO works</a></p></article>
+    </div>
+  </div></section>
+
+  <section class="band" id="start"><div class="wrap">
+    <h2>Start learning</h2>
+    <p>Choose a subject and what you can do now, and we will suggest three things to do, in order.</p>
+    <div id="p-start"><noscript>The full list is below.</noscript></div>
+    <h3 class="ol-h">All the learning resources</h3>
+    <p>Most of these are free. For a contest, check the price first. Ask a parent before you make an account on any site.</p>
+    <div class="ol-lists" id="p-lists"></div>
+    <p>Are you looking for other contests and courses? See <a href="students.html">Computing beyond class</a>.</p>
+  </div></section>
+
+  <section class="band pd-soft" id="sources"><div class="wrap">
+    <h2>References</h2>
+    <p>We used these pages for the facts above, and read them on 28 December 2026.</p>
+    <ol class="ol-refs">
+      <li>NUS Computing, <a href="https://noisg.comp.nus.edu.sg/">NOI 2027 dates</a>, <a href="https://noisg.comp.nus.edu.sg/noi/about.php">About NOI</a>, <a href="https://noisg.comp.nus.edu.sg/noi/competition.php">NOI format and languages</a> and <a href="https://noisg.comp.nus.edu.sg/noi/announcementsContent.php">NOI announcements</a>.</li>
+      <li>IOI, <a href="https://ioinformatics.org/page/getting-started/14">Getting started</a>, <a href="https://ioinformatics.org/files/ioi-syllabus-2025.pdf">syllabus</a> and <a href="https://ioi2026.uz/contest-rules">2026 contest rules</a>.</li>
+      <li>University of Potsdam, <a href="https://www.uni-potsdam.de/en/headlines-and-featured-stories/detail/2026-09-15-die-internationale-informatik-olympiade-kommt-nach-potsdam-hpi-richtet-ioi-2027-aus">IOI 2027 in Potsdam</a>.</li>
+      <li>AI Singapore, <a href="https://noai.aisingapore.org/noai-2027/">NOAI 2027</a>, <a href="https://noai.aisingapore.org/faqs/">questions and answers</a> and <a href="https://noai.aisingapore.org/ioai/">the way to IOAI</a>.</li>
+      <li>IOAI, <a href="https://ioai-official.org/wp-content/uploads/2026/11/IOAI_Syllabus.pdf">2027 syllabus</a>, and IOAI Singapore, <a href="https://www.ioai-singapore.org/participation">how the team is chosen</a>.</li>
+      <li>IAIO, <a href="https://iaio-official.org/olympiad-2026/">2026 olympiad</a> and <a href="https://iaio-official.org/member-countries/">member countries</a>.</li>
+      <li>NUS Computing, <a href="https://cence.comp.nus.edu.sg/cence/nco/competition.php">NCO 2026 format</a>, <a href="https://files.nco.sg/rulebook.pdf">NCO 2026 rulebook</a>, and <a href="https://www.comp.nus.edu.sg/news/singapore-secures-1-gold-2-silver-and-1-bronze-at-the-2026-international-cybersecurity-olympiad/">Singapore at ICO 2026</a>.</li>
+      <li>ICO, <a href="https://ico-official.net/ICO%202026%20-%20Rules.pdf">2026 rules</a> and <a href="https://ico-official.net/editions">past and future hosts</a>.</li>
+      <li>Ministry of Education, <a href="https://www.moe.gov.sg/news/press-releases/20260902-singapore-students-win-13-gold-medals-13-silver-medals-8-bronze-medals-and-1-team-championship-in-this-years-international-olympiads-and-international-young-physicists-tournament">Singapore's olympiad results in 2026</a>.</li>
+      <li>NUS Computing, <a href="https://www.comp.nus.edu.sg/admissions/special-consideration-scheme/">special consideration for medallists</a>.</li>
+      <li>Singapore Statutes Online, <a href="https://sso.agc.gov.sg/Act/CMA1993">Computer Misuse Act 1993</a>.</li>
+      <li>Modern Age Coders, <a href="https://learn.modernagecoders.com/blog/ioi-syllabus-what-to-learn-and-what-to-skip">What the IOI syllabus leaves out</a>. This is further reading from a company that sells classes. You don't need to buy anything to begin.</li>
+    </ol>
+  </div></section>
+</main>
+<footer>
+  <div><b>Better Computing</b><p>Computing courses for students in Singapore, and Computing Bosses too. This page does not ask for your name or save your answers. The organisers of the olympiads do not run or endorse it.</p><p class="made">Made with <span role="img" aria-label="love">❤️</span> by humans steering AI. Spot a hallucination? <span aria-hidden="true">✉️</span> <a href="mailto:hello@computing.sg">hello@computing.sg</a></p></div>
+  <a class="by" href="https://computing.sg/"><img src="img/computingsg.svg" alt="ComputingSG" width="198" height="28"></a>
+</footer>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="js/core.js?v=167"></script>
+<script src="js/olympiads.js?v=167"></script>
+</body>
+</html>

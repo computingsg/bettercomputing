@@ -77,6 +77,12 @@ The SG NOAI Prep banner (`.promo`) is written in `students.html` and `pd.html`. 
 
 Every entry says who signs up, who may join and what it costs. If the organiser's page does not say, the entry says so. Leave out commercial coding classes. The page must not ask students for anything about themselves.
 
+## The introduction to olympiads
+
+`olympiads.html` introduces NOI, IOI, NOAI, IOAI, IAIO, NCO and ICO to beginners. `students.html` links to it. The words are in the page itself, and `js/olympiads.js` holds the three small problems, the learning resources (`R`) and the three suggested for each starting point (`PLAN`).
+
+Check it in January, and again in October. Open every link under Official sites and References, then change the dates and the two "28 December 2026" lines. Lines with `data-until` hide themselves after that day. Say "we could not find" when an official site gives no date, and do not use dates from tuition or news sites.
+
 ## Keep the professional development page up to date
 
 Events leave the page by themselves when they are over. On the second-last day of each month:

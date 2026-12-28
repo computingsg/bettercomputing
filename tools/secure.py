@@ -58,7 +58,7 @@ def main():
         text = path.read_text(encoding='utf-8', errors='replace')
         faults += [f'{name}: looks like it holds {what}' for what, rule in SECRETS.items() if re.search(rule, text)]
         if path.suffix == '.html':
-            key = 'pd' if name == 'pd.html' else 'students' if name == 'students.html' else 'pd-old' if name.startswith('pd/') else 'home' if path.parent == ROOT else path.parent.relative_to(ROOT).as_posix()
+            key = 'pd' if name == 'pd.html' else 'students' if name == 'students.html' else 'olympiads' if name == 'olympiads.html' else 'pd-old' if name.startswith('pd/') else 'home' if path.parent == ROOT else path.parent.relative_to(ROOT).as_posix()
             faults += [f'{name}: {fault}' for fault in page_faults(text, key)]
         if path.suffix in {'.js', '.css'} and not name.startswith('lib/'):
             for rule, what in ((r'\beval\(|new Function\(|document\.write\(', 'turns text into code'), (r'@import|url\(["\']?https?:', 'loads a style from another site')):

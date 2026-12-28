@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>But I Was Here First! Wrong DSA, Season 2, Episode 5</title>
+<meta name="description" content="A playable comic episode about heaps and priority queues. New patients keep coming to a clinic, and the most urgent one must always be next. Readers set up a waiting room like a tree, where a few swaps are enough, and then make it fair for people with the same number. Interactive comic, algorithms lesson, educational game.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="But I Was Here First!">
+<meta property="og:description" content="The clinic is full, and more people keep coming. Seat them so that the most urgent person is always in front.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/clinic/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-clinic.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A nurse on a chair tries to keep order in a very full clinic, and a boy has a cooking pot stuck on his head">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=159">
+<link rel="stylesheet" href="../serving.css?v=159">
+<link rel="stylesheet" href="clinic.css?v=159">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>But I Was Here First!</h1>
+    <p>The clinic is full, more people keep coming, and the most urgent person must always go next. A very good row of chairs can help.</p>
+    <p class="meta">Season 2, Episode 5</p>
+    <div class="row"><a class="go" href="#p1">Start reading</a><a class="also" href="../#episodes">New here? See all episodes</a></div>
+  </div>
+  <div class="pic"><img src="../img/s2-5-cover.jpg" width="1280" height="853" alt="A very full clinic waiting room. Nurse Jaya stands on a chair and blows a whistle. An old man, a mother with a crying baby, a boy with a cooking pot stuck on his head and a woman with a tiny plaster hold up blank tickets and shout. Devi carries a chair over her head, Irfan draws lines on the floor with chalk, and Kopi lies on a weighing scale."></div>
+</div></header>
+
+<main>
+<section class="band" id="p1"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">Number 5 is the clinic. The stranger choped most of its chairs, and people had to stand for a whole year.</p>
+    <div class="art"><img src="../img/s2-5-p1.jpg" width="980" height="980" alt="The stranger pushes a tall stack of green waiting room chairs on a trolley through the door of a clinic, with an apologetic smile. Nurse Jaya, a round, energetic nurse in a light blue uniform with a clipboard, points at the empty floor. Devi and Irfan stand between them.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:44%;--t:50%"><b>Stranger</b>Here are all your chairs.</li><li style="--x:54%;--y:4%;--w:42%;--t:55%"><b>Nurse Jaya</b>And where do I put them?</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Mdm Oh would say: first come, first served. But the woman with the plaster came first, and the boy with the pot came last.</p>
+    <div class="art"><img src="../img/s2-5-p2.jpg" width="980" height="980" alt="A clinic waiting room. A woman in a pink dress holds up a finger with a tiny plaster and suffers dramatically. A boy with a steel cooking pot stuck on his head sits quietly on the other side. Nurse Jaya stands in the middle and looks from one to the other.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:44%;--t:45%"><b>Woman</b>I was here first! It hurts!</li><li style="--x:54%;--y:4%;--w:42%;--t:60%"><b>Boy</b>Hello? Is it dark outside?</li></ul></div>
+  </article>
+  <article class="panel wide">
+    <p class="cap">So the most urgent person goes first. But new people come all the time, and nobody wants to sort the whole room again and again.</p>
+    <div class="art flat"><img src="../img/s2-5-w.jpg" width="1280" height="853" alt="Green chairs stand in the clinic in rows: four at the back and two in front of them. White chalk lines join each chair to two chairs behind it. Devi carries the chair that is still missing at the very front. Irfan kneels on the floor, and Nurse Jaya looks at the pattern with a hand on her chin. The patients wait along the wall.">
+    <ul class="says"><li style="--x:1%;--y:1%;--w:58%;--t:10%"><b>Irfan</b>Two chairs behind each one.</li><li style="--x:63%;--y:1%;--w:36%;--t:38%"><b>Nurse Jaya</b>Who is next?</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play"><div class="wrap">
+  <h2>The room with one front chair</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>Every patient has a number. 99 is very urgent, and 1 can wait. Four patients will be called, and two more will walk in.</p>
+    <p><b class="h">Your job</b>Keep one rule in the whole room: nobody sits behind a person who is less urgent. Tap two people on a line to swap them. Then press the button.</p>
+    <p><b class="h">The rules</b>Each swap costs one ticket. You have 16. When somebody is called, the last person in the room takes the front chair, so that there is no gap.</p>
+  </div>
+  <div class="box" id="game">
+    <div class="room"><svg id="room" viewBox="0 0 520 330" role="group" aria-label="The waiting room"></svg></div>
+    <p class="need" id="need" aria-live="polite"></p>
+    <div class="row"><button class="go" id="answer">The room is ready</button></div>
+    <div class="trip under">
+      <div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Devi</button></div></div>
+      <div class="fact" id="fact"></div>
+    </div>
+    <p class="left" id="left"></p><ul class="stubs few" id="stubs" aria-hidden="true"></ul>
+  </div>
+  <p id="skiprow"><button class="plain" id="skip">Skip this puzzle for now</button></p>
+</div></section>
+
+<div id="part2" hidden>
+<section class="band" id="p2"><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">The next three have exactly the same number. And the woman with the plaster has waited for so long that a spider has moved in.</p>
+    <div class="art flat"><img src="../img/s2-5-t.jpg" width="1280" height="853" loading="lazy" alt="A tall man, a small girl with braids and an old woman, each with a bandaged knee, stand in front of Nurse Jaya, and all three want to go first. The woman with the tiny plaster has fallen asleep on the last chair, and a spider has made a web between her and the wall. Devi and Irfan look worried.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:36%;--t:50%"><b>All three</b>I was here first!</li><li style="--x:60%;--y:4%;--w:36%;--t:50%"><b>Devi</b>Will SHE ever be called?</li></ul></div>
+  </article>
+</div></section>
+
+<section class="band red" id="play2"><div class="wrap">
+  <h2>What goes on the wristband?</h2>
+  <div class="brief">
+    <p><b class="h">The problem</b>The room only compares wristbands. If two bands look the same, nobody can tell who came first.</p>
+    <p><b class="h">Your job</b>Choose what Nurse Jaya writes on each band, and watch in which order she calls eight people.</p>
+    <p><b class="h">The rules</b>The more urgent one goes first. If two are equally urgent, the one who came earlier goes first.</p>
+  </div>
+  <div class="box" id="game2">
+    <div class="pickone" id="bands"></div><p class="say" id="say2" aria-live="polite"></p><ol class="called" id="called"></ol>
+    <div class="row"><button class="plain" id="hint2">Ask Irfan</button></div>
+    <div id="ask2" hidden><p><strong>The woman with the tiny plaster has waited for six hours. Somebody more urgent always walks in. What can Nurse Jaya change, so that nobody waits for ever?</strong></p><div class="opts" id="waitq"></div><p class="reply" aria-live="polite"></p></div>
+  </div>
+  <p id="skiprow2"><button class="plain" id="skip2">Skip this puzzle for now</button></p>
+</div></section>
+</div>
+
+<div id="rest" hidden>
+<section class="band" id="found"><div class="wrap page">
+  <article class="panel">
+    <p class="cap">The room is quiet. Even the pot has come off.</p>
+    <div class="art"><img src="../img/s2-5-h.jpg" width="980" height="980" loading="lazy" alt="The clinic is calm and sunny. The boy laughs with very messy hair and holds the cooking pot on his lap, and Kopi sleeps in it. Irfan and Devi sit beside him and smile. Nurse Jaya drinks tea with closed eyes and has her feet on a stool.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:46%;--t:40%"><b>Boy</b>I can see! It is not dark at all.</li><li style="--x:56%;--y:4%;--w:40%;--t:55%"><b>Nurse Jaya</b>And I can drink my tea.</li></ul></div>
+  </article>
+  <article class="panel">
+    <p class="cap">Irfan and the stranger have caught a cold. Nurse Jaya reads one card, then the other one, and then the first one again.</p>
+    <div class="art"><img src="../img/s2-5-c.jpg" width="980" height="980" loading="lazy" alt="Nurse Jaya holds two blank patient cards side by side and compares them with a frown. Irfan sneezes, and behind him the stranger sneezes at the same moment in exactly the same way. Devi turns her head to them.">
+    <ul class="says"><li style="--x:4%;--y:4%;--w:46%;--t:25%"><b>Nurse Jaya</b>Same birthday, same allergy.</li><li style="--x:55%;--y:4%;--w:42%;--t:30%"><b>Irfan</b>Atishoo! What are the chances?</li></ul></div>
+  </article>
+  <p class="wide free">Nobody ever sorted the whole room. After each patient, only a few people on one single path had to move.</p>
+</div></section>
+
+<section class="band mango" id="pattern"><div class="wrap">
+  <h2>What if the room gets bigger?</h2>
+  <p>One patient is called, and one new patient comes in. How many steps does this take in the worst case? Move the slider, and compare three ways to run a clinic.</p>
+  <div class="box"><label class="one">People in the room <b id="fv"></b><input type="range" id="many" min="0" max="17" value="3"></label>
+  <div class="ways" id="ways" role="img"></div><p class="big" id="waysay" aria-live="polite"></p>
+  <p>Each row of chairs has room for twice as many people as the row before it. So a room for a million people has only 20 rows.</p></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap card">
+  <div class="power"><svg viewBox="0 0 200 130" aria-hidden="true"><g stroke="#17181c" stroke-width="5"><path fill="none" d="M100 28L56 66M100 28l44 38M56 66l-24 38M56 66l24 38M144 66l-24 38M144 66l24 38"/><circle cx="100" cy="26" r="17" fill="#cf2233"/><g fill="#fff"><circle cx="56" cy="66" r="14"/><circle cx="144" cy="66" r="14"/><circle cx="32" cy="106" r="11"/><circle cx="80" cy="106" r="11"/><circle cx="120" cy="106" r="11"/><circle cx="168" cy="106" r="11"/></g></g></svg><b>Most Urgent First</b>Season 2, power 5 of 8</div>
+  <div><h2>Your new power</h2>
+  <p>Do not sort everybody. Keep only one promise: nobody sits behind a person who is less urgent. Then the most urgent one is always at the front, and a few swaps on one path repair the room.</p>
+  <p>Programmers call this room a <strong>heap</strong>. A queue in which the most urgent one goes first is a <strong>priority queue</strong>. Line Up from Season 1 puts everything in order once. A heap is for the case that new things keep coming.</p>
+  <p><strong>The question to ask yourself:</strong> do I need the biggest or the smallest again and again, while things come and go?</p>
+  <ul class="powers" aria-label="The powers of Season 2"><li>Running Total</li><li>Two Fingers</li><li>Try and Take Back</li><li>Best for Now</li><li class="on">Most Urgent First</li><li>?</li><li>?</li><li>?</li></ul></div>
+</div></section>
+
+<section class="band teal" id="when"><div class="wrap">
+  <h2>Is this a job for Most Urgent First?</h2>
+  <p>For each job, decide whether a heap would help.</p>
+  <div class="box"><div class="sort" id="sort"></div>
+  <p id="sortend" hidden><strong>Two things must be true.</strong> You need the first one again and again, and the group keeps changing in between.</p></div>
+</div></section>
+
+<section class="band red" id="tin"><div class="wrap">
+  <h2>The biscuit tin</h2>
+  <p>Open one lock to continue. You can come back for the others next month, or next year.</p>
+  <div class="locks" role="tablist" id="locks">
+    <button role="tab" id="t1" aria-controls="k1" aria-selected="true">Lock 1<small>No code</small></button>
+    <button role="tab" id="t2" aria-controls="k2" aria-selected="false">Lock 2<small>Python, G2 and G3</small></button>
+    <button role="tab" id="t3" aria-controls="k3" aria-selected="false">Lock 3<small>Why it works, H2</small></button>
+    <button role="tab" id="t4" aria-controls="k4" aria-selected="false">Lock 4<small>Contest puzzle</small></button>
+  </div>
+  <div class="box" role="tabpanel" id="k1" aria-labelledby="t1"><h3>The numbers on the chairs</h3>
+    <p>Nurse Jaya numbers the chairs row by row. Chair 1 is at the front, chairs 2 and 3 are behind it, and chairs 4, 5, 6 and 7 come next. She only draws the first rows, but the room is much bigger.</p>
+    <div class="asks" id="chairq"></div>
+    <div class="row"><button class="go" id="chairgo">Check all three</button></div><p class="say" aria-live="polite" id="chairsay"></p></div>
+  <div class="box" role="tabpanel" id="k2" aria-labelledby="t2" hidden><h3>Repair the clinic</h3>
+    <p>In Python, <code>heapq</code> looks after the room. It always gives back the <strong>smallest</strong> thing first. Two things are compared from the left: only if the first parts are equal, it looks at the second parts.</p>
+    <p>Two of the four boxes are wrong. Run the program first, look at what it says, and then repair it.</p>
+    <pre id="code2"></pre><div class="row"><button class="go" id="run">Run it on three mornings</button></div><p class="say" aria-live="polite" id="runsay"></p></div>
+  <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>A thousand people</h3>
+    <p>A thousand people sit in a room like this one. One more person walks in and sits down on the last chair. How many swaps are needed at most?</p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
+  <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>One long bandage</h3>
+    <p>Nurse Jaya sews six pieces of bandage into one long one. Each time, she takes two pieces and sews them together. That costs as many tickets as the new piece is long.</p>
+    <p>Tap two pieces to join them. Spend as few tickets as possible.</p>
+    <div class="cloths" id="cloths"></div><p class="big" id="clothsum" aria-live="polite"></p>
+    <div class="row"><button class="plain" id="clothagain">Start with six pieces again</button></div><p class="say" aria-live="polite" id="clothsay"></p></div>
+</div></section>
+
+<section class="band" id="open" hidden><div class="wrap">
+  <h2>You got Nurse Jaya's to-do room</h2>
+  <div class="box"><p>Put in the things that you have to do. The most urgent one always comes to the front, however many you add. You can really use it. It stays in this browser, and nobody else can see it.</p>
+  <form class="todo" id="todo"><label>What do you have to do?<input id="task" maxlength="28" autocomplete="off"></label><label>How urgent is it?<select id="urgent"></select></label><button class="go">Put it in the room</button></form>
+  <svg class="mine" id="mine" viewBox="0 0 520 250" role="img" aria-label="Your to-do room"></svg><p class="big" id="now" aria-live="polite"></p>
+  <div class="row"><button class="go" id="did">Done! What is next?</button><button class="plain" id="empty">Empty the room</button></div></div>
+</div></section>
+
+<section class="band mango" id="wallsec"><div class="wrap"><h2>The Wall of Wrong</h2><p>Good programmers collect mistakes. <span id="wallcount"></span></p><div class="wall" id="wall"></div></div></section>
+
+<section class="band" id="next" hidden><div class="wrap page">
+  <article class="panel wide">
+    <p class="cap">Number 6 is Form B. You cannot get it without Form A, and you cannot get Form A without Form B.</p>
+    <div class="art flat"><img src="../img/s2-5-n.jpg" width="1280" height="853" loading="lazy" alt="A very neat old office with wooden counters and tall shelves of paper. Mr Goh, a thin, very neat man with round glasses, a black bow tie and black sleeve garters, holds up one blank blue sheet with two fingers. Devi and Irfan look over a mountain of paper with open mouths. Kopi sleeps on a red stool.">
+    <ul class="says"><li style="--x:1%;--y:1%;--w:55%;--t:38%"><b>Mr Goh</b>First you need Form A.</li><li style="--x:62%;--y:1%;--w:37%;--t:28%"><b>Devi</b>And for that?</li></ul></div>
+  </article>
+  <div class="ad"><p>Five are done, and nobody was sick on the binder.</p><b>Things to give back</b><ol><li><s>Makcik Ros's dry days</s></li><li><s>Ice for Uncle Hock's stall</s></li><li><s>A seat for every auntie</s></li><li><s>The function hall</s></li><li><s>A fair turn at the clinic</s></li><li>Form B</li></ol></div>
+  <div class="soon"><h2>Next: what comes first?</h2><p>Eleven forms are waiting. Each one needs others that must be ready before it. Somewhere, there is a first one.</p><p class="note">Episode 6 is being drawn. Do you want more practice until then? <a href="../extra/">Extra Tickets</a> has some for the powers of Season 1.</p></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">Nurse Jaya, her clinic and her patients are invented, and real clinics have their own rules. The facts about health care in Singapore are real. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
+<script src="../kit.js?v=159"></script>
+<script src="episode.js?v=159"></script>
+</body>
+</html>

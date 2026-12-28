@@ -29,7 +29,7 @@ const WHY_ALL = [
   ['beat', 'Kaya writes in a notebook outside a music room, where four students play kompang', 'You practise working problems out',
     'You break a problem into parts, try an idea, find the mistake and try again. That is useful far away from a computer too.',
     () => h('div', { class: 'w-proof' }, h('b', { class: 'w-big' }, '105 studies'),
-      para('**were reviewed together.** People who learnt to program also did better in tests of creative thinking and mathematics. The gains were smaller when the other group had different lessons instead of none, and school results changed the least. [Scherer and others, 2019](https://nifu.brage.unit.no/nifu-xmlui/handle/11250/2639856)')),
+      para('**were reviewed together.** People who learnt to program also did better in tests of creative thinking and mathematics. The gains were smaller when the other group had different lessons instead of none, and school results changed the least. [Scherer and others, 2019](https://doi.org/10.1037/edu0000314)')),
     ['Write a beat as code', 'beat']],
   ['heat3', 'Kaya sits with a laptop beside a glowing orange lamp while a teacher leads a class off a sunny field', 'You can make something that helps people',
     'A computer does what somebody decided it should do. That person can be you. Four times in G0, you return to one question for your school: is it too hot to play?',
@@ -95,7 +95,7 @@ const whyPage = () => [
     h('ul', { class: 'w-next' }, ...[
       ['g1', '../g1/', 'G1 and G2 Computing', 'On this site, both use blocks. The same ideas return: loops, choices, variables and testing.'],
       ['g3', '../g3/', 'G3 Computing', 'It uses Python, and [one of its papers](https://moe.gov.sg/-/media/files/secondary/fsbb/syllabus/2024-g3-computing-syllabus.pdf) is a practical exam. Students who have met Python have less that is new on the first day.'],
-      ['h2', '../h2/', 'H2 Computing', 'At A-Level, a [three-hour practical paper](https://www.seab.gov.sg/files/A%20Level%20Syllabus%20Sch%20Cddts/2027/9569_y27_sy.pdf) uses Python.'],
+      ['h2', '../h2/', 'H2 Computing', 'At A-Level, a [three-hour practical paper](https://www.seab.gov.sg/gce-a-level/a-level-syllabuses-examined-for-school-candidates-2027/) uses Python.'],
       ['ib', 'https://computing.sg/ibcs/', 'IB computer science', 'Students can take it [in Python or in Java](https://ibo.org/university-admission/latest-curriculum-updates/computer-science-updates/).'],
     ].map(([pic, to, t, p]) => h('li', {}, h('img', { src: `../img/home-${pic}.jpg`, alt: '', loading: 'lazy', width: 880, height: 660 }), h('h3', {}, h('a', { href: to }, t)), para(p)))),
     para('Python is also useful for a science investigation, a set of data or a small game.')),

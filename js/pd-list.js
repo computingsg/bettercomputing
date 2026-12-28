@@ -61,7 +61,7 @@ const PD = [
     t: 'The official exam syllabuses. Computing is K349 at G3, K237 at G2 and K127 at G1.' },
   { id: 'moe-tl', n: 'G3 Computing teaching and learning syllabus', by: 'Ministry of Education', u: 'https://moe.gov.sg/-/media/files/secondary/fsbb/syllabus/2024-g3-computing-teaching-and-learning-syllabus.pdf', k: 'resource', w: 'sg', how: 'online', cost: 'free', lv: ['sec3'], tp: ['exam', 'teach'],
     t: 'Read this beside the exam syllabus. It suggests live coding, pair programming, unplugged activities and a six-week project, and explains how the two papers are marked.' },
-  { id: 'seab-h2', n: 'H2 Computing (9569) syllabus for 2027', by: 'SEAB', u: 'https://www.seab.gov.sg/files/A%20Level%20Syllabus%20Sch%20Cddts/2027/9569_y27_sy.pdf', k: 'resource', w: 'sg', how: 'online', cost: 'free', lv: ['jc'], tp: ['exam'],
+  { id: 'seab-h2', n: 'H2 Computing (9569) syllabus for 2027', by: 'SEAB', u: 'https://www.seab.gov.sg/gce-a-level/a-level-syllabuses-examined-for-school-candidates-2027/', k: 'resource', w: 'sg', how: 'online', cost: 'free', lv: ['jc'], tp: ['exam'],
     t: 'The official A-Level syllabus for school candidates.' },
   { id: 'noaip', n: 'SG NOAI Prep', by: 'ComputingSG, who also make this site', u: 'https://computing.sg/noaip/', k: 'resource', w: 'sg', how: 'online', cost: 'free', lv: ['sec3', 'jc'], tp: ['ai', 'exam'],
     t: 'Study guides, quizzes and timed mock papers for the National Olympiad in AI, on 16 topics. Every answer is explained.', note: 'This is our own project. The organisers of the olympiad do not run it or endorse it.',

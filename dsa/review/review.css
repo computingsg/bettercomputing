@@ -1,0 +1,13 @@
+/* Which Power Was That? It uses episode.css too */
+.cover .pic img{aspect-ratio:3/2;object-fit:cover}
+.pickr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 0}
+.pickr button{min-height:64px;padding:8px 14px;border:3px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:800;text-align:left}.pickr small{display:block;font-size:14.5px;font-weight:600}
+.pickr button[aria-selected=true]{background:var(--mango);color:#17181c}
+#what{margin-top:34px}#what+h3{margin-top:14px}
+.say4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;align-items:start}
+.say4 details{border:3px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}.say4 summary{padding:13px 16px;font-weight:700;cursor:pointer;min-height:52px}
+.say4 p{margin:0;padding:0 16px 14px 34px}.say4 p b{display:block;font:400 24px/1.3 var(--disp)}
+.jobs{list-style:none;counter-reset:j;margin:18px 0 0;padding:0}.jobs>li{counter-increment:j;position:relative;border-top:4px solid var(--line);padding:22px 0 26px 62px}
+.jobs>li::before{content:counter(j);position:absolute;left:0;top:18px;font:400 40px/1 var(--disp)}
+.story{font-size:clamp(18px,2vw,20px);font-weight:600;margin:0}.job .opts{grid-template-columns:repeat(2,minmax(0,1fr))}#turn .opts{grid-template-columns:minmax(0,1fr)}
+@media(max-width:700px){.pickr{grid-template-columns:repeat(2,minmax(0,1fr))}.say4,.job .opts{grid-template-columns:minmax(0,1fr)}.jobs>li{padding:16px 0 22px}.jobs>li::before{position:static;display:block;margin-bottom:8px}}

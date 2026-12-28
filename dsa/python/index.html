@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/pages.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; base-uri 'none'; form-action 'none'; worker-src blob:">
+<link rel="stylesheet" href="../../css/fonts/fonts.css">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tell It to Q: Python for the powers of Wrong DSA</title>
+<meta name="description" content="Optional Python practice for the eight powers of Season 1. Read a short program, repair one line, and finish one yourself. It runs in your browser.">
+<!-- share: written by tools/pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Computing">
+<meta property="og:title" content="Tell It to Q">
+<meta property="og:description" content="Write the eight powers of Season 1 in Python. Read a program, repair one line, and finish one yourself.">
+<meta property="og:url" content="https://computing.sg/bettercomputing/dsa/python/">
+<meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-python.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red ticket machine wraps Devi in a long ribbon of paper that whirls through an office">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon/home-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
+<link rel="apple-touch-icon" href="../../img/icon/home-180.png">
+<!-- /share -->
+<link rel="stylesheet" href="../episode.css?v=166">
+<link rel="stylesheet" href="python.css?v=166">
+</head>
+<body>
+<header class="cover own"><div class="wrap">
+  <div>
+    <h1>Tell It to Q</h1>
+    <p>Q does exactly what you say, even when it is silly. Here, you tell it in Python how your eight powers from Season 1 work.</p>
+    <p>For each power, you read a short program, repair one line, and then finish a program yourself. You can choose any power, and you can skip this whole page. The comic never needs it.</p>
+    <div class="row"><a class="go" href="#powers">Choose a power</a><a class="go white" href="../../python/">Learn Python from zero</a></div>
+  </div>
+  <div class="pic"><img src="../img/k.jpg" width="1280" height="853" alt="Q, a red ticket machine, wraps Devi in a long ribbon of paper that whirls through an office. A clerk drinks her tea and looks away."></div>
+</div></header>
+
+<main>
+<section class="band" id="powers"><div class="wrap">
+  <h2>Which power do you want to write?</h2>
+  <p>You need loops, <code>if</code>, lists and your own commands with <code>def</code>. If one of these is new to you, do <a href="../../python/">Python from zero</a> first. It begins at the very beginning, and needs nothing but a browser.</p>
+  <div class="pickr" id="pick" role="tablist" aria-label="Choose a power"></div>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+  <div id="power" role="tabpanel"></div>
+</div></section>
+<section class="band mango"><div class="wrap">
+  <h2>What next?</h2>
+  <p>On this page, you always knew which power to use. In a contest, nobody tells you. <a href="../extra/#contest">Contest jobs</a> has one real problem for each power, and a judge that tests your whole program.</p>
+  <div class="row"><a class="plain" href="../#episodes">All episodes</a><a class="plain" href="../review/">Which Power Was That?</a><a class="plain" href="../extra/">Extra Tickets</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">The people and jobs on this page are invented. Your programs stay in this browser. <button class="plain" id="reset">Delete my programs</button> <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a></div></footer>
+<script src="../kit.js?v=166"></script>
+<script src="../../js/python.js?v=166"></script>
+<script src="powers.js?v=166"></script>
+<script src="explain.js?v=166"></script>
+<script src="practice.js?v=166"></script>
+</body>
+</html>

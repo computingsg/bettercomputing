@@ -31,6 +31,8 @@ SHARE = {
     'students': ('Computing beyond class', 'Contests, programmes and courses run by others. Start with one that suits you.', 'Kavin shows two friends an app on a phone beside the school field'),
     'dsa': ('A Comical Adventure to DSA', 'Sixteen comic episodes that you play. One wrong class, one ticket machine and one cat.', 'Devi and Irfan ride a flying ribbon of tickets over Singapore, with a ginger cat just out of reach'),
     'dsa/clues': ('Listen for the Clue', 'Real jobs do not tell you which algorithm to use. Find the sentence that does, in 16 short jobs.', 'Devi, Irfan, a man with grey hair and a ginger cat sit on a kerb with big maps while a helpful crowd points in every direction'),
+    'dsa/review': ('Which Power Was That?', 'You have finished four episodes. Five short jobs show you what you still remember, with nothing new to learn.', 'Devi and Irfan walk through a void deck, and a ginger cat sits beside a red stool'),
+    'dsa/python': ('Tell It to Q', 'Write the eight powers of Season 1 in Python. Read a program, repair one line, and finish one yourself.', 'A red ticket machine wraps Devi in a long ribbon of paper that whirls through an office'),
     'dsa/cats': ('Wrong DSA', 'Every cat in the world has vanished, and you have 8 tickets to find out when.', 'Devi and Irfan ride a flying ribbon of tickets over Singapore, with a ginger cat just out of reach'),
     'dsa/bottom-box': ('Why Is It Always at the Bottom?', 'Every shoe has vanished. The clue is in the bottom box, the crane can only lift the top one, and you have 5 tickets.', 'Devi rides a container high above a harbour, Irfan hangs on to the edge, and a ginger cat looks bored'),
     'dsa/taller': ('Are You Taller Than Me?', 'Nothing in the world is in order. Line up the first National Day Parade with 12 tickets, two people at a time.', 'Devi stretches to look as tall as a very tall marcher, and a ginger cat measures them with its tail'),
@@ -65,7 +67,7 @@ POLICY = {
     'base-uri': "'none'",
     'form-action': "'none'",
 }
-# Courses also run Python (lib/pyodide), which needs WebAssembly, a worker, and larger packages from this one folder.
+# Courses and dsa/python also run Python (lib/pyodide), which needs WebAssembly, a worker, and larger packages from this one folder.
 PYTHON = {
     'script-src': " 'wasm-unsafe-eval'",
     'connect-src': ' https://cdn.jsdelivr.net/pyodide/v0.29.5/full/',
@@ -73,14 +75,14 @@ PYTHON = {
 }
 
 # Wrong DSA, the comic: overview, Season 1, Extra Tickets, Season 2. A new episode also needs a line in SHARE
-DSA = ('dsa', 'dsa/cats', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'dsa/extra', 'dsa/clues',
+DSA = ('dsa', 'dsa/cats', 'dsa/bottom-box', 'dsa/taller', 'dsa/holes', 'dsa/hippo', 'dsa/merlion', 'dsa/first-train', 'dsa/coins', 'dsa/extra', 'dsa/clues', 'dsa/review', 'dsa/python',
        'dsa/rain', 'dsa/ice', 'dsa/wedding', 'dsa/hall', 'dsa/clinic', 'dsa/forms', 'dsa/chat', 'dsa/way')
 
 
 def guard(key):
     up = '' if key in ('home', 'pd', 'students') else '../' * (key.count('/') + 1)
     rules = dict(POLICY)
-    if key not in ('home', 'tasks', *DSA, 'pd', 'pd-old', 'students'):
+    if key not in ('home', 'tasks', *DSA, 'pd', 'pd-old', 'students') or key == 'dsa/python':
         for k, v in PYTHON.items():
             rules[k] = rules.get(k, '') + v
     policy = '; '.join(f'{k} {v}' for k, v in rules.items())

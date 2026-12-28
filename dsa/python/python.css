@@ -1,0 +1,20 @@
+/* Tell It to Q. It uses episode.css too */
+.cover .pic img{aspect-ratio:3/2;object-fit:cover}
+.pickr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 0;scroll-margin-top:12px}
+.pickr button{min-height:64px;padding:8px 14px;border:3px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:800;text-align:left}.pickr small{display:block;font-size:14.5px;font-weight:600}
+.pickr button[aria-selected=true]{background:var(--mango);color:#17181c}
+#power{margin-top:34px}#power>h3{margin-top:22px}#power>.row{margin-top:30px}.step h3{margin-top:14px}.mango p a{color:inherit}.step{border-top:4px solid var(--line);margin-top:34px;padding-top:4px}
+.story{font-weight:700;margin-top:18px}
+.code,.ed,.out{background:light-dark(#17181c,#26282f);color:#f4f1ea;font:400 16px/25px "JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}
+.code{margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+.ed{position:relative;border-radius:10px 10px 0 0;overflow:hidden}.ed:focus-within{outline:4px solid var(--mango);outline-offset:2px}
+.ed pre,.ed textarea{margin:0;padding:14px 14px 14px 50px;border:0;border-radius:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;box-sizing:border-box;tab-size:4;letter-spacing:0;font-variant-ligatures:none}
+.ed pre{position:absolute;inset:0 0 auto;background:none;pointer-events:none;counter-reset:ln;overflow:visible}
+.ln{display:block}.ed .ln{position:relative;counter-increment:ln}.ed .ln::before{content:counter(ln);position:absolute;top:0;right:calc(100% + 14px);white-space:nowrap;overflow-wrap:normal;color:#9a9ca5;font-size:13px;font-style:normal}
+.ed textarea{position:relative;display:block;width:100%;min-height:0;background:none;color:transparent;caret-color:#ffc42e;resize:none;overflow:hidden;outline:0}
+.out{margin:0;padding:12px 14px;border-radius:0 0 10px 10px;border-top:2px solid #6d6f79;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}
+.c{color:#a9b0ba;font-style:italic}.s{color:#ffd479}.k{color:#ff9e8c}.f{color:#7fd8f5}.n{color:#b7f08a}
+.work{margin:16px 0 0}.work .reply{margin-top:14px}.work .row{margin-top:14px}.hints{margin:14px 0 0;padding-left:1.4em}.hints:empty{display:none}
+.say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;margin:12px 0 0;align-items:start}.say dt{margin:0}.say dt .code{margin:4px 0;padding:6px 12px;font-size:14.5px;line-height:22px;border-radius:6px}.say dd{margin:0;padding:8px 0}
+.opts.mono button{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}
+@media(max-width:700px){.pickr{grid-template-columns:repeat(2,minmax(0,1fr))}.say{grid-template-columns:minmax(0,1fr)}.say dd{padding:2px 0 14px}.ed pre,.ed textarea{padding-left:36px;padding-right:8px}.ed .ln::before{right:calc(100% + 9px)}}

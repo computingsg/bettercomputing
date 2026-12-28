@@ -136,7 +136,7 @@ $('swap').addEventListener('click', () => {
 function lose() { over = 'lost'; how2.lost(); drawHeap(); tell($('say2'), `You found ${found.size} of the 6 kinds. Start again. Nothing changes, so you can use what you know.`, 'no', 'Out of tickets'); }
 function won() {
   if (!S.solved || S.solved.skipped) S.solved = { swaps: 1 }; save(); reveal(); how2.off(true);
-  tell($('say2'), `These six are all the swaps there are. Take any heap of coins, and swap until nothing is left to swap. The coins never get more, and you always end with exactly the coins that "biggest coin first" gives. So no heap can beat the rule. Read on.`, 'yes', 'That is a proof');
+  tell($('say2'), `You have found all six kinds, and nothing is left to swap in this heap. Each swap keeps the value and makes the coins fewer. One question is still open: why does every heap end with the coins of Irfan's rule? Read on.`, 'yes', 'All six swaps');
 }
 $('more').addEventListener('click', () => { clearFail(); turn++; tip(); tell($('say2'), `A new heap of ${cents(total(heap))}. The swaps that you found stay on the list.`); });
 $('again2').addEventListener('click', restart);
@@ -163,6 +163,14 @@ function reveal() {
   $('rest').hidden = false; $('skiprow').hidden = $('skiprow2').hidden = true;
   $('eight').replaceChildren(...POWER.map(([p, to, q], i) => { const l = el('li', null, i === 7 || window.KIT.read('wrongdsa-' + (i + 1)).solved ? 'on' : ''), a = el(to ? 'a' : 'b', p); if (to) a.href = to; l.append(a, el('span', q)); return l; }));
 }
+
+/* The last step of the proof: how much the smaller coins can be worth when no swap is left */
+quiz($('mostq'), [
+  ['50 cents, with 20 + 20 + 10', 'Look at your list of swaps. What does Mr Lau give you for 20 + 20 + 10?'],
+  ['49 cents, with 20 + 20 + 5 + 1 + 1 + 1 + 1', 'With two 20s, there can be no 10. One 5 and four 1s are the most that can lie beside them.', 1],
+  ['64 cents, with 20 + 20 + 20 + 1 + 1 + 1 + 1', 'Three 20s are one of your six swaps, so they cannot be left.'],
+  ['59 cents, with 20 + 20 + 10 + 5 + 1 + 1 + 1 + 1', 'There is a swap inside it. Which three coins make 50?']], () => { S.last = 1; save(); $('steps').hidden = false; });
+if (S.last) $('steps').hidden = false;
 
 /* Why it broke */
 const show = (id, a, b) => $(id).append(row(a), el('b', '→'), row(b));

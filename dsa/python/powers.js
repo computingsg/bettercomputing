@@ -2,14 +2,14 @@
    read: a program, a question and three answers. fix: a program with one mistake. write: a program with gaps, written ____.
    check: tests in Python, run after the program. An assert message is what the reader sees. way: one right program */
 window.POWERS = [
-{ name: 'Halve', ep: 'cats', about: 'Uncle Lim has the price of his chicken rice for every year, in one list. The price never went down. In which year did it first cost $3?',
-  fresh: [['prices[3]', 'The value at place 3. Python counts from 0, so this is the fourth value.'], ['a // b', 'Divides, and leaves out everything after the decimal point. 7 // 2 is 3.']],
+{ name: 'Halve', ep: 'cats', about: 'Uncle Lim has the price of his chicken rice for every year, in one list. The price never went down. When did it first cost $3 or more?',
+  fresh: [['prices[3]', 'The value at place 3. Python counts from 0, so this is the fourth value.'], ['a // b', 'Divides, and rounds down to a whole number. 7 // 2 is 3.']],
   read: { code: `prices = [2.0, 2.0, 2.2, 2.5, 3.0, 3.0, 3.5]
 low = 0
 high = 6
 middle = (low + high) // 2
 print(middle, prices[middle])`, q: 'What does Q print?', a: [['3 2.5', '(0 + 6) // 2 is 3, and place 3 is the fourth price.', 1], ['3 2.2', 'Python counts from 0. Place 0 has the first price, so which price is at place 3?'], ['4 3.0', 'Work out (0 + 6) // 2 first.']] },
-  fix: { task: 'This program should find the first place with a price of $3 or more. But Q never stops. Repair one line.', code: `def first_three(prices):
+  fix: { task: 'This program should find the first place with a price of $3 or more. There is always at least one such price. But Q never stops. Repair one line.', code: `def first_three(prices):
     low = 0
     high = len(prices) - 1
     while low < high:
@@ -41,18 +41,37 @@ assert first_three([1.0, 2.9, 3.1]) == 2, "For 1.0, 2.9, 3.1 the answer should b
 
 print(find([12, 35, 48, 77, 90], 77))`,
     check: `class _L(list):
+    # Counts every look, also with "in", index and a for loop
     looks = 0
     def __getitem__(self, i):
-        _L.looks += 1
+        _L.looks += len(range(*i.indices(len(self)))) if isinstance(i, slice) else 1
         return list.__getitem__(self, i)
+    def __iter__(self):
+        for i in range(len(self)):
+            yield self[i]
+    def __contains__(self, x):
+        return any(y == x for y in self)
+    def index(self, x):
+        for i in range(len(self)):
+            if self[i] == x:
+                return i
+        raise ValueError("not in the list")
 assert find([12, 35, 48, 77, 90], 77) == 3, "77 is at place 3."
 assert find([12, 35, 48, 77, 90], 12) == 0, "12 is at place 0."
 assert find([12, 35, 48, 77, 90], 90) == 4, "90 is at place 4."
 assert find([12, 35, 48, 77, 90], 50) == -1, "50 is not in the list, so the answer should be -1."
 assert find([], 5) == -1, "An empty list should give -1."
-assert find(_L(range(0, 2000, 2)), 1998) == 999 and _L.looks < 40, "It finds the number, but it looks at too many places. Throw half away each time."`,
+for _n in (1000, 1001):
+    for _p in (0, _n // 2, _n - 1):
+        _b = _L(range(0, 2 * _n, 2))
+        _L.looks = 0
+        assert find(_b, 2 * _p) == _p, "In a list of " + str(_n) + " numbers, it does not find the one at place " + str(_p) + "."
+        assert _L.looks <= 40, "It finds the number, but it looks at too many places. Throw half away each time."
+    _L.looks = 0
+    assert find(_b, 777) == -1, "A number that is not in a long list should give -1."
+    assert _L.looks <= 40, "When the number is not there, it looks at too many places. Throw half away each time."`,
     hints: ['When you have found the number, the answer is its place, not the number itself.', 'If the number in the middle is too small, go on one place after it. If it is too big, go on one place before it.'],
-    way: ['____', 'middle', 'middle + 1', 'middle - 1'], win: 'Even in a list of 1,000 numbers, about ten looks are enough.' } },
+    way: ['____', 'middle', 'middle + 1', 'middle - 1'], win: 'Even in a list of 1,000 numbers, the loop runs at most ten times.' } },
 
 { name: 'Stack Up', ep: 'bottom-box', about: 'A Python list can be a stack. The end of the list is the top of the pile.',
   fresh: [['pile.append(x)', 'Puts x on top of the pile.'], ['pile.pop()', 'Takes off the top thing, and gives it to you.'], ['pile[-1]', 'The top thing, which stays where it is.']],
@@ -63,7 +82,7 @@ pile.append("rice")
 pile.pop()
 pile.append("ducks")
 print(pile[-1], len(pile))`, q: 'What does Q print?', a: [['ducks 4', 'Four things went in, but did they all stay?'], ['rice 3', 'The rice was on top, and then pop took it off.'], ['ducks 3', 'The rice came off, and the ducks took its place on top.', 1]] },
-  fix: { task: 'You type words, and "undo" should take away the newest word. Q takes away the wrong one. Repair one line.', code: `def type_words(words):
+  fix: { task: 'You type words, and "undo" should take away the newest word. There is always a word left to take away. Q takes away the wrong one. Repair one line.', code: `def type_words(words):
     pile = []
     for word in words:
         if word == "undo":
@@ -122,7 +141,7 @@ assert line_up([160, 160, 155]) == [155, 160, 160], "Two people can have the sam
 assert line_up([]) == [], "With nobody there, the line should be empty."`,
     hints: ['The loop walks past some people. Whom should the new person walk past?', 'Walk on while the person at that place is shorter than the new one.'],
     way: ['line[place] > person', 'line[place] < person'], win: 'This is insertion sort, and you have just repaired it.' },
-  write: { task: 'You have the times of all runners in a race, in no order. How close were the two closest runners? Let Python sort the list first.', code: `def closest_gap(times):
+  write: { task: 'You have the times of all runners in a race, in no order. There are at least two of them. How close were the two closest runners? Let Python sort the list first.', code: `def closest_gap(times):
     line = ____
     best = line[1] - line[0]
     for i in range(1, len(line)):
@@ -197,7 +216,7 @@ first = line.pop(0)
 for name in friends[first]:
     line.append(name)
 print(first, line)`, q: 'What does Q print?', a: [['Devi ["Devi", "Irfan", "Mei"]', 'Devi has left the line. What did pop(0) do?'], ['Devi ["Irfan", "Sam"]', 'Whose friends does the loop visit?'], ['Devi ["Irfan", "Mei"]', "Devi leaves the line, and her two friends join it. Q itself prints single quotation marks.", 1]] },
-  fix: { task: 'Q should find the fewest steps from one place to another. It finds a way, but the number is too big. Repair one line.', code: `def fewest(paths, start, goal):
+  fix: { task: 'Q should find the fewest steps from one place to another. There is always a way. It finds a way, but the number is too big. Repair one line.', code: `def fewest(paths, start, goal):
     steps = {start: 0}
     line = [start]
     while len(line) > 0:
@@ -224,7 +243,7 @@ assert fewest(_f, "Zoo", "Tree") == 3, "From the zoo to the tree is 3 steps."
 _g = {"A": ["B", "C"], "B": ["A", "E"], "C": ["A", "D"], "D": ["C", "E"], "E": ["B", "D"]}
 assert fewest(_g, "A", "E") == 2 and fewest(_g, "E", "A") == 2, "It should also work on another map."`,
     hints: ['Who should be next, the place that has waited longest, or the newest one?', 'pop() takes the newest place, like a stack. A queue takes the first one.'],
-    way: ['line.pop()', 'line.pop(0)'], win: 'With a queue, all the places one step away come before the places two steps away.' },
+    way: ['line.pop()', 'line.pop(0)'], win: 'With a queue, all the places one step away come before the places two steps away. For very big maps, pop(0) is slow, because everybody behind moves up by one place. Programmers then use a deque with popleft().' },
   write: { task: 'Devi tells her friends some news, and they tell their friends. How many people hear it in the end? Devi counts too.', code: `def how_many(friends, start):
     heard = {start: True}
     line = [start]
@@ -301,11 +320,14 @@ print(ways[5])`, q: 'What does Q print?', a: [['5', 'That is the note for step 4
 print(climb(10, {}))`,
     check: `_d = {}
 assert climb(12, _d) == 233, "For 12 steps the answer should be 233."
-assert len(_d) == 11, "The answer is right, but the notes are not. For 12 steps, there should be a note for each step from 2 to 12."
+_w = [1, 1]
+for _i in range(2, 13):
+    _w.append(_w[-1] + _w[-2])
+assert all(_d.get(_i) == _w[_i] for _i in range(2, 13)), "The answer is right, but the notes are not. For 12 steps, there should be a note for each step from 2 to 12."
 assert climb(80, {}) == 37889062373143906, "For 80 steps the answer is not right yet."`,
     hints: ['When Q has worked out an answer, where should it go?', 'Before the last return, put the answer into notes under n.'],
     way: ['    return answer', '    notes[n] = answer\n    return answer'], win: 'With notes, 80 steps are easy. Without them, Q would need more steps than you could wait for.' },
-  write: { task: 'Every seat in a row has some packets of tissue. Irfan may take from any seats, but never from two seats side by side. What is the most that he can get?', code: `def most(seats):
+  write: { task: 'Every seat in a row has some packets of tissue, and there is at least one seat. Irfan may take from any seats, but never from two seats side by side. What is the most that he can get?', code: `def most(seats):
     best = [0, seats[0]]
     for i in range(1, len(seats)):
         leave = best[i]
@@ -332,7 +354,7 @@ for coin in coins:
         left = left - coin
         used = used + 1
 print(used)`, q: 'Q pays 6 with the biggest coin first. How many coins does it use?', a: [['2', 'Two coins of 3 would be better. But this program always takes the biggest coin first.'], ['3', 'It takes 4, 1 and 1. Two coins of 3 would be enough, so the rule is not always best.', 1], ['6', 'That would be six coins of 1. Which coin does the program try first?']] },
-  fix: { task: 'Irfan says that this always finds the highest temperature. It works for Singapore. Find a list that breaks it, and then repair one line.', code: `def highest(temperatures):
+  fix: { task: 'Irfan says that this always finds the highest temperature. There is always at least one in the list. It works for Singapore. Find a list that breaks it, and then repair one line.', code: `def highest(temperatures):
     best = 0
     for t in temperatures:
         if t > best:
@@ -370,6 +392,8 @@ def first_break(limit):
 print(first_break(20))`,
     check: `assert first_break(20) == 6, "With coins of 4, 3 and 1, the first amount that breaks the rule is 6."
 assert first_break(5) is None, "Up to 5, the two always agree, so the answer should be None."
+assert first_break(6) == 6, "The limit is one of the amounts too. For a limit of 6, the answer should be 6."
+assert first_break(7) == 6, "For a limit of 7, the answer should still be 6."
 _o = first_break.__globals__["quick"]
 first_break.__globals__["quick"] = lambda a: 99 if a == 3 else first_break.__globals__["sure"](a)
 _r = first_break(20)

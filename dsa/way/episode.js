@@ -29,6 +29,10 @@ function draw(focus) {
     if (state === 'play' && i !== HOME) press(g, () => ask(i), `${n}, ${t === '?' ? 'no way known yet' : `best time ${mins(t)}`}${{ done: ', asked', stale: ', ask again', ready: ', not asked yet' }[st] || ''}`); out.push(g);
   });
   $('town').replaceChildren(...out); if (focus !== undefined) { const g = $('town').children[R.length * 2 + focus]; if (g.hasAttribute('tabindex')) g.focus({ preventScroll: true }); }
+  /* The same places as a list, for small screens and screen readers. It is in the order of the map, because the best order is for the reader to find */
+  const got = P.map((_, i) => i).filter(i => best[i] < Infinity), fact = i => `${name(i)}, ${mins(best[i])}`, asks = got.filter(i => state === 'play' && i !== HOME && asked[i] !== best[i]);
+  $('known').replaceChildren(...asks.map(i => { const l = el('li'), b = el('button', asked[i] === null ? fact(i) : `${fact(i)}, ask again`); b.addEventListener('click', () => { ask(i); const n = $('known').querySelector('button'); if (n) n.focus({ preventScroll: true }); }); l.append(b); return l; }));
+  $('been').textContent = got.filter(i => !asks.includes(i)).map(i => i === HOME ? `Home: ${mins(best[i])}.` : `${name(i)}: ${best[i]}, asked.`).join(' ');
   $('stubs').replaceChildren(...Array.from({ length: TICKETS }, (_, i) => el('li', '', i < used ? 'used' : ''))); $('left').textContent = `${num(TICKETS - used)} of ${TICKETS} tickets left.`;
   const f = FACT[Math.min(FACT.length, Math.max(1, used)) - 1]; $('fact').replaceChildren(el('b', f[0]), el('p', f[1])); $('answer').disabled = state !== 'play'; $('again').className = state === 'play' ? 'plain' : 'go'; $('hint').hidden = state !== 'play';
 }
@@ -76,6 +80,7 @@ function lanes(done, focus) {
   L.forEach(([a, b, w], k) => { const dx = Q[b][1] - Q[a][1], dy = Q[b][2] - Q[a][2], l = Math.hypot(dx, dy), u = dx / l, v = dy / l, x = Q[b][1] - u * 33, y = Q[b][2] - v * 33; out.push(mk('path', { d: `M${Q[a][1] + u * 30} ${Q[a][2] + v * 30}L${x} ${y}M${x - u * 14 - v * 9} ${y - v * 14 + u * 9}L${x} ${y}L${x - u * 14 + v * 9} ${y - v * 14 - u * 9}`, class: `lane ${w < 0 ? 'back' : ''} ${on(k) ? 'on' : ''}` })); const m = .45, mx = Q[a][1] + dx * m, my = Q[a][2] + dy * m, g = mk('g', { class: w < 0 ? 'len back' : 'len known' }); g.append(mk('rect', { x: mx - 20, y: my - 16, width: 40, height: 32, rx: 8 }), mk('text', { x: mx, y: my + 7 }, neg(w))); out.push(g); });
   Q.forEach(([n, x, y], i) => { const g = mk('g', { class: `place ${trip.length && trip[trip.length - 1] === i ? 'ready' : trip.includes(i) ? 'done' : ''}` }); g.append(mk('circle', { cx: x, cy: y, r: 27 }), mk('text', { x, y: y + 6, class: 'in' }, n)); if (!S.ring) press(g, () => walk(i), n); out.push(g); });
   $('lanes').replaceChildren(...out); if (focus !== undefined && !S.ring) $('lanes').children[L.length * 2 + focus].focus({ preventScroll: true }); const sum = trip.slice(1).reduce((s, p, i) => s + L.find(l => l[0] === trip[i] && l[1] === p)[2], 0);
+  $('lanelist').replaceChildren(...L.map(([a, b, w]) => el('li', `${Q[a][0]} → ${Q[b][0]}: ${neg(w)}`)));
   $('trip').textContent = !trip.length ? 'Tap the place where the round begins.' : `${trip.map(i => Q[i][0]).join(' → ')}${trip.length > 1 ? `: ${neg(sum)} ${Math.abs(sum) === 1 ? 'minute' : 'minutes'}` : ''}`; $('clear').hidden = $('hint2').hidden = !!S.ring; return sum;
 }
 let closed = false;
@@ -84,7 +89,7 @@ function walk(i) {
   const at = trip[trip.length - 1]; if (i === at) return; if (!L.some(l => l[0] === at && l[1] === i)) { tell($('say2'), L.some(l => l[0] === i && l[1] === at) ? `The lane goes from ${Q[i][0]} to ${Q[at][0]}, and not the other way.` : `There is no lane from ${Q[at][0]} to ${Q[i][0]}.`); return; }
   if (trip.includes(i) && i !== trip[0]) { tell($('say2'), `You have already been at ${Q[i][0]}. Close the round at ${Q[trip[0]][0]}, or begin somewhere else.`); return; }
   trip.push(i); const sum = lanes(0, i); if (i !== trip[0]) { tell($('say2'), ''); return; } closed = true;
-  if (sum < 0) { S.ring = 1; save(); lanes(); tell($('say2'), 'Each round gives him one minute back. So one more round is always better than going home, and he has walked here for forty years. For the way home, there is no quickest answer as long as he may use these lanes. Irfan takes him by the hand.', 'yes', 'The trap'); $('ask2').hidden = false; return; }
+  if (sum < 0) { S.ring = 1; save(); lanes(); tell($('say2'), 'Each round gives him one minute back. So one more round is always better than going home, and he has walked here for forty years. He can get into this round, and he can still go home from it. So there is no quickest way home as long as he may use these lanes. Irfan takes him by the hand.', 'yes', 'The trap'); $('ask2').hidden = false; return; }
   wrong('bush'); tell($('say2'), `This round takes ${mins(sum)} in total. Nobody would stay in it for forty years.`, 'no', 'Not this one'); squarePic($('game2'), IMG + 'bush.jpg', 'Devi, Irfan and the stranger run around a round bush, each in a different direction, and are about to bump into each other. Kopi lies on top of the bush and yawns.', [['Devi', 'I have seen this bush before.', '4%', '4%', '46%', '39%'], ['Irfan', 'It is the only bush here!', '54%', '4%', '42%', '62%']]);
 }
 $('clear').addEventListener('click', () => { trip = []; closed = false; clearFail(); lanes(); tell($('say2'), ''); });
@@ -124,8 +129,8 @@ $('roadgo').addEventListener('click', () => {
   tell($('roadsay'), 'A to C to B to D to E: 1 + 2 + 5 + 3 = 11. The quickest way uses four roads, although one road goes directly from A to E.', 'yes'); unlock(1);
 });
 /* Lock 2: the loop, in the right order. This runs the lines as Python would, with its rules about indentation */
-const LINE = ['        time, place = heapq.heappop(heap)', '        if time > best[place]:\n            continue', '        for other, minutes in roads[place]:', '            new = time + minutes', '            if new < best.get(other, 9999):', '                best[other] = new', '                heapq.heappush(heap, (new, other))'], order = lines($('lines'), LINE, [5, 2, 6, 0, 4, 1, 3]);
-const TOWN = [{ A: [['B', 4], ['C', 1]], B: [['A', 4], ['C', 2]], C: [['A', 1], ['B', 2]] }, { A: [['B', 7], ['C', 2]], B: [['D', 1]], C: [['B', 3], ['D', 9]], D: [] }, { A: [['B', 1], ['C', 5]], B: [['C', 1], ['D', 8]], C: [['D', 2]], D: [['E', 1]], E: [['A', 1]] }];
+const LINE = ['        time, place = heapq.heappop(heap)', '        if time > best[place]:\n            continue', '        for other, minutes in roads[place]:', '            new = time + minutes', '            if other not in best or new < best[other]:', '                best[other] = new', '                heapq.heappush(heap, (new, other))'], order = lines($('lines'), LINE, [5, 2, 6, 0, 4, 1, 3]);
+const TOWN = [{ A: [['B', 4], ['C', 1]], B: [['A', 4], ['C', 2]], C: [['A', 1], ['B', 2]] }, { A: [['B', 7], ['C', 2]], B: [['D', 1]], C: [['B', 3], ['D', 9]], D: [] }, { A: [['B', 1], ['C', 5]], B: [['C', 1], ['D', 8]], C: [['D', 2]], D: [['E', 1]], E: [['A', 1]] }, { A: [['B', 6000]], B: [['C', 4000]], C: [['D', 0]], D: [], E: [['A', 2]] }]; /* the last town has long roads, a road of 0 minutes, and a place without a way */
 function tree(ord) {
   const flat = ord.flatMap(k => LINE[k].split('\n').map((s, j) => ({ k, j, ind: s.search(/\S/), head: s.endsWith(':') }))); let i = 0;
   const block = min => { const ind = flat[i] && flat[i].ind; if (ind === undefined || ind <= min) return null; const out = []; while (i < flat.length && flat[i].ind >= ind) { if (flat[i].ind > ind) return null; const x = flat[i++]; if (x.head) { x.body = block(ind); if (!x.body) return null; } out.push(x); } if (i < flat.length && flat[i].ind > min) return null; return out; };
@@ -138,23 +143,23 @@ function py(ord, roads) {
     if (x.k === 0) { if (!v.heap.length) throw 'empty'; v.heap.sort((a, c) => a[0] - c[0] || (a[1] < c[1] ? -1 : 1)); [v.time, v.place] = v.heap.shift(); }
     else if (x.k === 1 && !x.j) { need('time', 'place'); if (v.time > v.best[v.place] && run(x.body)) return 1; } else if (x.k === 1) return 1;
     else if (x.k === 2) { need('place'); for (const [o, m] of roads[v.place]) { v.other = o; v.minutes = m; run(x.body); } }
-    else if (x.k === 3) { need('time', 'minutes'); v.new = v.time + v.minutes; } else if (x.k === 4) { need('new', 'other'); if (v.new < (v.other in v.best ? v.best[v.other] : 9999) && run(x.body)) return 1; }
+    else if (x.k === 3) { need('time', 'minutes'); v.new = v.time + v.minutes; } else if (x.k === 4) { need('new', 'other'); if ((!(v.other in v.best) || v.new < v.best[v.other]) && run(x.body)) return 1; }
     else if (x.k === 5) { need('new', 'other'); v.best[v.other] = v.new; } else { need('new', 'other'); v.heap.push([v.new, v.other]); }
   } return 0; };
   try { while (v.heap.length) run(t); } catch (e) { if (typeof e !== 'string') throw e; return e; } return v.best;
 }
 const show = b => Object.keys(b).sort().map(k => `${k} ${b[k]}`).join(', ');
 $('run').addEventListener('click', () => {
-  const o = order(); for (let k = 0; k < 3; k++) {
+  const o = order(); for (let k = 0; k < TOWN.length; k++) {
     const r = py(o, TOWN[k]), w = py([0, 1, 2, 3, 4, 5, 6], TOWN[k]); if (typeof r !== 'string' && show(r) === show(w)) continue;
     tell($('runsay'), r === 'indent' ? 'Python cannot read this. After a line that ends with a colon, the next line must be moved in. Without a colon, it must not.' : r === 'loop' ? `Town ${k + 1}: the program never stops.` : r === 'empty' ? `Town ${k + 1}: the program takes something from an empty heap.` : typeof r === 'string' ? `Town ${k + 1}: Python does not know "${r}" yet when the program uses it.` : `Town ${k + 1}: the program says ${show(r)}. It should be ${show(w)}.`, 'no', 'Not yet'); return;
   }
-  tell($('runsay'), 'All three towns are right. The line with "continue" throws away old times: a place can be in the heap more than once, and only its best time counts.', 'yes'); unlock(2);
+  tell($('runsay'), 'All four towns are right. In the last one, E is not in the answer, because no road goes there. The line with "continue" throws away old times: a place can be in the heap more than once, and only its best time counts.', 'yes'); unlock(2);
 });
 quiz($('why'), [
   ['It has the fewest roads on the way from the start, and fewer roads always take less time.', 'The way home had seven roads, and the big road had two. The number of roads tells you nothing about the time.'],
   ['The heap has compared all the ways to this place, and this was the best of them.', 'The heap knows only the times that have been found so far. There may be ways that nobody has looked at yet.'],
-  ['Any other way must first leave the finished places at a place that is at least as far away, and from there it can only get longer.', 'And that is why no road may give time back. With such a road, a way could get shorter again later, and this proof would break.', 1],
+  ['Any other way must first leave the finished places at a place that is at least as far away, and from there it can never get shorter.', 'And that is why no road may give time back. With such a road, a way could get shorter again later, and this proof would break.', 1],
   ['We asked there last, so there is no newer information about this place.', 'New information can come later. The proof must show that it can never be better.']], () => unlock(3));
 /* Lock 4 */
 const FP = { A: [50, 165], B: [170, 60], C: [170, 270], D: [350, 60], E: [330, 165], F: [470, 270], G: [590, 130] };

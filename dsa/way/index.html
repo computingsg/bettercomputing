@@ -25,9 +25,9 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
 <link rel="apple-touch-icon" href="../../img/icon/home-180.png">
 <!-- /share -->
-<link rel="stylesheet" href="../episode.css?v=167">
-<link rel="stylesheet" href="../serving.css?v=167">
-<link rel="stylesheet" href="way.css?v=167">
+<link rel="stylesheet" href="../episode.css?v=168">
+<link rel="stylesheet" href="../serving.css?v=168">
+<link rel="stylesheet" href="way.css?v=168">
 </head>
 <body>
 <header class="cover own"><div class="wrap">
@@ -68,6 +68,8 @@
   </div>
   <div class="box" id="game">
     <div class="wide-map town"><svg id="town" viewBox="0 0 700 410" role="group" aria-label="A map with ten places"></svg></div>
+    <p class="slide">Slide the map sideways to see all of it.</p>
+    <p class="lbl">The places that you know a way to. You can ask from here too.</p><ul class="known" id="known"></ul><p class="been" id="been"></p>
     <div class="row"><button class="go" id="answer">Go home now</button></div>
     <div class="trip under">
       <div><p class="say" id="say" aria-live="polite"></p><div class="row"><button class="plain" id="again">Start again</button><button class="plain" id="hint">Ask Irfan</button></div></div>
@@ -95,7 +97,9 @@
     <p><b class="h">The rules</b>Try as many rounds as you like. There is only one such trip.</p>
   </div>
   <div class="box" id="game2">
-    <div class="wide-map lanes"><svg id="lanes" viewBox="0 0 640 370" role="group" aria-label="Six places and nine lanes with one direction"></svg></div>
+    <div class="wide-map lanes"><svg id="lanes" viewBox="0 0 640 370" role="group" aria-label="Six places and nine lanes with one direction. The list below the map has all the lanes."></svg></div>
+    <p class="slide">Slide the map sideways to see all of it.</p>
+    <details class="grown"><summary>All the lanes as a list</summary><ul class="roads" id="lanelist"></ul></details>
     <p class="big" id="trip" aria-live="polite"></p>
     <div class="row"><button class="plain" id="clear">Begin somewhere else</button><button class="plain" id="hint2">Ask Devi</button></div>
     <p class="say" id="say2" aria-live="polite"></p>
@@ -166,7 +170,7 @@ def quickest(roads, start):
     best = {start: 0}
     heap = [(0, start)]
     while heap:</pre><ol class="lines" id="lines"></ol><pre>    return best</pre>
-    <div class="row"><button class="go" id="run">Run it on three towns</button></div><p class="say" aria-live="polite" id="runsay"></p></div>
+    <div class="row"><button class="go" id="run">Run it on four towns</button></div><p class="say" aria-live="polite" id="runsay"></p></div>
   <div class="box" role="tabpanel" id="k3" aria-labelledby="t3" hidden><h3>Why can you be sure?</h3>
     <p>Among all the places that are not finished, take the one with the smallest time. Why can its time never get better?</p><div class="opts" id="why"></div><p class="reply" aria-live="polite"></p></div>
   <div class="box" role="tabpanel" id="k4" aria-labelledby="t4" hidden><h3>One free ride</h3>
@@ -196,7 +200,7 @@ def quickest(roads, start):
 </div>
 </main>
 <footer><div class="wrap">The town, its lanes and the stranger are invented. No lane in Singapore gives you time back. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
-<script src="../kit.js?v=167"></script>
-<script src="episode.js?v=167"></script>
+<script src="../kit.js?v=168"></script>
+<script src="episode.js?v=168"></script>
 </body>
 </html>

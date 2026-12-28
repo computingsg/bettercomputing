@@ -160,7 +160,7 @@ footer{padding:28px 0 44px;font-size:15px;color:var(--mute)}
 .eps img{aspect-ratio:3/2;object-fit:cover;border-bottom:4px solid #17181c}
 .eps b{display:block;padding:12px 14px 0;font:400 21px/1.15 var(--disp)}.eps b span{margin-right:.4em;color:light-dark(var(--red),var(--mango))}
 .eps p{margin:6px 14px 0;font-size:15.5px;line-height:1.4}.eps .topic{font-weight:800}
-.eps .first,.eps .done{display:inline-block;margin:8px 0 0 14px;padding:2px 10px;border-radius:6px;background:var(--mango);color:#17181c;font-weight:700;font-size:14px}.eps .done{background:var(--yes);color:#fff}
+.eps .part{margin:8px 0 0 14px;font-weight:700;font-size:14px;color:var(--mute)}.eps .first,.eps .done{display:inline-block;margin:8px 0 0 14px;padding:2px 10px;border-radius:6px;background:var(--mango);color:#17181c;font-weight:700;font-size:14px}.eps .done{background:var(--yes);color:#fff}
 @media(max-width:1000px){.eps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.eps{grid-template-columns:minmax(0,1fr)}}
 /* The list of Season 2 */

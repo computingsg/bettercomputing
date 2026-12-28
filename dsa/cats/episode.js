@@ -43,6 +43,7 @@ function draw() {
     b.className = (w ? w : out && !free ? 'out' : '') + (y === at ? ' at' : '');
     b.setAttribute('aria-pressed', y === at);
     b.setAttribute('aria-label', y + (w ? { cat: ', cats', none: ', no cats', packet: ', the packet' }[w] : out && !free ? ', ruled out' : ''));
+    b.tabIndex = y === (at === null ? lo : at) ? 0 : -1;
     b.addEventListener('click', () => choose(y)); return b;
   }));
   const n = hi - lo + 1;
@@ -58,13 +59,18 @@ function choose(y) {
   if (y < lo || y > hi) { tell($('say'), `You have already ruled out ${y}. No ticket used.`); return; }
   at = y; draw(); focus(y); tell($('say'), `One ticket will take you to ${y}.`);
 }
+/* The arrow keys move over the board, and Tab leaves it */
+$('years').addEventListener('keydown', e => {
+  const all = [...$('years').children], i = all.indexOf(document.activeElement), cols = all.filter(b => b.offsetTop === all[0].offsetTop).length, d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
+  if (i < 0 || !d) return; e.preventDefault(); if (all[i + d]) all[i + d].focus();
+});
 const focus = y => $('years').children[y - LO].focus({ preventScroll: true });
 function ask() {
   if (over) { free = false; clearFail(); start(); $('scene').scrollIntoView({ block: 'center' }); return; }
   const y = at; if (y === null) return;
   const before = y - lo, after = hi - y; let what;
   if (!before && !after) what = 'packet';
-  else if (Math.abs(after - before) < 2 && before && after ? Math.random() < .5 : after > before) { lo = y + 1; what = 'cat'; } else { hi = y - 1; what = 'none'; }
+  else if (after === before ? Math.random() < .5 : after > before) { lo = y + 1; what = 'cat'; } else { hi = y - 1; what = 'none'; }
   const n = what === 'packet' ? 0 : hi - lo + 1;
   log.push({ y, n, what }); scene(y, what); $('stamp').textContent = y; fact(y);
   $('talk').textContent = TALK[what][(log.length - 1) % TALK[what].length];
@@ -78,7 +84,7 @@ function ask() {
     tell($('say'), `${n} ${n === 1 ? 'year is' : 'years are'} still possible. ${n > 15 ? 'Each trip crossed out only a few years.' : 'You were close.'} There is a new picture on the Wall of Wrong.`, 'no', 'Out of tickets');
     return;
   }
-  clearFail(); draw();
+  clearFail(); draw(); $('left').focus({ preventScroll: true });
   tell($('say'), `${what === 'cat' ? 'There are cats' : 'There are no cats'} in ${y}, so the packet came ${what === 'cat' ? 'later' : 'earlier'}. ${left} ${left === 1 ? 'ticket' : 'tickets'} left.`);
 }
 const showFail = n => failPic($('game'), '../img/e.jpg', 'Devi and Irfan are buried up to their necks in used tickets. Kopi sleeps on top of the pile.',
@@ -140,7 +146,7 @@ window.KIT.sorter($('sort'), ['Halve works', 'Leave it alone'], [
   ['Find a cat photo in a class chat. You have no idea when it was sent.', 0, 'The chat is in order of time, but a time is not what you are looking for.', 'It would let you down. The chat is in order of time, but you do not know the time, so the middle message cannot point either way.'],
   ['Your slides have 40 saved versions. A chart broke in one of them, and has been broken ever since. Find the first broken one.', 1, 'If the middle version is broken, look earlier. If it is fine, look later.', 'It would work. If the middle version is broken, look earlier. If it is fine, look later.'],
   ['Find Zara in a list of names, in the order that people signed up.', 0, 'Sign-up order has nothing to do with names. Sort the list by name first, and then Halve works.', 'It would let you down. Sign-up order has nothing to do with names. Sort the list by name first, and then Halve works.'],
-  ['A seedling is photographed every day. Find the first day that it was taller than the ruler.', 1, 'It only grows, so one photo tells you about all the days before it or all the days after it.', 'It would work. A seedling only grows, so one photo tells you about all the days before it or all the days after it.']], () => { $('sortend').hidden = false; });
+  ['A seedling is measured every day, and it never gets shorter. Find the first day on which it was taller than 10 cm.', 1, 'It never gets shorter, so one day tells you about all the days before it or all the days after it.', 'It would work. The seedling never gets shorter, so one day tells you about all the days before it or all the days after it.']], () => { $('sortend').hidden = false; });
 
 /* The tin */
 const unlock = window.KIT.tin(S, save);

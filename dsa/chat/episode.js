@@ -129,7 +129,7 @@ $('run').addEventListener('click', () => {
     if (!r) t = 'Two people follow each other in a circle, so captain() never stops.'; else if (r.g !== w.g) t = `The groups at the end are ${r.g.split(' ').join(' and ')}. They should be ${w.g.split(' ').join(' and ')}.`; else if (r.size) t = `A captain has ${r.size[0]} people, but size says ${r.size[1]}.`; else if (r.deep > w.deep) t = `The groups are right, but the longest way to a captain has ${r.deep} steps. It should have ${w.deep}.`;
     if (t) { tell($('runsay'), `${head} ${t}`, 'no', 'Wrong answer'); return; }
   }
-  tell($('runsay'), 'All three classes are right. The function never looks at the whole group, only at the two captains.', 'yes'); unlock(2);
+  tell($('runsay'), 'All three classes are right. The function never looks at the whole group, only at the two captains. This version does not have the short cut. When the smaller group always joins the bigger one, even a million people are at most 19 steps from their captain. The short cut makes the ways shorter still.', 'yes'); unlock(2);
 });
 quiz($('why'), [
   ['Because the cheapest links on the map are always all part of the best answer.', 'Three cheap links can form a circle. Then one of them is useless, however cheap it is.'],

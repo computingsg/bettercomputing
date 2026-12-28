@@ -25,9 +25,9 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
 <link rel="apple-touch-icon" href="../../img/icon/home-180.png">
 <!-- /share -->
-<link rel="stylesheet" href="../episode.css?v=167">
-<link rel="stylesheet" href="../bottom-box/yard.css?v=167">
-<link rel="stylesheet" href="coins.css?v=167">
+<link rel="stylesheet" href="../episode.css?v=168">
+<link rel="stylesheet" href="../bottom-box/yard.css?v=168">
+<link rel="stylesheet" href="coins.css?v=168">
 </head>
 <body>
 <header class="cover own"><div class="wrap">
@@ -134,7 +134,22 @@
     <div class="art"><img src="../img/8-c.jpg" width="980" height="980" loading="lazy" alt="Devi holds a shiny coin close to her eye. On the coin there is a picture of a chubby cat. Irfan looks at it through a magnifying glass, and Kopi sits next to it in exactly the same pose.">
     <ul class="says"><li style="--x:44%;--y:6%;--w:50%;--t:55%"><b>Devi</b>That is Kopi!</li><li style="--x:4%;--y:25%;--w:62%;--t:45%"><b>Irfan</b>And it was made in 2067.</li></ul></div>
   </article>
-  <p class="wide free">To break a rule, one example is enough. To prove a rule, no number of examples is enough. You need a reason that is true for every case, and the six swaps are that reason.</p>
+  <p class="wide free">To break a rule, one example is enough. To prove a rule, a few good examples are not enough. If there are only a few cases, you can check them all. There is no end to the amounts of money, so you need a reason that is true for every case.</p>
+</div></section>
+
+<section class="band" id="laststep"><div class="wrap">
+  <h2>The last step of the proof</h2>
+  <p>Think of any heap in which nothing is left to swap. Look only at the coins that are smaller than 50 cents.</p>
+  <div class="box"><p><strong>What is the most that they can be worth together?</strong></p><div class="opts" id="mostq"></div><p class="reply" aria-live="polite"></p>
+  <div id="steps" hidden><p>It is the same for every kind of coin. The smaller coins are never worth enough to pay for one bigger coin.</p>
+  <div class="scroll"><table class="proof"><thead><tr><th scope="col">When nothing is left to swap</th><th scope="col">The most so far</th><th scope="col">Next coin</th></tr></thead><tbody>
+  <tr><td>At most four 1s</td><td>4 cents</td><td>5 cents</td></tr>
+  <tr><td>At most one 5</td><td>9 cents</td><td>10 cents</td></tr>
+  <tr><td>At most one 10</td><td>19 cents</td><td>20 cents</td></tr>
+  <tr><td>At most two 20s, and then no 10</td><td>49 cents</td><td>50 cents</td></tr>
+  <tr><td>At most one 50</td><td>99 cents</td><td>$1</td></tr></tbody></table></div>
+  <p>So the heap must have as many $1 coins as possible, because the rest is worth less than $1. Then it must have as many 50s as possible, and so on. That is exactly Irfan's rule.</p>
+  <p>Now take any heap that somebody claims is better. Swap until nothing is left. The coins only get fewer, so this must end, and it ends with Irfan's coins. <strong>No heap can beat the rule, and that is a proof.</strong></p></div></div>
 </div></section>
 
 <section class="band mango" id="pattern"><div class="wrap">
@@ -235,7 +250,7 @@
 </div>
 </main>
 <footer><div class="wrap">Mr Lau, his shop and the tissue are invented. The first coins and the facts are real. Your progress stays in this browser. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a> <button class="plain" id="reset">Clear my progress</button></div></footer>
-<script src="../kit.js?v=167"></script>
-<script src="episode.js?v=167"></script>
+<script src="../kit.js?v=168"></script>
+<script src="episode.js?v=168"></script>
 </body>
 </html>

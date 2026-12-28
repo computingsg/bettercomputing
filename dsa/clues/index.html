@@ -25,8 +25,8 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
 <link rel="apple-touch-icon" href="../../img/icon/home-180.png">
 <!-- /share -->
-<link rel="stylesheet" href="../episode.css?v=167">
-<link rel="stylesheet" href="clues.css?v=167">
+<link rel="stylesheet" href="../episode.css?v=168">
+<link rel="stylesheet" href="clues.css?v=168">
 </head>
 <body>
 <header class="cover own"><div class="wrap">
@@ -74,6 +74,10 @@
     <li><p class="hear">Every road has <mark>its own time or price</mark>.</p><p class="think"><a href="../way/">Cheapest Way</a><small>Season 2</small></p><p class="check"><b>But check:</b> No road may cost less than zero.</p><p class="big">O((n + m) log n)</p></li>
     <li><p class="hear">Things keep joining. Are these two <mark>in the same group now</mark>?</p><p class="think"><a href="../chat/">Same Group?</a><small>Season 2</small></p><p class="check"><b>But check:</b> Links may only be added. It cannot cut a link again.</p><p class="big">Almost O(1) for each</p></li>
   </ul>
+  <details class="grown"><summary>For H2 and contests: when are these costs true?</summary><p>A cost belongs to a program, and not only to an idea. The short programs in the episodes are easy to read, but some of them are slower than the cards say.</p><ul>
+    <li><strong>Explore:</strong> keep a list of neighbours for each place, and use a queue such as <code>deque</code> with <code>popleft()</code>. With <code>pop(0)</code> on a list, everybody behind moves up each time.</li>
+    <li><strong>What Comes First?:</strong> for each job, note once which other jobs need it. If you look through all the jobs again after each one, it is O(n²) or more.</li>
+    <li><strong>Same Group?:</strong> let the smaller group join the bigger one, and use the short cut to the captain as well. With only the first of the two, it is O(log n) for each.</li></ul></details>
   <h3>A total, or a run of things side by side</h3>
   <ul class="clues">
     <li><p class="hear">The <mark>total from here to there</mark>, asked again and again.</p><p class="think"><a href="../rain/">Running Total</a><small>Season 2</small></p><p class="check"><b>But check:</b> The numbers must not change. If one changes, every total after it is wrong.</p><p class="big">O(n) once, then O(1) for each question</p></li>
@@ -99,7 +103,7 @@
     <label for="size">How many things? <output id="n" for="size"></output></label>
     <input type="range" id="size" min="0" max="17" step="1" value="1">
     <div class="row"><button class="go" id="twice">Twice as many</button><button class="plain" id="small">Start again with 8</button></div>
-    <table class="grow"><thead><tr><th scope="col">Big-O</th><th scope="col">Steps</th><th scope="col">Time</th><th scope="col">For example</th></tr></thead><tbody id="rows"></tbody></table>
+    <table class="grow"><thead><tr><th scope="col">Big-O</th><th scope="col">About how many steps</th><th scope="col">Time</th><th scope="col">For example</th></tr></thead><tbody id="rows"></tbody></table>
     <p class="reply" id="growsay" aria-live="polite"></p>
   </div>
   <p class="note">The times pretend that a computer does 100 million simple steps in a second. Real programs are faster or slower than this, and Python is often much slower. The order of the rows stays the same for big jobs.</p>
@@ -113,7 +117,7 @@
 </div></section>
 </main>
 <footer><div class="wrap">The jobs on this page are invented. Nothing that you do here is saved. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a></div></footer>
-<script src="../kit.js?v=167"></script>
-<script src="clues.js?v=167"></script>
+<script src="../kit.js?v=168"></script>
+<script src="clues.js?v=168"></script>
 </body>
 </html>

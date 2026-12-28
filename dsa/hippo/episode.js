@@ -188,7 +188,7 @@ $('run').addEventListener('click', () => {
     if (lost) { tell($('runsay'), `On ${name}, the program never reaches ${lost}. Every place is in paths from the beginning, so this check always says "known".`, 'no', 'Nobody left the gate'); return; }
     if (bad) { tell($('runsay'), `On ${name}, the program says that ${bad} is ${plural(r.steps[bad], 'step')} from A. The shortest way has ${good[bad]}.`, 'no', 'Not the shortest way'); return; }
   }
-  tell($('runsay'), 'All the numbers are right on all five maps. This is called a breadth-first search.', 'yes'); unlock(2);
+  tell($('runsay'), 'All the numbers are right on all five maps. This is called a breadth-first search. For very big maps, pop(0) is slow, because everybody behind moves up by one place. Programmers then use a deque with popleft().', 'yes'); unlock(2);
 });
 
 /* Lock 3 */

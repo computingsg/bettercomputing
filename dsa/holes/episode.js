@@ -175,7 +175,7 @@ window.KIT.sorter($('sort'), ['Good rule', 'Bad rule'], [
   ['1,000 mobile phone numbers in Singapore. The rule: the first digit.', 0, 'Mobile numbers here start with 8 or 9, so two holes would get everything.', 'Think of the numbers in your own phone. How many different first digits do they have?'],
   ['The same 1,000 phone numbers. The rule: the last two digits.', 1, 'There are 100 possible endings, and they are used about equally often. Each hole gets about 10.', 'The last digits of phone numbers have no pattern, and everybody knows their own.'],
   ['Lost property at school. The rule: the day on which it was found.', 0, 'The owner knows when the bottle was lost, but not when somebody found it.', 'Who has to use the rule later? The owner does not know that day.'],
-  ['Library books. The rule: the last two digits of the number inside the cover.', 1, 'The number never changes, and the endings are spread evenly.', 'The number is always the same, and its last digits are different from book to book.'],
+  ['Library books that are numbered one after another. The rule: the last two digits of the number.', 1, 'The number never changes, and books that follow each other get different endings.', 'The number is always the same, and its last digits are different from book to book.'],
   ['Students in a school hall. The rule: how tall they are today.', 0, 'Students grow. Next year the same rule sends the same student to another place.', 'What happens to this rule after the holidays?']], () => { $('sortend').hidden = false; });
 
 /* The tin */

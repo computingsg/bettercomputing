@@ -115,7 +115,7 @@ $('run').addEventListener('click', () => {
     if (g === 'never') t = 'the program never stops.'; else { const twice = g.find((x, i) => g.indexOf(x) !== i), early = g.find((x, i) => n[x].some(y => !g.slice(0, i).includes(y))); if (early) t = `the program gives back ${show(g)}. But '${early}' comes before '${n[early].find(y => !g.slice(0, g.indexOf(early)).includes(y))}', which it needs.`; else if (twice) t = `the program gives back ${show(g)}. But '${twice}' is there twice.`; else if (g.length !== want) t = `the program gives back ${show(g)}. ${want === 1 ? "Only 'rice' can be done." : `But there are ${want} things to do.`}`; }
     if (t) { tell($('runsay'), `${say[k]}: ${t}`, 'no', 'Wrong answer'); return; }
   }
-  tell($('runsay'), 'All three desks are right. For the hen and the egg, the list has only the rice in it. When the answer is shorter than the list of forms, there is a cycle.', 'yes'); unlock(2);
+  tell($('runsay'), 'All three desks are right. For the hen and the egg, the list has only the rice in it. When the answer is shorter than the list of forms, there is a cycle. This short program looks through all the forms after each one that is done. For thousands of forms, first note for each form which others need it, and look only at those.', 'yes'); unlock(2);
 });
 quiz($('why'), [
   ['There is an order, but it takes a very fast computer to find it among 500 forms.', 'Which form would be the first one in this order? It would need something that comes before it.'],

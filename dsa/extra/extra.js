@@ -343,7 +343,8 @@ function ask() {
     const f = el('div', null, 'answer'), ins = now.labels.map(t => { const l = el('label', t), i = el('input'); i.type = 'number'; i.inputMode = 'numeric'; l.append(i); f.append(l); return i; }), b = el('button', 'Check', 'go');
     const check = () => {
       if (ins.some(i => i.value === '')) { tell($('dsay'), ins.length > 1 ? 'Type a number in both boxes first.' : 'Type a number first.'); return; }
-      const [ok, text] = now.judge(ins.map(i => Math.round(+i.value))); mark(ok, text); if (ok) { b.disabled = true; ins.forEach(i => { i.disabled = true; }); solved(); }
+      if (ins.some(i => !Number.isInteger(i.valueAsNumber))) { tell($('dsay'), 'Type a whole number, without a decimal point.'); return; }
+      const [ok, text] = now.judge(ins.map(i => i.valueAsNumber)); mark(ok, text); if (ok) { b.disabled = true; ins.forEach(i => { i.disabled = true; }); solved(); }
     };
     now.stop = () => { b.disabled = true; ins.forEach(i => { i.disabled = true; }); };
     b.addEventListener('click', check); ins.forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') check(); })); f.append(b); box.append(f);
@@ -377,7 +378,7 @@ const pickTab = i => {
   ask();
 };
 tabs.forEach((t, i) => { t.addEventListener('click', () => pickTab(i)); t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: 7 }[e.key]; if (d) { const j = (i + d) % 8; pickTab(j); tabs[j].focus(); } }); });
-$('again').addEventListener('click', ask);
+$('again').addEventListener('click', () => { if (!$('showme').hidden) run = 0; ask(); }); /* a question without an answer ends the three in a row */
 $('showme').addEventListener('click', () => { clean = false; run = 0; if (now.next) now.next(); else { tell($('dsay'), now.show); now.stop(); $('showme').hidden = true; $('again').className = 'go'; } });
 /* An episode links to its own warm-up with #w1 to #w8 */
 const byLink = () => { const m = /^#w([1-8])$/.exec(location.hash); if (m) { pickTab(m[1] - 1); $('warm').scrollIntoView({ behavior: 'instant' }); } return m; };

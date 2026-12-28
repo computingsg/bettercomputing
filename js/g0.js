@@ -483,8 +483,7 @@ const pages = {
       h('tbody', {}, ...ALL.map((x) => h('tr', {}, h('td', { 'data-l': 'Lesson' }, h('span', {}, h('a', { href: '#' + x.id }, `${x.u.no}.${x.i + 1} ${x.l.t}`), x.l.core ? ' (Core)' : '', h('small', {}, outText(x.l.out)))), h('td', { 'data-l': 'Aim' }, x.l.aim), h('td', { 'data-l': 'You need' }, x.l.need), h('td', { 'data-l': 'Start', html: rich(x.l.start) }), h('td', { 'data-l': 'More', html: rich(x.l.further) })))))),
     band('guide', h('h2', {}, 'How each thread grows'), para('Each row is one thread. Turns 1 and 2 make up Secondary 1. Turns 3 and 4 make up Secondary 2.'), spiral()),
     band('guide', h('h2', {}, 'Kept up to date'), para(`Last reviewed: **${LEVEL.reviewed}**. Next review: **${LEVEL.next}**. These are the things we watch:`), h('ul', { class: 'pts-list' }, ...LEVEL.watch.map(([a, b]) => h('li', { html: `<b>${a}.</b> ` + rich(b) }))),
-      h('h3', { class: 'gap' }, 'What changed, and why'), h('dl', { class: 'saidlist' }, ...LEVEL.changes.flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])),
-      h('h2', { class: 'gap' }, 'Not done yet'), h('ul', { class: 'pts-list' }, ...['A trial with a real class. The lesson times are estimates until then.', 'A check by a Computing teacher, and by a kompang player.',].map((x) => h('li', {}, x))))];
+      h('h3', { class: 'gap' }, 'What changed, and why'), h('dl', { class: 'saidlist' }, ...LEVEL.changes.flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])))];
   },
 };
 function unitPage(u) {

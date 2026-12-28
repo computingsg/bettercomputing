@@ -324,7 +324,7 @@ if (typeof document !== 'undefined') {
         steps([['Choose a set', 'Type any number from 1 to 999 in the marking guide. The files and the answers change with it.'], ['Give out the files', 'Learners work alone, with their own notes and the lessons. They do not use an AI assistant.'], ['Write down the help', 'If somebody is stuck, give one prompt and note it. "Correct, with two prompts" tells you more than a lower mark.'], ['Ask one question', 'Each guide has three. Two minutes are enough to hear whether the work is theirs.']]))),
       wrap('t-soft', h('div', { class: 't-two' }, h('div', {}, h('h2', {}, 'Same task, different numbers'), para('Anyone can open a marking guide. So give your class a set number that only you know. The files do not say which set they are.'), para('These are the umbrella loans of the G3 task. Change the set, and watch the loans change.'),
         label, h('p', { class: 'row' }, btn('Try another set', () => { set = 1 + Math.floor(Math.random() * 999); redraw(); }, 'go'))), shown),
-        para('The tasks and the marking guides were written for this site. They are not from an exam board, and no class has tried them yet. Please try a task yourself before you give it to a class.', 'small')),
+        para('The tasks and the marking guides were written for this site. They are not from an exam board. Please try a task yourself before you give it to a class.', 'small')),
     ];
   };
 

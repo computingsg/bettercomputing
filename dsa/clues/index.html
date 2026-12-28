@@ -8,12 +8,12 @@
 <!-- /guard -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Listen for the Clue: how to choose a power</title>
-<meta name="description" content="How to choose the right data structure or algorithm. Find the clue in 16 short jobs, look up what each clue means, and see how fast each kind of work grows.">
+<meta name="description" content="How to choose the right data structure or algorithm. Find the clue in 23 short jobs, look up what each clue means, and see how fast each kind of work grows.">
 <!-- share: written by tools/pages.py -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Better Computing">
 <meta property="og:title" content="Listen for the Clue">
-<meta property="og:description" content="Real jobs do not tell you which algorithm to use. Find the sentence that does, in 16 short jobs.">
+<meta property="og:description" content="Real jobs do not tell you which algorithm to use. Find the sentence that does, in 23 short jobs.">
 <meta property="og:url" content="https://computing.sg/bettercomputing/dsa/clues/">
 <meta property="og:image" content="https://computing.sg/bettercomputing/img/share-dsa-clues.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -25,8 +25,8 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="../../img/icon/home.svg">
 <link rel="apple-touch-icon" href="../../img/icon/home-180.png">
 <!-- /share -->
-<link rel="stylesheet" href="../episode.css?v=176">
-<link rel="stylesheet" href="clues.css?v=176">
+<link rel="stylesheet" href="../episode.css?v=177">
+<link rel="stylesheet" href="clues.css?v=177">
 </head>
 <body>
 <header class="cover own"><div class="wrap">
@@ -44,7 +44,7 @@
   <h2>Which part is the clue?</h2>
   <p>Each job has three sentences. Tap the one that tells you which power to use. Then choose the power.</p>
   <div class="box" id="jobbox">
-    <div class="row pickset" role="group" aria-label="Which powers"><button class="plain" id="set1" aria-pressed="true">Season 1 only</button><button class="plain" id="set2" aria-pressed="false">Both seasons</button><span class="note" id="count"></span></div>
+    <div class="row pickset" role="group" aria-label="Which seasons"><button class="plain" id="set1" aria-pressed="true">Season 1 only</button><button class="plain" id="set2" aria-pressed="false">Seasons 1 and 2</button><button class="plain" id="set3" aria-pressed="false">All three seasons</button><span class="note" id="count"></span></div>
     <div class="tell3" id="story"></div>
     <p class="reply" aria-live="polite"></p>
     <div id="powers" hidden><p class="ask">Which power fits?</p><div class="opts" id="opts"></div><p class="reply" aria-live="polite"></p></div>
@@ -54,12 +54,13 @@
 </div></section>
 
 <section class="band mango" id="cards"><div class="wrap">
-  <h2>All sixteen clues</h2>
+  <h2>All twenty-three clues</h2>
   <p>A clue only gives you a first idea. Read "But check" before you trust it. The last line of each card is its Big-O, for H2 and contests.</p>
   <h3>Looking for something</h3>
   <ul class="clues">
     <li><p class="hear">The list is <mark>already in order</mark>.</p><p class="think"><a href="../cats/">Halve</a><small>Season 1</small></p><p class="check"><b>But check:</b> Is it really in order? One thing in the wrong place can send you the wrong way.</p><p class="big">O(log n)</p></li>
     <li><p class="hear">Find <mark>exactly this</mark> name or number.</p><p class="think"><a href="../holes/">Pigeonhole</a><small>Season 1</small></p><p class="check"><b>But check:</b> It only works for an exact match. It cannot tell you which name comes next.</p><p class="big">O(1) on average</p></li>
+    <li><p class="hear">Keep them <mark>in order all the time</mark>, while <mark>new ones keep coming</mark>.</p><p class="think"><a href="../library/">Left or Right</a><small>Season 3</small></p><p class="check"><b>But check:</b> If they arrive already in order, the tree becomes one long line and gets slow.</p><p class="big">O(log n) on average, O(n) at worst</p></li>
   </ul>
   <h3>Putting things in order</h3>
   <ul class="clues">
@@ -67,17 +68,23 @@
     <li><p class="hear">Show them <mark>from the smallest to the biggest</mark>.</p><p class="think"><a href="../taller/">Line Up</a><small>Season 1</small></p><p class="check"><b>But check:</b> If you only want the biggest one, look through the list once. You do not need to sort it.</p><p class="big">O(n log n) with Python's <code>sort</code></p></li>
     <li><p class="hear">Always the <mark>most urgent</mark> one next, and <mark>more keep coming</mark>.</p><p class="think"><a href="../clinic/">Most Urgent First</a><small>Season 2</small></p><p class="check"><b>But check:</b> If nothing new comes in, sort once and you are done.</p><p class="big">O(log n) for each</p></li>
     <li><p class="hear">This must be done <mark>before</mark> that.</p><p class="think"><a href="../forms/">What Comes First?</a><small>Season 2</small></p><p class="check"><b>But check:</b> Two jobs that wait for each other can never start. Look for a circle.</p><p class="big">O(n + m), for n jobs and m rules</p></li>
+    <li><p class="hear">Things go in and out <mark>at a place where I already am</mark>.</p><p class="think"><a href="../parade/">Hand to Hand</a><small>Season 3</small></p><p class="check"><b>But check:</b> To find a place, you must go from one to the next. With numbers, you can jump straight to it.</p><p class="big">O(1) to put one in, O(n) to find one</p></li>
+    <li><p class="hear">One big job can be <mark>cut into smaller ones</mark>, and the results are <mark>easy to join</mark>.</p><p class="think"><a href="../canteen/">Split and Sort</a><small>Season 3</small></p><p class="check"><b>But check:</b> The small jobs must all be different. If the same one keeps coming back, you need Write It Down.</p><p class="big">O(n log n) with merge sort</p></li>
   </ul>
   <h3>Places, people and links</h3>
   <ul class="clues">
     <li><p class="hear">The <mark>fewest</mark> stops, steps or people in between.</p><p class="think"><a href="../hippo/">Explore</a><small>Season 1</small></p><p class="check"><b>But check:</b> Every step must count the same. If some roads are slower, you need Cheapest Way.</p><p class="big">O(n + m), for n places and m paths</p></li>
     <li><p class="hear">Every road has <mark>its own time or price</mark>.</p><p class="think"><a href="../way/">Cheapest Way</a><small>Season 2</small></p><p class="check"><b>But check:</b> No road may cost less than zero.</p><p class="big">O((n + m) log n)</p></li>
     <li><p class="hear">Things keep joining. Are these two <mark>in the same group now</mark>?</p><p class="think"><a href="../chat/">Same Group?</a><small>Season 2</small></p><p class="check"><b>But check:</b> Links may only be added. It cannot cut a link again.</p><p class="big">Almost O(1) for each</p></li>
+    <li><p class="hear">Every part <mark>belongs to only one other part</mark>.</p><p class="think"><a href="../stage/">Branch by Branch</a><small>Season 3</small></p><p class="check"><b>But check:</b> If a part has two parents, or if the links make a circle, it is not a tree. Then you must remember where you have been.</p><p class="big">O(n)</p></li>
   </ul>
   <details class="grown"><summary>For H2 and contests: when are these costs true?</summary><p>A cost belongs to a program, and not only to an idea. The short programs in the episodes are easy to read, but some of them are slower than the cards say.</p><ul>
     <li><strong>Explore:</strong> keep a list of neighbours for each place, and use a queue such as <code>deque</code> with <code>popleft()</code>. With <code>pop(0)</code> on a list, everybody behind moves up each time.</li>
     <li><strong>What Comes First?:</strong> for each job, note once which other jobs need it. If you look through all the jobs again after each one, it is O(n²) or more.</li>
-    <li><strong>Same Group?:</strong> let the smaller group join the bigger one, and use the short cut to the captain as well. With only the first of the two, it is O(log n) for each.</li></ul></details>
+    <li><strong>Same Group?:</strong> let the smaller group join the bigger one, and use the short cut to the captain as well. With only the first of the two, it is O(log n) for each.</li>
+    <li><strong>Left or Right:</strong> the average is for things that arrive in a mixed order. Some programs repair the tree after each new thing, and then the worst case is O(log n) too.</li>
+    <li><strong>Hand to Hand:</strong> it is O(1) only if you already stand at the right place. To take something out, you must stand at the one before it.</li>
+    <li><strong>Split and Sort:</strong> merge sort is always O(n log n). Quicksort is O(n log n) on average, and O(n²) if every pick is the worst one.</li></ul></details>
   <h3>A total, or a run of things side by side</h3>
   <ul class="clues">
     <li><p class="hear">The <mark>total from here to there</mark>, asked again and again.</p><p class="think"><a href="../rain/">Running Total</a><small>Season 2</small></p><p class="check"><b>But check:</b> The numbers must not change. If one changes, every total after it is wrong.</p><p class="big">O(n) once, then O(1) for each question</p></li>
@@ -88,6 +95,9 @@
     <li><p class="hear">Fit in <mark>as many as possible</mark>.</p><p class="think"><a href="../hall/">Best for Now</a><small>Season 2</small></p><p class="check"><b>But check:</b> Prove that the first choice never hurts. Irfan's biggest coin looked right too.</p><p class="big">O(n log n), mostly for the sorting</p></li>
     <li><p class="hear"><mark>How many ways</mark>, or the best plan, when <mark>the same smaller question</mark> keeps coming back.</p><p class="think"><a href="../first-train/">Write It Down</a><small>Season 1</small></p><p class="check"><b>But check:</b> Count how many different smaller questions there are. That is how many notes you need.</p><p class="big">The number of notes, times the work for each</p></li>
     <li><p class="hear">Any plan is fine, but <mark>some things cannot go together</mark>.</p><p class="think"><a href="../wedding/">Try and Take Back</a><small>Season 2</small></p><p class="check"><b>But check:</b> It can take very long when there are many things. Give up on a bad start as early as you can.</p><p class="big">Often O(2ⁿ) or worse</p></li>
+    <li><p class="hear">There are <mark>far too many plans to try</mark>, and nobody needs the perfect one.</p><p class="think"><a href="../hawker/">Good Enough</a><small>Season 3</small></p><p class="check"><b>But check:</b> Some big jobs do have a quick perfect answer, such as Cheapest Way. Look for one first.</p><p class="big">Trying every order is O(n!), so it does not try them all</p></li>
+    <li><p class="hear"><mark>Two players take turns</mark>. Can the first one always win?</p><p class="think"><a href="../uncle/">From the End</a><small>Season 3</small></p><p class="check"><b>But check:</b> This way needs a game with no luck and no hidden cards, and the game must end.</p><p class="big">The number of positions, times the moves from each</p></li>
+    <li><p class="hear"><mark>Both sides have wishes</mark>, and nobody should want to swap afterwards.</p><p class="think"><a href="../schools/">Only for Now</a><small>Season 3</small></p><p class="check"><b>But check:</b> The side that asks gets the better result. Decide first who should ask.</p><p class="big">O(n²), for n on each side</p></li>
   </ul>
   <h3>Thinking about the problem itself</h3>
   <ul class="clues">
@@ -117,7 +127,7 @@
 </div></section>
 </main>
 <footer><div class="wrap">The jobs on this page are invented. Nothing that you do here is saved. <a href="../#episodes">All episodes</a> <a href="../../">Better Computing</a></div></footer>
-<script src="../kit.js?v=176"></script>
-<script src="clues.js?v=176"></script>
+<script src="../kit.js?v=177"></script>
+<script src="clues.js?v=177"></script>
 </body>
 </html>

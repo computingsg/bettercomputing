@@ -50,7 +50,28 @@ const JOBS = [
     ['Explore', 'That gives a right answer, but it searches the whole map again for every question.'], ['Cheapest Way', 'Nobody asks how long the drive takes. They only ask if they can get there.']],
   [2, ['You want to go from Bedok to Jurong.', 'There are many roads and crossings between them.', 'Every road takes a different number of minutes.'], [2],
     'Every road has its own time.', 'Cheapest Way', 'Always go on from the place that you can reach soonest.',
-    ['Explore', 'It finds the way with the fewest roads. That is not always the fewest minutes.'], ['Best for Now', 'The quickest road at each crossing can lead you away from Jurong.']]];
+    ['Explore', 'It finds the way with the fewest roads. That is not always the fewest minutes.'], ['Best for Now', 'The quickest road at each crossing can lead you away from Jurong.']],
+  [3, ['On a screen, you add and take out beads at the place where your finger already is.', 'The necklace has 5,000 beads.', 'It is a birthday present for your grandmother.'], [0],
+    'Things go in and out at a place where you already are.', 'Hand to Hand', 'Each bead knows only which one comes next. You change one or two cards, and no other bead has to move.',
+    ['Halve', 'Halving finds a place in a list that is in order. Your finger is at the place already.'], ['Pigeonhole', 'Holes find one exact name quickly. They do not remember which bead comes next.']],
+  [3, ['A company has 600 workers.', 'Everybody except the director has exactly one boss.', 'A boss can write a report only when the reports of all the people below are finished.'], [1, 2],
+    'There are two parts to this clue. Everybody has only one boss, so it is a tree, and the people below come first.', 'Branch by Branch', 'Finish everybody below a boss, and then the boss. The wayang stage came down in the same order.',
+    ['Left or Right', 'That tree puts smaller things on the left and bigger ones on the right. This tree shows who works for whom.'], ['Explore', 'It goes ring by ring from the director, so every boss would write too early.']],
+  [3, ['A cat show lasts all day.', 'New cats arrive in a mixed order, and each one is weighed and added to the list.', 'In between, the judges ask which cat is the next heavier one after Kopi.'], [1, 2],
+    'There are two parts to this clue. The cats must be in order of weight, and new ones keep coming.', 'Left or Right', 'Every cat gets one place in the tree. Finding a cat and adding a cat are the same short walk.',
+    ['Pigeonhole', 'It finds Kopi at once, but it cannot tell you which cat is the next heavier one.'], ['Most Urgent First', 'It keeps only the front right. It knows the heaviest cat, but not the one after Kopi.']],
+  [3, ['A teacher has 800 exam scripts, and eight helpers who can each sort a part of them.', 'The scripts are in a big box in the staff room.', 'Tonight, there must be one pile in order of the names.'], [0],
+    'The big job can be cut into smaller ones, and two sorted piles are easy to join.', 'Split and Sort', 'To join two piles, look only at the top script of each and take the one that comes first.',
+    ['Halve', 'Halving finds one script in a pile that is in order. These scripts are in no order yet.'], ['Good Enough', 'This job is big, but it is not too hard. A perfect order needs only a little work.']],
+  [3, ['A van is full of parcels for 60 houses.', 'The driver may visit the houses in any order and wants a short trip.', 'The van must leave in five minutes.'], [1, 2],
+    'There are two parts to this clue. There are far too many orders to try, and nobody can wait for the perfect one.', 'Good Enough', 'Begin with any trip. Then change a small part again and again, and keep each change that makes it shorter.',
+    ['Cheapest Way', 'It finds the quickest way from one place to another. It does not choose the order of 60 houses.'], ['Try and Take Back', 'It would try so many orders that the van would never leave.']],
+  [3, ['A counter stands at the start of a row of 50 squares.', 'You may move it one, four or six squares, and then it is your friend\'s turn.', 'Whoever reaches the last square wins. Can the first player always do it?'], [1, 2],
+    'There are two parts to this clue. Two players take turns, and the last square is easy to judge.', 'From the End', 'Begin at the last square and go back. Mark each square as good or bad for the player who must move from it.',
+    ['Best for Now', 'The biggest move looks good now, but it may put the counter where your friend can win.'], ['Explore', 'It finds the fewest moves to the last square. It forgets that your friend wants to win, too.']],
+  [3, ['Ten families visit an animal shelter with ten cats.', 'Every family has a list of favourite cats, and every cat has a list of favourite families.', 'Afterwards, no family and cat should both wish that they had each other.'], [1, 2],
+    'There are two parts to this clue. Both sides have wishes, and nobody should want to swap afterwards.', 'Only for Now', 'The families ask, and each cat keeps the best one only for now. When no family is waiting, it is settled.',
+    ['Best for Now', 'The first family would get its favourite cat at once, even if that cat likes another family more.'], ['Same Group?', 'It can tell you who is together now. It does not choose who should be together.']]];
 
 const mix = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const story = $('story'), said = story.nextElementSibling, opts = $('opts');
@@ -72,13 +93,13 @@ function job() {
   }));
   quiz(opts, mix([[power, fits, 1], ...others]), () => { $('nextjob').hidden = false; });
 }
-function begin(both) {
-  $('set1').setAttribute('aria-pressed', !both); $('set2').setAttribute('aria-pressed', both);
-  list = mix(JOBS.filter(j => both || j[0] === 1)); at = 0; job();
+function begin(seasons) {
+  [1, 2, 3].forEach(n => $('set' + n).setAttribute('aria-pressed', n === seasons));
+  list = mix(JOBS.filter(j => j[0] <= seasons)); at = 0; job();
 }
-$('set1').addEventListener('click', () => begin(false)); $('set2').addEventListener('click', () => begin(true));
+[1, 2, 3].forEach(n => $('set' + n).addEventListener('click', () => begin(n)));
 $('nextjob').addEventListener('click', () => { if (++at === list.length) at = 0; job(); story.children[0].focus({ preventScroll: true }); $('jobbox').scrollIntoView({ block: 'nearest' }); });
-begin(false);
+begin(1);
 
 /* How the work grows. k is the power of two, so log n is exactly k */
 const PER = 1e8, YEAR = 31557600;
@@ -89,24 +110,28 @@ const time = s => {
     if (s < size) { const u = { second: 1, minute: 60, hour: 3600, day: 86400, year: YEAR }[name], v = Math.round(s / u); return `About ${num(v)} ${name}${v === 1 ? '' : 's'}`; }
   }
 };
+/* log10 of n!, by Stirling's formula with one correction */
+const logFact = n => (n * Math.log(n) - n + Math.log(2 * Math.PI * n) / 2 + 1 / (12 * n)) / Math.LN10;
+const fact = n => { let v = 1; for (let i = 2; i <= n && v < Infinity; i++) v *= i; return v; };
 const KINDS = [
   ['O(1)', () => 1, 'Go straight to one pigeonhole'],
   ['O(log n)', (n, k) => k, 'Halve a list that is in order'],
   ['O(n)', n => n, 'Look at everything once'],
   ['O(n log n)', (n, k) => n * k, "Python's own sort"],
   ['O(n²)', n => n * n, 'Compare everybody with everybody'],
-  ['O(2ⁿ)', n => 2 ** n, 'Move a stack of n boxes like the Merlion']];
+  ['O(2ⁿ)', n => 2 ** n, 'Move a stack of n boxes like the Merlion', n => n * Math.log10(2)],
+  ['O(n!)', fact, 'Try every order of n hawker centres', logFact]];
 const size = $('size');
 function grow(asked) {
   const k = +size.value + 3, n = 2 ** k; $('n').textContent = num(n); size.setAttribute('aria-valuetext', `${num(n)} things`);
-  $('rows').replaceChildren(...KINDS.map(([name, f, eg]) => {
+  $('rows').replaceChildren(...KINDS.map(([name, f, eg, log]) => {
     const v = f(n, k), big = !(v < 1e15), r = el('tr'), h = el('th', name); h.scope = 'row';
-    r.append(h, el('td', big ? `A number with ${num(Math.floor(n * Math.log10(2)) + 1)} digits` : num(v)), el('td', time(v / PER)), el('td', eg));
+    r.append(h, el('td', big ? `A number with ${num(Math.floor(log(n)) + 1)} digits` : num(v)), el('td', time(v / PER)), el('td', eg));
     if (v / PER > 60) r.className = 'slow';
     return r;
   }));
   $('twice').disabled = +size.value === +size.max;
-  $('growsay').textContent = asked ? `Twice as many things. O(log n) needs one more step, O(n) needs twice the work, O(n²) needs four times the work, and O(2ⁿ) needs the old number of steps times itself.` : '';
+  $('growsay').textContent = asked ? `Twice as many things. O(log n) needs one more step, O(n) needs twice the work, O(n²) needs four times the work, and O(2ⁿ) needs the old number of steps times itself. O(n!) grows even faster than that.` : '';
 }
 size.addEventListener('input', () => grow(false));
 $('twice').addEventListener('click', () => { size.value = +size.value + 1; grow(true); });

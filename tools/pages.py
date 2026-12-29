@@ -125,13 +125,15 @@ def share(key):
 
 
 # The line at the bottom of every page of the comic. The other pages have their own copy of it
-MADE = ('<p class="made"><span>Made with <span role="img" aria-label="love">❤️</span> by humans steering AI. Spot a hallucination? <span aria-hidden="true">✉️</span> '
+LICENCE = ('<p class="lic">Free to share and adapt for non-commercial use, with credit, under '
+           '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>.</p>')
+MADE = LICENCE + ('<p class="made"><span>Made with <span role="img" aria-label="love">❤️</span> by humans steering AI. Spot a hallucination? <span aria-hidden="true">✉️</span> '
         '<a href="mailto:hello@computing.sg">hello@computing.sg</a></span><a class="by" href="https://computing.sg/"><img src="{up}img/computingsg.svg" alt="ComputingSG" width="198" height="28" loading="lazy"></a></p>')
 
 
 def comic_foot(path, key):
     s = path.read_text()
-    s = re.sub(r'<p class="made">.*?</p>(?=</div></footer>)', '', s, flags=re.S)
+    s = re.sub(r'(<p class="lic">.*?</p>)?<p class="made">.*?</p>(?=</div></footer>)', '', s, flags=re.S)
     s = s.replace('</div></footer>', MADE.replace('{up}', '../' * (key.count('/') + 1)) + '</div></footer>')
     path.write_text(s)
 
@@ -179,7 +181,7 @@ def course(key, version):
 </header>
 <main id="main" tabindex="-1"><p class="boot">Opening the course...</p></main>
 <footer>
-  <div><b>Better {name} Computing</b><p>{line} Your progress stays in this browser and is never sent anywhere.</p><p class="made">Made with <span role="img" aria-label="love">❤️</span> by humans steering AI. Spot a hallucination? <span aria-hidden="true">✉️</span> <a href="mailto:hello@computing.sg">hello@computing.sg</a></p></div>
+  <div><b>Better {name} Computing</b><p>{line} Your progress stays in this browser and is never sent anywhere.</p><p class="made">Made with <span role="img" aria-label="love">❤️</span> by humans steering AI. Spot a hallucination? <span aria-hidden="true">✉️</span> <a href="mailto:hello@computing.sg">hello@computing.sg</a></p><p class="made">Free to share and adapt for non-commercial use, with credit, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>.</p></div>
   <p id="foot-links"></p>
   <a class="by" href="https://computing.sg/"><img src="../img/computingsg.svg" alt="ComputingSG" width="198" height="28"></a>
 </footer>

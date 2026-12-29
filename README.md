@@ -255,3 +255,6 @@ Two interactives in `js/saga.js` suit most episodes. `kit` lets learners choose 
 
 `kit` can also have a `budget`, in dollars or in any `unit`, such as seconds. `bands` shows a satellite picture in false colour: the learner chooses which measurement is shown as red, green and blue. `mural` turns a drawing into squares: the learner chooses how many squares and how many colours.
 
+## Licence
+
+CC BY-NC-SA 4.0, except Pyodide, the fonts and other people's material, which keep their own licences. See `LICENSE`. `tools/pages.py` writes the licence line at the bottom of G1, G2, H2 and the comic. The other pages have their own copy of it.

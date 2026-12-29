@@ -263,8 +263,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0}
 .out{margin:0;padding:14px 16px;background:#041716;font:400 15px/24px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;min-height:52px;max-height:220px;overflow:auto;border-top:1px solid #2c5a55}
 .ed .c,.answer .c{color:#9db8b2;font-style:italic}.ed .s,.answer .s{color:#ffd479}.ed .k,.answer .k{color:#ff9e8c}.ed .f,.answer .f{color:#7fd8f5}.ed .n,.answer .n{color:#b7f08a}
 .answer{background:#0b2b29;color:#e8fbf5;border-radius:12px;padding:14px 16px;font:400 15px/24px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+/* Finished Python of two lines or more also shows its line numbers (codeLines in js/python.js writes one .ln for each line) */
+.answer:has(>.ln~.ln){padding-left:46px;counter-reset:ln}.answer:has(>.ln~.ln)>.ln{position:relative;counter-increment:ln}.answer:has(>.ln~.ln)>.ln::before{content:counter(ln);position:absolute;top:0;right:calc(100% + 12px);white-space:nowrap;overflow-wrap:normal;text-indent:0;color:#8fb3ac;font-size:13px;font-style:normal;font-weight:400}
 @media(pointer:coarse){.ed pre,.ed textarea{font-size:16px}}
-@media(max-width:600px){.ed pre,.ed textarea{padding-left:36px;padding-right:10px}.ed .ln::before{right:calc(100% + 9px)}}
+@media(max-width:600px){.answer:has(>.ln~.ln){padding-left:34px;padding-right:10px}.answer:has(>.ln~.ln)>.ln::before{right:calc(100% + 8px)}.ed pre,.ed textarea{padding-left:36px;padding-right:10px}.ed .ln::before{right:calc(100% + 9px)}}
 
 /* Passport, dialog, guide */
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:22px 14px;margin:24px 0 0}
